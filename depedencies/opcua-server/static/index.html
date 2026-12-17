@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AREML OPC UA Simulator &amp; Environment Console</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .dot.offline { background: var(--danger); }
+
+    nav.tabs {
+      display: flex;
+      gap: 4px;
+      padding: 12px 24px 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      color: var(--muted);
+      padding: 10px 18px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 8px 8px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--accent);
+      border-color: var(--border);
+      margin-bottom: -1px;
+      padding-bottom: 11px;
+    }
+    .tab-count {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button.btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button.btn:hover { background: var(--accent-hover); }
+    button.btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.btn-secondary:hover { background: #223049; }
+    button.btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    button.btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+    button.btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .mono { font-family: var(--mono); font-size: 0.83rem; }
+    .val-cell {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: #7dd3fc;
+      min-width: 110px;
+    }
+    .val-bool-true { color: var(--success); }
+    .val-bool-false { color: var(--warning); }
+
+    .inline-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .inline-row input[type="text"],
+    .inline-row input[type="number"] {
+      width: 110px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+    .param-input { width: 78px !important; }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .kv-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .kv-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .kv-val {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 50;
+    }
+    .toast.error { border-color: var(--danger); color: #fecaca; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>AREML OPC UA Simulator &amp; Environment Console</h1>
+      <p>Manage Counter, Memory, Random, and Analog OPC UA tags, select data types, and inspect connection settings.</p>
+    </div>
+    <div class="status-bar">
+      <span class="pill"><span id="statusDot" class="dot"></span><span id="statusText">Connecting...</span></span>
+      <span class="pill" id="shiftBadge">Shift: --</span>
+      <span class="pill mono" id="endpointBadge">opc.tcp://opcua-server:4840/freeopcua/server/</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabNav">
+    <button class="tab-btn active" data-tab="Counter">Counter <span class="tab-count" id="count-Counter">0</span></button>
+    <button class="tab-btn" data-tab="Memory">Memory <span class="tab-count" id="count-Memory">0</span></button>
+    <button class="tab-btn" data-tab="Random">Random <span class="tab-count" id="count-Random">0</span></button>
+    <button class="tab-btn" data-tab="Analog">Analog <span class="tab-count" id="count-Analog">0</span></button>
+    <button class="tab-btn" data-tab="Configuration">Configuration</button>
+  </nav>
+
+  <main>
+    <section id="categoryView">
+      <div class="card">
+        <h2>
+          <span id="addFormTitle">Add Counter Tag</span>
+          <span class="mono" style="font-size:0.78rem; color:var(--muted);" id="folderPathHint">Objects / Simulation / Counter</span>
+        </h2>
+        <form id="addTagForm" class="form-grid">
+          <label class="field">
+            Tag Name
+            <input type="text" id="newTagName" placeholder="e.g. Line1Tag" required />
+          </label>
+          <label class="field">
+            Data Type
+            <select id="newTagType">
+              <option value="Int32">Int32</option>
+              <option value="Int64">Int64</option>
+              <option value="Float">Float</option>
+              <option value="Double" selected>Double</option>
+              <option value="Boolean">Boolean</option>
+              <option value="String">String</option>
+            </select>
+          </label>
+          <label class="field" id="fieldInitValue">
+            Initial Value
+            <input type="text" id="newTagValue" value="0" />
+          </label>
+          <label class="field" id="fieldMin">
+            Min
+            <input type="number" step="any" id="newTagMin" value="0" />
+          </label>
+          <label class="field" id="fieldMax">
+            Max
+            <input type="number" step="any" id="newTagMax" value="100" />
+          </label>
+          <label class="field" id="fieldStep">
+            Step
+            <input type="number" step="any" id="newTagStep" value="1" />
+          </label>
+          <label class="field" id="fieldPeriod">
+            Period (sec)
+            <input type="number" step="0.2" min="0.2" id="newTagPeriod" value="1" />
+          </label>
+          <label class="field" id="fieldWaveform">
+            Waveform
+            <select id="newTagWaveform">
+              <option value="sine">Sine</option>
+              <option value="triangle">Triangle</option>
+              <option value="ramp">Ramp</option>
+            </select>
+          </label>
+          <label class="field" id="fieldProbability">
+            True Prob (0-1)
+            <input type="number" step="0.05" min="0" max="1" id="newTagProb" value="0.5" />
+          </label>
+          <label class="field" id="fieldChoices">
+            String Choices
+            <input type="text" id="newTagChoices" value="RUN,IDLE,WARN,FAULT" />
+          </label>
+          <div>
+            <button type="submit" class="btn">+ Add Tag</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span id="tableTitle">Counter Tags</span>
+          <span style="font-size:0.8rem; color:var(--muted);">Live refresh: 1s (auto-pauses while editing)</span>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tag Name &amp; NodeId</th>
+                <th>Data Type</th>
+                <th>Live Value</th>
+                <th id="thParams">Parameters</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tagsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="configView" style="display:none;">
+      <div class="config-grid" id="configCards"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DATA_TYPES = ["Int32", "Int64", "Float", "Double", "Boolean", "String"];
+    const CATEGORIES = ["Counter", "Memory", "Random", "Analog"];
+    let activeTab = "Counter";
+    let allTags = [];
+    let configData = null;
+    let isInteracting = false;
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = isError ? "toast error" : "toast";
+      el.style.display = "block";
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.display = "none"; }, 3000);
+    }
+
+    async function api(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        ...options,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard"));
+      } else {
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast("Copied to clipboard");
+      }
+    }
+
+    function updateAddFormVisibility() {
+      const cat = activeTab;
+      if (cat === "Configuration") return;
+
+      document.getElementById("addFormTitle").textContent = `Add ${cat} Tag`;
+      document.getElementById("tableTitle").textContent = `${cat} Tags`;
+      document.getElementById("folderPathHint").textContent = `Objects / Simulation / ${cat}`;
+
+      const show = (id, visible) => {
+        document.getElementById(id).style.display = visible ? "flex" : "none";
+      };
+
+      show("fieldInitValue", cat === "Memory");
+      show("fieldMin", cat !== "Memory");
+      show("fieldMax", cat !== "Memory");
+      show("fieldStep", cat === "Counter");
+      show("fieldPeriod", cat !== "Memory");
+      show("fieldWaveform", cat === "Analog");
+      show("fieldProbability", cat === "Random");
+      show("fieldChoices", cat === "Random");
+
+      const defaultTypeMap = {
+        Counter: "Int64",
+        Memory: "Double",
+        Random: "Boolean",
+        Analog: "Double",
+      };
+      document.getElementById("newTagType").value = defaultTypeMap[cat];
+      if (cat === "Analog") document.getElementById("newTagPeriod").value = "20";
+      else if (cat === "Random") document.getElementById("newTagPeriod").value = "2";
+      else document.getElementById("newTagPeriod").value = "1";
+    }
+
+    function formatValue(val, dataType) {
+      if (dataType === "Boolean") {
+        const cls = val ? "val-bool-true" : "val-bool-false";
+        return `<span class="${cls}">${String(val)}</span>`;
+      }
+      return escapeHtml(String(val));
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTagsTable() {
+      if (activeTab === "Configuration") return;
+      const tbody = document.getElementById("tagsTableBody");
+      const filtered = allTags.filter((t) => t.category === activeTab);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty">No tags in ${activeTab} yet. Use the form above to add one.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((tag) => {
+        const idAttr = encodeURIComponent(tag.id);
+        const typeOptions = DATA_TYPES.map(
+          (dt) => `<option value="${dt}" ${dt === tag.data_type ? "selected" : ""}>${dt}</option>`
+        ).join("");
+
+        let paramsHtml = "";
+        if (tag.category === "Counter") {
+          paramsHtml = `
+            <div class="inline-row">
+              <label style="font-size:0.75rem;color:var(--muted);">Step
+                <input class="param-input" type="number" step="any" value="${tag.step}" data-field="step" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Min
+                <input class="param-input" type="number" step="any" value="${tag.min}" data-field="min" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Max
+                <input class="param-input" type="number" step="any" value="${tag.max}" data-field="max" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Period(s)
+                <input class="param-input" type="number" step="0.2" min="0.2" value="${tag.period}" data-field="period" data-id="${idAttr}">
+              </label>
+              <button class="btn btn-secondary btn-sm" onclick="saveParams('${idAttr}', this)">Apply</button>
+            </div>`;
+        } else if (tag.category === "Memory") {
+          paramsHtml = `
+            <div class="inline-row">
+              <input type="text" id="write-${idAttr}" value="${escapeHtml(String(tag.value))}" placeholder="New value" />
+              <button class="btn btn-sm" onclick="writeTag('${idAttr}')">Write</button>
+            </div>`;
+        } else if (tag.category === "Random") {
+          paramsHtml = `
+            <div class="inline-row">
+              <label style="font-size:0.75rem;color:var(--muted);">Min
+                <input class="param-input" type="number" step="any" value="${tag.min}" data-field="min" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Max
+                <input class="param-input" type="number" step="any" value="${tag.max}" data-field="max" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Prob
+                <input class="param-input" type="number" step="0.05" min="0" max="1" value="${tag.probability}" data-field="probability" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Period(s)
+                <input class="param-input" type="number" step="0.2" min="0.2" value="${tag.period}" data-field="period" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Choices
+                <input type="text" style="width:120px" value="${escapeHtml(tag.choices || "")}" data-field="choices" data-id="${idAttr}">
+              </label>
+              <button class="btn btn-secondary btn-sm" onclick="saveParams('${idAttr}', this)">Apply</button>
+            </div>`;
+        } else if (tag.category === "Analog") {
+          const wfOptions = ["sine", "triangle", "ramp"]
+            .map((w) => `<option value="${w}" ${w === tag.waveform ? "selected" : ""}>${w}</option>`)
+            .join("");
+          paramsHtml = `
+            <div class="inline-row">
+              <label style="font-size:0.75rem;color:var(--muted);">Wave
+                <select data-field="waveform" data-id="${idAttr}">${wfOptions}</select>
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Min
+                <input class="param-input" type="number" step="any" value="${tag.min}" data-field="min" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Max
+                <input class="param-input" type="number" step="any" value="${tag.max}" data-field="max" data-id="${idAttr}">
+              </label>
+              <label style="font-size:0.75rem;color:var(--muted);">Period(s)
+                <input class="param-input" type="number" step="0.5" min="1" value="${tag.period}" data-field="period" data-id="${idAttr}">
+              </label>
+              <button class="btn btn-secondary btn-sm" onclick="saveParams('${idAttr}', this)">Apply</button>
+            </div>`;
+        }
+
+        const toggleBtn = tag.category === "Memory"
+          ? ""
+          : `<button class="btn btn-secondary btn-sm" onclick="toggleEnabled('${idAttr}', ${!tag.enabled})">${tag.enabled ? "Pause" : "Resume"}</button>`;
+
+        const resetBtn = tag.category === "Counter"
+          ? `<button class="btn btn-secondary btn-sm" onclick="resetCounter('${idAttr}')">Reset</button>`
+          : "";
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(tag.name)}</div>
+              <div class="mono" style="color:var(--muted);font-size:0.76rem;">${escapeHtml(tag.node_id)}</div>
+            </td>
+            <td>
+              <select onchange="changeDataType('${idAttr}', this.value)">
+                ${typeOptions}
+              </select>
+            </td>
+            <td class="val-cell">${formatValue(tag.value, tag.data_type)}</td>
+            <td>${paramsHtml}</td>
+            <td>
+              <div class="inline-row">
+                ${toggleBtn}
+                ${resetBtn}
+                <button class="btn btn-danger btn-sm" onclick="deleteTag('${idAttr}')">Delete</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function updateTabCounts() {
+      for (const cat of CATEGORIES) {
+        const count = allTags.filter((t) => t.category === cat).length;
+        document.getElementById(`count-${cat}`).textContent = count;
+      }
+    }
+
+    function renderConfig() {
+      if (!configData) return;
+      const container = document.getElementById("configCards");
+
+      const makeKv = (label, value, copyable = true) => `
+        <div class="kv-item">
+          <div>
+            <div class="kv-label">${escapeHtml(label)}</div>
+            <div class="kv-val">${escapeHtml(String(value))}</div>
+          </div>
+          ${copyable ? `<button class="btn btn-secondary btn-sm" onclick="copyText(${JSON.stringify(String(value))})">Copy</button>` : ""}
+        </div>`;
+
+      const { opcua, ignition_main, ignition_edge, mssql, data_logger } = configData;
+      const shift = data_logger.active_shift;
+
+      container.innerHTML = `
+        <div class="card">
+          <h2>OPC UA Simulator Server</h2>
+          <div class="kv-list">
+            ${makeKv("Internal Endpoint (Ignition / Logger)", opcua.internal_endpoint)}
+            ${makeKv("Host Endpoint (Designer / UaExpert)", opcua.host_endpoint)}
+            ${makeKv("Web UI Console", opcua.ui_url)}
+            ${makeKv("Namespace URI (ns=" + opcua.namespace_index + ")", opcua.namespace_uri)}
+            ${makeKv("Security Policy", opcua.security_policy, false)}
+            ${makeKv("Folder Hierarchy", opcua.root_folder, false)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ignition Main Gateway (${escapeHtml(ignition_main.version)})</h2>
+          <div class="kv-list">
+            ${makeKv("Host HTTP URL", ignition_main.host_http_url)}
+            ${makeKv("Host HTTPS URL", ignition_main.host_https_url)}
+            ${makeKv("Internal Hostname", ignition_main.internal_hostname)}
+            ${makeKv("Internal Ports", ignition_main.internal_ports, false)}
+            ${makeKv("Host GAN Port", ignition_main.host_gan_port)}
+            ${makeKv("Admin Username", ignition_main.admin_username)}
+            ${makeKv("Admin Password", ignition_main.password_note, false)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ignition Edge Gateway (${escapeHtml(ignition_edge.version)})</h2>
+          <div class="kv-list">
+            ${makeKv("Host HTTP URL", ignition_edge.host_http_url)}
+            ${makeKv("Host HTTPS URL", ignition_edge.host_https_url)}
+            ${makeKv("Internal Hostname", ignition_edge.internal_hostname)}
+            ${makeKv("Internal Ports", ignition_edge.internal_ports, false)}
+            ${makeKv("Host GAN Port", ignition_edge.host_gan_port)}
+            ${makeKv("Admin Username", ignition_edge.admin_username)}
+            ${makeKv("Admin Password", ignition_edge.password_note, false)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>MS SQL Server (${escapeHtml(mssql.image_tag)})</h2>
+          <div class="kv-list">
+            ${makeKv("Internal Address", mssql.internal_host)}
+            ${makeKv("Host Address (SSMS)", mssql.host_address)}
+            ${makeKv("Database Name", mssql.database)}
+            ${makeKv("Username", mssql.username)}
+            ${makeKv("SA Password", mssql.password_note, false)}
+            ${makeKv("Ignition JDBC URL", mssql.jdbc_url)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Shift Excel Data Logger</h2>
+          <div class="kv-list">
+            ${makeKv("Shift Start Times", data_logger.shift_starts.join(", "), false)}
+            ${makeKv("Active Shift (" + shift.timezone + ")", shift.shift_name, false)}
+            ${makeKv("Active Shift Window", shift.shift_start + " -> " + shift.shift_end, false)}
+            ${makeKv("Active Excel Workbook", shift.expected_log_file)}
+            ${makeKv("Host Output Folder", data_logger.host_log_folder)}
+            ${makeKv("Sample / Flush Interval", data_logger.sample_interval_seconds + "s / " + data_logger.flush_interval_seconds + "s", false)}
+          </div>
+        </div>
+      `;
+    }
+
+    async function refreshTags(forceRender = false) {
+      try {
+        const data = await api("/api/tags");
+        allTags = data.tags;
+        updateTabCounts();
+        document.getElementById("statusDot").className = "dot";
+        document.getElementById("statusText").textContent = `OPC UA Running (${allTags.length} tags)`;
+        if (forceRender || !isInteracting) {
+          renderTagsTable();
+        }
+      } catch (err) {
+        document.getElementById("statusDot").className = "dot offline";
+        document.getElementById("statusText").textContent = "Disconnected";
+      }
+    }
+
+    async function refreshConfig() {
+      try {
+        configData = await api("/api/config");
+        const shift = configData.data_logger.active_shift;
+        document.getElementById("shiftBadge").textContent = `Shift: ${shift.shift_name} (${shift.timezone})`;
+        document.getElementById("endpointBadge").textContent = configData.opcua.internal_endpoint;
+        if (activeTab === "Configuration") {
+          renderConfig();
+        }
+      } catch (_) {}
+    }
+
+    async function changeDataType(encodedId, newType) {
+      const tagId = decodeURIComponent(encodedId);
+      try {
+        await api(`/api/tags/${encodeURIComponent(tagId)}`, {
+          method: "PUT",
+          body: JSON.stringify({ data_type: newType }),
+        });
+        showToast(`Changed ${tagId} to ${newType}`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+        await refreshTags(true);
+      }
+    }
+
+    async function writeTag(encodedId) {
+      const tagId = decodeURIComponent(encodedId);
+      const input = document.getElementById(`write-${encodedId}`);
+      try {
+        await api(`/api/tags/${encodeURIComponent(tagId)}/write`, {
+          method: "POST",
+          body: JSON.stringify({ value: input.value }),
+        });
+        showToast(`Updated ${tagId}`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function resetCounter(encodedId) {
+      const tagId = decodeURIComponent(encodedId);
+      try {
+        await api(`/api/tags/${encodeURIComponent(tagId)}/write`, {
+          method: "POST",
+          body: JSON.stringify({ value: 0 }),
+        });
+        showToast(`Reset ${tagId} to 0`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function toggleEnabled(encodedId, enabled) {
+      const tagId = decodeURIComponent(encodedId);
+      try {
+        await api(`/api/tags/${encodeURIComponent(tagId)}`, {
+          method: "PUT",
+          body: JSON.stringify({ enabled }),
+        });
+        showToast(`${enabled ? "Resumed" : "Paused"} ${tagId}`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function saveParams(encodedId, btn) {
+      const tagId = decodeURIComponent(encodedId);
+      const row = btn.closest("tr");
+      const inputs = row.querySelectorAll("[data-field]");
+      const payload = {};
+      inputs.forEach((el) => {
+        const field = el.getAttribute("data-field");
+        payload[field] = el.type === "number" ? Number(el.value) : el.value;
+      });
+      try {
+        await api(`/api/tags/${encodeURIComponent(tagId)}`, {
+          method: "PUT",
+          body: JSON.stringify(payload),
+        });
+        showToast(`Saved parameters for ${tagId}`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function deleteTag(encodedId) {
+      const tagId = decodeURIComponent(encodedId);
+      try {
+        await api(`/api/tags/${encodeURIComponent(tagId)}`, { method: "DELETE" });
+        showToast(`Deleted ${tagId}`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    document.getElementById("tabNav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.getAttribute("data-tab");
+
+      const isConfig = activeTab === "Configuration";
+      document.getElementById("categoryView").style.display = isConfig ? "none" : "block";
+      document.getElementById("configView").style.display = isConfig ? "block" : "none";
+
+      if (isConfig) {
+        refreshConfig();
+      } else {
+        updateAddFormVisibility();
+        renderTagsTable();
+      }
+    });
+
+    document.getElementById("addTagForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("newTagName").value.trim(),
+        category: activeTab,
+        data_type: document.getElementById("newTagType").value,
+        value: document.getElementById("newTagValue").value,
+        min: Number(document.getElementById("newTagMin").value),
+        max: Number(document.getElementById("newTagMax").value),
+        step: Number(document.getElementById("newTagStep").value),
+        period: Number(document.getElementById("newTagPeriod").value),
+        waveform: document.getElementById("newTagWaveform").value,
+        probability: Number(document.getElementById("newTagProb").value),
+        choices: document.getElementById("newTagChoices").value,
+      };
+      try {
+        await api("/api/tags", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        document.getElementById("newTagName").value = "";
+        showToast(`Created ${payload.category}.${payload.name}`);
+        await refreshTags(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    const tableBody = document.getElementById("tagsTableBody");
+    tableBody.addEventListener("focusin", () => { isInteracting = true; });
+    tableBody.addEventListener("focusout", () => {
+      setTimeout(() => {
+        if (!tableBody.contains(document.activeElement)) {
+          isInteracting = false;
+        }
+      }, 150);
+    });
+
+    updateAddFormVisibility();
+    refreshTags(true);
+    refreshConfig();
+    setInterval(() => refreshTags(false), 1000);
+    setInterval(() => refreshConfig(), 15000);
+  </script>
+</body>
+</html>

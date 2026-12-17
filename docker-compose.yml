@@ -1,0 +1,160 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:${MSSQL_IMAGE_TAG:-2022-latest}
+    container_name: mssql
+    hostname: mssql
+    restart: unless-stopped
+    env_file:
+      - ./depedencies/.env
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    networks:
+      - ignition-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" -b -o /dev/null"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  mssql-init:
+    image: mcr.microsoft.com/mssql/server:${MSSQL_IMAGE_TAG:-2022-latest}
+    container_name: mssql-init
+    restart: "no"
+    depends_on:
+      mssql:
+        condition: service_healthy
+    env_file:
+      - ./depedencies/.env
+    volumes:
+      - ./depedencies/mssql/init.sql:/init.sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/mssql-tools18/bin/sqlcmd -S mssql -U sa -P "$$MSSQL_SA_PASSWORD" -C -v DB_NAME="$$MSSQL_DB_NAME" -i /init.sql
+    networks:
+      - ignition-net
+
+  ignition-main:
+    image: inductiveautomation/ignition:${IGNITION_MAIN_IMAGE_TAG:-8.3.8}
+    container_name: ignition-main
+    hostname: ignition-main
+    restart: unless-stopped
+    depends_on:
+      mssql:
+        condition: service_healthy
+      mssql-init:
+        condition: service_completed_successfully
+    env_file:
+      - ./depedencies/.env
+    ports:
+      - "${IGNITION_MAIN_HTTP_PORT:-8088}:8088"
+      - "${IGNITION_MAIN_HTTPS_PORT:-8043}:8043"
+      - "${IGNITION_MAIN_GAN_PORT:-8060}:8060"
+    environment:
+      IGNITION_EDITION: "standard"
+      GATEWAY_GAN_PORT: "8060"
+    command:
+      - -n
+      - ignition-main
+    volumes:
+      - ignition_main_data:/usr/local/bin/ignition/data
+    networks:
+      - ignition-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8088/StatusPing | grep -q RUNNING"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
+
+  ignition-edge:
+    image: inductiveautomation/ignition:${IGNITION_EDGE_IMAGE_TAG:-latest}
+    container_name: ignition-edge
+    hostname: ignition-edge
+    restart: unless-stopped
+    depends_on:
+      mssql:
+        condition: service_healthy
+      mssql-init:
+        condition: service_completed_successfully
+    env_file:
+      - ./depedencies/.env
+    ports:
+      - "${IGNITION_EDGE_HTTP_PORT:-8089}:8088"
+      - "${IGNITION_EDGE_HTTPS_PORT:-8044}:8043"
+      - "${IGNITION_EDGE_GAN_PORT:-8061}:8060"
+    environment:
+      IGNITION_EDITION: "edge"
+      GATEWAY_GAN_PORT: "8060"
+    command:
+      - -n
+      - ignition-edge
+    volumes:
+      - ignition_edge_data:/usr/local/bin/ignition/data
+    networks:
+      - ignition-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8088/StatusPing | grep -q RUNNING"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
+
+  opcua-server:
+    build:
+      context: ./depedencies/opcua-server
+    container_name: opcua-server
+    hostname: opcua-server
+    restart: unless-stopped
+    env_file:
+      - ./depedencies/.env
+    ports:
+      - "${OPCUA_PORT:-4840}:4840"
+      - "${OPCUA_UI_PORT:-8090}:8080"
+    volumes:
+      - opcua_data:/data
+    networks:
+      - ignition-net
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import socket; s=socket.create_connection(('127.0.0.1', 4840), 2); s.close()\""
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  data-logger:
+    build:
+      context: ./depedencies/data-logger
+    container_name: data-logger
+    hostname: data-logger
+    restart: unless-stopped
+    depends_on:
+      opcua-server:
+        condition: service_healthy
+    env_file:
+      - ./depedencies/.env
+    volumes:
+      - ./depedencies/logs:/logs
+    networks:
+      - ignition-net
+
+networks:
+  ignition-net:
+    driver: bridge
+
+volumes:
+  mssql_data:
+  ignition_main_data:
+  ignition_edge_data:
+  opcua_data:
