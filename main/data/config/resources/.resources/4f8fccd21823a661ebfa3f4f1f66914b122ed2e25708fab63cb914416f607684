@@ -1,0 +1,20 @@
+[
+  {
+    "dataType": "DataSet",
+    "datasource": "localhost_downtime",
+    "eventScripts": [
+      {
+        "eventid": "valueChanged",
+        "script": "\t######### Author : Sid #######\n\tif previousValue.value !\u003d currentValue.value:\n\t\tshift_short \u003d \u0027MS\u0027\n\t\tparent_path \u003d \u0027[default]Edge Nodes/AREML/ABD2/shift_short\u0027\n\t\tstarttime \u003d system.tag.read(\u0027[default]Edge Nodes/AREML/Shift[2]\u0027).value\n\t\t#date \u003d system.tag.read(\u0027[default]Edge Nodes/AREML/Shift[2]\u0027).value\n\t\tdate \u003d system.date.parse(starttime[0])\n\t\tdate_now \u003d system.date.now()\n\t\tcurrent_date \u003d system.date.midnight(date)\n\t\tA_start \u003d system.date.addHours(system.date.addMinutes(current_date,10), 6)\n\t\tB_start \u003d system.date.addHours(system.date.addMinutes(current_date,10), 14)\n\t\tC_start \u003d system.date.addHours(system.date.addMinutes(current_date,10), 22)\n\t\tif system.date.isBetween(date, A_start, system.date.addSeconds(B_start,-1)):\n\t\t\tshift_short \u003d \u0027MS\u0027\n\t\telif system.date.isBetween(date, B_start, system.date.addSeconds(C_start,-1)):\n\t\t\tshift_short \u003d \u0027AS\u0027\n\t\telse: shift_short \u003d \u0027NS\u0027\n\t\tsystem.tag.writeBlocking(parent_path, shift_short)\n\t\tABD2.KPI.Get.assy_meta_update(date_now,shift_short)"
+      }
+    ],
+    "executionMode": "FixedRate",
+    "executionRate": 60000,
+    "expression": "runScript(\u0027Utility.Date.shift\u0027)",
+    "name": "Shift",
+    "query": "SELECT\r\n  ShiftID,\r\n  ShiftName,\r\n  CASE \r\n    WHEN StartTime \u003e EndTime \r\n         AND CAST(GETDATE() AS TIME) \u003c EndTime\r\n      THEN DATEADD(DAY, -1, CAST(CAST(GETDATE() AS DATE) AS DATETIME)) \r\n           + CAST(StartTime AS DATETIME)\r\n    ELSE CAST(CAST(GETDATE() AS DATE) AS DATETIME) \r\n         + CAST(StartTime AS DATETIME)\r\n  END AS StartDateTime,\r\n  CASE\r\n    WHEN StartTime \u003e EndTime\r\n      THEN CAST(CAST(GETDATE() AS DATE) AS DATETIME) \r\n           + CAST(EndTime AS DATETIME)\r\n    ELSE CAST(CAST(GETDATE() AS DATE) AS DATETIME) \r\n         + CAST(EndTime AS DATETIME)\r\n  END AS EndDateTime\r\n\r\nFROM ShiftTable\r\nWHERE\r\n  DB IS NULL \r\n  AND\r\n  ((StartTime \u003c\u003d EndTime AND CAST(GETDATE() AS TIME) \u003e\u003d StartTime AND CAST(GETDATE() AS TIME) \u003c EndTime)\r\n  OR\r\n  (StartTime \u003e EndTime AND (CAST(GETDATE() AS TIME) \u003e\u003d StartTime OR CAST(GETDATE() AS TIME) \u003c EndTime)));",
+    "queryType": "Select",
+    "tagType": "AtomicTag",
+    "valueSource": "db"
+  }
+]

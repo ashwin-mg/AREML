@@ -1,0 +1,50 @@
+{
+  "accessPermissions": {
+    "securityLevels": [],
+    "type": "AllOf"
+  },
+  "allowDesignerSSO": false,
+  "allowUserAdmin": false,
+  "createProjectPermissions": {
+    "securityLevels": [],
+    "type": "AllOf"
+  },
+  "designerAuthStrategy": "CLASSIC",
+  "designerAuthTokenInactivityTimeout": 10,
+  "designerAuthTokenTimeToLive": 0,
+  "designerPermissions": {
+    "securityLevels": [
+      {
+        "children": [],
+        "description": "Represents a user who has been authenticated by the system.",
+        "name": "Authenticated"
+      }
+    ],
+    "type": "AnyOf"
+  },
+  "designerRoleName": "Administrator",
+  "forceIdpAuth": true,
+  "readPermissions": {
+    "securityLevels": [
+      {
+        "children": [],
+        "description": "Represents a user who has been authenticated by the system.",
+        "name": "Authenticated"
+      }
+    ],
+    "type": "AnyOf"
+  },
+  "systemAuthProfile": "default",
+  "systemIdentityProvider": "default",
+  "userInactivityTimeout": 10,
+  "writePermissions": {
+    "securityLevels": [
+      {
+        "children": [],
+        "description": "Represents a user who has been authenticated by the system.",
+        "name": "Authenticated"
+      }
+    ],
+    "type": "AnyOf"
+  }
+}

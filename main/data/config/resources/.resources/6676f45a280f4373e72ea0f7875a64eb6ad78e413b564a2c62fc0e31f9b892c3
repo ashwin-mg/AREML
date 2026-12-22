@@ -1,0 +1,2989 @@
+[
+  {
+    "name": "P02",
+    "tagType": "UdtInstance",
+    "typeId": "UDTKPIPlant",
+    "tags": [
+      {
+        "name": "kpi_plant_availability",
+        "tagType": "AtomicTag",
+        "value": 0.69
+      },
+      {
+        "name": "SEC00",
+        "tagType": "UdtInstance",
+        "tags": [
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_availability",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_ems",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_name",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_oee",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_performance",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_production",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_quality",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_trgproduction",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_uptime",
+            "tagType": "AtomicTag"
+          }
+        ]
+      },
+      {
+        "name": "SEC01",
+        "tagType": "UdtInstance",
+        "tags": [
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_availability",
+            "tagType": "AtomicTag",
+            "value": 1.0
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_energy_consumption",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_lead_consumption",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_name",
+            "tagType": "AtomicTag"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_oee",
+            "tagType": "AtomicTag",
+            "value": 128.0
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_performance",
+            "tagType": "AtomicTag",
+            "value": 128.0
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_production",
+            "sourceTagPath": "[.]SUBSEC02/kpi_subsec_production",
+            "tagType": "AtomicTag",
+            "value": 183150.0,
+            "valueSource": "reference"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_quality",
+            "tagType": "AtomicTag",
+            "value": 1.0
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_trgproduction",
+            "sourceTagPath": "[.]SUBSEC02/kpi_subsec_trgproduction",
+            "tagType": "AtomicTag",
+            "valueSource": "reference"
+          },
+          {
+            "historyEnabled": true,
+            "historyProvider": "localhost",
+            "name": "kpi_sec_uptime",
+            "tagType": "AtomicTag",
+            "value": 1.0
+          },
+          {
+            "name": "SUBSEC00",
+            "tagType": "UdtInstance",
+            "tags": [
+              {
+                "name": "Oxide_Plant1_Quality_Tags",
+                "parameters": {
+                  "lab_result_table": {
+                    "dataType": "String",
+                    "value": "ABD2_BM1_LAB_RESULT_DATA"
+                  },
+                  "table_name": {
+                    "dataType": "String",
+                    "value": "ABD2_OXIDE_BALLMILL_1"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "acid_absorption_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "aparent_density",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "free_lead_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "lab_result_table",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "oxide_mill_table",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "Oxide_Plant2_Quality_Tags",
+                "parameters": {
+                  "lab_result_table": {
+                    "dataType": "String",
+                    "value": "ABD2_BM1_LAB_RESULT_DATA"
+                  },
+                  "table_name": {
+                    "dataType": "String",
+                    "value": "ABD2_OXIDE_BALLMILL_2"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "acid_absorption_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "aparent_density",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "free_lead_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "lab_result_table",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "oxide_mill_table",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "Oxide_Plant3_Quality_Tags",
+                "parameters": {
+                  "lab_result_table": {
+                    "dataType": "String",
+                    "value": "ABD2_BM3_LAB_RESULT_DATA"
+                  },
+                  "table_name": {
+                    "dataType": "String",
+                    "value": "ABD2_OXIDE_BALLMILL_3"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "acid_absorption_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "aparent_density",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "free_lead_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "lab_result_table",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "oxide_mill_table",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "Oxide_Plant4_Quality_Tags",
+                "parameters": {
+                  "lab_result_table": {
+                    "dataType": "String",
+                    "value": "ABD2_BM4_LAB_RESULT_DATA"
+                  },
+                  "table_name": {
+                    "dataType": "String",
+                    "value": "ABD2_OXIDE_BALLMILL_4"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "acid_absorption_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "aparent_density",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "free_lead_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "lab_result_table",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "oxide_mill_table",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "Oxide_Plant5_Quality_Tags",
+                "parameters": {
+                  "lab_result_table": {
+                    "dataType": "String",
+                    "value": "ABD2_BM5_LAB_RESULT_DATA"
+                  },
+                  "table_name": {
+                    "dataType": "String",
+                    "value": "ABD2_OXIDE_BALLMILL_5"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "acid_absorption_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "aparent_density",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "free_lead_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "lab_result_table",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "oxide_mill_table",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "Oxide_Plant6_Quality_Tags",
+                "parameters": {
+                  "lab_result_table": {
+                    "dataType": "String",
+                    "value": "ABD2_BM6_LAB_RESULT_DATA"
+                  },
+                  "table_name": {
+                    "dataType": "String",
+                    "value": "ABD2_OXIDE_BALLMILL_6"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "acid_absorption_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "aparent_density",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "free_lead_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "lab_result_table",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_temperature_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_act",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "mill_weight_sp",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "oxide_mill_table",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SUBSEC01",
+            "tagType": "UdtInstance",
+            "tags": [
+              {
+                "name": "GC",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "name": "GC-01",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 54
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-01"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_01"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-02",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 55
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-02"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_02"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-03",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 56
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-03"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_03"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-04",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 57
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-04"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_04"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-05",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 58
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-05"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_05"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-06",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 59
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-06"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_06"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-07",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 60
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-07"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_07"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"GridCastingShiftTarget\")\n\t\n\tif initialChange:\n\t    return\n\t\n\ttry:\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 1. CONFIGURATION\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    DATABASE \u003d \"localhost\"\n\t\n\t    SHIFT_HOURS \u003d [6, 14, 22]\n\t\n\t    PLANT_KEY \u003d 1\n\t    SECTION_KEY \u003d 1\n\t    SUBSECTION_KEY \u003d 1\n\t\n\t    HISTORY_LOOKBACK_DAYS \u003d 1\n\t    CPM_CACHE_MILLIS \u003d 10 * 60 * 1000\n\t\n\t    SQL_CPM \u003d \"\"\"\n\t        SELECT TOP 1 StandardCPM\n\t        FROM dbo.GridCycleTime_Master\n\t        WHERE GridType \u003d ?\n\t          AND PosNeg \u003d ?\n\t          AND PlantKey \u003d ?\n\t          AND SectionKey \u003d ?\n\t          AND SubSectionKey \u003d ?\n\t    \"\"\"\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 2. HELPER FUNCTIONS\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    def normalizeMold(value):\n\t\n\t        if value is None:\n\t            return None\n\t\n\t        mold \u003d str(value).strip().upper()\n\t\n\t        if mold in (\"\", \"0\", \"0.0\", \"NONE\", \"NULL\"):\n\t            return None\n\t\n\t        return mold\n\t\n\t    def addMinutes(moldMinutes, mold, startMs, endMs):\n\t\n\t        duration \u003d (endMs - startMs) / 60000.0\n\t\n\t        if duration \u003e 0:\n\t            moldMinutes[mold] \u003d (\n\t                moldMinutes.get(mold, 0.0) + duration\n\t            )\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 3. VALIDATE COUNTER EVENT\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    if currentValue is None or currentValue.value is None:\n\t        return\n\t\n\t    if not currentValue.quality.isGood():\n\t        return\n\t\n\t    machineFolder \u003d str(tagPath).rsplit(\"/\", 1)[0]\n\t\n\t    moldTag \u003d machineFolder + \"/kpi_grid_mold_name\"\n\t    downtimeTag \u003d machineFolder + \"/kpi_machine_downtime\"\n\t    targetTag \u003d machineFolder + \"/kpi_machine_trgproduction\"\n\t\n\t    now \u003d system.date.now()\n\t    nowMillis \u003d now.getTime()\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 4. DETERMINE CURRENT SHIFT START\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    midnight \u003d system.date.midnight(now)\n\t    currentHour \u003d system.date.getHour24(now)\n\t\n\t    startHour \u003d None\n\t\n\t    for hour in reversed(SHIFT_HOURS):\n\t        if currentHour \u003e\u003d hour:\n\t            startHour \u003d hour\n\t            break\n\t\n\t    if startHour is None:\n\t        shiftDay \u003d system.date.addDays(midnight, -1)\n\t        startHour \u003d SHIFT_HOURS[-1]\n\t    else:\n\t        shiftDay \u003d midnight\n\t\n\t    shiftStart \u003d system.date.setTime(\n\t        shiftDay, startHour, 0, 0\n\t    )\n\t\n\t    shiftStartMillis \u003d shiftStart.getTime()\n\t\n\t    elapsedMinutes \u003d (\n\t        nowMillis - shiftStartMillis\n\t    ) / 60000.0\n\t\n\t    if elapsedMinutes \u003c\u003d 0:\n\t        return\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 5. READ CURRENT MOLD AND DOWNTIME\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    values \u003d system.tag.readBlocking([\n\t        moldTag,\n\t        downtimeTag\n\t    ])\n\t\n\t    moldValue \u003d values[0]\n\t    downtimeValue \u003d values[1]\n\t\n#\t    if not moldValue.quality.isGood():\n#\t        raise Exception(\"Mold tag quality is bad.\")\n#\t\n#\t    if not downtimeValue.quality.isGood():\n#\t        raise Exception(\"Downtime tag quality is bad.\")\n\t\n\t    currentMold \u003d normalizeMold(moldValue.value)\n\t\n\t    \n\t    if currentMold is None:\n\t        raise Exception(\"Current mold is invalid or empty. {} and mold {}\".format(moldTag,moldValue.value))\n\t\n\t    totalDowntime \u003d float(downtimeValue.value or 0)\n\t\n\t    if totalDowntime \u003c 0:\n\t        raise Exception(\"Downtime cannot be negative.\")\n\t\n\t    totalDowntime \u003d min(\n\t        totalDowntime,\n\t        elapsedMinutes\n\t    )\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 6. RETRIEVE MOLD HISTORY\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    records \u003d []\n\t\n\t    try:\n\t\n\t        rawHistory \u003d system.tag.queryTagHistory(\n\t            paths\u003d[moldTag],\n\t            startDate\u003dsystem.date.addDays(\n\t                shiftStart,\n\t                -HISTORY_LOOKBACK_DAYS\n\t            ),\n\t            endDate\u003dnow,\n\t            returnSize\u003d-1,\n\t            aggregationMode\u003d\"LastValue\",\n\t            returnFormat\u003d\"Wide\",\n\t            ignoreBadQuality\u003dTrue\n\t        )\n\t\n\t        if rawHistory is not None:\n\t\n\t            for row in system.dataset.toPyDataSet(rawHistory):\n\t\n\t                timestamp \u003d row[0]\n\t                mold \u003d normalizeMold(row[1])\n\t\n\t                if timestamp is None or mold is None:\n\t                    continue\n\t\n\t                timestampMillis \u003d (\n\t                    timestamp.getTime()\n\t                    if hasattr(timestamp, \"getTime\")\n\t                    else int(timestamp)\n\t                )\n\t\n\t                records.append((\n\t                    timestampMillis,\n\t                    mold\n\t                ))\n\t\n\t        records.sort(key\u003dlambda x: x[0])\n\t\n\t    except Exception:\n\t        records \u003d []\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 7. BUILD MOLD RUNNING INTERVALS\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    initialMold \u003d None\n\t    changes \u003d []\n\t\n\t    for timestamp, mold in records:\n\t\n\t        if timestamp \u003c\u003d shiftStartMillis:\n\t            initialMold \u003d mold\n\t\n\t        elif timestamp \u003c\u003d nowMillis:\n\t            changes.append((timestamp, mold))\n\t\n\t    # Use first valid history record if no baseline exists\n\t    if initialMold is None:\n\t\n\t        if changes:\n\t            initialMold \u003d changes[0][1]\n\t        else:\n\t            initialMold \u003d currentMold\n\t\n\t    moldMinutes \u003d {}\n\t\n\t    previousMold \u003d initialMold\n\t    previousTime \u003d shiftStartMillis\n\t\n\t    for timestamp, mold in changes:\n\t\n\t        if mold \u003d\u003d previousMold:\n\t            continue\n\t\n\t        addMinutes(\n\t            moldMinutes,\n\t            previousMold,\n\t            previousTime,\n\t            timestamp\n\t        )\n\t\n\t        previousMold \u003d mold\n\t        previousTime \u003d timestamp\n\t\n\t    # Account for latest live mold value\n\t    if currentMold !\u003d previousMold:\n\t\n\t        addMinutes(\n\t            moldMinutes,\n\t            previousMold,\n\t            previousTime,\n\t            nowMillis\n\t        )\n\t\n\t        previousMold \u003d currentMold\n\t        previousTime \u003d nowMillis\n\t\n\t    addMinutes(\n\t        moldMinutes,\n\t        previousMold,\n\t        previousTime,\n\t        nowMillis\n\t    )\n\t\n\t    if not moldMinutes:\n\t        raise Exception(\"No valid mold running intervals found.\")\n\t\n\t    totalMoldMinutes \u003d sum(moldMinutes.values())\n\t\n\t    if totalMoldMinutes \u003c\u003d 0:\n\t        raise Exception(\"Total mold running time is zero.\")\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 8. STANDARD CPM LOOKUP WITH CACHE\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    globalsDict \u003d system.util.getGlobals()\n\t\n\t    cpmCache \u003d globalsDict.get(\"GridCPMCache\")\n\t\n\t    if cpmCache is None:\n\t        cpmCache \u003d {}\n\t        globalsDict[\"GridCPMCache\"] \u003d cpmCache\n\t\n\t    def getStandardCPM(mold):\n\t\n\t        cacheKey \u003d (\n\t            mold,\n\t            PLANT_KEY,\n\t            SECTION_KEY,\n\t            SUBSECTION_KEY\n\t        )\n\t\n\t        cached \u003d cpmCache.get(cacheKey)\n\t\n\t        if cached is not None and cached[1] \u003e nowMillis:\n\t            return cached[0]\n\t\n\t        if mold.endswith(\"-VE\"):\n\t            gridType \u003d mold[:-3].strip()\n\t            posNeg \u003d \"NEG\"\n\t\n\t        elif mold.endswith(\"+VE\"):\n\t            gridType \u003d mold[:-3].strip()\n\t            posNeg \u003d \"POS\"\n\t\n\t        else:\n\t            gridType \u003d mold.strip()\n\t            posNeg \u003d \"POS\"\n\t\n\t        if gridType in (\"\", \"0\", \"0.0\"):\n\t            raise Exception(\"Invalid grid type: \" + mold)\n\t\n\t        result \u003d system.db.runScalarPrepQuery(\n\t            SQL_CPM,\n\t            [\n\t                gridType,\n\t                posNeg,\n\t                PLANT_KEY,\n\t                SECTION_KEY,\n\t                SUBSECTION_KEY\n\t            ],\n\t            DATABASE\n\t        )\n\t\n\t        if result is None:\n\t            result \u003d 0\n#\t            raise Exception(\n#\t                \"Standard CPM not found for mold: %s\" % mold\n#\t            )\n\t\n\t        cpm \u003d float(result)\n\t\n\t        cpmCache[cacheKey] \u003d (\n\t            cpm,\n\t            nowMillis + CPM_CACHE_MILLIS\n\t        )\n\t\n\t        return cpm\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 9. CALCULATE TOTAL PRODUCTION TARGET\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    totalTarget \u003d 0.0\n\t\n\t    for mold, runningMinutes in moldMinutes.items():\n\t\n\t        allocatedDowntime \u003d (\n\t            totalDowntime *\n\t            runningMinutes /\n\t            totalMoldMinutes\n\t        )\n\t\n\t        availableMinutes \u003d max(\n\t            0.0,\n\t            runningMinutes - allocatedDowntime\n\t        )\n\t\n\t        standardCPM \u003d getStandardCPM(mold)\n\t\n\t        totalTarget +\u003d (\n\t            availableMinutes * standardCPM\n\t        )\n\t\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t    # 10. UPDATE MACHINE TARGET TAG\n\t    # \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t    finalTarget \u003d int(round(totalTarget))\n\t\n\t    writeResult \u003d system.tag.writeBlocking(\n\t        [targetTag],\n\t        [finalTarget]\n\t    )\n\t\n\t    if not writeResult or not writeResult[0].isGood():\n\t        raise Exception(\n\t            \"Failed to update target tag: \" + targetTag\n\t        )\n\t\n\texcept Exception as e:\n\t\n\t    pass\n\t    logger.error(\n\t        \"Grid casting target calculation failed: %s\" % str(e)\n\t    )\n\t\n\t  \n\t "
+                          }
+                        ],
+                        "name": "kpi_grid_counter",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-08",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 61
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-08"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_08"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-09",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 62
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-09"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_09"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-10",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 63
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-10"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_10"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-11",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 64
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-11"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_11"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "GC-12",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 65
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-12"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_12"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "historyEnabled": true,
+                "name": "kpi_sub_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_lead_consumption",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_name",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "SC",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "eventid": "valueChanged",
+                        "script": "\t\n\tlogger \u003d system.util.getLogger(\"StripThickness_CPK\")\n\t\n\ttry:\n\t    # ---------------------------------------------------------\n\t    # Tag Configuration\n\t    # ---------------------------------------------------------\n\t\n\t    thicknessTag \u003d \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_avg_strip_thickness\"\n\t    coilTypeTag \u003d \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_strip_coiltype\"\n\t    cpkTag \u003d \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_strip_thickness_cpk\"\n\t    shiftStartTag \u003d \"[default]Shift/ShiftStartDate\"\n\t\n\t    # ---------------------------------------------------------\n\t    # Coil Specifications\n\t    # ---------------------------------------------------------\n\t\n\t    coilSpecifications \u003d {\n\t        \"G\": {\"USL\": 0.70, \"LSL\": 0.66},\n\t        \"C\": {\"USL\": 0.70, \"LSL\": 0.66},\n\t        \"Z\": {\"USL\": 0.72, \"LSL\": 0.68},\n\t        \"L\": {\"USL\": 0.72, \"LSL\": 0.68}\n\t    }\n\t\n\t    # ---------------------------------------------------------\n\t    # Read Current Tag Values\n\t    # ---------------------------------------------------------\n\t\n\t    tagResults \u003d system.tag.readBlocking([\n\t        shiftStartTag,\n\t        coilTypeTag\n\t    ])\n\t\n\t    shiftResult \u003d tagResults[0]\n\t    coilResult \u003d tagResults[1]\n\t\n\t    if not shiftResult.quality.isGood():\n\t        raise Exception(\"Unable to read ShiftStartDate tag.\")\n\t\n\t    if not coilResult.quality.isGood():\n\t        raise Exception(\"Unable to read current coil type tag.\")\n\t\n\t    shiftStartValue \u003d shiftResult.value\n\t    coilType \u003d str(coilResult.value).strip().upper()\n\t\n\t    # ---------------------------------------------------------\n\t    # Convert Shift Start Value to Java Date\n\t    # ---------------------------------------------------------\n\t\n\t    if shiftStartValue is None:\n\t        raise Exception(\"ShiftStartDate value is empty.\")\n\t\n\t    if isinstance(shiftStartValue, basestring):\n\t        dateFormats \u003d [\n\t            \"MMM dd, yyyy, h:mm:ss a\",\n\t\t        \"MMM dd, yyyy, hh:mm:ss a\",\n\t\t        \"yyyy-MM-dd HH:mm:ss.SSS\",\n\t\t        \"yyyy-MM-dd HH:mm:ss\",\n\t\t        \"yyyy-MM-dd\u0027T\u0027HH:mm:ss.SSS\",\n\t\t        \"yyyy-MM-dd\u0027T\u0027HH:mm:ss\"\n\t        ]\n\t\n\t        startTime \u003d None\n\t\n\t        for dateFormat in dateFormats:\n\t            try:\n\t                startTime \u003d system.date.parse(\n\t                    str(shiftStartValue),\n\t                    dateFormat\n\t                )\n\t                break\n\t            except:\n\t                pass\n\t\n\t        if startTime is None:\n\t            raise Exception(\n\t                \"Unable to parse ShiftStartDate: %s\" %\n\t                str(shiftStartValue)\n\t            )\n\t    else:\n\t        startTime \u003d shiftStartValue\n\t\n\t    endTime \u003d system.date.now()\n\t\n\t    # ---------------------------------------------------------\n\t    # Get Coil Specification\n\t    # ---------------------------------------------------------\n\t\n\t    if coilType not in coilSpecifications:\n\t        raise Exception(\n\t            \"Unsupported coil type: %s\" % coilType\n\t        )\n\t\n\t    USL \u003d coilSpecifications[coilType][\"USL\"]\n\t    LSL \u003d coilSpecifications[coilType][\"LSL\"]\n\t\n\t    # ---------------------------------------------------------\n\t    # Retrieve Thickness History\n\t    # ---------------------------------------------------------\n\t\n\t    history \u003d system.historian.queryRawPoints(\n\t        paths\u003d[thicknessTag],\n\t        startTime\u003dstartTime,\n\t        endTime\u003dendTime,\n\t        returnFormat\u003d\"WIDE\",\n\t        returnSize\u003d-1\n\t    )\n\t\n\t    if history is None or history.getRowCount() \u003c 2:\n\t        raise Exception(\n\t            \"Insufficient thickness history. At least 2 records are required.\"\n\t        )\n\t\n\t    # ---------------------------------------------------------\n\t    # Extract Thickness Values\n\t    # Column 0 \u003d Timestamp\n\t    # Column 1 \u003d Thickness\n\t    # ---------------------------------------------------------\n\t\n\t    thicknessValues \u003d []\n\t\n\t    for row in range(history.getRowCount()):\n\t\n\t        value \u003d history.getValueAt(row, 1)\n\t\n\t        if value is not None:\n\t            thicknessValues.append(float(value))\n\t\n\t    if len(thicknessValues) \u003c 2:\n\t        raise Exception(\n\t            \"At least 2 valid thickness values are required.\"\n\t        )\n\t\n\t    # ---------------------------------------------------------\n\t    # Calculate Mean\n\t    # ---------------------------------------------------------\n\t\n\t    totalThickness \u003d sum(thicknessValues)\n\t    count \u003d len(thicknessValues)\n\t\n\t    mean \u003d totalThickness / float(count)\n\t\n\t    # ---------------------------------------------------------\n\t    # Calculate Moving Ranges\n\t    # MR \u003d Absolute difference between consecutive values\n\t    # ---------------------------------------------------------\n\t\n\t    movingRanges \u003d []\n\t\n\t    for i in range(1, count):\n\t        movingRange \u003d abs(\n\t            thicknessValues[i] - thicknessValues[i - 1]\n\t        )\n\t        movingRanges.append(movingRange)\n\t\n\t    if len(movingRanges) \u003d\u003d 0:\n\t        raise Exception(\"Unable to calculate moving ranges.\")\n\t\n\t    # ---------------------------------------------------------\n\t    # Calculate Average Moving Range\n\t    # ---------------------------------------------------------\n\t\n\t    averageMR \u003d sum(movingRanges) / float(len(movingRanges))\n\t\n\t    # ---------------------------------------------------------\n\t    # Calculate Sigma\n\t    # Sigma \u003d Average MR / 1.128\n\t    # ---------------------------------------------------------\n\t\n\t    sigma \u003d averageMR / 1.128\n\t\n\t    if sigma \u003c\u003d 0:\n\t        raise Exception(\n\t            \"Sigma is zero. Cpk cannot be calculated.\"\n\t        )\n\t\n\t    # ---------------------------------------------------------\n\t    # Calculate CPU and CPL\n\t    # ---------------------------------------------------------\n\t\n\t    CPU \u003d (USL - mean) / (3.0 * sigma)\n\t    CPL \u003d (mean - LSL) / (3.0 * sigma)\n\t\n\t    # ---------------------------------------------------------\n\t    # Calculate Cpk\n\t    # ---------------------------------------------------------\n\t\n\t    Cpk \u003d min(CPU, CPL)\n\t\n\t    # ---------------------------------------------------------\n\t    # Write Cpk to Output Tag\n\t    # ---------------------------------------------------------\n\t\n\t    writeResult \u003d system.tag.writeBlocking(\n\t        [cpkTag],\n\t        [float(Cpk)]\n\t    )\n\t\n\t    if not writeResult[0].isGood():\n\t        raise Exception(\n\t            \"Failed to write Cpk value to output tag.\"\n\t        )\n\t\n\texcept Exception as e:\n\t    logger.error(\n\t        \"Strip Thickness CPK calculation failed: %s\" % str(e)\n\t    )\n\t    print \"Strip Thickness CPK calculation failed: %s\" % str(e)\n\t "
+                      }
+                    ],
+                    "name": "kpi_avg_strip_thickness",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "kpi_strip_coilwise_production",
+                    "query": "DECLARE @ShiftStart DATETIME2(0);\r\n \r\n-- Read ShiftStart tag value and convert it to SQL DateTime\r\nSET @ShiftStart \u003d TRY_PARSE(\r\n    \u0027{[~]Shift/ShiftStartDate}\u0027 AS DATETIME2(0) USING \u0027en-US\u0027\r\n);\r\n\r\nSELECT StripType,SUM(CoilsProduced) AS CoilsCount,SUM(TargetCoils) AS TgrCount FROM StripProduction\r\nWHERE CreatedAt \u003e @ShiftStart\r\nGROUP BY StripType",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "eventScripts": [
+                      {
+                        "eventid": "valueChanged",
+                        "script": "\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status \u003d\u003d 0:\n\t        params \u003d {\n\t            \"StartTime\": system.date.now()\n\t        }\n\t\n\t        \n\t        system.db.runNamedQuery(\n\t            \"StripCasting/InsertDowntimes\",\n\t            params\n\t        )\n\t        \n\t        equipementKey \u003d system.tag.readBlocking([\"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_strip_equipmentkey\"])[0].value\n\t        lineKey \u003d system.tag.readBlocking([\"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_strip_linekey\"])[0].value\n\t        sectionKey \u003d 1 #system.tag.readBlocking([\"[.]Section\"])[0].value\n\t        subSectionKey \u003d 1 #system.tag.readBlocking([\"[.]SubSection\"])[0].value\n\t        shift \u003d system.tag.readBlocking([\"[default]Shift/ShiftCode\"])[0].value\n\t        \n\t        paramsForDT \u003d {\n\t        \t\u0027EquipmentKey\u0027:equipementKey,\n\t        \t\u0027LineKey\u0027: lineKey,\n\t        \t\u0027SectionKey\u0027:sectionKey,\n\t        \t\u0027SubSectionKey\u0027:subSectionKey,\n\t        \t\u0027Shift\u0027:shift,\n\t        \t\u0027StartTime\u0027:system.date.now()\n\t        }\n\t        system.db.execUpdate(\"StripCasting/InsertDowntime\", paramsForDT)\n\t\n\t    elif status \u003d\u003d 1:\n\t        params \u003d {\n\t            \"EndTime\": system.date.now()\n\t        }\n\t\n\t        system.db.runNamedQuery(\n\t            \"StripCasting/UpdateDowntime\",\n\t            params\n\t        )\n\t        \n\t        equipementKey \u003d system.tag.readBlocking([\"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_strip_equipmentkey\"])[0].value\n\t        lineKey \u003d system.tag.readBlocking([\"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/kpi_strip_linekey\"])[0].value\n\t        sectionKey \u003d 1 #system.tag.readBlocking([\"[.]Section\"])[0].value\n\t        subSectionKey \u003d 1 #system.tag.readBlocking([\"[.]SubSection\"])[0].value\n\t        \n\t        paramsForDT \u003d {\n\t        \t\u0027EndTime\u0027: system.date.now(),\n\t        \t\u0027LineKey\u0027:lineKey,\n\t        \t\u0027EquipmentKey\u0027:equipementKey,\n\t        \t\u0027SectionKey\u0027:sectionKey,\n\t        \t\u0027SubSectionKey\u0027:subSectionKey\n\t        }\n\t        system.db.execUpdate(\"StripCasting/UpdateDowntimes\", paramsForDT)"
+                      }
+                    ],
+                    "name": "kpi_strip_machine_status",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "eventScripts": [
+                      {
+                        "eventid": "valueChanged",
+                        "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                      }
+                    ],
+                    "name": "kpi_strip_shift",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SUBSEC02",
+            "tagType": "UdtInstance",
+            "tags": [
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_lead_consumption",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_name",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "expression": "{[.]L00/kpi_line_production} + {[.]L01/kpi_line_production}+\r\n{[.]L02/kpi_line_production} + {[.]L03/kpi_line_production}",
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_production",
+                "tagType": "AtomicTag",
+                "valueSource": "expr"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "executionMode": "FixedRate",
+                "executionRate": 60000,
+                "expression": "{[.]L00/kpi_line_trgproduction} + {[.]L01/kpi_line_trgproduction}+\r\n{[.]L02/kpi_line_trgproduction} + {[.]L03/kpi_line_trgproduction}",
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_trgproduction",
+                "tagType": "AtomicTag",
+                "valueSource": "expr"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_subsec_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "L00",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_aftr_paste_plt_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_availability",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_bfr_paste_grid_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_machine_status",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_name",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_oee",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_pasteweight",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_performance",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_production",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_quality",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_trgproduction",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "formatString": "#,##0.00#",
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_uptime",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "L01",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_aftr_paste_plt_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_availability",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_bfr_paste_grid_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_machine_status",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_name",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_oee",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_pasteweight",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_performance",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_production",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_quality",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_trgproduction",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_uptime",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "L02",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_aftr_paste_plt_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_availability",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_bfr_paste_grid_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                      }
+                    ],
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_machine_status",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_name",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_oee",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_pasteweight",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_performance",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_production",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_quality",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_trgproduction",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_uptime",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "L03",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_aftr_paste_plt_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_availability",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_bfr_paste_grid_wt",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_machine_status",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_name",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_oee",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_pasteweight",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_performance",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_production",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_quality",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_trgproduction",
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "historyEnabled": true,
+                    "historyProvider": "localhost",
+                    "name": "kpi_line_uptime",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SEC02",
+        "tagType": "UdtInstance",
+        "tags": [
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_availability",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_avg_std_cycle_time",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_cycle_count",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_oee",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_performance",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_production",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_quality",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_trgproduction",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797846577427",
+            "name": "kpi_sec_uptime",
+            "tagType": "AtomicTag"
+          },
+          {
+            "name": "L00",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "1"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L1_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "String",
+                    "value": "1"
+                  },
+                  "shiftStart": {
+                    "dataType": "String",
+                    "value": ""
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L1_COS"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "name": "elbow_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Elbow_High_Alarm "
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Elbow_Low_Alarm "
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Elbow_Temp_Sp "
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Elbow_Temp_Obs "
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "lead_pot_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_High_Alarm"
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_Low_Alarm"
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_Temp_Sp "
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_Temp_Obs "
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "name": "high_setpoint",
+                        "tagType": "AtomicTag",
+                        "valueSource": "memory"
+                      },
+                      {
+                        "name": "tablename",
+                        "tagType": "AtomicTag",
+                        "value": {
+                          "bindType": "parameter",
+                          "binding": "{tableName}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "left_pipe_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Left_Pipe_High_Alarm"
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Left_Pipe_Low_Alarm"
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Left_Pipe_Temp_Sp"
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Left_Pipe_Temp_Obs"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "mold1_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Mold1_High_Alarm"
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Mold1_Low_Alarm"
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Mold1_Temp_Sp"
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Mold1_Temp_Obs"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "mold3_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Mold3_High_Alarm"
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Mold3_Low_Alarm"
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Mold3_Temp_Sp"
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Mold3_Temp_Obs"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "mold4_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Mold4_High_Alarm"
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Mold4_Low_Alarm"
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Mold4_Temp_Sp"
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Mold4_Temp_Obs"
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "enabled": false,
+                    "name": "mold_temperature",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L1\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779847829000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "historySampleRate": 30,
+                "name": "kpi_line_production",
+                "sampleMode": "Periodic",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L1\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L1\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Down",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 14.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "value": 65.34
+              },
+              {
+                "name": "Source_Ref",
+                "sourceTagPath": "[.]Parameters.tableName",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L01",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "2"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L2_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Enable": {
+                    "dataType": "Integer",
+                    "value": 1
+                  },
+                  "Line": {
+                    "dataType": "String",
+                    "value": "2"
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L2_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L2\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779865226000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L2\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L2\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Running",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 34.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L02",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "3"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L3_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "Integer",
+                    "value": 3
+                  },
+                  "shiftStart": {
+                    "dataType": "String",
+                    "value": ""
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L3_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L3\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779871209000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1772684365511",
+                "name": "item_code",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L3\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L3\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Running",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 54.0
+              },
+              {
+                "documentation": "1782972113168",
+                "executionMode": "FixedRate",
+                "expression": "{[.]Source_Ref[\"tableName\"]}",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L03",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "4"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L4_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "Integer",
+                    "value": 4
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L4_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L4\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779872034000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L4\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L4\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "queryType": "Select",
+                "tagType": "AtomicTag",
+                "value": "Down",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 74.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L04",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "5"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L5_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "Integer",
+                    "value": 4
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L5_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L5\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779870983000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L5\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L5\r\n  ORDER BY UID  DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Down",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 96.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L05",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "6"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L6_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "Integer",
+                    "value": 6
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L6_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L6\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779871286000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L6\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L6\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Running",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 44.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L06",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "7"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L7_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "Integer",
+                    "value": 7
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L7_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L7\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1779865114000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L7\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L7\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Running",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 24.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L07",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "8"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L8_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "Line": {
+                    "dataType": "Integer",
+                    "value": 8
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L8_COS"
+                  }
+                },
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost",
+                "executionMode": "FixedRate",
+                "name": "downtime_start_time",
+                "query": "SELECT TOP 1 \r\n    Time_Stamp\r\nFROM Assy_COS_L8\r\norder by UID desc",
+                "tagType": "AtomicTag",
+                "value": 1778753054000,
+                "valueSource": "db"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "datasource": "localhost_downtime",
+                "eventScripts": [
+                  {
+                    "eventid": "valueChanged",
+                    "script": "\tif not initialChange and currentValue.value !\u003d previousValue.value: \n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tstate \u003d currentValue.value\n\t\tUtility.Downtime_Backfill.processDowntime(tagPath, state)\t\t\n#\tpresentValue \u003d str(currentValue.value)\n#\toldValue \u003d str(previousValue.value)\n#\n#\tif currentValue.value !\u003d previousValue.value and (\n#\t\t(presentValue \u003d\u003d \u0027Running\u0027 and oldValue \u003d\u003d \u0027Down\u0027) or\n#\t\t(presentValue \u003d\u003d \u0027Down\u0027 and oldValue \u003d\u003d \u0027Running\u0027)\n#\t):\n#\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n#\n#\t\ttry:\n#\t\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read item_code for tagPath\u003d\u0027{}\u0027\".format(tagPath))\n#\t\t\titem_code \u003d None\n#\n#\t\ttry:\n#\t\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n#\t\texcept:\n#\t\t\tlogger.error(\"valueChanged: Failed to read std_cycle_time for tagPath\u003d\u0027{}\u0027, defaulting to 20\".format(tagPath))\n#\t\t\tstd_cycle_time \u003d 20\n#\n#\t\ttableName \u003d \u0027Assy_COS_L8\u0027\n#\t\tABD2.KPI.Get.getDowntimenew(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "executionMode": "EventDriven",
+                "expression": "if(isGood({[.]kpi_line_state}) \u0026\u0026 {[.]kpi_line_state}, \u0027RUNNING\u0027, \u0027DOWN\u0027)",
+                "name": "kpi_line_status",
+                "query": "SELECT \r\n  CASE \r\n      WHEN assy.Production_On\u003d 1 AND assy.Auto_On \u003d 1 \r\n          THEN \u0027Running\u0027\r\n      ELSE \u0027Down\u0027\r\n  END AS MachineStatus\r\nFROM (\r\n  SELECT TOP 1 \r\n      Production_On,\r\n      Auto_On,\r\n      Time_Stamp\r\n  FROM Assy_COS_L8\r\n  ORDER BY UID DESC\r\n) AS assy;",
+                "tagType": "AtomicTag",
+                "value": "Down",
+                "valueSource": "expr"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "value": 76.0
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782972113168",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "line_supervisor",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "plate_reject_reasons",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "rejection_data",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "Test_Alarm",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "type_change_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "historyEnabled": true,
+                "historyProvider": "localhost",
+                "name": "variant_change_count",
+                "tagType": "AtomicTag"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

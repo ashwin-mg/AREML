@@ -1,0 +1,30 @@
+[
+  {
+    "name": "M250T03",
+    "tagType": "UdtInstance",
+    "typeId": "InjectionMouldingMachine",
+    "tags": [
+      {
+        "name": "CycleTime",
+        "opcItemPath": "nsu\u003durn:areml:opcua:simulator;i\u003d21",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Mode",
+        "opcItemPath": "nsu\u003durn:areml:opcua:simulator;i\u003d18",
+        "tagType": "AtomicTag"
+      },
+      {
+        "dataType": "String",
+        "name": "MoldName",
+        "opcItemPath": "nsu\u003durn:areml:opcua:simulator;i\u003d19",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "PartCount",
+        "opcItemPath": "nsu\u003durn:areml:opcua:simulator;i\u003d20",
+        "tagType": "AtomicTag"
+      }
+    ]
+  }
+]

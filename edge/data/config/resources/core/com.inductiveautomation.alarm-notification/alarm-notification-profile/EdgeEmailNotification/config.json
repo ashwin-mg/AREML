@@ -1,0 +1,23 @@
+{
+  "profile": {
+    "type": "OneWayNotificationProfileType"
+  },
+  "settings": {
+    "settings": {
+      "emailProfile": null,
+      "roster": null
+    },
+    "criteria": {
+      "minPriority": "Low",
+      "maxPriority": "Critical"
+    },
+    "consolidation": {
+      "consolidationEnabled": true,
+      "delaySeconds": 1,
+      "frequencySeconds": 5
+    },
+    "advanced": {
+      "fromAddress": null
+    }
+  }
+}

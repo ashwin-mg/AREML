@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Reset Metrics",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Boolean",
+      "documentation": "A writable tag to reset the metrics for this Edge Node",
+      "enabled": true,
+      "readOnly": false,
+      "readPermissions": {
+        "securityLevels": [],
+        "type": "AllOf"
+      },
+      "writePermissions": {
+        "securityLevels": [],
+        "type": "AllOf"
+      }
+    }
+  }
+]

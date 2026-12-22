@@ -1,0 +1,42 @@
+[
+  {
+    "dataType": "String",
+    "datasource": "DAQs",
+    "executionMode": "FixedRate",
+    "executionRate": 60000,
+    "name": "ABD2_BW1",
+    "query": "select top 1 recipe from abd2_bw1 order by datetime desc ",
+    "tagType": "AtomicTag",
+    "valueSource": "db"
+  },
+  {
+    "dataType": "String",
+    "datasource": "DAQs",
+    "executionMode": "FixedRate",
+    "executionRate": 60000,
+    "name": "ABD2_BW2",
+    "query": "select top 1 recipe from abd2_bw2 order by datetime desc ",
+    "tagType": "AtomicTag",
+    "valueSource": "db"
+  },
+  {
+    "dataType": "String",
+    "datasource": "DAQs",
+    "executionMode": "FixedRate",
+    "executionRate": 60000,
+    "name": "ABD2_BW3",
+    "query": "select top 1 recipe from abd2_bw3 order by datetime desc ",
+    "tagType": "AtomicTag",
+    "valueSource": "db"
+  },
+  {
+    "dataType": "String",
+    "datasource": "DAQs",
+    "executionMode": "FixedRate",
+    "executionRate": 60000,
+    "name": "ABD2_BW4",
+    "query": "select top 1 recipe from abd2_bw4 order by datetime desc ",
+    "tagType": "AtomicTag",
+    "valueSource": "db"
+  }
+]

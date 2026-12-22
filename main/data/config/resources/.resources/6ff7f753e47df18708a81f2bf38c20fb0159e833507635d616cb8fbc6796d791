@@ -1,0 +1,36 @@
+{
+  "connectURL": "jdbc:sqlserver://mssql:1433",
+  "connectionProps": "databaseName\u003dareml_CD1_Historian",
+  "connectionResetParams": "",
+  "defaultTransactionLevel": "DEFAULT",
+  "driver": "Microsoft SQLServer",
+  "evictionRate": -1,
+  "evictionTests": 3,
+  "evictionTime": 1800000,
+  "failoverMode": "STANDARD",
+  "failoverProfile": "",
+  "includeSchemaInTableName": false,
+  "password": {
+    "data": {
+      "ciphertext": "sVAQ-Zy3tOHYWZHKLXRtAk3Znkdg",
+      "encrypted_key": "YW8feBGKsjjWu8MHB4Vx2QXxbe6NyeHolev6dGfzbR5xqvh4p8tB4A",
+      "iv": "Sn-R3sfaO-s1JA5m",
+      "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3ODI3OTE4LCJ6aXAiOiJERUYifQ",
+      "tag": "aEKBSzFEjY3weWEiUpy12g"
+    },
+    "type": "Embedded"
+  },
+  "poolInitSize": 0,
+  "poolMaxActive": 8,
+  "poolMaxIdle": 8,
+  "poolMaxWait": 5000,
+  "poolMinIdle": 0,
+  "slowQueryLogThreshold": 60000,
+  "testOnBorrow": true,
+  "testOnReturn": false,
+  "testWhileIdle": false,
+  "translator": "MSSQL",
+  "username": "sa",
+  "validationQuery": "SELECT 1",
+  "validationSleepTime": 10000
+}

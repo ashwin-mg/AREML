@@ -1,0 +1,2565 @@
+[
+  {
+    "name": "P02",
+    "tagType": "UdtInstance",
+    "typeId": "UDTKPIPlant",
+    "tags": [
+      {
+        "name": "kpi_plant_availability",
+        "tagType": "AtomicTag",
+        "value": 0.69
+      },
+      {
+        "name": "SEC01",
+        "tagType": "UdtInstance",
+        "tags": [
+          {
+            "name": "kpi_sec_availability",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "kpi_sec_oee",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "kpi_sec_performance",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "kpi_sec_production",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "kpi_sec_quality",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "kpi_sec_trgproduction",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "kpi_sec_uptime",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "SUBSEC01",
+            "tagType": "UdtInstance",
+            "tags": [
+              {
+                "name": "GC",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "name": "GC-01",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 54
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-01"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_01"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-02",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 55
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-02"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_02"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-03",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 56
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-03"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_03"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-04",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 57
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-04"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_04"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-05",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 58
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-05"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_05"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-06",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 59
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-06"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_06"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-07",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 60
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-07"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_07"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-08",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 61
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-08"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_08"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-09",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 62
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-09"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_09"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-10",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 63
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-10"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_10"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-11",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 64
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-11"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_11"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "GC-12",
+                    "parameters": {
+                      "EquipementKey": {
+                        "dataType": "Integer",
+                        "value": 65
+                      },
+                      "LineKey": {
+                        "dataType": "Integer",
+                        "value": 26
+                      },
+                      "MachineName": {
+                        "dataType": "String",
+                        "value": "GC-12"
+                      },
+                      "MechineNo": {
+                        "dataType": "String",
+                        "value": "GC_12"
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\tif not initialChange:\n\t\tpath \u003d \u0027StripCasting/UpdateShiftCutover (1)\u0027\n\t\tnow \u003d system.date.now()\n\t\thour \u003d system.date.getHour24(now)\n\t\tendtime \u003d system.date.setTime(now, hour, 10, 0)\n\t\tequipmentKey \u003d \"[.]kpi_machine_equipment_key\"\n\t\t\n\t\tparams \u003d {\n\t\t\t\u0027endTime\u0027: endtime,\n\t\t\t\u0027shift\u0027:currentValue.value,\n\t\t\t\u0027euipmentKey\u0027:equipmentKey\n\t\t}\n\t\t\n\t\tsystem.db.execUpdate(path, params)"
+                          }
+                        ],
+                        "name": "kpi_machine_shift",
+                        "tagType": "AtomicTag"
+                      },
+                      {
+                        "eventScripts": [
+                          {
+                            "enabled": false,
+                            "eventid": "valueChanged",
+                            "script": "\t\n\tlogger \u003d system.util.getLogger(\"MachineDowntime\")\n\t\n\tif not initialChange:\n\t\n\t    status \u003d currentValue.value\n\t\n\t    if status in (0, 1):\n\t\n\t        try:\n\t            # Read all required tags in one call\n\t            tagPaths \u003d [\n\t                \"[.]kpi_machine_equipment_key\",\n\t                \"[.]kpi_machine_line_key\",\n\t                \"[default]Shift/ShiftCode\"\n\t            ]\n\t\n\t            tagValues \u003d system.tag.readBlocking(tagPaths)\n\t\n\t            equipmentKey \u003d tagValues[0].value\n\t            lineKey \u003d tagValues[1].value\n\t            shift \u003d tagValues[2].value\n\t\n\t            sectionKey \u003d 1\n\t            subSectionKey \u003d 1\n\t\n\t            # Validate required values\n\t            if equipmentKey is None or lineKey is None:\n\t                logger.error(\"Missing EquipmentKey or LineKey\")\n\t                return\n\t\n\t            if status \u003d\u003d 0:\n\t\n\t                params \u003d {\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey,\n\t                    \u0027Shift\u0027: shift,\n\t                    \u0027StartTime\u0027: system.date.now()\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/InsertDowntime\"\n\t\n\t            else:\n\t\n\t                params \u003d {\n\t                    \u0027EndTime\u0027: system.date.now(),\n\t                    \u0027LineKey\u0027: lineKey,\n\t                    \u0027EquipmentKey\u0027: equipmentKey,\n\t                    \u0027SectionKey\u0027: sectionKey,\n\t                    \u0027SubSectionKey\u0027: subSectionKey\n\t                }\n\t\n\t                queryPath \u003d \"StripCasting/UpdateDowntimes\"\n\t\n\t            # Maximum 3 attempts\n\t            maxRetries \u003d 3\n\t            success \u003d False\n\t\n\t            for attempt in range(maxRetries):\n\t\n\t                try:\n\t\n\t                    system.db.execUpdate(queryPath, params)\n\t\n\t                    success \u003d True\n\t                    break\n\t\n\t                except Exception as e:\n\t\n\t                    errorMessage \u003d str(e)\n\t\n\t                    # Retry only SQL Server deadlock error 1205\n\t                    if \"1205\" in errorMessage:\n\t\n\t                        if attempt \u003c maxRetries - 1:\n\t\n\t                            logger.warn(\n\t                                \"Deadlock detected for EquipmentKey {}. \"\n\t                                \"Retrying attempt {} of {}\".format(\n\t                                    equipmentKey,\n\t                                    attempt + 2,\n\t                                    maxRetries\n\t                                )\n\t                            )\n\t\n\t                            # Progressive delay: 500ms, 1000ms\n\t                            system.util.sleep(500 * (attempt + 1))\n\t\n\t                        else:\n\t\n\t                            logger.error(\n\t                                \"Deadlock retry limit reached for \"\n\t                                \"EquipmentKey {}. Error: {}\".format(\n\t                                    equipmentKey,\n\t                                    errorMessage\n\t                                )\n\t                            )\n\t\n\t                    else:\n\t\n\t                        logger.error(\n\t                            \"Database operation failed for EquipmentKey {}. \"\n\t                            \"Error: {}\".format(\n\t                                equipmentKey,\n\t                                errorMessage\n\t                            )\n\t                        )\n\t                        break\n\t\n\t            if not success:\n\t                logger.error(\n\t                    \"Downtime operation unsuccessful. EquipmentKey: {}, \"\n\t                    \"Status: {}\".format(equipmentKey, status)\n\t                )\n\t\n\t        except Exception as e:\n\t\n\t            logger.error(\n\t                \"Machine downtime script failed: {}\".format(str(e))\n\t            )\n\t "
+                          }
+                        ],
+                        "name": "kpi_machine_status",
+                        "tagType": "AtomicTag"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "kpi_subsec_availability",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              }
+            ]
+          },
+          {
+            "name": "SUBSEC02",
+            "tagType": "UdtInstance",
+            "tags": [
+              {
+                "name": "kpi_subsec_availability",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "kpi_subsec_oee",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "kpi_subsec_performance",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "kpi_subsec_production",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "kpi_subsec_quality",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "kpi_subsec_uptime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "L00",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "formatString": "#,##0.00#",
+                    "name": "kpi_line_uptime",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SUBSEC03",
+            "tagType": "UdtInstance",
+            "tags": [
+              {
+                "name": "OV-01",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-02",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-03",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-21",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-22",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-23",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-24",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-25",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-26",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-27",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-28",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-29",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-30",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              },
+              {
+                "name": "OV-31",
+                "tagType": "UdtInstance",
+                "tags": [
+                  {
+                    "eventScripts": [
+                      {
+                        "enabled": false,
+                        "eventid": "valueChanged",
+                        "script": "    if initialChange:\n        return\n\n    log \u003d system.util.getLogger(\"StripCasting.Downtime\")\n    now \u003d system.date.now()\n    status \u003d currentValue.value\n\n    paths \u003d [\n        \"[.]kpi_machine_equipment_key\",\n        \"[.]kpi_machine_line_key\",\n        \"[default]Shift/ShiftCode\"\n    ]\n    vals \u003d system.tag.readBlocking(paths)\n    if not all(v.quality.isGood() for v in vals):\n        log.warn(\"Bad quality reading keys for %s\" % tagPath)\n        return\n\n    equipmentKey, lineKey, shift \u003d [v.value for v in vals]\n    if not equipmentKey or not lineKey:\n        log.warn(\"EquipmentKey/LineKey not set for %s (equip\u003d%s, line\u003d%s)\" % (tagPath, equipmentKey, lineKey))\n        return\n\n    params \u003d {\n        \u0027EquipmentKey\u0027: equipmentKey,\n        \u0027LineKey\u0027: lineKey,\n        \u0027SectionKey\u0027: 1,\n        \u0027SubSectionKey\u0027: 3,\n        \u0027PlantKey\u0027: 1\n    }\n\n    if status \u003d\u003d 0:\n        params[\u0027Shift\u0027] \u003d shift\n        params[\u0027StartTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/InsertDowntime\", params)\n    elif status \u003d\u003d 1:\n        params[\u0027EndTime\u0027] \u003d now\n        system.db.runNamedQuery(\"StripCasting/UpdateDowntimes\", params)"
+                      }
+                    ],
+                    "name": "kpi_auto_on",
+                    "tagType": "AtomicTag"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SEC02",
+        "tagType": "UdtInstance",
+        "tags": [
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_availability",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_avg_std_cycle_time",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "executionMode": "FixedRate",
+            "name": "kpi_sec_cycle_count",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_oee",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_performance",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_production",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_quality",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_trgproduction",
+            "tagType": "AtomicTag"
+          },
+          {
+            "documentation": "1797842700007",
+            "name": "kpi_sec_uptime",
+            "tagType": "AtomicTag"
+          },
+          {
+            "name": "L00",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "1"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L1_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "alarms",
+                "parameters": {
+                  "shiftStart": {
+                    "dataType": "String",
+                    "value": ""
+                  },
+                  "tableName": {
+                    "dataType": "String",
+                    "value": "ABD2_L1_COS"
+                  }
+                },
+                "tagType": "AtomicTag",
+                "tags": [
+                  {
+                    "name": "elbow_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Elbow_High_Alarm "
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Elbow_Low_Alarm "
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Elbow_Temp_Sp "
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Elbow_Temp_Obs "
+                      }
+                    },
+                    "tagType": "AtomicTag"
+                  },
+                  {
+                    "name": "lead_pot_temperature",
+                    "parameters": {
+                      "highAlarmTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_High_Alarm"
+                      },
+                      "lowAlarmTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_Low_Alarm"
+                      },
+                      "nominalSetpointTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_Temp_Sp "
+                      },
+                      "processTag": {
+                        "dataType": "String",
+                        "value": "Lead_Pot_Temp_Obs "
+                      }
+                    },
+                    "tagType": "AtomicTag",
+                    "tags": [
+                      {
+                        "name": "tablename",
+                        "tagType": "AtomicTag",
+                        "value": {
+                          "bindType": "parameter",
+                          "binding": "{tableName}"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "formatString": "##.##",
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L01",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "2"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L2_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L02",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "3"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L3_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "metaTest": "\u0027Test3\u0027",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag",
+                "tooltip": "\u0027Test2\u0027"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "executionMode": "FixedRate",
+                "expression": "{[.]Source_Ref[\"tableName\"]}",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L03",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "4"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L4_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L04",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "5"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L5_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L05",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "6"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L6_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L06",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "7"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L7_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          },
+          {
+            "name": "L07",
+            "parameters": {
+              "lineName": {
+                "dataType": "String",
+                "value": "8"
+              },
+              "tableName": {
+                "dataType": "String",
+                "value": "ABD2_L8_COS"
+              }
+            },
+            "tagType": "AtomicTag",
+            "tags": [
+              {
+                "name": "downtime_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "downtime_reason",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresent_value \u003d str(currentValue.value)\n\tlast_value \u003d str(previousValue.value)\n\tlogger \u003d system.util.getLogger(\u0027Pn_tracking\u0027)\n\tif currentValue.value is None or previousValue.value is None:\n\t\treturn\n\tif present_value!\u003dlast_value and len(present_value)\u003e6:\n\t\tlogger.info(str(present_value))\n\t\tlogger.info(str(last_value))\n\t\tline \u003d system.tag.read(\"[.]kpi_line_name\").value\n\t\tABD2.KPI.Get.get_best_cycletime(present_value, line,last_value)\n\t\t\n#\t\tSidharth - added a condition to check the length of current value\n# added the condition to check the null condition"
+                  }
+                ],
+                "name": "item_code",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_availability",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_line_best_cycletime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_cos_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_currentmold",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_duf_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_group_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_micro_prod_lost",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_nve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_oee",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_performance",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_production_lost",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_pve_plates_rejection_count",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_quality",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_runtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\tpresentValue \u003d str(currentValue.value)\n\toldValue \u003d str(previousValue.value)\n\tif currentValue.value !\u003d previousValue.value and ((presentValue \u003d\u003d \u0027Running\u0027and oldValue \u003d\u003d \u0027Down\u0027) or (presentValue \u003d\u003d \u0027Down\u0027and oldValue \u003d\u003d \u0027Running\u0027)):\n\t\tlogger \u003d system.util.getLogger(\u0027tag_change\u0027)\n\t\tsource_tag \u003d system.tag.read(\"[.]Source_Ref\").value\n\t\titem_code \u003d system.tag.read(\"[.]item_code\").value\n\t\tstd_cycle_time \u003d system.tag.read(\"[.]kpi_line_std_cycletime\").value\n\t\tlogger.info(str(source_tag))\n\t\tlogger.info(str(type(source_tag)))\n\t\tsource_tag \u003d source_tag.toDict()\n\t\ttableName \u003d source_tag.get(\u0027tableName\u0027)\n\t\tABD2.KPI.Get.getDowntime(tableName, std_cycle_time, item_code, currentValue.value)"
+                  }
+                ],
+                "name": "kpi_line_status",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_std_cycletime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_total_cycle_time",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_trgproduction",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_line_uptime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_planned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_recorded_microstoppage",
+                "tagType": "AtomicTag"
+              },
+              {
+                "documentation": "1782953100064",
+                "name": "kpi_scheduled_downtime",
+                "tagType": "AtomicTag"
+              },
+              {
+                "name": "kpi_unplanned_downtime",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "name": "rejection_data",
+                "tagType": "AtomicTag",
+                "valueSource": "memory"
+              },
+              {
+                "eventScripts": [
+                  {
+                    "enabled": false,
+                    "eventid": "valueChanged",
+                    "script": "\ttagData \u003d currentValue.value\n\ttagValue \u003d tagData[\"tableName\"]\n\tsystem.tag.writeBlocking(\"[.]alarms/elbow_temperature/tablename\", tagValue)"
+                  }
+                ],
+                "name": "Source_Ref",
+                "tagType": "AtomicTag"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

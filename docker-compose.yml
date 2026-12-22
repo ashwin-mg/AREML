@@ -7,7 +7,7 @@ services:
     env_file:
       - ./depedencies/.env
     ports:
-      - "${MSSQL_PORT:-1433}:1433"
+      - "${MSSQL_PORT:-14330}:1433"
     volumes:
       - mssql_data:/var/opt/mssql
     networks:
@@ -63,8 +63,11 @@ services:
     command:
       - -n
       - ignition-main
+      - -m
+      - ${IGNITION_MAIN_MAX_MEMORY:-16384}
     volumes:
       - ignition_main_data:/usr/local/bin/ignition/data
+      - ./main/data:/usr/local/bin/ignition/data:rw
     networks:
       - ignition-net
     healthcheck:
@@ -98,6 +101,7 @@ services:
       - ignition-edge
     volumes:
       - ignition_edge_data:/usr/local/bin/ignition/data
+      - ./edge/data:/usr/local/bin/ignition/data:rw
     networks:
       - ignition-net
     healthcheck:
