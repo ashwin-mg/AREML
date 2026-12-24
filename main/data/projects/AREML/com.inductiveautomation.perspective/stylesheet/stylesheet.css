@@ -1,0 +1,64 @@
+/*************** Making the loader popup background transparent **************/
+div#popup-spinner {
+background-color: transparent !important;
+}
+
+div#popup-spinner {
+background-color: rgba(255, 255, 255, 0) !important;
+}
+
+div#popup-spinner {
+box-shadow: none !important;
+}
+
+div#popup-spinner:focus {
+outline: none !important;
+}
+
+div#popup-spinner {
+    border: 0px;
+}
+
+/************************** Key frames **************************************/
+@keyframes spinner {
+    0% {transform: rotate(0deg);}
+    100% {transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+/* 
+Author: Nikhil
+Date: 07-07-2026
+Desc: To remove the border from tab widget  
+*/
+
+.content-frame.ia_container--secondary.ia_tabContainerComponent__content {
+    border: none !important;
+    border-width: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.menu-right.ia_tabContainerComponent__tabMenuRight--modern {
+    border-bottom: 1px solid #1E2D41 !important;
+   
+}
+
+
+/* 
+Author: Nikhil
+Date: 07-07-2026
+Desc: To add style table footer labels   
+*/
+.psc-FOF_Monitor\/Table .pager-container .pager .center .page, .last, .first, .left, .right   {
+	color: #fff !important;
+}
+
+.psc-FOF_Monitor\/Table .pager{
+	background: #0f2639 !important;
+}

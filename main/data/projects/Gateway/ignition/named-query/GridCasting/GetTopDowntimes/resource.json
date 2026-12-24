@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "840ea50690632c04265abdc1ea87cfb2df5205e4c00004d7a0674342ad4a75c0",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Sai",
+      "timestamp": "2026-12-01T05:11:53Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "SectionKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubSectionKey",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "shift",
+        "sqlType": 7
+      }
+    ]
+  }
+}

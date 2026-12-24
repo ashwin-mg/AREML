@@ -1,0 +1,1 @@
+select count(*)  from assembly_new where cast(created_date as date) = CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)

@@ -1,0 +1,929 @@
+{
+  "custom": {
+    "ct_deviation_loss": 52,
+    "diviation": 8.641975308641975
+  },
+  "params": {
+    "ActualValue": 592,
+    "Btw5to10_Prod": "value",
+    "Grt10_Prod": "value",
+    "LineCode": "L00",
+    "Previous_mold": "value",
+    "TargetValue": 648,
+    "Title": "Production",
+    "Unit": "(NUMBER OF BATTERIES)",
+    "dwn_time_production_lost": 2,
+    "dwn_time_production_lost_time": "",
+    "micro_stoppage_lost": 2,
+    "micro_stoppage_lost_time": "",
+    "mold_name": "value"
+  },
+  "propConfig": {
+    "custom.ct_deviation_loss": {
+      "binding": {
+        "config": {
+          "expression": "if((({view.params.TargetValue}-{view.params.ActualValue})-({view.params.dwn_time_production_lost}+{view.params.micro_stoppage_lost}))\u003e0,(({view.params.TargetValue}-{view.params.ActualValue})-({view.params.dwn_time_production_lost}+{view.params.micro_stoppage_lost})),0)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.diviation": {
+      "binding": {
+        "config": {
+          "expression": "(({view.params.TargetValue}-{view.params.ActualValue})/{view.params.TargetValue})*100.0"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.ActualValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Btw5to10_Prod": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Grt10_Prod": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.LineCode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Previous_mold": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.TargetValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Unit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.dwn_time_production_lost": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.dwn_time_production_lost_time": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.micro_stoppage_lost": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.micro_stoppage_lost_time": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.mold_name": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 900
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/restore"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": ""
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Title"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": ""
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Unit"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "paddingTop": 4
+                  },
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title2"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"Previous Mold : \" + {view.params.Previous_mold}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": "15px",
+                    "paddingTop": 4
+                  },
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title2"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"Current Mold : \" + {view.params.mold_name}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "paddingTop": 4
+                  },
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title2"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "justify": "flex-end",
+              "style": {
+                "paddingRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "props": {
+                  "alignVertical": "top",
+                  "text": "Target (No\u0027s)",
+                  "textStyle": {
+                    "classes": "Components/KIOSK/label Components/Production_Text_size1",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.TargetValue"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "bottom",
+                  "textStyle": {
+                    "classes": "Components/KIOSK/Value_HI Components/Production_Value_size"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Target"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#0E2132",
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderColor": "#D5D5D5",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "borderWidth": 1,
+                "marginLeft": 10,
+                "paddingBottom": "5px",
+                "paddingTop": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "props": {
+                      "alignVertical": "top",
+                      "text": "Actual (No\u0027s)",
+                      "textStyle": {
+                        "classes": "Components/KIOSK/label Components/Production_Text_size1",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.ActualValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.textStyle.color": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({view.custom.diviation}\u003e10,\u0027red\u0027,if({view.custom.diviation}\u003e5,\u0027yellow\u0027,\u0027green\u0027))"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "textStyle": {
+                        "classes": "Components/KIOSK/Value_HI Components/Production_Value_size"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Actual"
+                },
+                "position": {
+                  "basis": "25%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "borderRightColor": "#D5D5D5",
+                    "borderRightStyle": "solid",
+                    "borderRightWidth": 1
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_1"
+                        },
+                        "props": {
+                          "alignVertical": "top",
+                          "text": "Downtime Loss (No\u0027s) / Time (Mins)",
+                          "textStyle": {
+                            "classes": "Components/Production_Text_size1",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label_0"
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "expression": "{view.params.dwn_time_production_lost}"
+                                  },
+                                  "type": "expr"
+                                }
+                              }
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "textStyle": {
+                                "classes": "Components/KIOSK/Value_HI Components/Production_Text_size2",
+                                "color": "yellow"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label_1"
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "expression": "\" / \" + round({view.params.dwn_time_production_lost_time},1)"
+                                  },
+                                  "type": "expr"
+                                }
+                              }
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "textStyle": {
+                                "classes": "Components/KIOSK/Value_HI Components/Production_Text_size2",
+                                "color": "#FFFFFF"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "props": {
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_downtime_loss"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_3"
+                        },
+                        "props": {
+                          "text": "Major Downtime (Min)",
+                          "textStyle": {
+                            "classes": "Components/KIOSK/label",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "round({view.params.dwn_time_production_lost_time},2)"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 40,
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_downtime_time"
+                    },
+                    "position": {
+                      "basis": "50%",
+                      "display": false
+                    },
+                    "props": {
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "borderTopColor": "#D5D5D5",
+                        "borderTopStyle": "solid",
+                        "borderTopWidth": "1px",
+                        "marginLeft": "4px",
+                        "marginRight": "4px",
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "major_dwn_loss"
+                },
+                "position": {
+                  "basis": "35%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "borderRightColor": "#D5D5D5",
+                    "borderRightStyle": "solid",
+                    "borderRightWidth": 1,
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_1"
+                        },
+                        "props": {
+                          "alignVertical": "top",
+                          "text": "Micro Stoppage Loss (No\u0027s) / Time (Mins)",
+                          "textStyle": {
+                            "classes": "Components/KIOSK/label",
+                            "fontSize": 20,
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label_0"
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "expression": "{view.params.micro_stoppage_lost}"
+                                  },
+                                  "type": "expr"
+                                }
+                              }
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "textStyle": {
+                                "classes": "Components/KIOSK/Value_HI Components/Production_Text_size2",
+                                "color": "yellow"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label_1"
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "expression": "\" / \" + round({view.params.micro_stoppage_lost_time},1)"
+                                  },
+                                  "type": "expr"
+                                }
+                              }
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "textStyle": {
+                                "classes": "Components/KIOSK/Value_HI Components/Production_Text_size2",
+                                "color": "#FFFFFF"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "props": {
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_micro_stoppage"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_3"
+                        },
+                        "props": {
+                          "text": "Micro Stoppage (Min)",
+                          "textStyle": {
+                            "classes": "Components/KIOSK/label",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "round({view.params.micro_stoppage_lost_time},2)\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/KIOSK/Value_HI",
+                            "color": "#FFFFFF",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_micro_stoppage_time"
+                    },
+                    "position": {
+                      "basis": "50%",
+                      "display": false
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "borderTopColor": "#D5D5D5",
+                        "borderTopStyle": "solid",
+                        "borderTopWidth": "1px",
+                        "marginLeft": "4px",
+                        "marginRight": "4px",
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "minor_dwn_loss"
+                },
+                "position": {
+                  "basis": "35%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "borderRightColor": "#D5D5D5",
+                    "borderRightStyle": "solid",
+                    "borderRightWidth": 1,
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "props": {
+                      "alignVertical": "top",
+                      "text": "CT Deviation Loss",
+                      "textStyle": {
+                        "classes": "Components/KIOSK/label Components/Production_Text_size1",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "round({view.custom.ct_deviation_loss},2)\r\n"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "style": {
+                        "textAlign": "center"
+                      },
+                      "textStyle": {
+                        "classes": "Components/KIOSK/Value_HI Components/Production_Value_size",
+                        "color": "yellow"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "CT_Deviation"
+                },
+                "position": {
+                  "basis": "25%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Actual"
+            },
+            "position": {
+              "basis": "80%",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "10px",
+                "borderBottomRightRadius": "10px",
+                "borderColor": "#D5D5D5",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "10px",
+                "borderTopRightRadius": "10px",
+                "borderWidth": "1px",
+                "marginLeft": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": 10
+              },
+              "text": "0 - 5%",
+              "textStyle": {
+                "color": "#47FF47"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": 10
+              },
+              "text": "5 - 10%",
+              "textStyle": {
+                "color": "#FFFF00"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": 10
+              },
+              "text": "\u003e 10%",
+              "textStyle": {
+                "color": "#FF8C00"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Bottom"
+        },
+        "position": {
+          "basis": "30px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "fontSize": 18
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tlinecode \u003d self.view.params.LineCode\n\tself.session.custom.lineCode \u003d linecode\n\tsystem.perspective.navigate(page\u003d\u0027/\u0027 + str(linecode))"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#052C40",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

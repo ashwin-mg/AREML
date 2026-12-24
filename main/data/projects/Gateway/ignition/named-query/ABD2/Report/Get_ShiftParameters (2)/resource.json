@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost_Dev",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "7848428314747c1bc13a30f4a84528b41c54fcc398528a96912c8539b15e1309",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:17Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Date",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Line",
+        "sqlType": 7
+      }
+    ]
+  }
+}

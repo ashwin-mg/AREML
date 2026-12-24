@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "abcb18dd35a2901c920e2532c276a9bf1ef004536d1c3beee34d919ffbd5d964",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "avin",
+      "timestamp": "2026-09-17T13:14:30Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sectionKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "subSectionKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "lineKey",
+        "sqlType": 3
+      }
+    ]
+  }
+}

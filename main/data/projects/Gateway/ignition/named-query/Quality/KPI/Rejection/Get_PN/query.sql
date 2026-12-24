@@ -1,0 +1,1 @@
+select  DISTINCT(part) from {tablename} where datetime between CAST(:startDate AS DATETIME) and CAST(:endDate AS DATETIME) and shift = :shift

@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "CD2",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "5b3f759514ed3ac7ee2dbfb0e3c65353511c00a5efdf44bdb7382d133bfe7818",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-08-28T04:50:42Z"
+    },
+    "parameters": [
+      {
+        "type": "QueryString",
+        "identifier": "tableName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "shiftEnd",
+        "sqlType": 7
+      }
+    ]
+  }
+}

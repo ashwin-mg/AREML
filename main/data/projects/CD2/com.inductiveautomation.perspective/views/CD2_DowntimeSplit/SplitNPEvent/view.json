@@ -1,0 +1,923 @@
+{
+  "custom": {
+    "eventData": {
+      "duration": 7.07,
+      "eventEndDate": "2025-12-20 17:08:40",
+      "eventStartDate": "2025-12-20 17:01:36"
+    },
+    "instances": [
+      {
+        "Downtime_type": "Planned",
+        "Fault_code": null,
+        "ItemCode": "ITEM004",
+        "Loss_type": null,
+        "Reciepe": "3Ah Container (N1-N4)",
+        "Recipe": "value",
+        "Root_Cause": null,
+        "duration": "",
+        "endDate": null,
+        "endFldEnabled": true,
+        "instancePosition": {},
+        "instanceStyle": {
+          "classes": ""
+        },
+        "lblEvent": "",
+        "maxOfendDate": "2025-12-20 17:08:40",
+        "minOfendDate": "2025-12-20 17:01:36",
+        "startDate": "2025-12-20 17:01:36",
+        "startFldEnable": true
+      }
+    ],
+    "ll": "value"
+  },
+  "params": {
+    "StandardCycleTime": "value",
+    "equipmentPath": "value",
+    "lineName": "Line",
+    "rowData": {
+      "DowntimeID": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 11911
+      },
+      "End_Time": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 1766230720000
+      },
+      "EquipmentKey": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 2
+      },
+      "Line": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": "Line 4"
+      },
+      "Section": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 2
+      },
+      "StandardCycleTime": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": ""
+      },
+      "Start_Time": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 1766230296000
+      },
+      "SubSection": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": null
+      },
+      "downtime": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 7.07
+      },
+      "linekey": {
+        "style": {
+          "backgroundColor": ""
+        },
+        "value": 8
+      }
+    },
+    "workCellPath": "value"
+  },
+  "propConfig": {
+    "custom.eventData": {
+      "binding": {
+        "config": {
+          "path": "view.params.rowData"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\ttry:\t\n\t\tstartDate \u003d system.date.fromMillis(long(value.Start_Time.value))\n\t\tendDate \u003d system.date.fromMillis(long(value.End_Time.value))\n\n\t\n\t\treturn {\n\t\t\t\u0027eventStartDate\u0027: system.date.format(startDate, \u0027yyyy-MM-dd HH:mm:ss\u0027),\n\t\t\t\u0027eventEndDate\u0027: system.date.format(endDate, \u0027yyyy-MM-dd HH:mm:ss\u0027),\n\t\t\t\u0027duration\u0027: value.downtime.value\n\t\t}\n\texcept:\n\t\treturn {\n\t\t\t\u0027eventStartDate\u0027: \u0027\u0027,\n\t\t\t\u0027eventEndDate\u0027: \u0027\u0027,\n\t\t\t\u0027duration\u0027: \u0027\u0027\n\t\t}\n\t\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.instances": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/flxcntrInst/flxCntrEvent.props.instances"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.ll": {
+      "persistent": true
+    },
+    "params.StandardCycleTime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.equipmentPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lineName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.workCellPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 746,
+      "width": 1116
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Line_lbl"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "text": "Line:"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "LineValue_lbl"
+            },
+            "position": {
+              "basis": "178px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.rowData.Line.value"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginLeft": "10px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "25px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "lblSpacer1"
+        },
+        "position": {
+          "basis": "1px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "--gtPrimary-70",
+            "margin": "0 0.1rem 0 0.1rem"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblFrom"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "alignVertical": "bottom",
+                  "text": "Event To Split: ",
+                  "textStyle": {
+                    "classes": "Text/BodyLargeSemiBold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "lblDescription"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer2"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblFrom"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Start:",
+                  "textStyle": {
+                    "classes": "Text/BodyLargeSemiBold"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblStartDate"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.eventData.eventStartDate"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": "2px",
+                    "borderBottomRightRadius": "2px",
+                    "borderColor": "#7490A9",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "2px",
+                    "borderTopRightRadius": "2px",
+                    "borderWidth": "1px"
+                  },
+                  "textStyle": {
+                    "fontSize": "14px",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrStartDate"
+            },
+            "position": {
+              "basis": "165px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer3"
+            },
+            "position": {
+              "basis": "10px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblTo"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "End:",
+                  "textStyle": {
+                    "classes": "Text/BodyLargeSemiBold"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblEndDate"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.eventData.eventEndDate"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": "2px",
+                    "borderBottomRightRadius": "2px",
+                    "borderColor": "#7490A9",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "2px",
+                    "borderTopRightRadius": "2px",
+                    "borderWidth": "1px"
+                  },
+                  "textStyle": {
+                    "fontSize": "14px",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrEndDate"
+            },
+            "position": {
+              "basis": "164px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer4"
+            },
+            "position": {
+              "basis": "49px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblFrom"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Duration (min):",
+                  "textStyle": {
+                    "classes": "Text/BodyLargeSemiBold"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblDuration"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.eventData.duration"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": "2px",
+                    "borderBottomRightRadius": "2px",
+                    "borderColor": "#7490A9",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "2px",
+                    "borderTopRightRadius": "2px",
+                    "borderWidth": "1px"
+                  },
+                  "textStyle": {
+                    "fontSize": "14px",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrDuration"
+            },
+            "position": {
+              "basis": "129px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "flxcntrEventDesc"
+        },
+        "position": {
+          "basis": "90px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "borderColor": "lightgray",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "marginBottom": "0.5rem",
+            "marginTop": "0.5rem",
+            "overflow": "hidden",
+            "paddingBottom": "0.5rem",
+            "paddingLeft": "0.5rem",
+            "paddingTop": "0.5rem"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Note"
+        },
+        "position": {
+          "basis": "20px",
+          "display": false
+        },
+        "props": {
+          "style": {
+            "classes": "Text/Dashboard/KPITitleMedium"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "disableAddIns": true
+                },
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "    import system\n\n    def toDate(val):\n        \"\"\"Convert Perspective timestamp / string / Date -\u003e java.util.Date\"\"\"\n        if val is None or val \u003d\u003d \"\":\n            return None\n\n        # already Date\n        if hasattr(val, \"getTime\"):\n            return val\n\n        # Perspective timestamp dict: {\"$ts\": 1766230720000, ...}\n        if isinstance(val, dict) and \"$ts\" in val:\n            try:\n                return system.date.fromMillis(long(val[\"$ts\"]))\n            except:\n                return system.date.fromMillis(int(val[\"$ts\"]))\n\n        # string parsing\n        if isinstance(val, basestring):\n            try:\n                return system.date.parse(val, \"yyyy-MM-dd HH:mm:ss\")\n            except:\n                try:\n                    return system.date.parse(val)\n                except:\n                    return None\n\n        return None\n\n    instances \u003d self.view.custom.instances\n    instLength \u003d len(instances)\n\n    if instLength \u003d\u003d 0:\n        return\n\n    lblEvent \u003d \u0027Event \u0027 + str(instLength + 1)\n\n    lastInstance \u003d instances[instLength - 1]\n    lastEndDate \u003d toDate(lastInstance.get(\u0027endDate\u0027))\n    lastMaxEndDate \u003d toDate(lastInstance.get(\u0027maxOfendDate\u0027))  # ✅ important\n\n    # ---- validation ----\n    if not lastEndDate:\n        sessionId \u003d self.session.props.id\n        # toast \u003d gmes.lib.Toast.Toast(sessionId)\n        # toast.warning(\u0027To proceed fill end date of \u0027 + str(lastInstance.get(\"lblEvent\", \"Event\")))\n        return\n\n    minOfendDate \u003d system.date.addSeconds(lastEndDate, 1)\n\n    instances.append({\n        # --- fields ---\n        \"Downtime_type\": None,\n        \"Equipment\": \"\",\n        \"Fault_code\": \"\",\n        \"Immediate_Action\": \"\",\n        \"Loss_type\": \"\",\n        \"Root_Cause\": \"\",\n\n        # --- instance config ---\n        \"endFldEnabled\": True,\n        \"lblEvent\": lblEvent,\n        \"startFldEnable\": False,\n        \"duration\": \"\",\n\n        # --- date rules ---\n        \"maxOfendDate\": lastMaxEndDate if lastMaxEndDate else lastInstance.get(\"maxOfendDate\"),\n        \"minOfendDate\": minOfendDate,\n        \"startDate\": lastEndDate,\n\n        # ✅ your requirement: endDate should equal previous maxOfendDate\n        \"endDate\": lastMaxEndDate if lastMaxEndDate else None\n    })\n\n    # disable previous event endDate field\n    instances[instLength - 1][\"endFldEnabled\"] \u003d False\n\n    # write back\n    self.view.custom.instances \u003d instances"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btnAdd",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "style": {
+                      "classes": "Field/MESToolTip"
+                    },
+                    "sustain": 0,
+                    "text": "Add Option"
+                  }
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.instances"
+                      },
+                      "transforms": [
+                        {
+                          "code": "    import system\n\n    if not value:\n        return True\n\n    length \u003d len(value)\n    lastInstance \u003d value[length - 1]\n    lastEndDate \u003d lastInstance.get(\u0027endDate\u0027)\n\n    if lastEndDate is not None and str(lastEndDate).strip() !\u003d \"\":\n\n        # ✅ If lastEndDate is string -\u003e parse to Date\n        if isinstance(lastEndDate, basestring):\n            lastEndDate \u003d system.date.parse(lastEndDate, \"yyyy-MM-dd HH:mm:ss\")\n\n        # Parent end time (could be millis or Date)\n        originalEventEndDate \u003d self.view.params.rowData.End_Time.value\n\n        # ✅ Convert parent end time to Date safely\n        if isinstance(originalEventEndDate, (int, long, float)):\n            eventEndDate \u003d system.date.fromMillis(long(originalEventEndDate))\n        elif isinstance(originalEventEndDate, basestring):\n            eventEndDate \u003d system.date.parse(originalEventEndDate, \"yyyy-MM-dd HH:mm:ss\")\n        else:\n            eventEndDate \u003d originalEventEndDate\n\n        difference \u003d system.date.millisBetween(lastEndDate, eventEndDate)\n\n        if int(difference) \u003d\u003d 1000:\n            return False\n        else:\n            return True\n\n    else:\n        return True",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/add"
+                    }
+                  },
+                  "primary": false,
+                  "style": {
+                    "classes": "Button/PrimaryRound",
+                    "marginLeft": 8
+                  },
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tinstances \u003d self.view.custom.instances\n\tinstLength \u003d len(instances)\n\tif instLength \u003e 1:\n\t\tinstances.pop()\n\t\tinstances[instLength - 2][\"endFldEnabled\"] \u003d True"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btnRemove",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "style": {
+                      "classes": "Field/MESToolTip"
+                    },
+                    "sustain": 0,
+                    "text": "Remove Option"
+                  }
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/remove"
+                    }
+                  },
+                  "primary": false,
+                  "style": {
+                    "classes": "Button/PrimaryRound",
+                    "marginLeft": 8
+                  },
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrUsersToolBar"
+            },
+            "props": {
+              "alignItems": "flex-end",
+              "justify": "flex-end",
+              "style": {
+                "overflow": "hidden",
+                "paddingBottom": "0.5rem",
+                "paddingLeft": "0.5rem",
+                "paddingRight": "0rem",
+                "paddingTop": "0.5rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "flxCntrEvent",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif currentValue is None or currentValue.value is None:\n\t    return\n\t\n\tdef toDate(val):\n\t    \"\"\"Convert Perspective timestamp / string / Date -\u003e java.util.Date\"\"\"\n\t    if val is None or val \u003d\u003d \"\":\n\t        return None\n\t\n\t    if hasattr(val, \"getTime\"):\n\t        return val\n\t\n\t    if isinstance(val, dict) and \"$ts\" in val:\n\t        try:\n\t            return system.date.fromMillis(long(val[\"$ts\"]))\n\t        except:\n\t            return system.date.fromMillis(int(val[\"$ts\"]))\n\t\n\t    try:\n\t        return system.date.parse(str(val), \"yyyy-MM-dd HH:mm:ss\")\n\t    except:\n\t        try:\n\t            return system.date.parse(str(val))\n\t        except:\n\t            return None\n\t\n\tinstances \u003d [dict(qv.value) for qv in currentValue.value]\n\t\n\tif len(instances) \u003c 2:\n\t    return\n\t\n\tchanged \u003d False\t\n\t# 🔒 ENFORCE: only the LAST instance can edit endDate\n\tfor i in range(len(instances)):\n\t    shouldEnable \u003d (i \u003d\u003d len(instances) - 1)\n\t    if instances[i].get(\"endFldEnabled\", True) !\u003d shouldEnable:\n\t        instances[i][\"endFldEnabled\"] \u003d shouldEnable\n\t        changed \u003d True\n\t# 🔗 Chain dates between instances\n\tfor i in range(1, len(instances)):\n\t    prev \u003d instances[i - 1]\n\t    curr \u003d instances[i]\n\t\n\t    prevEnd \u003d toDate(prev.get(\"endDate\"))\n\t    prevMax \u003d toDate(prev.get(\"maxOfendDate\"))\n\t\n\t    if not prevEnd:\n\t        continue\n\t\n\t    # 1) curr.startDate \u003d prev.endDate\n\t    if toDate(curr.get(\"startDate\")) !\u003d prevEnd:\n\t        curr[\"startDate\"] \u003d prevEnd\n\t        changed \u003d True\n\t\n\t    # 2) curr.minOfendDate \u003d prev.endDate + 1 sec\n\t    minEnd \u003d system.date.addSeconds(prevEnd, 1)\n\t    if toDate(curr.get(\"minOfendDate\")) !\u003d minEnd:\n\t        curr[\"minOfendDate\"] \u003d minEnd\n\t        changed \u003d True\n\t\n\t    # 3) curr.endDate / maxOfendDate \u003d prev.maxOfendDate\n\t    if prevMax:\n\t        if toDate(curr.get(\"endDate\")) !\u003d prevMax:\n\t            curr[\"endDate\"] \u003d prevMax\n\t            changed \u003d True\n\t\n\t        if toDate(curr.get(\"maxOfendDate\")) !\u003d prevMax:\n\t            curr[\"maxOfendDate\"] \u003d prevMax\n\t            changed \u003d True\n\t\n\t    # 4) Safety: endDate must be after startDate\n\t    currEnd \u003d toDate(curr.get(\"endDate\"))\n\t    if currEnd and currEnd \u003c\u003d prevEnd:\n\t        curr[\"endDate\"] \u003d system.date.addSeconds(prevEnd, 1)\n\t        changed \u003d True\n\t\n\tif changed:\n\t    self.props.instances \u003d instances"
+                }
+              },
+              "props.instances[0].endDate": {
+                "binding": {
+                  "config": {
+                    "expression": "null"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances[0].maxOfendDate": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.eventData.eventEndDate"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[0].minOfendDate": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.eventData.eventStartDate"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[0].startDate": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.eventData.eventStartDate}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances[3].endDate": {
+                "binding": {
+                  "config": {
+                    "expression": "fromMillis({view.params.rowData.End_Time.value})"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances[3].maxOfendDate": {
+                "binding": {
+                  "config": {
+                    "expression": "addSeconds(fromMillis({view.params.rowData.End_Time.value}),0)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances[3].minOfendDate": {
+                "binding": {
+                  "config": {
+                    "expression": "addSeconds(fromMillis({view.params.rowData.Start_Time.value}), 1)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.instances[3].startDate": {
+                "binding": {
+                  "config": {
+                    "expression": "fromMillis({view.params.rowData.Start_Time.value})"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "space-between",
+              "direction": "column",
+              "elementPosition": {
+                "basis": "140px",
+                "grow": 0,
+                "shrink": 0
+              },
+              "instances": [
+                {
+                  "Downtime_type": "Planned",
+                  "Fault_code": null,
+                  "ItemCode": "ITEM004",
+                  "Loss_type": null,
+                  "Reciepe": "3Ah Container (N1-N4)",
+                  "Recipe": "value",
+                  "Root_Cause": null,
+                  "duration": "",
+                  "endFldEnabled": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lblEvent": "",
+                  "startFldEnable": true
+                }
+              ],
+              "path": "CD2_DowntimeSplit/EventSplitTemp",
+              "style": {
+                "overflowX": "hidden",
+                "overflowY": "scroll"
+              },
+              "useDefaultViewHeight": false
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "flxcntrInst"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "borderColor": "lightgray",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "marginBottom": "0.5rem",
+            "overflow": "hidden",
+            "paddingBottom": "0.5rem",
+            "paddingLeft": "0.5rem",
+            "paddingRight": "0.5rem",
+            "paddingTop": "0.5rem"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "    import system\n    logger \u003d system.util.getLogger(\"DowntimeSplitLogger\")\n\n    def asText(value):\n        if value is None:\n            return None\n        try:\n            if hasattr(value, \u0027__iter__\u0027) and not isinstance(value, basestring):\n                return \", \".join(\n                    [str(x).strip() for x in value if str(x).strip() !\u003d \"\"]\n                )\n        except:\n            pass\n        return str(value).strip() or None\n\n    def toDate(v):\n        if v is None:\n            return None\n        if hasattr(v, \u0027getTime\u0027):\n            return v\n        try:\n            if isinstance(v, dict) and \"$ts\" in v:\n                return system.date.fromMillis(long(v[\"$ts\"]))\n        except:\n            pass\n        try:\n            if isinstance(v, (str, unicode, basestring)):\n                s \u003d str(v).strip()\n                if len(s) \u003e 10:\n                    return system.date.parse(s, \"yyyy-MM-dd HH:mm:ss\")\n        except:\n            pass\n        return v\n\n    def asInt0(v):\n        try:\n            if v is None:\n                return 0\n            val \u003d v.value if hasattr(v, \u0027value\u0027) else v\n            if str(val).strip() \u003d\u003d \"\":\n                return 0\n            return int(float(val))\n        except:\n            return 0\n\n    def showWarning(msg):\n        system.perspective.openPopup(\n            id\u003d\"warningPopup\",\n            view\u003d\"Popup/DTTracker_warning\",\n            params\u003d{\"Message\": msg, \"popupId\": \"warningPopup\"},\n            title\u003d\"Warning\",\n            showCloseIcon\u003dFalse,\n            modal\u003dTrue\n        )\n\n    try:\n        logger.info(\"Starting runAction for Downtime Split\")\n\n        splits \u003d list(self.view.custom.instances)\n\n        rawID \u003d self.view.params.rowData.DowntimeID\n        parentDowntimeID \u003d int(\n            rawID.value if hasattr(rawID, \u0027value\u0027) else rawID\n        )\n\n        rawDuration \u003d self.view.custom.eventData.duration\n        requiredDuration \u003d float(\n            rawDuration.value if hasattr(rawDuration, \u0027value\u0027) else (rawDuration or 0)\n        )\n\n        username \u003d self.session.props.auth.user.userName\n        totalDuration \u003d 0.0\n\n        # ---------- PRE-VALIDATION LOOP ----------\n        for i, split in enumerate(splits):\n            d_type \u003d str(split.get(\"Downtime_type\", \"\")).strip()\n            rc \u003d asText(split.get(\"Root_Cause\")) or \"\"\n            loss_type \u003d str(split.get(\"Loss_type\", \"\")).strip()\n            fault \u003d split.get(\"Fault_code\")\n\n            try:\n                dur \u003d float(split.get(\"duration\") or 0)\n            except:\n                dur \u003d 0\n\n            if dur \u003c\u003d 0:\n                msg \u003d \"Row %d: Duration must be greater than 0.\" % (i + 1)\n                logger.error(msg)\n                showWarning(msg)\n                return\n\n            # Each individual split must be at least 5 minutes.\n            if dur \u003c 5:\n                msg \u003d (\n                    \"Row %d: Each split must have a minimum duration \"\n                    \"of 5 minutes.\" % (i + 1)\n                )\n                logger.error(msg)\n                showWarning(msg)\n                return\n\n            fault_empty \u003d (\n                fault is None or\n                str(fault).strip() \u003d\u003d \"\" or\n                str(fault) \u003d\u003d \"0\"\n            )\n\n            missing \u003d []\n            if d_type \u003d\u003d \"\":\n                missing.append(\"Downtime Type\")\n            if fault_empty:\n                missing.append(\"Fault Code\")\n            if loss_type \u003d\u003d \"\":\n                missing.append(\"Loss Type\")\n\n            if missing:\n                msg \u003d \"Row %d: Please enter %s before submitting.\" % (\n                    i + 1, \", \".join(missing)\n                )\n                logger.error(msg)\n                showWarning(msg)\n                return\n\n            if d_type \u003d\u003d \"Unplanned\" and rc \u003d\u003d \"\":\n                msg \u003d (\n                    \"Row %d: Root Cause is required for Unplanned downtime.\"\n                    % (i + 1)\n                )\n                logger.error(msg)\n                showWarning(msg)\n                return\n\n            totalDuration +\u003d dur\n\n        # Total duration must match the original downtime duration.\n        if round(totalDuration, 2) !\u003d round(requiredDuration, 2):\n            msg \u003d (\n                \"Total split duration %.2f does not match required duration %.2f\"\n                % (totalDuration, requiredDuration)\n            )\n            logger.error(msg)\n            showWarning(msg)\n            return\n\n        # ---------- FETCH PARENT RECORD ----------\n        connectionName \u003d \"localhost\"\n        parent_query \u003d \"\"\"\n            SELECT SectionKey, ClassKey, SubClassKey, LineKey,\n                   MachineKey, Machine, CategoryKey,\n                   Shift, Recipe, ItemCode\n            FROM dbo.CD2_DowntimeTracker\n            WHERE DowntimeID \u003d ?\n        \"\"\"\n\n        parentData \u003d system.db.runPrepQuery(\n            parent_query,\n            [parentDowntimeID],\n            connectionName\n        )\n\n        if not parentData:\n            showWarning(\"Parent record not found.\")\n            return\n\n        parent \u003d parentData[0]\n\n        # ---------- INSERT SPLITS ----------\n        insert_sql \u003d \"\"\"\n            INSERT INTO dbo.CD2_DowntimeTracker\n            (\n                SectionKey, ClassKey, LineKey, SubClassKey,\n                CategoryKey, MachineKey, Machine,\n                StartTime, EndTime, Recipe, Shift,\n                DowntimeType, FaultKey, Comments,\n                CreatedBy, EntryTimestamp,\n                RootCause, LossType, Parent, ItemCode\n            )\n            VALUES\n            (\n                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,\n                GETDATE(), ?, ?, ?, ?\n            )\n        \"\"\"\n\n        for i, split in enumerate(splits):\n            raw_fault \u003d split.get(\"Fault_code\")\n            processed_fault \u003d (\n                int(raw_fault)\n                if raw_fault and str(raw_fault).strip() not in (\"\", \"0\")\n                else None\n            )\n\n            loss_type \u003d str(split.get(\"Loss_type\", \"\")).strip()\n            final_recipe \u003d str(parent[\"Recipe\"] or \"\").strip() or None\n            final_itemcode \u003d str(parent[\"ItemCode\"] or \"\").strip() or None\n\n            params \u003d [\n                asInt0(parent[\"SectionKey\"]),\n                asInt0(parent[\"ClassKey\"]),\n                asInt0(parent[\"LineKey\"]),\n                asInt0(parent[\"SubClassKey\"]),\n                asInt0(parent[\"CategoryKey\"]),\n                asInt0(parent[\"MachineKey\"]),\n                str(parent[\"Machine\"] or \"\").strip() or None,\n                toDate(split.get(\"startDate\")),\n                toDate(split.get(\"endDate\")),\n                final_recipe,\n                str(parent[\"Shift\"] or \"\").strip() or None,\n                str(split.get(\"Downtime_type\", \"\")).strip() or None,\n                processed_fault,\n                str(split.get(\"Comments\", \"\")).strip() or None,\n                username,\n                asText(split.get(\"Root_Cause\")),\n                loss_type or None,\n                parentDowntimeID,\n                final_itemcode\n            ]\n\n            logger.info(\n                \"Inserting Split %d for ParentID %s\"\n                % (i + 1, str(parentDowntimeID))\n            )\n\n            system.db.runPrepUpdate(\n                insert_sql,\n                params,\n                database\u003dconnectionName\n            )\n\n        # ---------- SUCCESS ----------\n        system.perspective.sendMessage(\n            \"toast\",\n            {\n                \"type\": \"success\",\n                \"message\": \"Splits saved successfully.\"\n            }\n        )\n        system.perspective.sendMessage(\"refreshMainTable\")\n        system.perspective.closePopup(\"splitEvent\")\n\n        logger.info(\"runAction completed successfully\")\n\n    except Exception as e:\n        logger.error(\"Error in split script: %s\" % str(e))\n        showWarning(\"Error: %s\" % str(e))"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save",
+              "tooltip": {
+                "location": "bottom-left",
+                "style": {
+                  "classes": "Field/MESToolTip"
+                },
+                "sustain": 0
+              }
+            },
+            "position": {
+              "basis": "115px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.canModify"
+                  },
+                  "enabled": false,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "primary": false,
+              "style": {
+                "classes": "Button/PrimaryRound",
+                "marginRight": "0.3rem"
+              },
+              "text": "Save"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\u0027\u0027)\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel",
+              "tooltip": {
+                "location": "bottom-left",
+                "style": {
+                  "classes": "Field/MESToolTip"
+                },
+                "sustain": 0
+              }
+            },
+            "position": {
+              "basis": "115px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.canModify"
+                  },
+                  "enabled": false,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "primary": false,
+              "style": {
+                "classes": "Button/PrimaryRound",
+                "marginRight": "0.3rem"
+              },
+              "text": "Close"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "flxCntrAction"
+        },
+        "position": {
+          "basis": "42px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "baseline",
+          "justify": "flex-end",
+          "style": {
+            "marginTop": "0.5rem",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

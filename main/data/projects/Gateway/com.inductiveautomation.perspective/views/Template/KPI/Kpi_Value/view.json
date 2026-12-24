@@ -1,0 +1,274 @@
+{
+  "custom": {},
+  "params": {
+    "header": "Production",
+    "section": "SEC02",
+    "sub_area": "",
+    "tagpath": "kpi_line_oee",
+    "temp_path": "Template/KPI/round_graph"
+  },
+  "propConfig": {
+    "params.header": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.section": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.sub_area": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.tagpath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.temp_path": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1000,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "key": ""
+                },
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tsub_area\u003d self.view.params.sub_area.lstrip(\"/\")\n\tself.custom.key \u003d sub_area\n\tsystem.perspective.navigate(view \u003d \"Page/KPI/KPI\", params\u003d{\"section\": self.view.params.section, \"sub_section\": sub_area})"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "70px",
+                  "grow": 1
+                },
+                "props": {
+                  "path": "material/arrow_back_ios",
+                  "style": {
+                    "marginLeft": "10px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "464px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.header"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/Text"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "300px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Time"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/CurrentDateTime"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "datetime",
+                          "formatValue": {
+                            "date": "medium",
+                            "time": "short"
+                          },
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": "10px"
+                  },
+                  "textStyle": {
+                    "classes": "Components/Andon/label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "concat(\u0027Shift: \u0027,{[default]Shift/ShiftDetails}[\u0027ShiftName\u0027])"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/label Components/Andon/Text"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "contextMenu": {
+            "style": {
+              "borderBottomLeftRadius": "10p",
+              "borderBottomRightRadius": "10p",
+              "borderTopLeftRadius": "10px",
+              "borderTopRightRadius": "10px",
+              "margin": "5px"
+            }
+          },
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "78px"
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#8BB3DB21",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "expression": "\"[default]Edge Nodes/AREML/ABD2/P02/\" + {view.params.section} + {view.params.sub_area}"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tresults \u003d system.tag.browse(value)\n\tkpiheader \u003d self.view.params.header\n\tinstances \u003d []\n\tline_no \u003d 0\n\tfor r in results.getResults():\n\t\tname \u003d str(r[\"name\"])\n\t\tif name.startswith(\"L0\"):\n\t\t\ttagpath \u003d value +\"/\"+ name +\"/\"+ self.view.params.tagpath\n\t\t\ttagvalue \u003d  system.tag.readBlocking(tagpath)[0].value\n\t\t\tlineNamePath \u003d value +\"/\"+ name +\"/kpi_line_name\"\n\t\t\tlineName \u003d system.tag.readBlocking(lineNamePath)[0].value\n\t\t\tinstances.append({\n\t\t\t    \"instanceStyle\": {\"classes\": \"\"},\n\t\t\t    \"instancePosition\": {},\n\t\t\t    \"header\": lineName,        \n\t\t\t    \"value\": tagvalue,\n\t\t\t    \"kpiHeader\":kpiheader,\n\t\t\t    \"line_no\":line_no\n\t\t\t})\n\t\t\tline_no +\u003d 1\n\t\t\n\treturn instances",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.path": {
+            "binding": {
+              "config": {
+                "path": "view.params.temp_path"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "space-around",
+          "elementStyle": {
+            "margin": "20px"
+          },
+          "justify": "space-around",
+          "style": {
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "margin": "10px",
+            "marginLeft": "10px",
+            "marginRight": "10px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-between",
+      "style": {
+        "backgroundColor": "#0E1B29",
+        "classes": "MobileScreen/background_color"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

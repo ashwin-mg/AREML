@@ -1,0 +1,1 @@
+select top 1 datetime, shift from {tableName} where Prod=1 and  Auto=1 order by datetime desc 

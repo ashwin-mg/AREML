@@ -1,0 +1,3799 @@
+{
+  "custom": {
+    "database": {},
+    "devices": {},
+    "now": {
+      "$": [
+        "ts",
+        192,
+        1773050997344
+      ],
+      "$ts": 1773050997344
+    },
+    "siteEnt": {}
+  },
+  "params": {},
+  "propConfig": {
+    "custom.database": {
+      "persistent": true
+    },
+    "custom.database.databaseConnections": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tDb \u003d system.tag.browse(\u0027[System]Gateway/Database\u0027)\n\tconnected_count \u003d 0\n\ttotal_count \u003d len(Db)\n\tfor data in Db:\n\t    base_path \u003d str(data[\u0027fullPath\u0027])\n\t    available_path \u003d base_path + \u0027/Available\u0027\n\t    values \u003d system.tag.readBlocking([available_path])\n\t    if values[0].value:\n\t        connected_count +\u003d 1\n\treturn (str(connected_count) + \u0027/\u0027 + str(total_count))+\u0027 connected\u0027\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.database.dbFaultCount": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tconnections \u003d system.db.getConnections()\n\tfault_count \u003d 0\n\ttotal_count \u003d connections.getRowCount()\n\tfor row in range(total_count):\n\t    status \u003d connections.getValueAt(row, \"Status\")\n\t    if status \u003d\u003d \"Faulted\":\n\t        fault_count +\u003d 1\t\n\treturn \"%s Databases Faulted\" %fault_count\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.database.flxDbBorderColor": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tconnections \u003d system.db.getConnections()\n\tfault_count \u003d 0\n\ttotal_count \u003d connections.getRowCount()\n\tfor row in range(total_count):\n\t    status \u003d connections.getValueAt(row, \"Status\")\n\t    if status \u003d\u003d \"Faulted\":\n\t        fault_count +\u003d 1\t\n\tif fault_count \u003e 0:\n\t\treturn \"#f46044\"\n\telse:\n\t\treturn \"lightGray\"",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.database.flxFaultVisibility": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tconnections \u003d system.db.getConnections()\n\tfault_count \u003d 0\n\ttotal_count \u003d connections.getRowCount()\n\tfor row in range(total_count):\n\t    status \u003d connections.getValueAt(row, \"Status\")\n\t    if status \u003d\u003d \"Faulted\":\n\t        fault_count +\u003d 1\t\n\tif fault_count \u003e 0:\n\t\treturn True\n\telse:\n\t\treturn False\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.devices": {
+      "persistent": true
+    },
+    "custom.devices.deviceFaultCount": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tdeviceDataset \u003d system.tag.browse(\u0027[System]Gateway/Devices\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(deviceDataset)\n\tfor device in deviceDataset:\n\t\tbase_path \u003d str(device[\u0027fullPath\u0027])\n\t\tstatus \u003d base_path + \u0027/Status\u0027\n\t\tvalues \u003d system.tag.readBlocking([status])\n\t\tif values[0].value  \u003d\u003d \u0027Faulted\u0027:\n\t\t\tvalid_count +\u003d 1\n\treturn \"%s Devices Faulted\" % valid_count\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.devices.devicesEnabled": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tdeviceDataset \u003d system.tag.browse(\u0027[System]Gateway/Devices\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(deviceDataset)\n\tfor device in deviceDataset:\n\t    base_path \u003d str(device[\u0027fullPath\u0027])\n\t    status \u003d base_path + \u0027/Status\u0027\n\t    values \u003d system.tag.readBlocking([status])\n\t    if values[0].value  \u003d\u003d \u0027Running\u0027:\n\t        valid_count +\u003d 1\n\t    return str(valid_count)+\" Enabled\"\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.devices.flxDevicesBorderColor": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tdeviceDataset \u003d system.tag.browse(\u0027[System]Gateway/Devices\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(deviceDataset)\n\tfor device in deviceDataset:\n\t    base_path \u003d str(device[\u0027fullPath\u0027])\n\t    status \u003d base_path + \u0027/Status\u0027\n\t    values \u003d system.tag.readBlocking([status])\n\t    if values[0].value  \u003d\u003d \u0027Faulted\u0027:\n\t        valid_count +\u003d 1\n\tif  valid_count\u003e0:\n\t\treturn \"#f46044\"\n\telse:\n\t\treturn \"lightGray\"",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.devices.flxFaultVisibility": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tdeviceDataset \u003d system.tag.browse(\u0027[System]Gateway/Devices\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(deviceDataset)\n\tfor device in deviceDataset:\n\t    base_path \u003d str(device[\u0027fullPath\u0027])\n\t    status \u003d base_path + \u0027/Status\u0027\n\t    values \u003d system.tag.readBlocking([status])\n\t    if values[0].value  \u003d\u003d \u0027Faulted\u0027:\n\t        valid_count +\u003d 1\n\tif  valid_count\u003e0:\n\t\treturn True\n\telse:\n\t\treturn False\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.now": {
+      "binding": {
+        "config": {
+          "expression": "now()"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.siteEnt": {
+      "persistent": true
+    },
+    "custom.siteEnt.flxFaultVisibility": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tgwnetworks \u003d system.tag.browse(\u0027[System]Gateway/Gateway Network\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(gwnetworks)\n\tfor network in gwnetworks:\n\t    base_path \u003d str(network[\u0027fullPath\u0027])\n\t    status \u003d base_path + \u0027/IsAvailable\u0027\n\t    values \u003d system.tag.readBlocking([status])\n\t    if values[0].value  \u003d\u003d True:\n\t        valid_count +\u003d 1\n\t    \treturn False\n    \telse:\n\t   \t\treturn True\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.siteEnt.flxSiteEntBorder": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tgwnetworks \u003d system.tag.browse(\u0027[System]Gateway/Gateway Network\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(gwnetworks)\n\tfor network in gwnetworks:\n\t    base_path \u003d str(network[\u0027fullPath\u0027])\n\t    status \u003d base_path + \u0027/IsAvailable\u0027\n\t    values \u003d system.tag.readBlocking([status])\n\t    if values[0].value  \u003d\u003d True:\n\t        valid_count +\u003d 1\n\tif valid_count \u003e 0:\n\t\treturn \"lightgray\"\n\telse:\n\t\treturn \"#f46044\"\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.siteEnt.siteEntEnabled": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tgwnetworks \u003d system.tag.browse(\u0027[System]Gateway/Gateway Network\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(gwnetworks)\n\tfor network in gwnetworks:\n\t    base_path \u003d str(network[\u0027fullPath\u0027])\n\t    status \u003d base_path + \u0027/IsAvailable\u0027\n\t    values \u003d system.tag.readBlocking([status])\n\t    if values[0].value  \u003d\u003d True:\n\t        valid_count +\u003d 1\n\t    return str(valid_count)+\u0027/\u0027+str(total_count)+\" Running\"\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.siteEnt.siteEntFaultCount": {
+      "binding": {
+        "config": {
+          "path": "view.custom.now"
+        },
+        "transforms": [
+          {
+            "code": "\tdeviceDataset \u003d system.tag.browse(\u0027[System]Gateway/Gateway Network\u0027)\n\tvalid_count \u003d 0\n\ttotal_count \u003d len(deviceDataset)\n\tfor device in deviceDataset:\n\t\tbase_path \u003d str(device[\u0027fullPath\u0027])\n\t\tstatus \u003d base_path + \u0027/IsAvailable\u0027\n\t\tvalues \u003d system.tag.readBlocking([status])\n\t\tif values[0].value  \u003d\u003d \u0027Faulted\u0027:\n\t\t\tvalid_count +\u003d 1\n\treturn \"%s Site/Ent Faulted\" % valid_count    ",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1051,
+      "width": 2085
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lblHeader"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "props": {
+              "data": {
+                "$": [
+                  "ds",
+                  192,
+                  1731912520040
+                ],
+                "$columns": [
+                  {
+                    "data": [
+                      "B2RS3000",
+                      "GMES",
+                      "GMES_Historian",
+                      "GMES_Sepasoft",
+                      "PRS3KB2_1",
+                      "PRS3KB2_2",
+                      "PRS3kTest",
+                      "SiteDB"
+                    ],
+                    "name": "Name",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      null,
+                      null,
+                      null,
+                      null,
+                      null,
+                      null,
+                      null,
+                      null
+                    ],
+                    "name": "Description",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "MSSQL",
+                      "MSSQL",
+                      "MSSQL",
+                      "MSSQL",
+                      "MSSQL",
+                      "MSSQL",
+                      "MSSQL",
+                      "MSSQL"
+                    ],
+                    "name": "DBType",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "Reconnecting",
+                      "Valid",
+                      "Valid",
+                      "Valid",
+                      "Disabled",
+                      "Disabled",
+                      "Valid",
+                      "Disabled"
+                    ],
+                    "name": "Status",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "",
+                      "",
+                      "",
+                      "",
+                      "",
+                      "",
+                      "",
+                      ""
+                    ],
+                    "name": "Problem",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "Reconnecting",
+                      "Valid",
+                      "Valid",
+                      "Valid",
+                      "Disabled",
+                      "Disabled",
+                      "Valid",
+                      "Disabled"
+                    ],
+                    "name": "ExtStatus",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      -1,
+                      17.182817182817185,
+                      0.1603077909586406,
+                      0.09999000099990002,
+                      -1,
+                      -1,
+                      0.09998000399920015,
+                      -1
+                    ],
+                    "name": "Throughput",
+                    "type": "Double"
+                  },
+                  {
+                    "data": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "name": "ActiveConnections",
+                    "type": "Integer"
+                  },
+                  {
+                    "data": [
+                      8,
+                      8,
+                      8,
+                      8,
+                      8,
+                      8,
+                      8,
+                      8
+                    ],
+                    "name": "MaxConnections",
+                    "type": "Integer"
+                  },
+                  {
+                    "data": [
+                      "SELECT 1",
+                      "SELECT 1",
+                      "SELECT 1",
+                      "SELECT 1",
+                      null,
+                      null,
+                      "SELECT 1",
+                      null
+                    ],
+                    "name": "ValidationQuery",
+                    "type": "String"
+                  }
+                ]
+              },
+              "style": {
+                "backgroundColor": "#B4D342",
+                "textIndent": "10px"
+              },
+              "text": "Watch Dog Overview",
+              "textStyle": {
+                "classes": "Text/BodyLargeSemiBold",
+                "fontSize": "1.8rem",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lblGateway"
+                    },
+                    "position": {
+                      "basis": "42px"
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "style": {
+                        "fontFamily": "Roboto",
+                        "fontSize": "1.5rem",
+                        "fontWeight": "600"
+                      },
+                      "text": "Gateway"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblConnected"
+                            },
+                            "position": {
+                              "basis": "32px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "connected"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblConnectedDetails"
+                            },
+                            "position": {
+                              "basis": "42px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.gateway.address"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxConnected"
+                        },
+                        "position": {
+                          "basis": "74px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "marginBottom": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblLastActivity"
+                            },
+                            "position": {
+                              "basis": "32px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "Last Activity:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblLastActivityDetails"
+                            },
+                            "position": {
+                              "basis": "42px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.lastActivity"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "formatType": "datetime",
+                                      "formatValue": "EEE MMM dd HH:mm:ss z yyyy",
+                                      "type": "format"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxLastActivity"
+                        },
+                        "position": {
+                          "basis": "74px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "marginBottom": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblHost"
+                            },
+                            "position": {
+                              "basis": "32px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "Host:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblHostDetails"
+                            },
+                            "position": {
+                              "basis": "42px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.host"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\treturn \u0027\u0027 if value is None else value",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxHost"
+                        },
+                        "position": {
+                          "basis": "74px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "marginBottom": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblGatewayVersion"
+                            },
+                            "position": {
+                              "basis": "32px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "Gateway Version:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblGatewayVersionDetails"
+                            },
+                            "position": {
+                              "basis": "42px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "expression": "runScript(\"system.util.getVersion()\")"
+                                  },
+                                  "type": "expr"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxGatewayVersion"
+                        },
+                        "position": {
+                          "basis": "74px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "marginBottom": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxGatewayDetails"
+                    },
+                    "position": {
+                      "basis": "300px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "backgroundColor": "transparent",
+                        "borderColor": "lightGray",
+                        "borderStyle": "solid",
+                        "borderWidth": "1px",
+                        "marginRight": "0.5rem",
+                        "overflow": "hidden",
+                        "padding": "0.5rem"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "flxGateway"
+                },
+                "position": {
+                  "basis": "468px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "transparent",
+                    "borderWidth": "1px",
+                    "marginLeft": "0.5rem"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lblEnvironment"
+                    },
+                    "position": {
+                      "basis": "42px"
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "style": {
+                        "fontFamily": "Roboto",
+                        "fontSize": "1.5rem",
+                        "fontWeight": "600",
+                        "marginLeft": "0.5rem"
+                      },
+                      "text": "Environment"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblLocalTime"
+                            },
+                            "position": {
+                              "basis": "32px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "Local Time:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblLocalTimeDetails"
+                            },
+                            "position": {
+                              "basis": "42px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "direct",
+                                    "tagPath": "[System]Gateway/CurrentDateTime.value"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "formatType": "datetime",
+                                      "formatValue": "EEE MMM dd HH:mm:ss z yyyy",
+                                      "type": "format"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxLocalTime"
+                        },
+                        "position": {
+                          "basis": "74px"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "marginBottom": "0.5rem",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblDiskSpace"
+                            },
+                            "position": {
+                              "basis": "32px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "Available Disk Space:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblDiskSpaceDetails"
+                            },
+                            "position": {
+                              "basis": "42px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "direct",
+                                    "tagPath": "[System]Gateway/Performance/Available Disk Space (MB).value"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\treturn str(value)+\u0027 MB\u0027",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxDiskSpace"
+                        },
+                        "position": {
+                          "basis": "74px"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "marginBottom": "0.5rem",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxEnvironment"
+                    },
+                    "position": {
+                      "basis": "300px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "backgroundColor": "transparent",
+                        "borderColor": "lightGray",
+                        "borderStyle": "solid",
+                        "borderWidth": "1px",
+                        "marginLeft": "0.5rem",
+                        "marginRight": "0.5rem",
+                        "overflow": "hidden",
+                        "padding": "0.5rem"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "flxEnvironmentMain"
+                },
+                "position": {
+                  "basis": "468px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "transparent",
+                    "borderWidth": "1px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lblSystems"
+                    },
+                    "position": {
+                      "basis": "42px"
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "style": {
+                        "fontFamily": "Roboto",
+                        "fontSize": "1.5rem",
+                        "fontWeight": "600",
+                        "marginLeft": "0.5rem"
+                      },
+                      "text": "System"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblSystemName"
+                                    },
+                                    "position": {
+                                      "basis": "32px"
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontSize": "0.8rem",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      },
+                                      "text": "System Name:"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblSystemNameDetails"
+                                    },
+                                    "position": {
+                                      "basis": "42px"
+                                    },
+                                    "propConfig": {
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "fallbackDelay": 2.5,
+                                            "mode": "direct",
+                                            "tagPath": "[System]Gateway/SystemName"
+                                          },
+                                          "type": "tag"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontSize": "1rem",
+                                        "fontWeight": "bold",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px",
+                                        "textAlign": "left"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxSystemName"
+                                },
+                                "position": {
+                                  "basis": "330px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column",
+                                  "style": {
+                                    "borderBottomColor": "#D5D5D5",
+                                    "borderBottomWidth": "0.5px",
+                                    "overflow": "hidden"
+                                  }
+                                },
+                                "type": "ia.container.flex"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblModules"
+                                    },
+                                    "position": {
+                                      "basis": "32px"
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontSize": "0.8rem",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      },
+                                      "text": "Modules:"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblModuleDetails"
+                                    },
+                                    "position": {
+                                      "basis": "42px"
+                                    },
+                                    "propConfig": {
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.now"
+                                          },
+                                          "transforms": [
+                                            {
+                                              "code": "\treturn system.util.getModules().getRowCount()\n",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontSize": "1rem",
+                                        "fontWeight": "bold",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px",
+                                        "textAlign": "left"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxModules"
+                                },
+                                "position": {
+                                  "basis": "65px"
+                                },
+                                "props": {
+                                  "direction": "column",
+                                  "style": {
+                                    "borderBottomColor": "#D5D5D5",
+                                    "borderBottomWidth": "0.5px",
+                                    "overflow": "hidden"
+                                  }
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxSystemNameSFC"
+                            },
+                            "position": {
+                              "basis": "100px"
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.5rem",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblUptime"
+                                    },
+                                    "position": {
+                                      "shrink": 0
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontSize": "0.8rem",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      },
+                                      "text": "Uptime:"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblUptimeDetails"
+                                    },
+                                    "position": {
+                                      "basis": "42px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "fallbackDelay": 2.5,
+                                            "mode": "direct",
+                                            "tagPath": "[System]Gateway/UptimeSeconds"
+                                          },
+                                          "transforms": [
+                                            {
+                                              "expression": "numberFormat(floor({value} / 3600), \"00\") + \":\" +\r\nnumberFormat(floor(({value} % 3600) / 60), \"00\") + \":\" + \r\nnumberFormat(floor((({value} % 3600) % 60)), \"00\")",
+                                              "type": "expression"
+                                            }
+                                          ],
+                                          "type": "tag"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontSize": "1rem",
+                                        "fontWeight": "bold",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px",
+                                        "textAlign": "left"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxUptime"
+                                },
+                                "position": {
+                                  "basis": "330px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column",
+                                  "style": {
+                                    "borderBottomColor": "#D5D5D5",
+                                    "borderBottomWidth": "0.5px",
+                                    "overflow": "hidden"
+                                  }
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxUptime"
+                            },
+                            "position": {
+                              "basis": "100px"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "marginBottom": "0.5rem",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblTimeZone"
+                                },
+                                "position": {
+                                  "basis": "32px"
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "TimeZone:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblTimeZoneDetails"
+                                },
+                                "position": {
+                                  "basis": "42px"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "expression": "getTimezone()"
+                                      },
+                                      "type": "expr"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxTimeZone"
+                            },
+                            "position": {
+                              "basis": "90px"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "marginBottom": "0.5rem",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblGatewayAddress"
+                                },
+                                "position": {
+                                  "basis": "32px"
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Gateway Address:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblGatewayAddressDetails"
+                                },
+                                "position": {
+                                  "basis": "42px"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.gateway.address"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxGatewayAddresss"
+                            },
+                            "position": {
+                              "basis": "90px"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "marginBottom": "0.5rem",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblGatewayConn"
+                                },
+                                "position": {
+                                  "basis": "32px"
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Gateway Connected:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblGatewayConnDetails"
+                                    },
+                                    "position": {
+                                      "basis": "100px"
+                                    },
+                                    "propConfig": {
+                                      "props.style.backgroundColor": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "session.props.gateway.connected"
+                                          },
+                                          "transforms": [
+                                            {
+                                              "fallback": "#808080",
+                                              "inputType": "scalar",
+                                              "mappings": [
+                                                {
+                                                  "input": false,
+                                                  "output": "#D90000"
+                                                },
+                                                {
+                                                  "input": true,
+                                                  "output": "#00AC00"
+                                                }
+                                              ],
+                                              "outputType": "color",
+                                              "type": "map"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "session.props.gateway.connected"
+                                          },
+                                          "transforms": [
+                                            {
+                                              "fallback": "",
+                                              "inputType": "scalar",
+                                              "mappings": [
+                                                {
+                                                  "input": false,
+                                                  "output": "No"
+                                                },
+                                                {
+                                                  "input": true,
+                                                  "output": "Yes"
+                                                }
+                                              ],
+                                              "outputType": "scalar",
+                                              "type": "map"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "border": "none",
+                                        "borderBottomLeftRadius": "5px",
+                                        "borderBottomRightRadius": "5px",
+                                        "borderTopLeftRadius": "5px",
+                                        "borderTopRightRadius": "5px",
+                                        "color": "#FFFFFF",
+                                        "fontSize": "1rem",
+                                        "marginLeft": "0.5rem",
+                                        "marginTop": "0.5rem",
+                                        "textAlign": "center"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "spacer"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "btnFlex"
+                                },
+                                "position": {
+                                  "basis": "61px"
+                                },
+                                "props": {
+                                  "style": {
+                                    "overflow": "hidden"
+                                  }
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxGatewayConn"
+                            },
+                            "position": {
+                              "basis": "90px "
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxSystemDetails"
+                        },
+                        "position": {
+                          "basis": "420px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "backgroundColor": "transparent",
+                            "borderColor": "lightGray",
+                            "borderStyle": "solid",
+                            "borderWidth": "1px",
+                            "marginLeft": "0.5rem",
+                            "marginRight": "0.5rem",
+                            "overflow": "hidden",
+                            "padding": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxSystem"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "flxSystems"
+                },
+                "position": {
+                  "basis": "468px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "transparent",
+                    "borderWidth": "1px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lblSession"
+                    },
+                    "position": {
+                      "basis": "42px"
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "style": {
+                        "fontFamily": "Roboto",
+                        "fontSize": "1.5rem",
+                        "fontWeight": "600",
+                        "marginLeft": "0.5rem"
+                      },
+                      "text": "Session"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblId"
+                                },
+                                "position": {
+                                  "basis": "135px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "ID:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblIdDetails"
+                                },
+                                "position": {
+                                  "basis": "251.7px",
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.id"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxId"
+                            },
+                            "position": {
+                              "basis": "300px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblUser"
+                                },
+                                "position": {
+                                  "basis": "135px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "User:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblUserDetails"
+                                },
+                                "position": {
+                                  "basis": "231.7px",
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "expression": "{session.props.auth.user.firstName} + \" \" + {session.props.auth.user.lastName}"
+                                      },
+                                      "type": "expr"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxUser"
+                            },
+                            "position": {
+                              "basis": "140px"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxIDUser"
+                        },
+                        "position": {
+                          "basis": "100px"
+                        },
+                        "props": {
+                          "style": {
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblLocale"
+                                },
+                                "position": {
+                                  "basis": "135px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Locale:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblLocaleDetails"
+                                },
+                                "position": {
+                                  "basis": "231.7px",
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxLocale"
+                            },
+                            "position": {
+                              "basis": "290px"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblRoles"
+                                },
+                                "position": {
+                                  "basis": "135px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Roles:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblRolesDetails"
+                                },
+                                "position": {
+                                  "basis": "231.7px",
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.auth.user.roles"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn value",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxRoles"
+                            },
+                            "position": {
+                              "basis": "140px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxLocaleRoles"
+                        },
+                        "position": {
+                          "basis": "74px"
+                        },
+                        "props": {
+                          "style": {
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblTimezone"
+                                },
+                                "position": {
+                                  "basis": "135px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Timezone:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblTimezoneDetails"
+                                },
+                                "position": {
+                                  "basis": "231.7px",
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.timeZoneId"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxTimezone"
+                            },
+                            "position": {
+                              "basis": "302px"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblAuthenticated"
+                                },
+                                "position": {
+                                  "basis": "32px"
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Authenticated:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblAuthenticatedDetails"
+                                },
+                                "position": {
+                                  "basis": "18.1px"
+                                },
+                                "propConfig": {
+                                  "props.style.backgroundColor": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.auth.authenticated"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "fallback": "#808080",
+                                          "inputType": "scalar",
+                                          "mappings": [
+                                            {
+                                              "input": false,
+                                              "output": "#D90000"
+                                            },
+                                            {
+                                              "input": true,
+                                              "output": "#00AC00"
+                                            }
+                                          ],
+                                          "outputType": "color",
+                                          "type": "map"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.auth.authenticated"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "fallback": "False",
+                                          "inputType": "scalar",
+                                          "mappings": [
+                                            {
+                                              "input": true,
+                                              "output": "True"
+                                            },
+                                            {
+                                              "input": false,
+                                              "output": "False"
+                                            }
+                                          ],
+                                          "outputType": "scalar",
+                                          "type": "map"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "border": "none",
+                                    "borderBottomLeftRadius": 5,
+                                    "borderBottomRightRadius": 5,
+                                    "borderTopLeftRadius": 5,
+                                    "borderTopRightRadius": 5,
+                                    "color": "#FFFFFF",
+                                    "fontSize": "1rem",
+                                    "marginLeft": "0.5rem",
+                                    "marginRight": "0.5rem",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxAuth"
+                            },
+                            "position": {
+                              "basis": "140px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxTimezoneAuth"
+                        },
+                        "position": {
+                          "basis": "90px"
+                        },
+                        "props": {
+                          "style": {
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "lblTheme"
+                                },
+                                "position": {
+                                  "basis": "135px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "0.8rem",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px"
+                                  },
+                                  "text": "Theme:"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "lblThemeDetails"
+                                },
+                                "position": {
+                                  "basis": "231.7px",
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.theme"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "backgroundColor": "--WindowBackgroundColor",
+                                    "border": "none",
+                                    "fontSize": "1rem",
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "8px",
+                                    "paddingTop": "5px",
+                                    "textAlign": "left"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxTheme"
+                            },
+                            "position": {
+                              "basis": "302px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "borderBottomColor": "#D5D5D5",
+                                "borderBottomWidth": "0.5px",
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "74px"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblEmail"
+                            },
+                            "position": {
+                              "basis": "135px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "0.8rem",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px"
+                              },
+                              "text": "Email:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "lblEmailDetails"
+                            },
+                            "position": {
+                              "basis": "231.7px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.auth.user.email"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "expression": "coalesce({value}, \"--\")",
+                                      "type": "expression"
+                                    },
+                                    {
+                                      "code": "\treturn value",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "--WindowBackgroundColor",
+                                "border": "none",
+                                "fontSize": "1rem",
+                                "fontWeight": "bold",
+                                "paddingLeft": "8px",
+                                "paddingTop": "5px",
+                                "textAlign": "left"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxEmail"
+                        },
+                        "position": {
+                          "basis": "74px"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "borderBottomColor": "#D5D5D5",
+                            "borderBottomWidth": "0.5px",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxSession"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "backgroundColor": "transparent",
+                        "borderColor": "lightGray",
+                        "borderStyle": "solid",
+                        "borderWidth": "1px",
+                        "marginLeft": "0.5rem",
+                        "marginRight": "0.5rem",
+                        "overflow": "hidden",
+                        "padding": "0.5rem"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "flxSession"
+                },
+                "position": {
+                  "basis": "468px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "transparent",
+                    "borderWidth": "1px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "flxTop"
+            },
+            "position": {
+              "basis": "322px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "lblConnections"
+                        },
+                        "position": {
+                          "basis": "42px"
+                        },
+                        "props": {
+                          "alignVertical": "bottom",
+                          "style": {
+                            "fontFamily": "Roboto",
+                            "fontSize": "1.5rem",
+                            "fontWeight": "600"
+                          },
+                          "text": "Connections"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Icon"
+                                },
+                                "position": {
+                                  "basis": "160px"
+                                },
+                                "props": {
+                                  "path": "material/storage"
+                                },
+                                "type": "ia.display.icon"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblDB"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1.5rem",
+                                        "fontWeight": "600"
+                                      },
+                                      "text": "Databases"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblConnections"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.database.databaseConnections"
+                                          },
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1rem",
+                                        "letterSpacing": "-0.2px",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "Icon"
+                                        },
+                                        "position": {
+                                          "basis": "50px"
+                                        },
+                                        "props": {
+                                          "color": "#f46044",
+                                          "path": "material/warning"
+                                        },
+                                        "type": "ia.display.icon"
+                                      },
+                                      {
+                                        "meta": {
+                                          "name": "lblFault"
+                                        },
+                                        "position": {
+                                          "grow": 1
+                                        },
+                                        "propConfig": {
+                                          "props.text": {
+                                            "binding": {
+                                              "config": {
+                                                "path": "view.custom.database.dbFaultCount"
+                                              },
+                                              "type": "property"
+                                            }
+                                          }
+                                        },
+                                        "props": {
+                                          "style": {
+                                            "color": "#f46044",
+                                            "fontFamily": "Roboto",
+                                            "fontSize": "1.125rem",
+                                            "fontWeight": "600"
+                                          }
+                                        },
+                                        "type": "ia.display.label"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "flxFault"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "meta.visible": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.database.flxFaultVisibility"
+                                          },
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "overflow": "hidden"
+                                      }
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxDbDetails"
+                                },
+                                "position": {
+                                  "basis": "200px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "events": {
+                              "dom": {
+                                "onClick": {
+                                  "config": {
+                                    "draggable": true,
+                                    "id": "q3Bc8nD4",
+                                    "modal": false,
+                                    "overlayDismiss": false,
+                                    "resizable": false,
+                                    "showCloseIcon": true,
+                                    "title": "Database Details",
+                                    "type": "open",
+                                    "viewPath": "WatchDog/Popups/DatabasePopup",
+                                    "viewportBound": false
+                                  },
+                                  "scope": "C",
+                                  "type": "popup"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "flxDb"
+                            },
+                            "position": {
+                              "basis": "300px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.style.borderColor": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.database.flxDbBorderColor"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "transparent",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px",
+                                "cursor": "pointer",
+                                "marginBottom": "1rem",
+                                "marginRight": "0.5rem"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Icon"
+                                },
+                                "position": {
+                                  "basis": "160px"
+                                },
+                                "props": {
+                                  "path": "material/dashboard"
+                                },
+                                "type": "ia.display.icon"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblDevices"
+                                    },
+                                    "position": {
+                                      "basis": "80px",
+                                      "grow": 1
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1.5rem",
+                                        "fontWeight": "600"
+                                      },
+                                      "text": "Devices"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblEnabled"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.devices.devicesEnabled"
+                                          },
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1rem",
+                                        "letterSpacing": "-0.2px",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "Icon"
+                                        },
+                                        "position": {
+                                          "basis": "50px"
+                                        },
+                                        "props": {
+                                          "color": "#f46044",
+                                          "path": "material/warning"
+                                        },
+                                        "type": "ia.display.icon"
+                                      },
+                                      {
+                                        "meta": {
+                                          "name": "lblFault"
+                                        },
+                                        "position": {
+                                          "grow": 1
+                                        },
+                                        "propConfig": {
+                                          "props.text": {
+                                            "binding": {
+                                              "config": {
+                                                "path": "view.custom.devices.deviceFaultCount"
+                                              },
+                                              "type": "property"
+                                            }
+                                          }
+                                        },
+                                        "props": {
+                                          "style": {
+                                            "color": "#f46044",
+                                            "fontFamily": "Roboto",
+                                            "fontSize": "1.125rem",
+                                            "fontWeight": "600"
+                                          }
+                                        },
+                                        "type": "ia.display.label"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "flxFault"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "meta.visible": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.devices.flxFaultVisibility"
+                                          },
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxDeviceDetails"
+                                },
+                                "position": {
+                                  "basis": "200px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "events": {
+                              "dom": {
+                                "onClick": {
+                                  "config": {
+                                    "draggable": true,
+                                    "id": "6DrtDcqb",
+                                    "modal": false,
+                                    "overlayDismiss": false,
+                                    "resizable": false,
+                                    "showCloseIcon": true,
+                                    "title": "Device Details",
+                                    "type": "open",
+                                    "viewPath": "WatchDog/Popups/OPCDevicePopup",
+                                    "viewportBound": false
+                                  },
+                                  "scope": "C",
+                                  "type": "popup"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "flxDevices"
+                            },
+                            "position": {
+                              "basis": "300px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.style.borderColor": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.devices.flxDevicesBorderColor"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "transparent",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px",
+                                "cursor": "pointer",
+                                "marginBottom": "1rem",
+                                "marginRight": "0.5rem"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Icon"
+                                },
+                                "position": {
+                                  "basis": "160px"
+                                },
+                                "props": {
+                                  "path": "material/account_tree"
+                                },
+                                "type": "ia.display.icon"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblSiteEnt"
+                                    },
+                                    "position": {
+                                      "basis": "80px",
+                                      "grow": 1
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1.5rem",
+                                        "fontWeight": "600"
+                                      },
+                                      "text": "Site/Enterprise"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblEnabled"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "props.text": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.siteEnt.siteEntEnabled"
+                                          },
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1rem",
+                                        "letterSpacing": "-0.2px",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "Icon"
+                                        },
+                                        "position": {
+                                          "basis": "50px"
+                                        },
+                                        "props": {
+                                          "color": "#f46044",
+                                          "path": "material/warning"
+                                        },
+                                        "type": "ia.display.icon"
+                                      },
+                                      {
+                                        "meta": {
+                                          "name": "lblFault"
+                                        },
+                                        "position": {
+                                          "grow": 1
+                                        },
+                                        "propConfig": {
+                                          "props.text": {
+                                            "binding": {
+                                              "config": {
+                                                "path": "view.custom.siteEnt.siteEntFaultCount"
+                                              },
+                                              "type": "property"
+                                            }
+                                          }
+                                        },
+                                        "props": {
+                                          "style": {
+                                            "color": "#f46044",
+                                            "fontFamily": "Roboto",
+                                            "fontSize": "1.125rem",
+                                            "fontWeight": "600"
+                                          }
+                                        },
+                                        "type": "ia.display.label"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "flxFault"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "meta.visible": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "view.custom.siteEnt.flxFaultVisibility"
+                                          },
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxEntDetails"
+                                },
+                                "position": {
+                                  "basis": "200px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "events": {
+                              "dom": {
+                                "onClick": {
+                                  "config": {
+                                    "draggable": true,
+                                    "id": "uufVnaGw",
+                                    "modal": false,
+                                    "overlayDismiss": false,
+                                    "resizable": true,
+                                    "showCloseIcon": true,
+                                    "title": "Site/Enterprise Connections",
+                                    "type": "open",
+                                    "viewPath": "WatchDog/Popups/SiteEntPopup",
+                                    "viewportBound": false
+                                  },
+                                  "scope": "C",
+                                  "type": "popup"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "flxSiteEnt"
+                            },
+                            "position": {
+                              "basis": "300px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.style.borderColor": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.siteEnt.flxSiteEntBorder"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "transparent",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px",
+                                "marginBottom": "1rem",
+                                "marginRight": "0.5rem"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Icon"
+                                },
+                                "position": {
+                                  "basis": "160px"
+                                },
+                                "props": {
+                                  "path": "material/storage"
+                                },
+                                "type": "ia.display.icon"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "lblOFM"
+                                    },
+                                    "position": {
+                                      "basis": "80px",
+                                      "grow": 1
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1.5rem",
+                                        "fontWeight": "600"
+                                      },
+                                      "text": "Kafka"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "meta": {
+                                      "name": "lblConnections"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "backgroundColor": "--WindowBackgroundColor",
+                                        "border": "none",
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "1rem",
+                                        "letterSpacing": "-0.2px",
+                                        "paddingLeft": "8px",
+                                        "paddingTop": "5px"
+                                      },
+                                      "text": "tbd"
+                                    },
+                                    "type": "ia.display.label"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "Icon"
+                                        },
+                                        "position": {
+                                          "basis": "50px"
+                                        },
+                                        "props": {
+                                          "color": "#f46044",
+                                          "path": "material/warning"
+                                        },
+                                        "type": "ia.display.icon"
+                                      },
+                                      {
+                                        "meta": {
+                                          "name": "lblFault"
+                                        },
+                                        "position": {
+                                          "grow": 1
+                                        },
+                                        "props": {
+                                          "style": {
+                                            "color": "#f46044",
+                                            "fontFamily": "Roboto",
+                                            "fontSize": "1.125rem",
+                                            "fontWeight": "600"
+                                          },
+                                          "text": "tbd"
+                                        },
+                                        "type": "ia.display.label"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "flxFault"
+                                    },
+                                    "position": {
+                                      "basis": "50px",
+                                      "grow": 1
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "flxOFMDetails"
+                                },
+                                "position": {
+                                  "basis": "200px",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxOFM"
+                            },
+                            "position": {
+                              "basis": "300px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "style": {
+                                "backgroundColor": "transparent",
+                                "borderColor": "lightGray",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px",
+                                "marginBottom": "0.5rem",
+                                "marginRight": "0.5rem"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxConnections"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxConnections"
+                    },
+                    "position": {
+                      "basis": "455px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "lblPerformance"
+                        },
+                        "position": {
+                          "basis": "41px"
+                        },
+                        "props": {
+                          "alignVertical": "bottom",
+                          "style": {
+                            "fontFamily": "Roboto",
+                            "fontSize": "1.5rem",
+                            "fontWeight": "600",
+                            "marginLeft": "0.5rem"
+                          },
+                          "text": "Performance"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "SimpleGauge"
+                                },
+                                "position": {
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.params.gauge1.value": {
+                                    "binding": {
+                                      "config": {
+                                        "fallbackDelay": 2.5,
+                                        "mode": "direct",
+                                        "tagPath": "[System]Gateway/Performance/CPU Usage"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\treturn round(value,2)*100",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "tag"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "params": {
+                                    "gauge1": {
+                                      "arcBackgroundColor": "#003f5c",
+                                      "arcColorGradient1": "#7DF9FF",
+                                      "arcColorGradient2": "#008080",
+                                      "label": "CPU Usage",
+                                      "maxValue": 100,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "path": "WatchDog/Templates/SimpleGauge",
+                                  "style": {
+                                    "marginBottom": "1rem"
+                                  }
+                                },
+                                "type": "ia.display.view"
+                              },
+                              {
+                                "meta": {
+                                  "name": "LblTotal"
+                                },
+                                "position": {
+                                  "basis": "60px"
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "Text/H1",
+                                    "textAlign": "center"
+                                  },
+                                  "text": "/100 %"
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxCPU"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "backgroundColor": "transparent",
+                                "borderColor": "lightGray",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px",
+                                "marginBottom": "1rem",
+                                "marginLeft": "0.5rem",
+                                "marginRight": "0.5rem",
+                                "padding": "0.5rem"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "SimpleGauge"
+                                },
+                                "position": {
+                                  "grow": 1
+                                },
+                                "propConfig": {
+                                  "props.params.gauge1.maxValue": {
+                                    "binding": {
+                                      "config": {
+                                        "fallbackDelay": 2.5,
+                                        "mode": "direct",
+                                        "tagPath": "[System]Gateway/Performance/Max Memory"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\tbytes \u003d value\n\tmem \u003d bytes / (1024 ** 2)\n\treturn str(mem)+\" mb\" ",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "tag"
+                                    }
+                                  },
+                                  "props.params.gauge1.value": {
+                                    "binding": {
+                                      "config": {
+                                        "fallbackDelay": 2.5,
+                                        "mode": "direct",
+                                        "tagPath": "[System]Gateway/Performance/Memory Usage"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\tbytes \u003d value\n\tmem \u003d bytes / (1024 ** 2)\n\treturn mem",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "tag"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "params": {
+                                    "gauge1": {
+                                      "arcBackgroundColor": "#003f5c",
+                                      "arcColorGradient1": "#ffa600",
+                                      "arcColorGradient2": "#d45087",
+                                      "label": "Memory Usage",
+                                      "unit": "mb"
+                                    }
+                                  },
+                                  "path": "WatchDog/Templates/SimpleGauge",
+                                  "style": {
+                                    "marginBottom": "1rem"
+                                  }
+                                },
+                                "type": "ia.display.view"
+                              },
+                              {
+                                "meta": {
+                                  "name": "LblTotal"
+                                },
+                                "position": {
+                                  "basis": "60px"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "fallbackDelay": 2.5,
+                                        "mode": "direct",
+                                        "tagPath": "[System]Gateway/Performance/Max Memory"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\tbytes \u003d value\n\tmem \u003d bytes / (1024 ** 2)\n\treturn \"/\"+str(mem)+\" MB\"",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "tag"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "Text/H1",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "flxMemory"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "backgroundColor": "transparent",
+                                "borderColor": "lightGray",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px",
+                                "marginBottom": "0.5rem",
+                                "marginLeft": "0.5rem",
+                                "marginRight": "0.5rem",
+                                "padding": "0.5rem"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxGuages"
+                        },
+                        "position": {
+                          "basis": "320px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxPerformance"
+                    },
+                    "position": {
+                      "basis": "355px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "backgroundColor": "transparent",
+                        "borderWidth": "1px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "flxConnPerformance"
+                },
+                "position": {
+                  "basis": "970px",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Table"
+                    },
+                    "position": {
+                      "basis": "400px"
+                    },
+                    "props": {
+                      "data": [
+                        {
+                          "Services": "Zookeeper",
+                          "Status": "Running"
+                        },
+                        {
+                          "Services": "Kafka-UI",
+                          "Status": "Running"
+                        },
+                        {
+                          "Services": "Kafka-Connect",
+                          "Status": "Running"
+                        },
+                        {
+                          "Services": "Kafka-To-DB-Writer",
+                          "Status": "Running"
+                        }
+                      ],
+                      "pager": {
+                        "bottom": false
+                      },
+                      "style": {
+                        "margin": "5px"
+                      }
+                    },
+                    "type": "ia.display.table"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblPerformance"
+                            },
+                            "position": {
+                              "basis": "42px"
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "style": {
+                                "fontFamily": "Roboto",
+                                "fontSize": "1.5rem",
+                                "fontWeight": "600"
+                              },
+                              "text": "Memory"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "TimeSeriesChartCPUMemory"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.series[0].data": {
+                                "binding": {
+                                  "config": {
+                                    "avoidScanClassValidation": true,
+                                    "dateRange": {
+                                      "endDate": "now(0)",
+                                      "startDate": "dateArithmetic(now(0), -1, \u0027hour\u0027)"
+                                    },
+                                    "enableValueCache": true,
+                                    "ignoreBadQuality": false,
+                                    "preventInterpolation": false,
+                                    "returnFormat": "Wide",
+                                    "returnSize": {
+                                      "type": "RAW"
+                                    },
+                                    "tags": [
+                                      {
+                                        "path": "[System]Gateway/Performance/Memory Usage"
+                                      }
+                                    ],
+                                    "valueFormat": "DATASET"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "    # Extract the original dataset headers\n    headers \u003d [\"t_stamp\", \"memory usage (mb)\"]\n    data \u003d []\n    for row in range(value.getRowCount()):\n        t_stamp \u003d value.getValueAt(row, 0) \n        memory_usage_bytes \u003d value.getValueAt(row, 1)  \n        memory_usage_mb \u003d memory_usage_bytes / (1024 * 1024)  # Convert to MB\n        data.append([t_stamp, memory_usage_mb])\n    return system.dataset.toDataSet(headers, data)\n ",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "tag-history"
+                                }
+                              }
+                            },
+                            "props": {
+                              "defaultStyles": {
+                                "colors": [
+                                  "#ffa600"
+                                ]
+                              },
+                              "legend": {
+                                "visible": true
+                              },
+                              "plots": [
+                                {
+                                  "axes": [
+                                    {
+                                      "alignment": "left",
+                                      "grid": {
+                                        "color": "",
+                                        "dashArray": 0,
+                                        "opacity": 0.9,
+                                        "style": {
+                                          "classes": ""
+                                        },
+                                        "visible": false
+                                      },
+                                      "label": {
+                                        "font": {
+                                          "color": "",
+                                          "size": 10
+                                        },
+                                        "offset": 0,
+                                        "style": {
+                                          "classes": ""
+                                        },
+                                        "text": "",
+                                        "visible": true
+                                      },
+                                      "max": "",
+                                      "min": "",
+                                      "name": "",
+                                      "style": {
+                                        "classes": ""
+                                      },
+                                      "tick": {
+                                        "color": "",
+                                        "count": "Auto",
+                                        "label": {
+                                          "font": {
+                                            "color": "",
+                                            "size": 10
+                                          },
+                                          "format": "Auto",
+                                          "style": {
+                                            "classes": ""
+                                          }
+                                        },
+                                        "style": {
+                                          "classes": ""
+                                        }
+                                      },
+                                      "width": 60
+                                    }
+                                  ],
+                                  "markers": [],
+                                  "relativeWeight": 1,
+                                  "trends": [
+                                    {
+                                      "axis": "",
+                                      "baselines": [],
+                                      "breakLine": true,
+                                      "columns": [],
+                                      "interpolation": "curveLinear",
+                                      "radius": 2,
+                                      "series": "cpu",
+                                      "stack": true,
+                                      "type": "area",
+                                      "visible": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "series": [
+                                {
+                                  "name": "cpu"
+                                }
+                              ],
+                              "style": {
+                                "borderColor": "lightgray",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px"
+                              }
+                            },
+                            "type": "ia.chart.timeseries"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxMemory"
+                        },
+                        "position": {
+                          "basis": "50%",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "lblCPU"
+                            },
+                            "position": {
+                              "basis": "47px"
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "style": {
+                                "fontFamily": "Roboto",
+                                "fontSize": "1.5rem",
+                                "fontWeight": "600"
+                              },
+                              "text": "CPU"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "TimeSeriesChartCPU"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.series[0].data": {
+                                "binding": {
+                                  "config": {
+                                    "avoidScanClassValidation": true,
+                                    "dateRange": {
+                                      "endDate": "now(0)",
+                                      "startDate": "dateArithmetic(now(0), -1, \u0027hour\u0027)"
+                                    },
+                                    "enableValueCache": true,
+                                    "ignoreBadQuality": false,
+                                    "preventInterpolation": false,
+                                    "returnFormat": "Wide",
+                                    "returnSize": {
+                                      "type": "RAW"
+                                    },
+                                    "tags": [
+                                      {
+                                        "path": "[System]Gateway/Performance/CPU Usage"
+                                      }
+                                    ],
+                                    "valueFormat": "DATASET"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\t# Extract the original dataset headers\n    headers \u003d [\"t_stamp\", \"CPU Usage\"]\n    data \u003d []\n    for row in range(value.getRowCount()):\n        t_stamp \u003d value.getValueAt(row, 0) \n        cpu_usage_bytes \u003d value.getValueAt(row, 1)  \n        cpu_usage \u003d cpu_usage_bytes * 100\n        data.append([t_stamp, cpu_usage])\n    return system.dataset.toDataSet(headers, data)\n ",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "tag-history"
+                                }
+                              }
+                            },
+                            "props": {
+                              "defaultStyles": {
+                                "colors": [
+                                  "#7DF9FF"
+                                ]
+                              },
+                              "legend": {
+                                "visible": true
+                              },
+                              "plots": [
+                                {
+                                  "axes": [
+                                    {
+                                      "alignment": "left",
+                                      "grid": {
+                                        "color": "",
+                                        "dashArray": 0,
+                                        "opacity": 0.9,
+                                        "style": {
+                                          "classes": ""
+                                        },
+                                        "visible": false
+                                      },
+                                      "label": {
+                                        "font": {
+                                          "color": "",
+                                          "size": 10
+                                        },
+                                        "offset": 0,
+                                        "style": {
+                                          "classes": ""
+                                        },
+                                        "text": "",
+                                        "visible": true
+                                      },
+                                      "max": "",
+                                      "min": "",
+                                      "name": "",
+                                      "style": {
+                                        "classes": ""
+                                      },
+                                      "tick": {
+                                        "color": "",
+                                        "count": "Auto",
+                                        "label": {
+                                          "font": {
+                                            "color": "",
+                                            "size": 10
+                                          },
+                                          "format": "Auto",
+                                          "style": {
+                                            "classes": ""
+                                          }
+                                        },
+                                        "style": {
+                                          "classes": ""
+                                        }
+                                      },
+                                      "width": 60
+                                    }
+                                  ],
+                                  "markers": [],
+                                  "relativeWeight": 1,
+                                  "trends": [
+                                    {
+                                      "axis": "",
+                                      "baselines": [],
+                                      "breakLine": true,
+                                      "columns": [],
+                                      "interpolation": "curveLinear",
+                                      "radius": 2,
+                                      "series": "cpu",
+                                      "stack": true,
+                                      "type": "area",
+                                      "visible": true
+                                    }
+                                  ]
+                                }
+                              ],
+                              "series": [
+                                {
+                                  "name": "cpu"
+                                }
+                              ],
+                              "style": {
+                                "borderColor": "lightgray",
+                                "borderStyle": "solid",
+                                "borderWidth": "1px"
+                              }
+                            },
+                            "type": "ia.chart.timeseries"
+                          }
+                        ],
+                        "meta": {
+                          "name": "flxCPU"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "flxCharts"
+                    },
+                    "position": {
+                      "basis": "250px",
+                      "grow": 1
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "flxRightBtm"
+                },
+                "position": {
+                  "basis": "949px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "marginBottom": "0.5rem",
+                    "marginLeft": "0.5rem"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "flxBottom"
+            },
+            "position": {
+              "basis": "466px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "marginLeft": "0.5rem",
+                "marginRight": "0.5rem"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "flxMain"
+        },
+        "position": {
+          "basis": "1920px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#001428",
+        "classes": "Text/Body",
+        "color": "#FFFFFF",
+        "margin": "0.5rem"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

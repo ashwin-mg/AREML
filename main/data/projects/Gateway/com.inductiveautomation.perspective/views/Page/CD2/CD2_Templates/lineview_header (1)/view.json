@@ -1,0 +1,188 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 70,
+      "width": 960
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "M_Name"
+            },
+            "position": {
+              "basis": "20%"
+            },
+            "props": {
+              "text": "Machine",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Number"
+            },
+            "position": {
+              "basis": "12.5%",
+              "display": false
+            },
+            "props": {
+              "text": "Number",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Category"
+            },
+            "position": {
+              "basis": "20%",
+              "display": false
+            },
+            "props": {
+              "text": "Mold Name",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Name_0"
+            },
+            "position": {
+              "basis": "20%"
+            },
+            "props": {
+              "text": "Mold Name",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Trg_Production"
+            },
+            "position": {
+              "basis": "16%"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.tag.kpi_machine_trgproduction"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "text": "Target (No\u0027s)",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Act_Production"
+            },
+            "position": {
+              "basis": "16%"
+            },
+            "props": {
+              "text": "Actual (No\u0027s)",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Total_unplanned"
+            },
+            "position": {
+              "basis": "16%"
+            },
+            "props": {
+              "text": "Downtime Loss (No\u0027s) / Time (Mins)",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_Total_Downtime"
+            },
+            "position": {
+              "basis": "16%"
+            },
+            "props": {
+              "text": "Micro Stoppage Loss (No\u0027s) / Time (Mins)",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "M_CT_Deviation"
+            },
+            "position": {
+              "basis": "16%"
+            },
+            "props": {
+              "text": "CT Deviation Loss",
+              "textStyle": {
+                "classes": "Components/CD2/Label_Res"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_column_Header"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Panel",
+            "margin": "5px",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

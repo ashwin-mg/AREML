@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "4c6f79d88053ffa426ada86e07e2e7bdb73fb0a295707b1c253f5822fdf13cba",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-11-30T05:02:42Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "enddatetime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "startdatetime",
+        "sqlType": 8
+      }
+    ]
+  }
+}

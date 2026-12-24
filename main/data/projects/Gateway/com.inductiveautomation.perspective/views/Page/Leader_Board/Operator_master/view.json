@@ -1,0 +1,139 @@
+{
+  "custom": {
+    "name": "value",
+    "path": "/Images/Leadership/AnandT.png"
+  },
+  "params": {
+    "name": "value",
+    "path": "/Images/Leadership/AnandT.png"
+  },
+  "propConfig": {
+    "custom.name": {
+      "binding": {
+        "config": {
+          "path": "view.params.name"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.path": {
+      "binding": {
+        "config": {
+          "path": "view.params.path"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.path": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "250px",
+          "display": false,
+          "grow": 1
+        },
+        "props": {
+          "path": "material/person_pin"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Image"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "view.params.path"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "altText": "Insert Image",
+          "fit": {
+            "mode": "absolute"
+          },
+          "style": {
+            "color": "#FFFFFF",
+            "marginTop": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Name"
+        },
+        "position": {
+          "basis": "70px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Tab"
+          },
+          "textStyle": {
+            "classes": "Components/Production_Text_size2"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0E2132",
+        "borderBottomLeftRadius": 15,
+        "borderBottomRightRadius": 15,
+        "borderColor": "#D5D5D5",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": 15,
+        "borderTopRightRadius": 15,
+        "borderWidth": 1,
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

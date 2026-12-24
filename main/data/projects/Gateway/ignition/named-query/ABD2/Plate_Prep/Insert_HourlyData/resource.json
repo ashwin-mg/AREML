@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "00a5fbaf2eceb8512fb6140adf3dcff670aeab4eef563c556856a325a30442c3",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-10-08T04:37:43Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "section",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "subSection",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "line",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "targetProduction",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actualProduction",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actionDate",
+        "sqlType": 8
+      }
+    ]
+  }
+}

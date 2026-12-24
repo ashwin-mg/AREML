@@ -1,0 +1,15 @@
+SELECT
+    dbo.fn_GetKpiColor(:machine, 'OEE',           :oee)           AS OEE_color,
+    dbo.fn_GetKpiColor(:machine, 'PLANNED_MIN',   :plannedMin)    AS PLANNED_MIN_color,
+    dbo.fn_GetKpiColor(:machine, 'UNPLANNED_MIN', :unplannedMin)  AS UNPLANNED_MIN_color,
+    dbo.fn_GetKpiColor(:machine, 'MICRO_STOPS',   :microStops)    AS MICRO_STOPS_color,
+    dbo.fn_GetKpiColor(:machine, 'WEIGHT',        :weight)        AS WEIGHT_color,
+    dbo.fn_GetKpiColor(:machine, 'THICKNESS',     :thickness)     AS THICKNESS_color,
+    dbo.fn_GetKpiColor(:machine, 'REJECT',        :reject)        AS REJECT_color,
+    dbo.fn_GetKpiColor(:machine, 'LADLE_TEMP',    :ladleTemp)     AS LADLE_TEMP_color,
+    dbo.fn_GetKpiColor(:machine, 'FEED_TEMP',     :feedTemp)      AS FEED_TEMP_color,
+    dbo.fn_GetKpiColor(:machine, 'STD_CASTS',     :stdCasts)      AS STD_CASTS_color,
+    dbo.fn_GetKpiColor(:machine, 'ACTUAL_CASTS',  :actualCasts)   AS ACTUAL_CASTS_color,
+    dbo.fn_GetKpiColor(:machine, 'PRODUCTION',    :production)    AS PRODUCTION_color,
+    dbo.fn_GetKpiColor(:machine, 'TARGET',        :target)        AS TARGET_color,
+    dbo.fn_GetKpiColor(:machine, 'ACHIEVEMENT',   :achievement)   AS ACHIEVEMENT_color

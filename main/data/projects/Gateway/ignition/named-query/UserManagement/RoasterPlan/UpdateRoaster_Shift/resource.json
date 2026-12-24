@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "adc42cee96e70e1689e7f9fd3c453232794ac26c657ee0c0ef20522f72af737e",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-09-02T05:24:34Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "shift",
+        "sqlType": 7
+      },
+      {
+        "type": "QueryString",
+        "identifier": "day_column",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "emp_code",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "user",
+        "sqlType": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,796 @@
+{
+  "custom": {
+    "displayValue": "\u003cdiv style\u003d\"width:1840px; height:225px; padding:5px; border-radius:8px; color:#fff; font-family:Arial,sans-serif; text-align:center; background:{color}; box-sizing:border-box; overflow:hidden;\"\u003e\u003cdiv style\u003d\"font-size:24px; margin-bottom:4px; font-weight:bold;\"\u003e{value.get(\"temp\", \"\")}\u003c/div\u003e\u003cdiv style\u003d\"font-size:16px; padding:4px; border-radius:2px; background:{color};\"\u003e{value.get(\"category\", \"\")}\u003c/div\u003e\u003cdiv style\u003d\"font-size:16px; padding:4px; border-radius:2px;\"\u003e{targetVsActual}\u003c/div\u003e\u003c/div\u003e",
+    "status": "Running",
+    "tag": {
+      "Avg_cycle_time": 109.95,
+      "Rejection_data": [
+        {
+          "data": [
+            2426,
+            2323,
+            2325,
+            2342
+          ],
+          "name": "RejectionID",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "name": "LineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02"
+          ],
+          "name": "MachineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            1773167400000,
+            1773081000000,
+            1773081000000,
+            1773081000000
+          ],
+          "name": "Date",
+          "type": "Date"
+        },
+        {
+          "data": [
+            "C  ",
+            "C  ",
+            "C  ",
+            "A  "
+          ],
+          "name": "Shift",
+          "type": "String"
+        },
+        {
+          "data": [
+            "127-451-00002A",
+            "127-451-00002A",
+            "127-451-00002A",
+            "127-451-00002A"
+          ],
+          "name": "ItemCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Dummay",
+            "BLACK MARKS",
+            "Dummay",
+            "Dummay"
+          ],
+          "name": "DefectCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            4,
+            1,
+            10,
+            22
+          ],
+          "name": "RejectionCount",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "name": "Comments",
+          "type": "String"
+        },
+        {
+          "data": [
+            1773188578833,
+            1773102360470,
+            1773102375146,
+            1773130236920
+          ],
+          "name": "EntryTimestamp",
+          "type": "Date"
+        }
+      ],
+      "configured": true,
+      "downtime_data": [
+        {
+          "data": [
+            52957,
+            52942,
+            52925,
+            52921,
+            52901,
+            52858,
+            52804,
+            52689,
+            52663,
+            52335,
+            52328,
+            52275,
+            52203,
+            52106,
+            52100,
+            52044,
+            52038,
+            52020,
+            52007,
+            51966,
+            51891
+          ],
+          "name": "DowntimeID",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "name": "LineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02",
+            "800T-02"
+          ],
+          "name": "MachineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            1773226787917,
+            1773223863547,
+            1773222464963,
+            1773221493277,
+            1773203458440,
+            1773217800000,
+            1773203458440,
+            1773174196907,
+            1773166860580,
+            1773104811463,
+            1773103454097,
+            1773101517517,
+            1773074766357,
+            1773058227543,
+            1773057116413,
+            1773050029020,
+            1773048079503,
+            1773044794537,
+            1773044794537,
+            1773043192847,
+            1773018600213
+          ],
+          "name": "StartTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            null,
+            1773224989790,
+            1773223863547,
+            1773221796797,
+            null,
+            1773221196660,
+            1773217800000,
+            1773174928187,
+            1773170566533,
+            1773107941873,
+            1773104279567,
+            1773101964313,
+            1773075242250,
+            1773059714070,
+            1773058173423,
+            1773050311520,
+            1773049599377,
+            null,
+            1773047085617,
+            1773044159287,
+            1773019149600
+          ],
+          "name": "EndTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Barrel temperature issue",
+            "Lump Leakage issue",
+            "nozzle blocking issue",
+            "nozzle blocking issue",
+            "Lump Leakage issue",
+            "Start up Losses",
+            "Air/Power ",
+            "Air/Power ",
+            null,
+            "Air/Power ",
+            null,
+            "Air/Power ",
+            "gate point block issue",
+            "Lump Leakage issue"
+          ],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            null,
+            "Unplanned",
+            null,
+            "Unplanned",
+            "Unplanned",
+            "Unplanned"
+          ],
+          "name": "DowntimeType",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            1126,
+            1399,
+            303,
+            null,
+            3396,
+            14342,
+            732,
+            3706,
+            3130,
+            825,
+            447,
+            476,
+            1487,
+            1057,
+            282,
+            1520,
+            null,
+            2291,
+            967,
+            549
+          ],
+          "name": "downtimeseconds",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            "",
+            "nozzl tip cleaning",
+            "nozzle tip cleaning",
+            "lump removing",
+            "",
+            "",
+            "",
+            null,
+            "",
+            null,
+            "",
+            "matall pice came",
+            "lump removing"
+          ],
+          "name": "comments",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            "",
+            "Metal piece stuck in nozzle tip",
+            "Metal piece stuck in nozzle tip",
+            "Lump drooling",
+            "",
+            "",
+            "",
+            null,
+            "",
+            null,
+            "",
+            "Other",
+            "Locating problem"
+          ],
+          "name": "rootcause",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Machine Breakdown",
+            "Mold Breakdown",
+            "Machine Breakdown",
+            "Machine Breakdown",
+            "Mold Breakdown",
+            "Start up Losses",
+            "Air/Power",
+            "Air/Power",
+            null,
+            "Air/Power",
+            null,
+            "Air/Power",
+            "Mold Breakdown",
+            "Mold Breakdown"
+          ],
+          "name": "losstype",
+          "type": "String"
+        }
+      ],
+      "downtime_starttime": 1773226787000,
+      "escalation_level": 4,
+      "in_use": true,
+      "kpi_avg_cycle_time": 110,
+      "kpi_machine_availability": 0.1945797,
+      "kpi_machine_ct_deviation_loss": 123,
+      "kpi_machine_downtime": 212.96893,
+      "kpi_machine_micro_stoppage_loss": 94.76511,
+      "kpi_machine_micro_stoppage_time": 165.83893,
+      "kpi_machine_name": "800T-02",
+      "kpi_machine_oee": 0.18581963,
+      "kpi_machine_performance": 0.95497954,
+      "kpi_machine_planned_downtime": 0,
+      "kpi_machine_production": 56,
+      "kpi_machine_production_lost": 26.931429,
+      "kpi_machine_quality": 1,
+      "kpi_machine_recorded_downtime": 47.13,
+      "kpi_machine_rejection": null,
+      "kpi_machine_status": "DOWN",
+      "kpi_machine_trgproduction": 301,
+      "kpi_machine_unplanned_downtime": 0,
+      "kpi_machine_uptime": 0.1945797,
+      "kpi_std_cycle_time": 105,
+      "line_name": "A",
+      "meta_category": "CONTAINER",
+      "meta_class": "IMM",
+      "meta_mold_name": "Tubular Container (150Ah)-(C1-C2)",
+      "meta_recipes": "TBD150Cont_C1_C2",
+      "meta_sub_class": "TBD",
+      "production_gap": 245,
+      "table_name": "M800T02_22_30",
+      "uptime_starttime": 1773226787000
+    },
+    "tempName": "value - M1"
+  },
+  "params": {
+    "lineName": "value",
+    "path": "[default]Edge Nodes/AREML/CD2/P05/L00/M1"
+  },
+  "propConfig": {
+    "custom.displayValue": {
+      "binding": {
+        "config": {
+          "struct": {
+            "TvsA": "{view.custom.tag.kpi_machine_trgproduction}-{view.custom.tag.kpi_machine_production}",
+            "category": "{view.custom.tag.meta_category}",
+            "name": "{view.custom.tag.kpi_machine_name}",
+            "status": "{view.custom.tag.kpi_machine_status}",
+            "temp": "{view.custom.tempName}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    status \u003d value.get(\u0027status\u0027, \u0027\u0027).lower()\n    targetVsActual \u003d value.get(\u0027TvsA\u0027)\n    \n    if status \u003d\u003d \u0027running\u0027:\n        color \u003d \u0027#4cae4c\u0027\n    elif status \u003d\u003d \u0027down\u0027:\n        color \u003d \u0027#FF2400\u0027\n    elif status \u003d\u003d \u0027planned downtime\u0027:\n        color \u003d \u0027#EDC001\u0027\n    else:\n        color \u003d \u0027#616569\u0027\n    \n    html \u003d (\n        \u0027\u003cdiv style\u003d\"width:1840px; height:225px; padding:5px; border-radius:8px; \u0027\n        \u0027color:#fff; font-family:Arial,sans-serif; text-align:center; background:{color}; \u0027\n        \u0027box-sizing:border-box; overflow:hidden;\"\u003e\u0027\n        \u0027\u003cdiv style\u003d\"font-size:24px; margin-bottom:4px; font-weight:bold;\"\u003e{value.get(\"temp\", \"\")}\u003c/div\u003e\u0027\n        \u0027\u003cdiv style\u003d\"font-size:16px; padding:4px; border-radius:2px; background:{color};\"\u003e{value.get(\"category\", \"\")}\u003c/div\u003e\u0027\n        \u0027\u003cdiv style\u003d\"font-size:16px; padding:4px; border-radius:2px;\"\u003e{targetVsActual}\u003c/div\u003e\u0027\n        \u0027\u003c/div\u003e\u0027\n    )\n    return html",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.status": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.tag.in_use}\u003dTrue,\"Running\",\"planned downtime\")"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.tag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.path}"
+          },
+          "tagPath": "{1}"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.tempName": {
+      "binding": {
+        "config": {
+          "path": "view.params.path"
+        },
+        "transforms": [
+          {
+            "code": "\tmachineName \u003d value.split(\u0027/\u0027)[-1]\n\tlineName \u003d self.params.lineName\n\treturn lineName +\u0027 - \u0027 + machineName\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.lineName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.path": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 225,
+      "width": 1800
+    },
+    "grow": 0,
+    "shrink": 1
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "M_Name"
+        },
+        "position": {
+          "basis": "13.5%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.tag.kpi_machine_name}"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF",
+            "fontSize": "65px"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Markdown"
+        },
+        "position": {
+          "basis": "100%",
+          "display": false
+        },
+        "propConfig": {
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "view.custom.displayValue"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "markdown": {
+            "escapeHtml": false
+          },
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.markdown"
+      },
+      {
+        "meta": {
+          "name": "M_Number"
+        },
+        "position": {
+          "basis": "12.5%",
+          "display": false
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tag.kpi_machine_name"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "M_Category"
+        },
+        "position": {
+          "basis": "20%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.tag.meta_mold_name}\u003d\u0027NA\u0027,\"-\",{view.custom.tag.meta_mold_name})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF",
+            "fontSize": "55px",
+            "overflowWrap": "break-word"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "M_Trg_Production"
+        },
+        "position": {
+          "basis": "13.3%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tag.kpi_machine_trgproduction"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "M_Act_Production"
+        },
+        "position": {
+          "basis": "13.3%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tag.kpi_machine_production"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "M_Total_Downtime"
+        },
+        "position": {
+          "basis": "13.3%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tag.kpi_machine_planned_downtime"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "M_Total_unplanned"
+        },
+        "position": {
+          "basis": "13.3%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tag.kpi_machine_unplanned_downtime"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "M_CT_Deviation"
+        },
+        "position": {
+          "basis": "13.3%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tag.kpi_machine_ct_deviation_loss"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Value_1",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "grow": 0,
+      "shrink": 1
+    },
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "expression": "if(lower({view.custom.tag.kpi_machine_status})\u003d\u0027running\u0027,\u0027#4cae4c\u0027,if(lower({view.custom.tag.kpi_machine_status})\u003d\u0027down\u0027, \u0027#FF2400\u0027,\u0027#052C40\u0027))"
+          },
+          "overlayOptOut": true,
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "classes": "Components/Panel",
+        "margin": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

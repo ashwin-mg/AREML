@@ -1,0 +1,22 @@
+INSERT INTO dbo.FaultCodes
+(
+    PlantKey,
+    DowntimeType,
+    FaultCode,
+    LossType,
+    RootCause,
+    Active,
+    CreatedBy,
+    EntryTimestamp
+)
+VALUES
+(
+    :plant_id,
+    :DowntimeType,
+    :FaultCode,
+    :LossType,
+    :RootCause,
+    1,
+    :username,
+    GETDATE()
+);

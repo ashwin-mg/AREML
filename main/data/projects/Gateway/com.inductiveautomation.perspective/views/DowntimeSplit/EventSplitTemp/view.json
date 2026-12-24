@@ -1,0 +1,920 @@
+{
+  "custom": {
+    "Equipments": null,
+    "LossType": null,
+    "SelectedLosstype": "Process Adjustment",
+    "error": "value"
+  },
+  "params": {
+    "Downtime_type": "",
+    "Equipment": "",
+    "Fault_code": "",
+    "Immidiate_Action": "",
+    "Loss_type": null,
+    "Root_Cause": "",
+    "duration": "",
+    "endDate": null,
+    "endFldEnabled": false,
+    "lblEvent": "",
+    "linekey": "",
+    "maxOfendDate": "",
+    "minOfendDate": "",
+    "sectionKey": "",
+    "startDate": "",
+    "startFldEnable": false,
+    "subsectinoKey": ""
+  },
+  "propConfig": {
+    "custom.error": {
+      "persistent": true
+    },
+    "params.Downtime_type": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.Equipment": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.Fault_code": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.Immidiate_Action": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.Loss_type": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.Root_Cause": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.duration": {
+      "binding": {
+        "config": {
+          "path": "/root/flxcntrEventDesc/flxcntrDuration/lblDuration.props.text"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.endDate": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.endFldEnabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lblEvent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.linekey": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.maxOfendDate": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.minOfendDate": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sectionKey": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.startDate": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.startFldEnable": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.subsectinoKey": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 118,
+      "width": 1100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "contextMenu": {
+                    "enabled": true
+                  },
+                  "name": "lblFrom"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.lblEvent"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "14px",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "lblDescription"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer2"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "dtiFrom"
+                },
+                "position": {
+                  "basis": "35px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.startFldEnable"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.startDate"
+                      },
+                      "transforms": [
+                        {
+                          "code": "    import system\n\n    if value is None or str(value).strip() \u003d\u003d \"\":\n        return None\n\n    # if already Date, return as it is\n    if not isinstance(value, basestring):\n        return value\n\n    # convert string to Date\n    return system.date.parse(value, \"yyyy-MM-dd HH:mm:ss\")",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "dismissOnSelect": false,
+                  "format": "yyyy-MM-DD HH:mm:ss",
+                  "formattedValue": null,
+                  "inputProps": {
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "classes": ""
+                    }
+                  },
+                  "modalStyle": {
+                    "backgroundColor": "--WindowBackgroundColor",
+                    "classes": "Text/Body"
+                  },
+                  "style": {
+                    "classes": "Text/Body"
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrStartDate"
+            },
+            "position": {
+              "basis": "165px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer3"
+            },
+            "position": {
+              "basis": "10px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "key": {
+                    "$": [
+                      "ts",
+                      0,
+                      1770282294755
+                    ],
+                    "$ts": 1769971260000
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tinp \u003d system.date.parse(self.props.value)\n\tmx  \u003d system.date.parse(self.view.params.maxOfendDate)\n\tif inp \u003e mx:\n\t\tmn \u003d system.date.parse(self.view.params.minOfendDate)\n\t\td \u003d system.date.midnight(mn)\n\t\thr \u003d system.date.getHour24(mn)\n\t\td_n \u003d system.date.addHours(d, hr)\n\t\tself.props.value \u003d d_n\n\telse:\n\t\tpass"
+                      },
+                      "enabled": false,
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "dtiTo",
+                  "tooltip": {
+                    "enabled": true
+                  }
+                },
+                "position": {
+                  "basis": "35px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "custom.key": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.endDate"
+                      },
+                      "enabled": false,
+                      "type": "property"
+                    }
+                  },
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.endFldEnabled"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.maxDate": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.maxOfendDate}"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\td \u003d system.date.parse(value)\n\td1 \u003d system.date.midnight(d)\n\th \u003d system.date.getHour24(d)\n\td_max \u003d system.date.addSeconds(system.date.addMinutes( system.date.addHours(d1, h),59),59)\n\treturn d_max",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  },
+                  "props.minDate": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.minOfendDate}"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\td \u003d system.date.parse(value)\n\td1 \u003d system.date.midnight(d)\n\th \u003d system.date.getHour24(d)\n\td_max \u003d system.date.addSeconds(system.date.addMinutes( system.date.addHours(d1, h),00),00)\n\treturn d_max",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.endDate"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "dismissOnSelect": false,
+                  "format": "yyyy-MM-DD HH:mm:ss",
+                  "formattedValue": null,
+                  "inputProps": {
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "classes": ""
+                    }
+                  },
+                  "modalStyle": {
+                    "backgroundColor": "",
+                    "classes": "Text/Body"
+                  },
+                  "style": {
+                    "classes": "Text/Body"
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrEndDate"
+            },
+            "position": {
+              "basis": "164px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer4"
+            },
+            "position": {
+              "basis": "70px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblDuration"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "struct": {
+                          "endDate": "{.../flxcntrEndDate/dtiTo.props.value}",
+                          "startDate": "{.../flxcntrStartDate/dtiFrom.props.value}"
+                        },
+                        "waitOnAll": true
+                      },
+                      "transforms": [
+                        {
+                          "code": "    startDate \u003d value.get(\"startDate\")\n    endDate \u003d value.get(\"endDate\")\n\n    if startDate and endDate:\n#        totalSeconds \u003d float(endDate.getTime() - startDate.getTime()) / 1000.0\n#        totalSeconds \u003d system.date.secondsBetween(startDate, endDate)\n#        minutes \u003d totalSeconds / 60.0\n#        formatted \u003d \"%.2f\" % minutes   # 2 decimal rounding\n        start_dt \u003d system.date.parse(startDate, \"yyyy-MM-dd HH:mm:ss\")\n        end_dt   \u003d system.date.parse(endDate, \"yyyy-MM-dd HH:mm:ss\")\n        totalSeconds \u003d system.date.secondsBetween(start_dt, end_dt)\n        minutes \u003d totalSeconds / 60.0\n        formatted \u003d \"%.2f\" % minutes\n        return formatted\n\n    self.view.params.duration \u003d \"\"\n    return \"\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr-struct"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "14px",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "flxcntrDuration"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "borderBottomLeftRadius": "2px",
+                "borderBottomRightRadius": "2px",
+                "borderColor": "#7490A9",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "2px",
+                "borderTopRightRadius": "2px",
+                "borderWidth": "1px",
+                "classes": "Text/Body",
+                "margin": "0.2rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSpacer5"
+            },
+            "position": {
+              "basis": "70px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tmx \u003d system.date.parse(self.view.params.maxOfendDate)\n\tmx_inp \u003d system.date.parse(self.view.params.endDate)\n\tmn \u003d system.date.parse(self.view.params.minOfendDate)\n\tif mx_inp \u003e mx:\n\t\tself.view.params.endDate \u003d mx\n\telif mx_inp \u003c mn:\n\t\tself.view.params.endDate  \u003d mn\n\telse:\n\t\tpass"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "downtime_dropdown"
+                },
+                "position": {
+                  "basis": "35px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.Downtime_type"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Planned",
+                      "value": "Planned"
+                    },
+                    {
+                      "label": "Unplanned ",
+                      "value": "Unplanned"
+                    }
+                  ],
+                  "placeholder": {
+                    "text": "Downtime Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Text/Body"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_dt_type"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "flxcntrEventDesc"
+        },
+        "position": {
+          "basis": "51px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lossType_dropdown"
+                },
+                "position": {
+                  "basis": "35px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "mode": "direct",
+                        "parameters": {
+                          "DowntimeType": "{..../flxcntrEventDesc/fc_dt_type/downtime_dropdown.props.value}",
+                          "lineKey": "{view.params.linekey}",
+                          "sectionKey": "{view.params.sectionKey}",
+                          "subSectionKey": "{view.params.subsectinoKey}"
+                        },
+                        "queryPath": "KPI/BreakdownTracker/Get_LossType_Section"
+                      },
+                      "type": "query"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.Loss_type"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "maxMenuHeight": 150,
+                  "minMenuHeight": 100,
+                  "placeholder": {
+                    "icon": {
+                      "style": {
+                        "height": "9px"
+                      }
+                    },
+                    "text": "Select Loss Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Text/Body"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_loss_type"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "equipment_dropdown"
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "mode": "direct",
+                        "parameters": {
+                          "DowntimeType": "{..../flxcntrEventDesc/fc_dt_type/downtime_dropdown.props.value}",
+                          "LossType": "{.../fc_loss_type/lossType_dropdown.props.value}",
+                          "SectionKey": "{view.params.sectionKey}",
+                          "SubSectionKey": "{view.params.subsectinoKey}"
+                        },
+                        "queryPath": "KPI/BreakdownTracker/Get_Equipment"
+                      },
+                      "type": "query"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.Equipment"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "maxMenuHeight": 150,
+                  "minMenuHeight": 100,
+                  "placeholder": {
+                    "text": "Equipment.."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Text/Body"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_equipment"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.DowntimeType} \u003d \"Planned\" || {view.custom.SectionSelected} \u003d 1,\r\n    False,\r\n    True\r\n)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "mode": "direct",
+                        "parameters": {
+                          "DowntimeType": "{..../flxcntrEventDesc/fc_dt_type/downtime_dropdown.props.value}",
+                          "Equipment": "{.../fc_equipment/equipment_dropdown.props.value}",
+                          "LossType": "{.../fc_loss_type/lossType_dropdown.props.value}",
+                          "lineKey": "{view.params.linekey}",
+                          "sectionKey": "{view.params.sectionKey}",
+                          "subSectionKey": "{view.params.subsectinoKey}"
+                        },
+                        "queryPath": "KPI/BreakdownTracker/Get_FaultCode"
+                      },
+                      "type": "query"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.Fault_code"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "maxMenuHeight": 150,
+                  "minMenuHeight": 100,
+                  "placeholder": {
+                    "text": "FaultCode.."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Text/Body"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_faultcode_0"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.DowntimeType} \u003d \"Planned\" || {view.custom.SectionSelected} \u003d 1,\r\n    False,\r\n    True\r\n)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "root_cause"
+                },
+                "position": {
+                  "basis": "35px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({..../flxcntrEventDesc/fc_dt_type/downtime_dropdown.props.value} \u003d \u0027Unplanned\u0027,True ,False)"
+                      },
+                      "enabled": false,
+                      "type": "expr"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.Root_Cause"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Root Cause Here..",
+                  "resize": "both",
+                  "style": {
+                    "classes": "Text/Body",
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.input.text-area"
+              }
+            ],
+            "meta": {
+              "name": "fc_root_cause"
+            },
+            "position": {
+              "basis": "225px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.DowntimeType} \u003d \"Planned\" || {view.custom.SectionSelected} \u003d 1,\r\n    False,\r\n    True\r\n)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Immediate_Action"
+                },
+                "position": {
+                  "basis": "35px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({..../flxcntrEventDesc/fc_dt_type/downtime_dropdown.props.value} \u003d \u0027Unplanned\u0027,True ,False)"
+                      },
+                      "enabled": false,
+                      "type": "expr"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.Immidiate_Action"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Immediate Action Here..",
+                  "resize": "both",
+                  "style": {
+                    "classes": "Text/Body",
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.input.text-area"
+              }
+            ],
+            "meta": {
+              "name": "fc_Immidiate_Action"
+            },
+            "position": {
+              "basis": "225px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.DowntimeType} \u003d \"Planned\" || {view.custom.SectionSelected} \u003d 1,\r\n    False,\r\n    True\r\n)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_dt_time"
+        },
+        "position": {
+          "basis": "65px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

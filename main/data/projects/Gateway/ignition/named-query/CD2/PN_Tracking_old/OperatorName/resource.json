@@ -1,0 +1,40 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "94b2d8b102ad6a2d9e7917dd3243072dbf546de4a6f0502363cfcb4a84f7e171",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "avin",
+      "timestamp": "2026-10-07T18:21:49Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "CycleTime",
+        "sqlType": 2
+      }
+    ]
+  }
+}

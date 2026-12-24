@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "c0f6de3f3345a74a4ce75b6d61dace30a6c43dafa02d9c442a8650362bc74635",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:18Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "linekey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MachineId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Recipe",
+        "sqlType": 7
+      }
+    ]
+  }
+}

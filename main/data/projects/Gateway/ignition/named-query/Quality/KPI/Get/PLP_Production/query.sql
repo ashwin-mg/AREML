@@ -1,0 +1,1 @@
+select sum(cast(Bunch_Qty as float)) from {tableName} where datetime > :startDate

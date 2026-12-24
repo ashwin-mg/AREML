@@ -1,0 +1,1666 @@
+{
+  "custom": {
+    "shift": "B",
+    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC",
+    "topDowntime": [
+      {
+        "MachineNames": [
+          "GC-01",
+          "GC-02",
+          "GC-03",
+          "GC-04",
+          "GC-05",
+          "GC-06",
+          "GC-07",
+          "GC-08",
+          "GC-09",
+          "GC-10",
+          "GC-11",
+          "GC-12"
+        ],
+        "header": "No reason updated",
+        "minutes": 32153,
+        "rank": 1
+      },
+      {
+        "MachineNames": [
+          "GC-02"
+        ],
+        "header": "Air pressure low",
+        "minutes": 7,
+        "rank": 2
+      },
+      {
+        "MachineNames": [
+          "GC-06"
+        ],
+        "header": "Grid transfer belt not rotating",
+        "minutes": 4,
+        "rank": 3
+      }
+    ]
+  },
+  "params": {
+    "plantKey": null,
+    "section": 1,
+    "subsection": 1
+  },
+  "propConfig": {
+    "custom.shift": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftCode"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.tagPath": {
+      "persistent": true
+    },
+    "custom.topDowntime": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "SectionKey": "{view.params.section}",
+            "SubSectionKey": "{view.params.subsection}",
+            "shift": "{view.custom.shift}"
+          },
+          "queryPath": "GridCasting/GetTopDowntimes"
+        },
+        "transforms": [
+          {
+            "code": "    result \u003d []\n    system.perspective.print(\"self.params.section\")\n    system.perspective.print(self.params.section)\n    system.perspective.print(\"self.params.subsection\")\n    system.perspective.print(self.params.subsection)\n    system.perspective.print(\"value\")\n    system.perspective.print(value)\n    \n\n    for row in system.dataset.toPyDataSet(value):\n        result.append({\n            \"header\": row[\"header\"],\n            \"minutes\": int(row[\"minutes\"]),\n            \"rank\": int(row[\"rank\"]),\n            \"MachineNames\": row[\"MachineNames\"].split(\",\")\n        })\n\n    return result",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "params.plantKey": {
+      "binding": {
+        "config": {
+          "path": "session.custom.plantKey"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.section": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.subsection": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "color": "#FFFFFF",
+                    "whiteSpace": "nowrap"
+                  },
+                  "text": "GRID CASTING • ALL MACHINES",
+                  "textStyle": {
+                    "classes": "Header/BreadCrumbs",
+                    "fontSize": 20,
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblShift"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "if(getHour24(now(5000)) \u003e\u003d 6 \u0026\u0026 getHour24(now(5000)) \u003c 14, \u0027Shift A (06:00 - 14:00)\u0027, if(getHour24(now(5000)) \u003e\u003d 14 \u0026\u0026 getHour24(now(5000)) \u003c 22, \u0027Shift B (14:00 - 22:00)\u0027, \u0027Shift C (22:00 - 06:00)\u0027))"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#0F2942",
+                    "border": "1px solid #1E4E79",
+                    "borderRadius": "4px",
+                    "color": "#38BDF8",
+                    "fontWeight": "bold",
+                    "marginLeft": "12px",
+                    "padding": "5px 11px",
+                    "whiteSpace": "nowrap"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcHeaderLeft"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblSampleDateTime"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Date \u0026 Time - \" + dateFormat(now(1000), \"MM/dd/yyyy, h:mm:ss a\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#94A3B8",
+                "fontSize": 12,
+                "fontWeight": "500",
+                "textAlign": "right",
+                "whiteSpace": "nowrap"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fcHeader"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "paddingRight": "4px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "emdPlantOEE"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_oee"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0.0 %\"\n\t\tval \u003d float(value) * 100.0\n\t\tif val \u003d\u003d 0:\n\t\t\treturn \"0.0 %\"\n\t\treturn \"{:.1f} %\".format(val)\n\texcept:\n\t\treturn \"0.0 %\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_oee"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value) * 100.0\n\t\tif val \u003e\u003d 85:\n\t\t\treturn \"#52C41A\"\n\t\telif val \u003e\u003d 75:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FF4D4F\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "GC OEE",
+                "headerColor": "#AAAAAA"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdProduction"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_production"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0\"\n\t\treturn \"{:,.0f}\".format(float(value))\n\texcept:\n\t\treturn \"0\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "PRODUCTION",
+                "headerColor": "#AAAAAA",
+                "valueColor": "#FFFFFF"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdTarget"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_trgproduction"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0\"\n\t\treturn \"{:,.0f}\".format(float(value))\n\texcept:\n\t\treturn \"0\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "TARGET",
+                "headerColor": "#AAAAAA",
+                "valueColor": "#FFFFFF"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdAchievement"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_achivement"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0.0%\"\n\t\tval \u003d float(value) * 100.0\n\t\tif val \u003d\u003d 0:\n\t\t\treturn \"0.0%\"\n\t\treturn \"{:.0f}%\".format(val)\n\texcept:\n\t\treturn \"0.0%\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_achivement"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value) * 100.0\n\t\tif val \u003e\u003d 90:\n\t\t\treturn \"#52C41A\"\n\t\telif val \u003e\u003d 85:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FF4D4F\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "ACHIEVEMENT",
+                "headerColor": "#AAAAAA"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdPlannedMin"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_planned_downtime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0\"\n\t\treturn \"{:.0f}\".format(float(value))\n\texcept:\n\t\treturn \"0\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_planned_downtime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value)\n\t\tif val \u003c\u003d 30:\n\t\t\treturn \"#52C41A\"\n\t\telif val \u003c\u003d 60:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FFFFFF\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "PLANNED (MIN)",
+                "headerColor": "#AAAAAA"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdUnplannedMin"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_unplanned_downtime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0\"\n\t\treturn \"{:.0f}\".format(float(value))\n\texcept:\n\t\treturn \"0\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_unplanned_downtime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value)\n\t\tif val \u003d\u003d 0:\n\t\t\treturn \"#52C41A\"\n\t\telif val \u003c\u003d 15:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FFFFFF\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "UNPLANNED (MIN)",
+                "headerColor": "#AAAAAA"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdMicroStops"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_microstops"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0\"\n\t\treturn \"{:.0f}\".format(float(value))\n\texcept:\n\t\treturn \"0\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_microstops"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value)\n\t\tif val \u003d\u003d 0:\n\t\t\treturn \"#52C41A\"\n\t\telif val \u003c\u003d 10:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FFFFFF\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "MICRO STOPS",
+                "headerColor": "#AAAAAA"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard",
+              "style": {
+                "marginRight": "5px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "emdRunningTotal"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.cardValue": {
+                "binding": {
+                  "config": {
+                    "expression": "now(3000)"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tbase \u003d \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC\"\n\t\ttotal \u003d 12\n\t\tpaths \u003d [\"{}/GC-{:02d}/kpi_machine_status\".format(base, i) for i in range(1, total + 1)]\n\t\tresults \u003d system.tag.readBlocking(paths)\n\t\trunning \u003d 0\n\t\tfor qv in results:\n\t\t\tif qv.quality.isGood() and qv.value is not None:\n\t\t\t\tif str(qv.value).strip().lower() in (\"1\", \"true\"):\n\t\t\t\t\trunning +\u003d 1\n\t\treturn \"{} / {}\".format(running, total)\n\texcept:\n\t\treturn \"0 / 12\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if(split({this.props.params.cardValue}, \u0027 / \u0027)[0] \u003d \u00270\u0027, \u0027#FF4D4F\u0027, \u0027#52C41A\u0027)"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "cardHeader": "RUNNING / TOTAL",
+                "headerColor": "#AAAAAA"
+              },
+              "path": "GridCasting/Templates/TempGridKpiCard"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "fcGridKPI"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "GrpMachine"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 2.6
+                        },
+                        "props": {
+                          "style": {
+                            "border": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "MACHINE"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "GrpPerformanceLosses"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 4
+                        },
+                        "props": {
+                          "style": {
+                            "border": "1px solid #94A3B8",
+                            "borderColor": "#94A3B8",
+                            "borderStyle": "solid",
+                            "borderWidth": "1px",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "PERFORMANCE \u0026 LOSSES"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "GrpQuality"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 3.2
+                        },
+                        "props": {
+                          "style": {
+                            "border": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "QUALITY"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "GrpProcess"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 2
+                        },
+                        "props": {
+                          "style": {
+                            "border": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "PROCESS"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "GrpCastsMin"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 2
+                        },
+                        "props": {
+                          "style": {
+                            "border": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "CASTS / MIN"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "GrpProduction"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 3
+                        },
+                        "props": {
+                          "style": {
+                            "border": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "PRODUCTION"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fcHeaderGroup"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#1A4257",
+                        "classes": "GridCard/GridCardHeader"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "HdrMachineName"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1.6
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderLeft": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "MACHINE"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrMold"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "MOLD"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrOEE"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "OEE %"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrPlannedMin"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "PLANNED MIN"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrUnplannedMin"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "UNPLANNED MIN"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrMicroStops"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "MICRO STOPS"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrWeight"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "WEIGHT G"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrThickness"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "THICK MM"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrRejectRemelt"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1.2
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "Reject / Remelt"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrLadleTemp"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "LADLE °C"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrFeedTemp"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "FEED °C"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrStdCasts"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "STD"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrActualCasts"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "ACTUAL"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrProduction"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "PROD"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrTarget"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "TARGET"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HdrAchievement"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "border": "value",
+                            "borderBottom": "1px solid #94A3B8",
+                            "borderRight": "1px solid #94A3B8",
+                            "color": "#94A3B8",
+                            "textAlign": "center"
+                          },
+                          "text": "ACH %"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fcHeaderColumns"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "13px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fcHeader"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#1A4257"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexRepeater"
+                },
+                "position": {
+                  "basis": "320px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.tagPath"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tbasePath \u003d str(value).rstrip(\"/\")\n\tresults \u003d system.tag.browse(basePath, {\"tagType\": \"UdtInstance\"}).getResults()\n\tif not results:\n\t\tresults \u003d system.tag.browse(basePath).getResults()\n\t\n\tmachines \u003d []\n\tfor item in results:\n\t\tmachName \u003d str(item[\"name\"])\n\t\tif machName.startswith(\"GC-\"):\n\t\t\tmachines.append(machName)\n\t\n\tmachines.sort(key\u003dlambda x: int(x.split(\"-\")[1]))\n\t\n\tinstances \u003d []\n\tfor machName in machines:\n\t\tinstances.append({\n\t\t\t\"instanceStyle\": {},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"machine\": machName,\n\t\t\t\"tagPath\": basePath\n\t\t})\n\treturn instances",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "path": "GridCasting/Templates/TempGCTabelRow",
+                  "useDefaultViewHeight": false,
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              }
+            ],
+            "meta": {
+              "name": "fcTable"
+            },
+            "position": {
+              "basis": "1550px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "GridCard/CardView",
+                "padding": "0px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "emdGridThickness_1"
+                    },
+                    "position": {
+                      "basis": "320px",
+                      "display": false,
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.params.cardValue": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_gridCpK_thickness"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "cardHeader": "GRID CpK (Thickness)",
+                        "headerColor": "#09ADC1",
+                        "valueColor": "#2ECC71"
+                      },
+                      "path": "GridCasting/Templates/TempGridKpiCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "emdGridWeight_1"
+                    },
+                    "position": {
+                      "basis": "320px",
+                      "display": false,
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "cardHeader": "GRID CpK (Weight)",
+                        "cardValue": "23.00",
+                        "headerColor": "#09ADC1",
+                        "valueColor": "#2ECC71"
+                      },
+                      "path": "GridCasting/Templates/TempGridKpiCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "emdGridWeight"
+                    },
+                    "position": {
+                      "basis": "320px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.params.cardValue": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_gridCpK_weight"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0.00\"\n\t\treturn \"{:.2f}\".format(float(value))\n\texcept:\n\t\treturn \"0.00\"",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.valueColor": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_gridCpK_weight"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value)\n\t\tif val \u003e\u003d 1.33:\n\t\t\treturn \"#2ECC71\"\n\t\telif val \u003e\u003d 1.0:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FF4D4F\"",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "cardHeader": "GRID CpK (Weight)",
+                        "headerColor": "#09ADC1"
+                      },
+                      "path": "GridCasting/Templates/TempGridKpiCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "emdGridThickness"
+                    },
+                    "position": {
+                      "basis": "320px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.params.cardValue": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_gridCpK_thickness"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn \"0.00\"\n\t\treturn \"{:.2f}\".format(float(value))\n\texcept:\n\t\treturn \"0.00\"",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.valueColor": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/kpi_subsec_gridCpK_thickness"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\tval \u003d 0.0\n\t\telse:\n\t\t\tval \u003d float(value)\n\t\tif val \u003e\u003d 1.33:\n\t\t\treturn \"#2ECC71\"\n\t\telif val \u003e\u003d 1.0:\n\t\t\treturn \"#FAAD14\"\n\t\telse:\n\t\t\treturn \"#FF4D4F\"\n\texcept:\n\t\treturn \"#FF4D4F\"",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "cardHeader": "GRID CpK (Thickness)",
+                        "headerColor": "#09ADC1"
+                      },
+                      "path": "GridCasting/Templates/TempGridKpiCard"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "fcGridCpk"
+                },
+                "position": {
+                  "basis": "80px"
+                },
+                "props": {
+                  "style": {
+                    "gap": "5px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "frMechineTemp"
+                },
+                "position": {
+                  "basis": "350px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances[0].tempratureColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.instances[0].tempratureValue"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tlogger \u003d system.util.getLogger(\"TemperatureMonitoring\")\n\t\n\ttry:\n\t    \n\t    if not quality.isGood():\n\t        logger.warn(\"Temperature tag has bad quality: {}\".format(quality))\n\t        return \"#FF4D4F\"  # Red\n\t    if value is None:\n\t        logger.warn(\"Temperature value is NULL\")\n\t        return \"#FF4D4F\"  # Red\n\t    valStr \u003d str(value).replace(\"°C\", \"\").replace(\"C\", \"\").strip()\n\t    if valStr \u003d\u003d \"\":\n\t        logger.warn(\"Temperature value is empty\")\n\t        return \"#FF4D4F\"  # Red\n\t    val \u003d float(valStr)\n\t    if val \u003d\u003d 0:\n\t        logger.warn(\"Temperature value is zero\")\n\t        return \"#FF4D4F\"  # Red\n\t    if 472 \u003c\u003d val \u003c\u003d 488:    # Setpoint: 480 +/- 8\n\t        return \"#52C41A\"  # Green\n\t    else:\n\t        return \"#FAAD14\"  # Orange\n\t\n\texcept Exception as e:\n\t    logger.error(\n\t        \"Temperature transformation failed. \"\n\t        \"Value: \u0027{}\u0027, Error: {}\".format(value, str(e))\n\t    )\n\t    return \"#FF4D4F\"  # Red",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.instances[0].tempratureValue": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/Kpi_subsec_LP-1"
+                      },
+                      "overlayOptOut": true,
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[1].tempratureColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.instances[1].tempratureValue"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tlogger \u003d system.util.getLogger(\"TemperatureMonitoring\")\n\t\n\ttry:\n\t    \n\t    if not quality.isGood():\n\t        logger.warn(\"Temperature tag has bad quality: {}\".format(quality))\n\t        return \"#FF4D4F\"  # Red\n\t    if value is None:\n\t        logger.warn(\"Temperature value is NULL\")\n\t        return \"#FF4D4F\"  # Red\n\t    valStr \u003d str(value).replace(\"°C\", \"\").replace(\"C\", \"\").strip()\n\t    if valStr \u003d\u003d \"\":\n\t        logger.warn(\"Temperature value is empty\")\n\t        return \"#FF4D4F\"  # Red\n\t    val \u003d float(valStr)\n\t    if val \u003d\u003d 0:\n\t        logger.warn(\"Temperature value is zero\")\n\t        return \"#FF4D4F\"  # Red\n\t    if 472 \u003c\u003d val \u003c\u003d 488:    # Setpoint: 480 +/- 8\n\t        return \"#52C41A\"  # Green\n\t    else:\n\t        return \"#FAAD14\"  # Orange\n\t\n\texcept Exception as e:\n\t    logger.error(\n\t        \"Temperature transformation failed. \"\n\t        \"Value: \u0027{}\u0027, Error: {}\".format(value, str(e))\n\t    )\n\t    return \"#FF4D4F\"  # Red",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.instances[1].tempratureValue": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/Kpi_subsec_LP-2"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[2].tempratureColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.instances[2].tempratureValue"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tlogger \u003d system.util.getLogger(\"TemperatureMonitoring\")\n\ttry:\n\t    if not quality.isGood():\n\t        logger.warn(\"Temperature tag has bad quality: {}\".format(quality))\n\t        return \"#FF4D4F\"  # Red\n\t    if value is None:\n\t        logger.warn(\"Temperature value is NULL\")\n\t        return \"#FF4D4F\"  # Red\n\t    valStr \u003d str(value).replace(\"°C\", \"\").replace(\"C\", \"\").strip()\n\t    if valStr \u003d\u003d \"\":\n\t        logger.warn(\"Temperature value is empty\")\n\t        return \"#FF4D4F\"  # Red\n\t    val \u003d float(valStr)\n\t    if val \u003d\u003d 0:\n\t        logger.warn(\"Temperature value is zero\")\n\t        return \"#FF4D4F\"  # Red\n\t    if 472 \u003c\u003d val \u003c\u003d 488:    # Setpoint: 480 +/- 8\n\t        return \"#52C41A\"  # Green\n\t    else:\n\t        return \"#FAAD14\"  # Orange\n\t\n\texcept Exception as e:\n\t    logger.error(\n\t        \"Temperature transformation failed. \"\n\t        \"Value: \u0027{}\u0027, Error: {}\".format(value, str(e))\n\t    )\n\t    return \"#FF4D4F\"  # Red",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.instances[2].tempratureValue": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/Kpi_subsec_LP-3"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[3].tempratureColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.instances[3].tempratureValue"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tlogger \u003d system.util.getLogger(\"TemperatureMonitoring\")\n\t\n\ttry:\n\t    \n\t    if not quality.isGood():\n\t        logger.warn(\"Temperature tag has bad quality: {}\".format(quality))\n\t        return \"#FF4D4F\"  # Red\n\t    if value is None:\n\t        logger.warn(\"Temperature value is NULL\")\n\t        return \"#FF4D4F\"  # Red\n\t    valStr \u003d str(value).replace(\"°C\", \"\").replace(\"C\", \"\").strip()\n\t    if valStr \u003d\u003d \"\":\n\t        logger.warn(\"Temperature value is empty\")\n\t        return \"#FF4D4F\"  # Red\n\t    val \u003d float(valStr)\n\t    if val \u003d\u003d 0:\n\t        logger.warn(\"Temperature value is zero\")\n\t        return \"#FF4D4F\"  # Red\n\t    if 472 \u003c\u003d val \u003c\u003d 488:    # Setpoint: 480 +/- 8\n\t        return \"#52C41A\"  # Green\n\t    else:\n\t        return \"#FAAD14\"  # Orange\n\t\n\texcept Exception as e:\n\t    logger.error(\n\t        \"Temperature transformation failed. \"\n\t        \"Value: \u0027{}\u0027, Error: {}\".format(value, str(e))\n\t    )\n\t    return \"#FF4D4F\"  # Red",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.instances[3].tempratureValue": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/Kpi_subsec_LP-4"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[4].tempratureColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.instances[4].tempratureValue"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tlogger \u003d system.util.getLogger(\"TemperatureMonitoring\")\n\t\n\ttry:\n\t    \n\t    if not quality.isGood():\n\t        logger.warn(\"Temperature tag has bad quality: {}\".format(quality))\n\t        return \"#FF4D4F\"  # Red\n\t    if value is None:\n\t        logger.warn(\"Temperature value is NULL\")\n\t        return \"#FF4D4F\"  # Red\n\t    valStr \u003d str(value).replace(\"°C\", \"\").replace(\"C\", \"\").strip()\n\t    if valStr \u003d\u003d \"\":\n\t        logger.warn(\"Temperature value is empty\")\n\t        return \"#FF4D4F\"  # Red\n\t    val \u003d float(valStr)\n\t    if val \u003d\u003d 0:\n\t        logger.warn(\"Temperature value is zero\")\n\t        return \"#FF4D4F\"  # Red\n\t    if 472 \u003c\u003d val \u003c\u003d 488:    # Setpoint: 480 +/- 8\n\t        return \"#52C41A\"  # Green\n\t    else:\n\t        return \"#FAAD14\"  # Orange\n\t\n\texcept Exception as e:\n\t    logger.error(\n\t        \"Temperature transformation failed. \"\n\t        \"Value: \u0027{}\u0027, Error: {}\".format(value, str(e))\n\t    )\n\t    return \"#FF4D4F\"  # Red",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.instances[4].tempratureValue": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC/Kpi_subsec_LP-5"
+                      },
+                      "overlayOptOut": true,
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "instances": [
+                    {
+                      "borderLeftColor": "#3B82F6",
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "labelHeader": "LP-1",
+                      "mechineSP": "M1 · SP 480±8°C"
+                    },
+                    {
+                      "borderLeftColor": "#3B82F6",
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "labelHeader": "LP-2",
+                      "mechineSP": "M2 · SP 480±8°C"
+                    },
+                    {
+                      "borderLeftColor": "#3B82F6",
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "labelHeader": "LP-3",
+                      "mechineSP": "M3 · SP 480±8°C"
+                    },
+                    {
+                      "borderLeftColor": "#A855F7",
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "labelHeader": "LP 4-in-1",
+                      "mechineSP": "M4–7 · SP 480±8°C"
+                    },
+                    {
+                      "borderLeftColor": "#14B8A6",
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "labelHeader": "LP 5-in-1",
+                      "mechineSP": "M8–12 · SP 480±8°C"
+                    }
+                  ],
+                  "path": "GridCasting/Templates/TempMechineTemprature",
+                  "style": {
+                    "gap": "5px"
+                  },
+                  "useDefaultViewHeight": false,
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "lblTitle"
+                        },
+                        "position": {
+                          "basis": "0px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "text": "TOP 5 DOWNTIME ISSUES",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 12
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "lblMin"
+                        },
+                        "position": {
+                          "basis": "60px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "MIN",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 12,
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fcHeader"
+                    },
+                    "position": {
+                      "basis": "36px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Components/KIOSK/label"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "frTopDownTime"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.instances": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.topDowntime"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "path": "GridCasting/Templates/TempDowntime",
+                      "useDefaultViewWidth": false
+                    },
+                    "type": "ia.display.flex-repeater"
+                  }
+                ],
+                "meta": {
+                  "name": "fcDowntime"
+                },
+                "position": {
+                  "basis": "370px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "GridCard/CardView",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fcRight"
+            },
+            "position": {
+              "basis": "480px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "gap": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcGridDetails"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "gap": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-between",
+      "style": {
+        "backgroundColor": "#081521",
+        "gap": "10px",
+        "marginTop": "5px",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

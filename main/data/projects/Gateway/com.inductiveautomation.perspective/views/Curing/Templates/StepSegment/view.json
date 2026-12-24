@@ -1,0 +1,44 @@
+{
+  "custom": {},
+  "params": {
+    "alert": false,
+    "filled": false
+  },
+  "propConfig": {
+    "params.alert": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.filled": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 6,
+      "width": 40
+    }
+  },
+  "root": {
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "expression": "if({view.params.filled},if({view.params.alert},\u0027#f87171\u0027,\u0027#3b82f6\u0027),\u0027#243049\u0027)"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "borderRadius": "1px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

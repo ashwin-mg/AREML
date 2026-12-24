@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "a72e841e18e11fd55839db79513bbc496de3d0691c30cf50127ae368890a952c",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Section",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Equipment",
+        "sqlType": 3
+      }
+    ]
+  }
+}

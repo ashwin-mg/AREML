@@ -1,0 +1,1 @@
+select Equipment from equipments where EquipmentCode = :equipmentcode

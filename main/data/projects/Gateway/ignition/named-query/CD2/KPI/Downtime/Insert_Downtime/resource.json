@@ -1,0 +1,80 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "ce2ddaf8bc4f0ad00d36843b72e39a7eab135bbd3baf03fbf40496fe466404ec",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:17Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "lineKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "startTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "recipe",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "entryTimeStamp",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "stdCycleTime",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "createdBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "machineKey",
+        "sqlType": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "autoBatchEnabled": false,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "cacheUnit": "SEC",
+    "database": "CD_PMS",
+    "enabled": true,
+    "fallbackEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SectionKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ClassKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubClassKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "CategoryKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MachineKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StartTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "EndTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Recipe",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FaultKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Comments",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "CreatedBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ScheduledEndTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StdCycleTime",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RootCause",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LossType",
+        "sqlType": 7
+      }
+    ],
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "type": "UpdateQuery",
+    "useMaxReturnSize": false,
+    "lastModification": {
+      "actor": "ign",
+      "timestamp": "2026-12-23T09:43:15Z"
+    }
+  }
+}

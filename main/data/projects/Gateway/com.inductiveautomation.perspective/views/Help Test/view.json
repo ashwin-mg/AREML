@@ -1,0 +1,434 @@
+{
+  "custom": {
+    "result": {
+      "$": [
+        "ds",
+        192,
+        1771417770236
+      ],
+      "$columns": [
+        {
+          "data": [
+            "KPI",
+            "Quality",
+            "Quality",
+            "Quality",
+            "Quality",
+            "Quality",
+            "CD2"
+          ],
+          "name": "Module",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Plant OEE",
+            "Downtime Logger",
+            "Downtime Logger",
+            "Downtime Tracker",
+            "Rejection Logger",
+            "Rejection Tracker",
+            "Rejection Logger"
+          ],
+          "name": "ScreenName",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Overview",
+            "How To Log",
+            "Planned vs Unplanned",
+            "Analysis",
+            "Log Rejection",
+            "Trend Analysis",
+            "CD2 Rejection"
+          ],
+          "name": "Section",
+          "type": "String"
+        },
+        {
+          "data": [
+            "# Plant OEE\\n\\nPlant OEE \u003d Performance × Availability × Quality.\\n\\nIt measures overall plant effectiveness.\\n\\nHigher OEE indicates better production efficiency.",
+            "# Downtime Logger\\n\\n## Steps:\\n1. Select Section \u0026 Line\\n2. Click Filter\\n3. Select downtime record\\n4. Choose Downtime Type\\n5. Select Fault Code\\n6. Enter Root Cause\\n7. Click Save",
+            "# Planned vs Unplanned Downtime\\n\\nPlanned: PM, changeover, cleaning.\\nUnplanned: breakdown, power failure, material issue.",
+            "# Downtime Tracker\\n\\nDisplays:\\n- Fault-wise summary\\n- Shift-wise details\\n- Root Cause\\n- Immediate Action",
+            "# Rejection Logger\\n\\n## Steps:\\n1. Select Line \u0026 Shift\\n2. Select Part Number\\n3. Select Reject Type\\n4. Enter Rejection Count\\n5. Click Save",
+            "# Rejection Tracker\\n\\nDisplays rejection summary by:\\n- Date\\n- Shift\\n- Line\\n\\nUsed for quality improvement.",
+            "# CD2 Rejection Logger\\n\\nUsed to log machine-level rejection data for quality monitoring."
+          ],
+          "name": "Content",
+          "type": "String"
+        }
+      ]
+    },
+    "search_text": "quality"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.result": {
+      "persistent": true
+    },
+    "custom.search_text": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer/TextField.props.text"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "TextField"
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "gradient(50, 0, 100, toColor(\"red\"), toColor(\"blue\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "quality"
+            },
+            "type": "ia.input.text-field"
+          },
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "path": "material/search"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tpath \u003d \u0027help_search\u0027\n\tparams \u003d {\u0027search\u0027:self.view.custom.search_text}\n\tresult \u003d system.db.execQuery(path, params)\n\tself.view.custom.result \u003d result"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "linear-gradient(to right, #11998e, #38ef7d)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "651px"
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.result"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tr \u003d value.getRowCount()\n\ta \u003d []\n\tfor v in value :\n\t\td \u003d []\n\t\td.append(v[\u0027Module\u0027])\n\t\tc \u003d v[\u0027Content\u0027]\n\t\tContent \u003d c.replace(\u0027\\\\n\u0027,\u0027\\n\u0027)\n\t\td.append(Content)\n\t\ta.append(d)\n\t\n\treturn a",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "view",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ]
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "meta": {
+              "name": "Markdown"
+            },
+            "position": {
+              "basis": "549px"
+            },
+            "propConfig": {
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.result"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\t\n\tresult \u003d value.getValueAt(0,\u0027Content\u0027)\n\tr \u003dresult.replace(\u0027\\\\n\u0027,\u0027\\n\u0027)\n\treturn r",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "skipHtml": true,
+                "sourcePos": true
+              },
+              "sectionSpacing": 20
+            },
+            "type": "ia.display.markdown"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "transform": "scale(1)"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "ScalarQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "4a3522a4585fdf82d1db7dacfca0de45db4db30541b9099046289cf544045b7f",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "kpiDefinitionKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "entityKey",
+        "sqlType": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "custom": {},
+  "params": {
+    "rowData": "value"
+  },
+  "propConfig": {
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 20,
+      "width": 40
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Icon_0",
+          "visible": false
+        },
+        "position": {
+          "basis": "30px",
+          "display": false
+        },
+        "props": {
+          "path": "material/replay"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tparams \u003d {\u0027rowData\u0027:self.view.params.rowData}\n\tsystem.perspective.openPopup(\u0027splitEvent\u0027, \u0027DowntimeSplit/SplitNPEvent\u0027,params \u003d params)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "40px"
+        },
+        "props": {
+          "path": "material/call_split"
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

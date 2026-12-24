@@ -1,0 +1,1818 @@
+{
+  "custom": {
+    "DefectCode": "",
+    "DefectId": null,
+    "RejectionTypeSelected": null,
+    "SelectedProcess": null,
+    "update": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.RejectionTypeSelected \u003d None\n\tself.custom.SelectedProcess \u003d None\n\tself.custom.DefectCode \u003d \"\"\n\tself.custom.DefectId \u003d None\n\tself.custom.update \u003d False\n\tself.getChild(\"root\").getChild(\"fc_dropdown\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_footer\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.DefectCode": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_defect_code/TextField.props.text"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.DefectId": {
+      "persistent": true
+    },
+    "custom.Process": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/GetProcesses",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    },
+    "custom.RejectionType": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/GetRejectionFaultCodeType",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    },
+    "custom.RejectionTypeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_rejection_type/rejection_type_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SelectedProcess": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_process/process_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Table_data": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/Get_Rejection_Defectcode_Table",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " CONFIGURATION \u003e REJECTION DEFECTCODE CONFIGURATION",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "REJECTION DEFECT CODE CONFIGURATION",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_0"
+        },
+        "position": {
+          "basis": "45px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1A4257",
+            "border": "1px solid #0E2337",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderRadius": "8px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "marginBottom": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label",
+              "visible": false
+            },
+            "props": {
+              "text": "FAULT CODE",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title2"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.RejectionTypeSelected \u003d None\n\tself.view.custom.SelectedProcess \u003d None\n\tself.view.custom.DefectCode \u003d \"\"\n\tself.view.custom.DefectId \u003d None\n\tself.view.custom.update \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.props.textStyle.color \u003d \"#000000\"\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_rejection_type\").getChild(\"rejection_type_dropdown\").props.enabled \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_process\").getChild(\"process_dropdown\").props.enabled \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_defect_code\").getChild(\"TextField\").props.enabled \u003d True"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add_button"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": "0 "
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/add_circle"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "ADD",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.update \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.props.textStyle.color \u003d \"#000000\"\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_rejection_type\").getChild(\"rejection_type_dropdown\").props.enabled \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_process\").getChild(\"process_dropdown\").props.enabled \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_defect_code\").getChild(\"TextField\").props.enabled \u003d True"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "edit_button"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/edit"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "EDIT",
+                  "textStyle": {
+                    "color": "",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.RejectionTypeSelected \u003d None\n\tself.view.custom.SelectedProcess \u003d None\n\tself.view.custom.DefectCode \u003d \"\"\n\tself.view.custom.DefectId \u003d None\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.props.textStyle.color \u003d \"#000000\"\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_rejection_type\").getChild(\"rejection_type_dropdown\").props.enabled \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_process\").getChild(\"process_dropdown\").props.enabled \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_defect_code\").getChild(\"TextField\").props.enabled \u003d False"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "delete_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/delete"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "DELETE",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.refreshBinding(\"custom.Table_data\")"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "delete_refresh"
+                },
+                "position": {
+                  "basis": "120px"
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/refresh"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "REFRESH",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tsystem.perspective.openPopup(\n\t\tid\u003d\"uploadpopup\",\n\t\tview\u003d\"CD_Operations/Popups/File_UploadPopup\",\n\t\tparams\u003d{},\n\t\tmodal\u003dTrue,\n\t\tshowCloseIcon\u003dFalse,\n\t\tDraggable\u003dFalse,\n\t\tbackgroundDismissible\u003dTrue\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_Upload",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "text": "Reject FaultCode Upload"
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/backup",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\timport system\n\n\twb \u003d XSSFWorkbook()\n\tsheet \u003d wb.createSheet(\"RejectionDefectCodes\")\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tdata \u003d system.db.execQuery(\"CD_Operations/KPI/Rejection/Get_Rejection_Defectcode_Table\", {\"plant_id\": plantId})\n\n\theaders \u003d [\"DefectCode\", \"Process\", \"RejectionType\"]\n\theaderRow \u003d sheet.createRow(0)\n\tfor i, h in enumerate(headers):\n\t\theaderRow.createCell(i).setCellValue(h)\n\n\trowIndex \u003d 1\n\tfor row in data:\n\t\texcelRow \u003d sheet.createRow(rowIndex)\n\t\texcelRow.createCell(0).setCellValue(str(row[\"DefectCode\"] or \"\"))\n\t\texcelRow.createCell(1).setCellValue(str(row[\"Process\"] or \"\"))\n\t\texcelRow.createCell(2).setCellValue(str(row[\"RejectionType\"] or \"\"))\n\t\trowIndex +\u003d 1\n\n\toutput \u003d ByteArrayOutputStream()\n\twb.write(output)\n\tbytesData \u003d output.toByteArray()\n\tfileName \u003d system.date.format(system.date.now(), \"yyyyMMdd\") + \"_RejectionDefectCodes.xlsx\"\n\tsystem.perspective.download(filename\u003dfileName, data\u003dbytesData)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_DownloadTemplate",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "text": "Download Template",
+                    "width": ""
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/cloud_download",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "500px",
+              "shrink": 0
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "center"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_1"
+        },
+        "position": {
+          "basis": "55px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#1A4257",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px",
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "key": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ID",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "ID"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubSectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section ID"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": "",
+                    "overflowWrap": "break-word",
+                    "textOverflow": "clip"
+                  },
+                  "visible": true,
+                  "width": 120
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubStation",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section ID"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment_ID",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Fault Code"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Downtime_Type",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "DownTime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 80
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Description",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Description"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "120%"
+                }
+              ]
+            },
+            "events": {
+              "component": {
+                "onRowClick": {
+                  "config": {
+                    "script": "\tvalue \u003d event.value\n\tself.view.custom.RejectionTypeSelected \u003d value[\"RejectionType\"]\n\tself.view.custom.SelectedProcess \u003d value[\"Process\"]\n\tself.view.custom.DefectCode \u003d value[\"DefectCode\"]\n\tself.view.custom.DefectId \u003d value[\"DefectId\"]"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "faultcode_table"
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Table_data"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "borderStyle": "none",
+                "outlineStyle": "none",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "padding": "10px",
+                "textOverflow": "clip"
+              },
+              "cells": {
+                "style": {
+                  "overflowWrap": "normal",
+                  "paddingRight": "5px"
+                }
+              },
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Serial_No",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 70
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "RejectionType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "always"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": false,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Process",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": false,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "DefectCode",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "UpdatedBy",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "DefectId",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "emptyMessage": {
+                "noData": {
+                  "text": "No Open Tickets"
+                }
+              },
+              "headerStyle": {
+                "backgroundColor": "#1A4257",
+                "borderStyle": "none",
+                "color": "#FFF",
+                "fontSize": "16px",
+                "lineHeight": "30px",
+                "outlineStyle": "none",
+                "overflowX": "hidden",
+                "textAlign": "center"
+              },
+              "pager": {
+                "bottom": false,
+                "style": {
+                  "overflowX": "hidden"
+                }
+              },
+              "rows": {
+                "style": {
+                  "overflowWrap": "break-word",
+                  "overflowX": "hidden",
+                  "textOverflow": "clip"
+                }
+              },
+              "style": {
+                "borderStyle": "none",
+                "boxShadow": "2px 2px #D3D3D3",
+                "outlineStyle": "none",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "textOverflow": "clip"
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "fc_Faultcode_table"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "margin": "1px",
+            "marginLeft": "0px",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "padding": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Rejection Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "rejection_type_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.RejectionType"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Rejection Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_rejection_type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Process"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "process_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Process"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Process..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_process"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "marginTop": "0px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Defect Code"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "placeholder": "Enter the Defect Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_defect_code"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "basis": "150px",
+          "display": false,
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start",
+          "style": {
+            "margin": "1px",
+            "padding": "1px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tprocess \u003d self.view.custom.SelectedProcess\n\tdefectcode \u003d self.view.custom.DefectCode\n\trejection_type \u003d self.view.custom.RejectionTypeSelected\n\tdefectKey \u003d self.view.custom.DefectId\n\tupdate \u003d self.view.custom.update\n\n\tif update \u003d\u003d True and defectKey is None:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please select the record for Updating.\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)\n\telif process is not None and defectcode not in (None, \"\") and rejection_type is not None:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_Confirmation\",\n\t\t\ttitle\u003d\"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "SAVE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "Save",
+                  "pageScope": true,
+                  "script": "\tprocess \u003d self.view.custom.SelectedProcess\n\tdefectcode \u003d self.view.custom.DefectCode\n\trejection_type \u003d self.view.custom.RejectionTypeSelected\n\tdefectkey \u003d self.view.custom.DefectId\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tuserName \u003d self.session.props.auth.user.userName\n\n\tif process is not None and defectcode not in (None, \"\") and rejection_type is not None:\n\t\tif defectkey is None:\n\t\t\tsystem.db.execUpdate(\"CD_Operations/KPI/Rejection/Insert_RejectionDefectCodeConfiguration\", {\n\t\t\t\t\"plant_id\": plantId,\n\t\t\t\t\"Process\": process,\n\t\t\t\t\"DefectCode\": defectcode,\n\t\t\t\t\"RejectionType\": rejection_type,\n\t\t\t\t\"username\": userName\n\t\t\t})\n\t\telse:\n\t\t\tsystem.db.execUpdate(\"CD_Operations/KPI/Rejection/Update_RejectionDefectCodeConfiguration\", {\n\t\t\t\t\"plant_id\": plantId,\n\t\t\t\t\"Process\": process,\n\t\t\t\t\"DefectCode\": defectcode,\n\t\t\t\t\"RejectionType\": rejection_type,\n\t\t\t\t\"DefectId\": defectkey,\n\t\t\t\t\"username\": userName\n\t\t\t})\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\n\tself.view.custom.RejectionTypeSelected \u003d None\n\tself.view.custom.SelectedProcess \u003d None\n\tself.view.custom.DefectCode \u003d \"\"\n\tself.view.custom.DefectId \u003d None\n\tself.view.custom.update \u003d False\n\tself.view.refreshBinding(\"custom.Table_data\")\n\tsystem.perspective.closePopup(\"\")",
+                  "sessionScope": false,
+                  "viewScope": true
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\trejection_type \u003d self.view.custom.RejectionTypeSelected\n\tdefectcode \u003d self.view.custom.DefectCode\n\tprocess \u003d self.view.custom.SelectedProcess\n\tdefectkey \u003d self.view.custom.DefectId\n\n\tif defectkey is None:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please select the record for Deleting.\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)\n\telif process is not None and defectcode not in (None, \"\") and rejection_type is not None:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"deleteconfirmation\",\n\t\t\t\"CD_Operations/Popups/delete_Confirmation\",\n\t\t\tparams\u003d{\"message_handler\": \"delete\"},\n\t\t\ttitle\u003d\"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "delete_button"
+            },
+            "position": {
+              "basis": "200px",
+              "display": false
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "Delete",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "delete",
+                  "pageScope": true,
+                  "script": "\tdefectkey \u003d self.view.custom.DefectId\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tuserName \u003d self.session.props.auth.user.userName\n\n\tif defectkey is not None:\n\t\tsystem.db.execUpdate(\"CD_Operations/KPI/Rejection/Delete_RejectionDefectCodeConfiguration\", {\n\t\t\t\"plant_id\": plantId,\n\t\t\t\"DefectId\": defectkey,\n\t\t\t\"username\": userName\n\t\t})\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"warning\",\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please select fields before submitting\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\n\tself.view.custom.RejectionTypeSelected \u003d None\n\tself.view.custom.SelectedProcess \u003d None\n\tself.view.custom.DefectCode \u003d \"\"\n\tself.view.custom.DefectId \u003d None\n\tself.view.refreshBinding(\"custom.Table_data\")\n\tsystem.perspective.closePopup(\"deleteconfirmation\")",
+                  "sessionScope": false,
+                  "viewScope": true
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.RejectionTypeSelected \u003d None\n\tself.view.custom.SelectedProcess \u003d None\n\tself.view.custom.DefectCode \u003d \"\"\n\tself.view.custom.DefectId \u003d None"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "clear_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "CLEAR",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "cancel",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginTop": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "file_upload",
+          "pageScope": true,
+          "script": "\tfileData \u003d payload[\"fileData\"]\n\tuserName \u003d payload[\"userName\"]\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tCD_Operations.FileUpload.uploadRejectionDefectCode(fileData, userName, plantId)",
+          "sessionScope": false,
+          "viewScope": true
+        },
+        {
+          "messageType": "refresh",
+          "pageScope": true,
+          "script": "\tself.view.refreshBinding(\"custom.Table_data\")",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

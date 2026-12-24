@@ -1,0 +1,1 @@
+SELECT Classkey as value,ClassID as label FROM Class

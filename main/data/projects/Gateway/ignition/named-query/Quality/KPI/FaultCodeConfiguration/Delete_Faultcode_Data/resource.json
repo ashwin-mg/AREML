@@ -1,0 +1,60 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "a5c97b872c9f3c2608015124ed2b62b145b65ff6170943edb27d717c9055b88e",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Section",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FaultCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DtType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Subsec",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Equipment",
+        "sqlType": 3
+      }
+    ]
+  }
+}

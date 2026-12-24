@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "2a5940f7da534fb0993c2c61c77ae4808a36778483bf9cb85eeba68d2acc9730",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Changeover",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Operator",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Step",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Standard_Time_Mins",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Phase",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ID",
+        "sqlType": 7
+      }
+    ]
+  }
+}

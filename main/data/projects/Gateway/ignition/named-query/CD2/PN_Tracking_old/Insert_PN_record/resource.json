@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "bfb44a88ef5308f37cb85d1aa36e994c52f0dad6b9496a9c4b25b6df3b1d6b33",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "avin",
+      "timestamp": "2026-10-07T18:21:49Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "mold_name",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "starttime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "machine_name",
+        "sqlType": 7
+      }
+    ]
+  }
+}

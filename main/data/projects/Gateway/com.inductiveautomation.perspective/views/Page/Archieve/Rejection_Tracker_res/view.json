@@ -1,0 +1,2204 @@
+{
+  "custom": {
+    "Comments": "",
+    "Faultcode": [],
+    "FaultcodeSelected": null,
+    "Line": [
+      {
+        "label": "Line 01",
+        "value": 5
+      },
+      {
+        "label": "Line 02",
+        "value": 6
+      },
+      {
+        "label": "Line 03",
+        "value": 7
+      },
+      {
+        "label": "Line 04",
+        "value": 8
+      },
+      {
+        "label": "Line 05",
+        "value": 9
+      },
+      {
+        "label": "Line 06",
+        "value": 10
+      },
+      {
+        "label": "Line 07",
+        "value": 11
+      },
+      {
+        "label": "Line 08",
+        "value": 12
+      }
+    ],
+    "LineSelected": null,
+    "Plant": [
+      {
+        "label": "P02",
+        "value": 1
+      }
+    ],
+    "PlantSelected": 1,
+    "RejectType": "DUF",
+    "RejectionCount": 0,
+    "Section": [
+      {
+        "label": "Assembly",
+        "value": 2
+      }
+    ],
+    "SectionSelected": 2,
+    "Station": [
+      {
+        "label": "Post Burning",
+        "value": "Post Burning"
+      },
+      {
+        "label": "ICW",
+        "value": "ICW"
+      },
+      {
+        "label": "Leak Testing",
+        "value": "Leak Testing"
+      },
+      {
+        "label": "Heat Sealing",
+        "value": "Heat Sealing"
+      },
+      {
+        "label": "SCT2",
+        "value": "SCT2"
+      },
+      {
+        "label": "Engraving",
+        "value": "Engraving"
+      },
+      {
+        "label": "Charge Eye",
+        "value": "Charge Eye"
+      }
+    ],
+    "StationSelected": "",
+    "Station_COS": [
+      {
+        "label": "COS",
+        "value": "COS"
+      }
+    ],
+    "Station_DUF": [
+      {
+        "label": "Post Burning",
+        "value": "Post Burning"
+      },
+      {
+        "label": "ICW",
+        "value": "ICW"
+      },
+      {
+        "label": "Leak Testing",
+        "value": "Leak Testing"
+      },
+      {
+        "label": "Heat Sealing",
+        "value": "Heat Sealing"
+      },
+      {
+        "label": "SCT2",
+        "value": "SCT2"
+      },
+      {
+        "label": "Engraving",
+        "value": "Engraving"
+      },
+      {
+        "label": "Charge Eye",
+        "value": "Charge Eye"
+      }
+    ],
+    "Station_Plates": [
+      {
+        "label": "ENVS",
+        "value": "ENVS"
+      }
+    ],
+    "SubSection": "value",
+    "SubSectionSelected": null,
+    "date": "2025-12-03",
+    "pn": [],
+    "pn_selected": "value",
+    "shiftSelected": null,
+    "shiftenddate": "2025-12-03 14:10:00.000",
+    "shifts": null,
+    "shiftstartdate": "2025-12-02 22:10:00.000",
+    "tableName": null
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\t# Clear \u0026 Reset the data\n\tself.view.custom.LineSelected \u003d None\n\tself.view.custom.FaultcodeSelected \u003d None\n\tself.view.custom.RejectionCount \u003d 0\n\tself.getChild(\"root\").getChild(\"fc_Date\").getChild(\"DateTimeInput\").props.value \u003d system.date.now()"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Comments": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_comments/TextArea.props.text"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Faultcode": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "rejectionType": "{view.custom.RejectType}",
+            "sectionKey": "2",
+            "station": "{view.custom.StationSelected}",
+            "subSectionKey": "null"
+          },
+          "queryPath": "KPI/Rejection/Get_RejectionFaultCodes",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.FaultcodeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_faultCode/faultcode_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Line": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "SectionKey": "{view.custom.SectionSelected}",
+            "SubSectionKey": "{view.custom.SubSectionSelected}"
+          },
+          "queryPath": "KPI/BreakdownTracker/Get_Lines",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.LineSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_line/line_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Plant": {
+      "persistent": true
+    },
+    "custom.PlantSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_plant/plant_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.RejectType": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_rejectType/RadioGroup.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.RejectionCount": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_rejectionCount/FlexContainer/NumericEntryField.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Section": {
+      "persistent": true
+    },
+    "custom.SectionSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_section/section_dropdown.props.value"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Station": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.RejectType}\u003d\u0027DUF\u0027,{view.custom.Station_DUF},if({view.custom.RejectType}\u003d\u0027Group\u0027,{view.custom.Station_COS},{view.custom.Station_Plates}))"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.StationSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_Station/station_dropdown.props.value"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Station_COS": {
+      "persistent": true
+    },
+    "custom.Station_DUF": {
+      "persistent": true
+    },
+    "custom.Station_Plates": {
+      "persistent": true
+    },
+    "custom.SubSection": {
+      "persistent": true
+    },
+    "custom.SubSectionSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_subSection/substation_dropdown.props.value"
+        },
+        "enabled": false,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.date": {
+      "persistent": true
+    },
+    "custom.pn": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Linename": "{view.custom.LineSelected}",
+            "startDate": "{view.custom.shiftstartdate}"
+          },
+          "queryPath": "KPI/Rejection/Get_PN"
+        },
+        "transforms": [
+          {
+            "code": "\toptions \u003d []\n\tif value is not None and value.getRowCount() \u003e 0:\n\t\tfor row in range(value.getRowCount()):\n\t\t\tpart \u003d value.getValueAt(row, \"part\")\n\t\t\tif part is not None and str(part).strip()!\u003d\"\":\n\t\t\t\toptions.append({\n\t\t\t\t\t\"label\": part,\n\t\t\t\t\t\"value\": part\n\t\t\t\t})\n\t\t\telse:\n\t\t\t\toptions.append({\n\t\t\t\t\t\"label\":\"No part available\",\n\t\t\t\t\t\"value\":\"\"})\n\treturn options",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.pn_selected": {
+      "persistent": true
+    },
+    "custom.shiftSelected": {
+      "persistent": true
+    },
+    "custom.shiftenddate": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftEndDate"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is not None:\n\t\tparsedDate \u003d system.date.parse(value, \"MMM dd, yyyy, hh:mm:ss a\")\n\t\tformattedDate \u003d system.date.format(parsedDate, \"yyyy-MM-dd HH:mm:ss.SSS\")\n\t\treturn formattedDate\n\telse:\n\t\treturn \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.shifts": {
+      "binding": {
+        "config": {
+          "queryPath": "Utility/Get_Shifts_Options"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.shiftstartdate": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftStartDate"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is not None:\n\t\tparsedDate \u003d system.date.parse(value, \"MMM dd, yyyy, hh:mm:ss a\")\n\t\tadjustedDate \u003d system.date.addHours(parsedDate, -8)\n\t\tformattedDate \u003d system.date.format(adjustedDate, \"yyyy-MM-dd HH:mm:ss.SSS\")\n\t\treturn formattedDate\n\telse:\n\t\treturn \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.tableName": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "linekey": "{view.custom.LineSelected}"
+          },
+          "queryPath": "KPI/Rejection/Get_TableName"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 710,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Plant"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color:white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "plant_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Plant"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "enabled": false,
+              "placeholder": {
+                "text": "Section ..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": 1
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_plant"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Section"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Section"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "enabled": false,
+              "placeholder": {
+                "text": "Section ..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": 2
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_section"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Line"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "line_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Line"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "path": "..../fc_dt_table/dt_table.props.selection.data[0].Section"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Line..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": null
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_line",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Reject Type"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "RadioGroup"
+            },
+            "props": {
+              "index": 1,
+              "radios": [
+                {
+                  "selected": false,
+                  "text": "Group",
+                  "value": "Group"
+                },
+                {
+                  "selected": true,
+                  "text": "DUF",
+                  "value": "DUF"
+                },
+                {
+                  "selected": false,
+                  "text": "Plates",
+                  "value": "Plates"
+                }
+              ],
+              "style": {
+                "classes": "Components/Options_Text"
+              },
+              "value": "DUF"
+            },
+            "type": "ia.input.radio-group"
+          }
+        ],
+        "meta": {
+          "name": "fc_rejectType"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 8.5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 8.5,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 125
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Station"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "station_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.RejectType} \u003d \"Group\", False,True)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Station"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.RejectType} \u003d \"Group\", \"COS\",if({view.custom.RejectType} \u003d \"Plates\",\"ENVS\",\"\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Station..."
+              },
+              "search": {
+                "enabled": false
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Station"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 0,
+              "rowIndex": 3,
+              "span": 5
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 1,
+              "span": 6
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "custom.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.RejectType} \u003d \u0027Plates\u0027, \u0027Plate Type\u0027, \u0027Fault Code\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "faultcode_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "if ({view.custom.RejectType} \u003d \"Plates\",False,True)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Faultcode"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "FaultCode..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": null
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_faultCode"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": -0.5,
+              "rowIndex": 4,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 2,
+              "span": 6
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 1,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Rejection Count"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;text-align\u003dcenter;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tif self.getSibling(\"NumericEntryField\").props.value \u003e 0:\n\t    self.getSibling(\"NumericEntryField\").props.value -\u003d 1"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_0"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/horizontal_rule"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "align": "center",
+                  "format": "0,0",
+                  "inputBounds": {
+                    "minimum": 0
+                  },
+                  "spinner": {
+                    "enabled": false
+                  },
+                  "style": {
+                    "classes": "Components/NumericEntry",
+                    "fontSize": 25,
+                    "marginLeft": "20px",
+                    "marginRight": "20px"
+                  },
+                  "value": 0
+                },
+                "type": "ia.input.numeric-entry-field"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tself.getSibling(\"NumericEntryField\").props.value+\u003d1\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/add"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_rejectionCount"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 5,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 3,
+              "span": 7
+            },
+            {
+              "colIndex": 6,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 2,
+              "span": 6
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 1,
+              "span": 4
+            }
+          ],
+          "height": 80
+        },
+        "props": {
+          "alignItems": "flex-start",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Clear \u0026 reset the selected data\n\tself.view.custom.LineSelected \u003d None\n   \tself.view.custom.StationSelected \u003d \u0027COS\u0027\n   \tself.view.custom.RejectType \u003d \u0027Group\u0027\n\tself.view.custom.FaultcodeSelected \u003d None\n\tself.view.custom.RejectionCount \u003d 0\n\tself.view.custom.Comments \u003d \u0027\u0027"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "clearButton"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 7,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 5,
+              "span": 3
+            },
+            {
+              "colIndex": 7,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 5,
+              "span": 3
+            },
+            {
+              "colIndex": 7,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 3,
+              "span": 3
+            }
+          ],
+          "height": 50
+        },
+        "props": {
+          "style": {
+            "classes": "Components/save_clear_button",
+            "margin": "2px"
+          },
+          "text": "CLEAR"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "514px"
+            },
+            "props": {
+              "style": {
+                "marginLeft": 15
+              },
+              "text": "REJECTION LOGGER",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            }
+          ],
+          "height": "35px"
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#0E2337",
+            "border": "1px solid #0E2337",
+            "borderRadius": "8px",
+            "boxShadow": "inset 0px 1px 2px rgba(255, 255, 255, 0.1)",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "justifyContent": "center",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Sub Section"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "substation_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.SubSection"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "enabled": false,
+              "placeholder": {
+                "text": "Sub Section ..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": 2
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_subSection"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.SectionSelected} \u003d 1"
+              },
+              "enabled": false,
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Comments"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "TextArea"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.text-area"
+          }
+        ],
+        "meta": {
+          "name": "fc_comments"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 0,
+              "rowIndex": 4,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 3,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 2,
+              "rowIndex": 1,
+              "span": 12
+            }
+          ],
+          "height": 120
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "514px"
+            },
+            "props": {
+              "text": "Quality \u003e Rejection Logger",
+              "textStyle": {
+                "classes": "Header/BreadCrumbs"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_breadcrumbs"
+        },
+        "position": {
+          "basis": "30px",
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            }
+          ],
+          "height": 30
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 2,
+              "rowIndex": 4,
+              "span": 1
+            },
+            {
+              "colIndex": 7,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 4,
+              "span": 1
+            },
+            {
+              "colIndex": 6,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 2,
+              "span": 1
+            }
+          ],
+          "height": 37
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Get Input from user\n\tfaultcode \u003d self.view.custom.FaultcodeSelected\n\tline  \u003d self.view.custom.LineSelected\n\tsection \u003d self.view.custom.SectionSelected\n\tplant \u003d self.view.custom.PlantSelected\n\trejection_count \u003d self.view.custom.RejectionCount\n\trejection_type \u003d self.view.custom.RejectType\n\tstation \u003d self.view.custom.StationSelected\n\tcomments \u003d self.view.custom.Comments\n\t\n\n\tif rejection_type!\u003d None and line!\u003d None and section !\u003d None and plant !\u003d None and rejection_count !\u003d 0 and station !\u003d None:\n\t\tif rejection_type !\u003d \"Plates\" and faultcode \u003d\u003d None:\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)\t\n\t\telif faultcode \u003d\u003d \"Others\" and (comments \u003d\u003d None or comments \u003d\u003d \u0027\u0027):\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tparams \u003d {\"Message\" : \"A comment is required when the fault code is set to \u0027Others\u0027.\"},\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)\n\t\telse:\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_Confirmation\",\n\t\t\ttitle \u003d \"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue)\n\t\t\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "saveButton"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 2,
+              "name": "sm",
+              "order": 0.5,
+              "rowIndex": 5,
+              "span": 3
+            },
+            {
+              "colIndex": 2,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 5,
+              "span": 3
+            },
+            {
+              "colIndex": 3,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 3,
+              "span": 3
+            }
+          ],
+          "height": 50
+        },
+        "props": {
+          "style": {
+            "classes": "Components/save_clear_button",
+            "margin": "2px"
+          },
+          "text": "SAVE"
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "Save",
+              "pageScope": true,
+              "script": "\tplant \u003d self.view.custom.PlantSelected\n\tsection \u003d self.view.custom.SectionSelected\n\tsub_section \u003d self.view.custom.SubSectionSelected\n\tline \u003d self.view.custom.LineSelected\n\tstation \u003d self.view.custom.StationSelected\n\treject_type \u003d self.view.custom.RejectType\n\tfaultcode \u003d self.view.custom.FaultcodeSelected\n\trejection_count \u003d self.view.custom.RejectionCount\n\tcomments \u003d self.view.custom.Comments\n\tcreated_by \u003d self.session.props.auth.user.userName\n\tentry_timestamp \u003d system.date.now()\n\tdate \u003d self.view.custom.date\n\tshift \u003d self.view.custom.shiftSelected\n\t\n\t# insert rejection data\n\tif all(v is not None for v in [reject_type,line, section, plant, rejection_count, station]):\n\t    system.db.execUpdate(\"KPI/Rejection/Insert_rejection_data\", {\n\t        \"PlantKey\": plant,\n\t        \"SectionKey\": section,\n\t        \"SubSectionKey\": sub_section,\n\t        \"LineKey\": line,\n\t        \"Station\": station,\n\t        \"RejectType\": reject_type,\n\t        \"FaultCode\": faultcode,\n\t        \"Comments\" :comments,\n\t        \"RejectionCount\": rejection_count,\n\t        \"CreatedBy\" :created_by,\n           \"EntryTimestamp\" :entry_timestamp,\n           \"Shift\":shift,\n           \t\"Date\":date\n\t    })\n\t    \n\t    # Reset fields only after successful insert\n\t    self.view.custom.LineSelected \u003d None\n\t    self.view.custom.StationSelected \u003d \u0027COS\u0027\n\t    self.view.custom.RejectType \u003d \u0027Group\u0027\n\t    self.view.custom.FaultcodeSelected \u003d None\n\t    self.view.custom.RejectionCount \u003d 0\n\t    self.view.custom.Comments \u003d \u0027\u0027\n\t    self.view.custom.shiftSelected \u003d \u0027\u0027\n\t    self.view.custom.pn_selected \u003d \u0027\u0027\n\t    #Closing confirmation popup\n\t    system.perspective.closePopup(\u0027\u0027)\n\telse:\n\t    system.perspective.openPopup(\n\t        \u0027warning\u0027,\n\t        \"Popup/DTTracker_warning\",\n\t        showCloseIcon\u003dTrue,\n\t        modal\u003dTrue\n\t    )",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Part Number"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "pn_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.pn"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d \u0027\u0027 "
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "path": "..../fc_dt_table/dt_table.props.selection.data[0].Section"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "PartNumber..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_PartNumber",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Shift"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "line_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.shifts"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.shiftSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "A",
+                  "value": "A"
+                },
+                {
+                  "label": "B",
+                  "value": "B"
+                },
+                {
+                  "label": "C",
+                  "value": "C"
+                }
+              ],
+              "placeholder": {
+                "text": "Shift..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_shift",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Date"
+            },
+            "meta": {
+              "name": "Markdown_1"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "basis": "45px"
+            },
+            "propConfig": {
+              "props.formattedValue": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.date"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "format": "yyyy-MM-DD",
+              "inputProps": {
+                "style": {
+                  "classes": "Components/Dropdown_Style",
+                  "fontSize": "18px",
+                  "fontWeight": "bold"
+                }
+              },
+              "pickerType": "date",
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1764737405212
+                ],
+                "$ts": 1764737405212
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "fc_Date"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.SectionSelected} \u003d 1"
+              },
+              "enabled": false,
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px",
+            "overflow": "visible"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "breakpoints": [
+        {
+          "minWidth": 200,
+          "name": "sm"
+        },
+        {
+          "minWidth": 400,
+          "name": "md"
+        },
+        {
+          "minWidth": 1000,
+          "name": "lg"
+        }
+      ],
+      "gutters": {
+        "horizontal": 5
+      },
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.column"
+  }
+}

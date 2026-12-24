@@ -1,0 +1,44 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "autoBatchEnabled": false,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "cacheUnit": "SEC",
+    "database": "CD_PMS",
+    "enabled": true,
+    "fallbackEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineName",
+        "sqlType": 7
+      }
+    ],
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "type": "Query",
+    "useMaxReturnSize": false,
+    "lastModification": {
+      "actor": "ign",
+      "timestamp": "2026-12-23T08:58:16Z"
+    }
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "pages": {
+    "/": {
+      "title": "",
+      "viewPath": "Machine_Data/Main_view"
+    },
+    "/:LineCode": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 250,
+            "viewParams": {
+              "Linecode": "L00"
+            },
+            "viewPath": "Docks/MenuBar/MenuBar"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {
+              "Linecode": "L00"
+            },
+            "viewPath": "Docks/Menu"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/COS_LineView"
+    },
+    "/ASGLine": {
+      "title": "",
+      "viewPath": "Page/ASGLine"
+    },
+    "/Assembly/:data": {
+      "title": "",
+      "viewPath": "Page/Andon/Andon"
+    },
+    "/Assembly_mobileview": {
+      "title": "",
+      "viewPath": "MobileScreen/Page/Assembly"
+    },
+    "/CSP/:data": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/CnS_MachineView"
+    },
+    "/ChangeOver_SOP": {
+      "title": "",
+      "viewPath": "Changeover/Change_Over_Sop"
+    },
+    "/Cover/:LineCode/:MachineCode": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/Cover_MachineView"
+    },
+    "/Cover_refresh": {
+      "title": "",
+      "viewPath": "cover_machine_view_test/Cover_MachineView_MainView_Carousel"
+    },
+    "/DowntimeLogger": {
+      "title": "",
+      "viewPath": "Downtime_new/DowntimeLogger"
+    },
+    "/DowntimeTracker_CD2": {
+      "title": "",
+      "viewPath": "Page/DowntimeTracker_KIOSK_CD2"
+    },
+    "/DowntimeTracker_History": {
+      "title": "",
+      "viewPath": "Downtime/Downtime_Tracker (1)"
+    },
+    "/DowntimeTracker_KIOSK": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Menu"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 250,
+            "viewParams": {},
+            "viewPath": "Docks/MenuBar/MenuBar"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/DowntimeTracker_KIOSK"
+    },
+    "/DtTracker_monitor": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "TabMinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 80,
+            "viewParams": {},
+            "viewPath": "Docks/TabletView/TabMenu"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "TabMaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 250,
+            "viewParams": {},
+            "viewPath": "Docks/TabletView/TabMenuBar"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 80,
+            "viewParams": {},
+            "viewPath": "Docks/TabletView/TabHeader"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/DowntimeTracker_Monitor"
+    },
+    "/LineData": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/LineView (1)"
+    },
+    "/Rejection_logger": {
+      "title": "",
+      "viewPath": "Rejection/Rejection_Logger"
+    },
+    "/Rejection_tracker": {
+      "title": "",
+      "viewPath": "Rejection/Rejection_Tracker (1)"
+    },
+    "/UserManagement/RoasterPlanning": {
+      "title": "",
+      "viewPath": "CD2_UserManagement/RoasterPlanning"
+    },
+    "/alarm_test": {
+      "title": "",
+      "viewPath": "Page/alarm_test"
+    },
+    "/asg_line_mobileview": {
+      "title": "",
+      "viewPath": "MobileScreen/Page/ASGLine"
+    },
+    "/assembly_line_res/:data": {
+      "title": "",
+      "viewPath": "Page/Andon/Assembly_line_res"
+    },
+    "/cd-historical-screen": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/Cover_MachineView (1)"
+    },
+    "/changeover-config": {
+      "title": "",
+      "viewPath": "CD2_ChangeoverSOP/mold_configuration"
+    },
+    "/changeover-sop": {
+      "title": "",
+      "viewPath": "CD2_ChangeoverSOP/Change_Over_Sop_AK"
+    },
+    "/changeover-tracker": {
+      "title": "",
+      "viewPath": "CD2_Changeover/ChangeOver_Tracker"
+    },
+    "/cos_line_mobleview": {
+      "title": "",
+      "viewPath": "MobileScreen/Page/Cos_LineView"
+    },
+    "/coslineview_res": {
+      "title": "",
+      "viewPath": "Page/CosLineView_Res"
+    },
+    "/cover_line_test": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/Cover_LineView_test"
+    },
+    "/cover_refresh": {
+      "title": "",
+      "viewPath": "cover_machine_view_test/Cover_MachineView_MainView_Carousel"
+    },
+    "/daily_roaster_managment": {
+      "title": "",
+      "viewPath": "CD2_UserManagement/DailyRoasterPlanning"
+    },
+    "/downtime-schedule": {
+      "title": "",
+      "viewPath": "PlannedDowntime/Downtime_Schedule"
+    },
+    "/downtimeTracker": {
+      "title": "",
+      "viewPath": "Page/DowntimeTracker"
+    },
+    "/faultcodeconfiguration": {
+      "title": "",
+      "viewPath": "Downtime/Faultcode_Configuration"
+    },
+    "/item_code_config": {
+      "title": "",
+      "viewPath": "RecipeConfiguration/Itemcode_configuration"
+    },
+    "/machine_data": {
+      "title": "",
+      "viewPath": "Machine_Data/Main_view"
+    },
+    "/machine_status/:LineCode": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/TV_Dashboard"
+    },
+    "/mdtest": {
+      "title": "",
+      "viewPath": "Machine_Data (1)/Main_view"
+    },
+    "/mold_configuration": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 250,
+            "viewParams": {},
+            "viewPath": "Docks/MenuBar/MenuBar"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Menu"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/mold_configuration"
+    },
+    "/new-page": {
+      "title": "",
+      "viewPath": "CD2_UserManagement/DailyRoasterPlanning"
+    },
+    "/new-page1": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/LineView (1)"
+    },
+    "/new-page2": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/Cover_ALL_MachineView"
+    },
+    "/new-page3": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/Cover_ALL_MachineView"
+    },
+    "/new-page4": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/Cover_ALL_MachineView"
+    },
+    "/plp_mold_configuration": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Menu"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 250,
+            "viewParams": {},
+            "viewPath": "Docks/MenuBar/MenuBar"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/mold_configuration_plp"
+    },
+    "/recipe-configuration": {
+      "title": "",
+      "viewPath": "RecipeConfiguration/recipe_main"
+    },
+    "/rejection_faultcodeconfiguration": {
+      "title": "",
+      "viewPath": "Rejection/Rejection_faultcode_configuration"
+    },
+    "/rejection_logger": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Menu"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 250,
+            "viewParams": {},
+            "viewPath": "Docks/MenuBar/MenuBar"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/Rejection_Tracker_res"
+    },
+    "/rejection_tracker_table_res": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Menu"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "MaxDock",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 250,
+            "viewParams": {},
+            "viewPath": "Docks/MenuBar/MenuBar"
+          }
+        ],
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/rejection_tracker_table_res"
+    },
+    "/reportviewer": {
+      "viewPath": "Archive/CD2/ReportViewer"
+    },
+    "/roaster_management": {
+      "title": "",
+      "viewPath": "CD2_UserManagement/RoasterPlanning"
+    },
+    "/sop_change": {
+      "title": "",
+      "viewPath": "CD2_ChangeoverSOP/Change_Over_Sop_AK_Mold"
+    },
+    "/testing": {
+      "title": "",
+      "viewPath": "Downtime/DowntimeLogger"
+    },
+    "/versionhistory": {
+      "title": "",
+      "viewPath": "VersionHistory/VersionHistory"
+    },
+    "/watch-dog": {
+      "title": "",
+      "viewPath": "WatchDog/WatchDogScreen"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "left-right",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "Mindock",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 75,
+        "viewParams": {},
+        "viewPath": "CD2_Docks/Menu"
+      },
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "Maxdock",
+        "modal": false,
+        "resizable": false,
+        "show": "auto",
+        "size": 225,
+        "viewParams": {},
+        "viewPath": "CD2_Docks/MenuBar/MenuBar"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 50,
+        "viewParams": {},
+        "viewPath": "CD2_Docks/Header"
+      }
+    ]
+  }
+}

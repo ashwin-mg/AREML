@@ -1,0 +1,170 @@
+{
+  "custom": {
+    "fileData": ""
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.fileData \u003d\u0027\u0027"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.fileData": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 708
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Upload Files"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\n\tfile_data \u003d event.file.getBytes()\n\tself.view.custom.fileData \u003d file_data\n\n\t\n\t\n#\t# Get file as Java byte[]\n#\tjavaBytes \u003d event.file.getBytes()\n#\t \n#\t# Convert to Python-compatible bytes\n#\tfileBytes \u003d bytearray(javaBytes)\n#\t \n#\t# Store in custom property\n#\tself.custom.fileData \u003d fileBytes\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#001428",
+            "classes": "",
+            "marginLeft": "15px",
+            "marginRight": "15px",
+            "marginTop": "20px"
+          }
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "    logger \u003d system.util.getLogger(\"MoldMachineUpload\")\n\n    try:\n\t\tusername \u003d self.session.props.auth.user.userName\n\t\tdata \u003d self.view.custom.fileData\n\t\t### new logic ##### sid 040226 15:20 ###\n\t\tdt_time \u003d system.date.now()\n\t\tday \u003d system.date.getDayOfYear(dt_time)\n\t\tmi \u003d system.date.getMinute(dt_time)\n\t\tw_path \u003d \u0027F:\\Master\\CD2\\Mold_Matrix \u0027+str(day)+ \u0027 \u0027 +str(mi)+\u0027.xlsx\u0027\n\t\tsystem.file.writeFile(w_path, data)\n\t\t##### end ###########\n\t\t\n\t\tCD2.FileUpload.parseMoldMachineExcel(self.view.custom.fileData, username, logger)\n\t\tsystem.perspective.closePopup(\u0027uploadpopup\u0027)\n\n    except Exception:\n        import traceback\n        logger.error(\"Upload failed:\\n\" + traceback.format_exc())"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Upload",
+              "tooltip": {
+                "text": "Select Date to Upload"
+              }
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "!{this.props.enabled}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "Upload"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "draggable": true,
+                    "id": "uploadpopup",
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "close",
+                    "viewPath": "DowntimeSchedule/UploadPopup_Desktop",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

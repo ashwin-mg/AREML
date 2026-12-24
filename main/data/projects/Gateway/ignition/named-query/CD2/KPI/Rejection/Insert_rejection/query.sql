@@ -1,0 +1,40 @@
+INSERT INTO CD2_RejectionTracker
+(
+    PlantKey,
+    SectionKey,
+    Classkey,
+    SubClassKey,
+    CategoryKey,
+    LineKey,
+    MachineKey,
+    Recipe,
+    DefectCode,
+    RejectionCount,
+    Comments,
+    CreatedBy,
+    Shift, 
+    [Date],
+    ItemCode,
+    RejectionType,
+    Process
+)
+VALUES
+(
+    :PlantKey,
+    :SectionKey,
+    :ClassKey,
+    :SubClassKey,
+    :CategoryKey,
+    :LineKey,
+    :MachineKey,
+    :Recipe,
+    :DefectCode,
+    :RejectionCount,
+    :Comments,
+    :CreatedBy,
+    :Shift,
+    :Date,
+    :ItemCode,
+    :RejectionType,
+    :Process
+)

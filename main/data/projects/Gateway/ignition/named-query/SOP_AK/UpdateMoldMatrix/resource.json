@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "f1538bc67d2bb44c1d00f7e4ac6b12933fb76b27d8c4421ceacb1016c4387def",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Mold_From",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Mold_To",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ChangeOver_Type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Id",
+        "sqlType": 7
+      }
+    ]
+  }
+}

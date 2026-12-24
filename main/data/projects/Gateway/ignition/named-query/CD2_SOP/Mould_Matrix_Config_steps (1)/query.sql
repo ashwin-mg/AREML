@@ -1,0 +1,1 @@
+Select  ID,Changeover_Type,Phase,Step,Standard_Time_Mins,Operator from ChangeoverStandardSteps where  Changeover_Type = :Changeover_Type and enabled = 1

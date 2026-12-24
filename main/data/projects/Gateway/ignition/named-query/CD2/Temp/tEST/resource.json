@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "CD2",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "6d13e69ed66493f88bc33fb6b0a24902f16958853b0531ace55627bd45838946",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:18Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "machineName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "tableNames",
+        "sqlType": 7
+      }
+    ]
+  }
+}

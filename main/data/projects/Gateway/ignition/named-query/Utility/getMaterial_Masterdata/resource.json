@@ -1,0 +1,40 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "425b18eb1e0b8f8c2b268b8e0665f0d4854687fc1a984f9626d1204458e93b87",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "avin",
+      "timestamp": "2026-09-03T10:22:17Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "plantkey",
+        "sqlType": 2
+      }
+    ]
+  }
+}

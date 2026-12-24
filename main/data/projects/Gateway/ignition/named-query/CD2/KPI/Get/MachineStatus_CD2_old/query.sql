@@ -1,0 +1,12 @@
+SELECT 
+	DATEDIFF( MINUTE, (SELECT TOP 1 [TIME_STAMP] 
+		FROM {table_name} 
+		ORDER BY [TIME_STAMP] DESC), GETDATE()) AS time_difference,
+	CASE
+		WHEN (DATEDIFF(MINUTE, (SELECT TOP 1 [TIME_STAMP] 
+		FROM {table_name} 
+		ORDER BY [TIME_STAMP] DESC), GETDATE())) < 5
+		THEN 'RUNNING'
+		ELSE 'DOWN'
+	END AS machine_status
+	

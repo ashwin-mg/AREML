@@ -1,0 +1,13 @@
+SELECT
+  ShiftID, ShiftName,
+  CAST(CAST(GETDATE() AS DATE) AS DATETIME) + CAST(StartTime AS DATETIME) AS StartDateTime,
+  CASE
+    WHEN EndTime <= StartTime
+      THEN DATEADD(DAY,1, CAST(CAST(GETDATE() AS DATE) AS DATETIME) + CAST(EndTime AS DATETIME))
+    ELSE CAST(CAST(GETDATE() AS DATE) AS DATETIME) + CAST(EndTime AS DATETIME)
+  END AS EndDateTime
+FROM ShiftTable
+WHERE
+  (StartTime <= EndTime AND CAST(GETDATE() AS TIME) >= StartTime AND CAST(GETDATE() AS TIME) < EndTime)
+  OR
+  (StartTime > EndTime AND (CAST(GETDATE() AS TIME) >= StartTime OR CAST(GETDATE() AS TIME) < EndTime));

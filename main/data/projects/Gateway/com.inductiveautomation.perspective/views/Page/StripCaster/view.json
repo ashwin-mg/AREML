@@ -1,0 +1,312 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "text": "STRIP CASTER",
+                  "textStyle": {
+                    "classes": "Header/Title"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "CurentMold"
+                    },
+                    "position": {
+                      "basis": "153px"
+                    },
+                    "props": {
+                      "text": "Current Mold:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value1"
+                    },
+                    "position": {
+                      "basis": "",
+                      "shrink": ""
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.params.CurrentMold} + \" |\""
+                          },
+                          "enabled": false,
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": " C |",
+                      "textStyle": {
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "NextMold"
+                    },
+                    "position": {
+                      "basis": "198px"
+                    },
+                    "props": {
+                      "text": "Next change over:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value2"
+                    },
+                    "position": {
+                      "basis": "",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.params.NextMold} + \"|\" + {view.params.MoldChangeTime}"
+                          },
+                          "enabled": false,
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": "G | 16:00",
+                      "textStyle": {
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0",
+                  "visible": false
+                },
+                "position": {
+                  "basis": "685px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "-15px"
+                    },
+                    "props": {
+                      "text": "Target"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "83px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.params.MoldCycleTime} + \"sec\""
+                          },
+                          "enabled": false,
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": "180 gm",
+                      "textStyle": {
+                        "color": "#00FF00"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "275px"
+                },
+                "props": {
+                  "justify": "space-around",
+                  "style": {
+                    "backgroundColor": "#1A4257",
+                    "borderBottomLeftRadius": 500,
+                    "borderBottomRightRadius": 500,
+                    "borderStyle": "hidden",
+                    "borderTopLeftRadius": 500,
+                    "borderTopRightRadius": 500
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Details"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "justify": "space-between",
+              "style": {
+                "fontSize": 22
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "120px"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "padding": 10
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StripThickness"
+            },
+            "position": {
+              "basis": "",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "Title": "STRIP THICKNESS",
+                "Unit": "(MM)"
+              },
+              "path": "Template/Chart",
+              "style": {
+                "padding": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "SlitterSpeed"
+            },
+            "position": {
+              "basis": "",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "Title": "SLITTER SPEED",
+                "Unit": "(m/min)"
+              },
+              "path": "Template/Chart",
+              "style": {
+                "padding": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "LeadPotTemperature"
+            },
+            "position": {
+              "basis": "",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "Title": "LEAD POT TEMPERATURE"
+              },
+              "path": "Template/Chart",
+              "style": {
+                "padding": 10
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "e6fb5c405f445b06d38fa089ff43f57da253e34c2650a64860abc379099c7dff",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SectionId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "VariantId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FormId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sessionId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "formUid",
+        "sqlType": 7
+      }
+    ]
+  }
+}

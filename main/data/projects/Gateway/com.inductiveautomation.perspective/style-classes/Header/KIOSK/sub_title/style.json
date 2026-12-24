@@ -1,0 +1,27 @@
+{
+  "base": {
+    "style": {
+      "fontFamily": "inherit",
+      "fontSize": "20px",
+      "fontWeight": "bold",
+      "paddingLeft": "5px",
+      "textAlign": "center",
+      "textTransform": "uppercase"
+    }
+  },
+  "variants": [
+    {
+      "media": {
+        "feature": "maxWidth",
+        "value": "1500px"
+      },
+      "style": {
+        "fontSize": "15px",
+        "fontWeight": "bold",
+        "paddingLeft": "5px",
+        "textAlign": "center",
+        "textTransform": "uppercase"
+      }
+    }
+  ]
+}

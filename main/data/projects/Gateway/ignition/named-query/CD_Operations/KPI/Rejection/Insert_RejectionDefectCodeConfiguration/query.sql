@@ -1,0 +1,20 @@
+INSERT INTO dbo.Defects
+(
+    PlantKey,
+    DefectCode,
+    Process,
+    RejectionType,
+    CreatedBy,
+    EntryTimestamp,
+    Enabled
+)
+VALUES
+(
+    :plant_id,
+    :DefectCode,
+    :Process,
+    :RejectionType,
+    :username,
+    GETDATE(),
+    1
+);

@@ -1,0 +1,5445 @@
+{
+  "custom": {
+    "Description": null,
+    "DownTimeType": [
+      {
+        "label": "Planned",
+        "value": "Planned"
+      },
+      {
+        "label": "Unplanned",
+        "value": "Unplanned"
+      }
+    ],
+    "DowntimeType": null,
+    "DowntimeTypeSelected": "Unplanned",
+    "EquipmentSelected": null,
+    "Equipments": [],
+    "FaultCodeSelected": null,
+    "FaultCodes": [
+      {
+        "label": "Disc Wheel Timing Change",
+        "value": "Disc Wheel Timing Change"
+      },
+      {
+        "label": "Double plate pickup",
+        "value": "Double plate pickup"
+      },
+      {
+        "label": "Plates improper pickup",
+        "value": "Plates improper pickup"
+      },
+      {
+        "label": "Plates improper drop at main track",
+        "value": "Plates improper drop at main track"
+      },
+      {
+        "label": "Greasing blade",
+        "value": "Greasing blade"
+      },
+      {
+        "label": "Vaccum blower not working",
+        "value": "Vaccum blower not working"
+      },
+      {
+        "label": "Vaccum blower trip",
+        "value": "Vaccum blower trip"
+      },
+      {
+        "label": "Vaccum low",
+        "value": "Vaccum low"
+      },
+      {
+        "label": "Infeed belt damage",
+        "value": "Infeed belt damage"
+      },
+      {
+        "label": "Overhead belt damage",
+        "value": "Overhead belt damage"
+      },
+      {
+        "label": "Vaccum filter replacement",
+        "value": "Vaccum filter replacement"
+      },
+      {
+        "label": "Spray mark sensor not working",
+        "value": "Spray mark sensor not working"
+      },
+      {
+        "label": "Separator uncoiler not working in ultrasonic mode",
+        "value": "Separator uncoiler not working in ultrasonic mode"
+      },
+      {
+        "label": "Double plate sensor not working",
+        "value": "Double plate sensor not working"
+      },
+      {
+        "label": "Feeder magzine not rotate",
+        "value": "Feeder magzine not rotate"
+      },
+      {
+        "label": "Floor chain not working",
+        "value": "Floor chain not working"
+      },
+      {
+        "label": "Track-1 dock chain",
+        "value": "Track-1 dock chain"
+      },
+      {
+        "label": "Lug cleaning setup not working",
+        "value": "Lug cleaning setup not working"
+      },
+      {
+        "label": "Track-2 dock chain",
+        "value": "Track-2 dock chain"
+      },
+      {
+        "label": "Separator Uneven",
+        "value": "Separator Uneven"
+      },
+      {
+        "label": "Separator cross Knurling",
+        "value": "Separator cross Knurling"
+      },
+      {
+        "label": "Separator Cutting",
+        "value": "Separator Cutting"
+      },
+      {
+        "label": "Plates Jam/stuck at knurling",
+        "value": "Plates Jam/stuck at knurling"
+      },
+      {
+        "label": "Lack of Positive plates",
+        "value": "Lack of Positive plates"
+      },
+      {
+        "label": "Lack of Glass mat",
+        "value": "Lack of Glass mat"
+      },
+      {
+        "label": "Cutter Blade change",
+        "value": "Cutter Blade change"
+      },
+      {
+        "label": "Bm lug cleaning Brush",
+        "value": "Bm lug cleaning Brush"
+      },
+      {
+        "label": "Suction Cups",
+        "value": "Suction Cups"
+      },
+      {
+        "label": "Pocket Conveyor pockets bend",
+        "value": "Pocket Conveyor pockets bend"
+      },
+      {
+        "label": "Lack of Negative Plates",
+        "value": "Lack of Negative Plates"
+      },
+      {
+        "label": "Lack of P.E Separator",
+        "value": "Lack of P.E Separator"
+      },
+      {
+        "label": "Pocket Conveyor Timing Change",
+        "value": "Pocket Conveyor Timing Change"
+      },
+      {
+        "label": "Machine not on in auto mode",
+        "value": "Machine not on in auto mode"
+      },
+      {
+        "label": "De system not working",
+        "value": "De system not working"
+      },
+      {
+        "label": "Disc Wheel finger damage",
+        "value": "Disc Wheel finger damage"
+      },
+      {
+        "label": "Flap setup not working",
+        "value": "Flap setup not working"
+      },
+      {
+        "label": "Cuttoff valve not working",
+        "value": "Cuttoff valve not working"
+      },
+      {
+        "label": "Track-1 Sensor not working",
+        "value": "Track-1 Sensor not working"
+      },
+      {
+        "label": "Track-2 Sensor not working",
+        "value": "Track-2 Sensor not working"
+      },
+      {
+        "label": "Plate control Sensor not working",
+        "value": "Plate control Sensor not working"
+      },
+      {
+        "label": "Disc wheel Sensor not working",
+        "value": "Disc wheel Sensor not working"
+      },
+      {
+        "label": "Jam Sensor not working",
+        "value": "Jam Sensor not working"
+      },
+      {
+        "label": "Machine not on in auto mode",
+        "value": "Machine not on in auto mode"
+      },
+      {
+        "label": "Hot cuts",
+        "value": "Hot cuts"
+      },
+      {
+        "label": "Improper aligning of groups",
+        "value": "Improper aligning of groups"
+      },
+      {
+        "label": "Improper bonding of lugs",
+        "value": "Improper bonding of lugs"
+      },
+      {
+        "label": "Blow holes on strap",
+        "value": "Blow holes on strap"
+      },
+      {
+        "label": "Improper fluxing of groups",
+        "value": "Improper fluxing of groups"
+      },
+      {
+        "label": "Mounting height variation",
+        "value": "Mounting height variation"
+      },
+      {
+        "label": "Improper ejection of groups",
+        "value": "Improper ejection of groups"
+      },
+      {
+        "label": "Uneven lead flow to mould",
+        "value": "Uneven lead flow to mould"
+      },
+      {
+        "label": "Post height variation",
+        "value": "Post height variation"
+      },
+      {
+        "label": "Strap/Post stuck into mould",
+        "value": "Strap/Post stuck into mould"
+      },
+      {
+        "label": "Strap/Post crack",
+        "value": "Strap/Post crack"
+      },
+      {
+        "label": "Mold centering adjustments",
+        "value": "Mold centering adjustments"
+      },
+      {
+        "label": "Lead pot temperature Low",
+        "value": "Lead pot temperature Low"
+      },
+      {
+        "label": "Lead leakage in mold",
+        "value": "Lead leakage in mold"
+      },
+      {
+        "label": "Water leakage in mold",
+        "value": "Water leakage in mold"
+      },
+      {
+        "label": "Lead extra flash",
+        "value": "Lead extra flash"
+      },
+      {
+        "label": "Mold temperature Low",
+        "value": "Mold temperature Low"
+      },
+      {
+        "label": "Mold temperature High",
+        "value": "Mold temperature High"
+      },
+      {
+        "label": "Left pipe temperature Low",
+        "value": "Left pipe temperature Low"
+      },
+      {
+        "label": "Left pipe temperature High",
+        "value": "Left pipe temperature High"
+      },
+      {
+        "label": "Right pipe temperature Low",
+        "value": "Right pipe temperature Low"
+      },
+      {
+        "label": "Right pipe temperature High",
+        "value": "Right pipe temperature High"
+      },
+      {
+        "label": "Cross block temperature Low",
+        "value": "Cross block temperature Low"
+      },
+      {
+        "label": "Cross block temperature High",
+        "value": "Cross block temperature High"
+      },
+      {
+        "label": "Pump elbow temperature Low",
+        "value": "Pump elbow temperature Low"
+      },
+      {
+        "label": "Improper jig box rotation",
+        "value": "Improper jig box rotation"
+      },
+      {
+        "label": "Pump elbow temperature High",
+        "value": "Pump elbow temperature High"
+      },
+      {
+        "label": "Balance Groups",
+        "value": "Balance Groups"
+      },
+      {
+        "label": "Chiller water",
+        "value": "Chiller water"
+      },
+      {
+        "label": "Alloys",
+        "value": "Alloys"
+      },
+      {
+        "label": "Lack of Flux",
+        "value": "Lack of Flux"
+      },
+      {
+        "label": "Lack of Shims",
+        "value": "Lack of Shims"
+      },
+      {
+        "label": "Lack of Containers",
+        "value": "Lack of Containers"
+      },
+      {
+        "label": "Flux brush change",
+        "value": "Flux brush change"
+      },
+      {
+        "label": "Cos Lug cleaning Brush change",
+        "value": "Cos Lug cleaning Brush change"
+      },
+      {
+        "label": "Flux brush belt wornout",
+        "value": "Flux brush belt wornout"
+      },
+      {
+        "label": "Flux brush not rotate",
+        "value": "Flux brush not rotate"
+      },
+      {
+        "label": "Vibrator table up \u0026 down issue",
+        "value": "Vibrator table up \u0026 down issue"
+      },
+      {
+        "label": "Unloading table up \u0026 down issue",
+        "value": "Unloading table up \u0026 down issue"
+      },
+      {
+        "label": "Robo not ON in auto mode",
+        "value": "Robo not ON in auto mode"
+      },
+      {
+        "label": "Robot stuck",
+        "value": "Robot stuck"
+      },
+      {
+        "label": "Improper gripping of groups",
+        "value": "Improper gripping of groups"
+      },
+      {
+        "label": "Improper placing of groups",
+        "value": "Improper placing of groups"
+      },
+      {
+        "label": "Machine not on in auto mode",
+        "value": "Machine not on in auto mode"
+      },
+      {
+        "label": "Battery continuously rejecting",
+        "value": "Battery continuously rejecting"
+      },
+      {
+        "label": "Power trip",
+        "value": "Power trip"
+      },
+      {
+        "label": "Machine not on in auto mode",
+        "value": "Machine not on in auto mode"
+      },
+      {
+        "label": "More batteries rework as a cell short",
+        "value": "More batteries rework as a cell short"
+      },
+      {
+        "label": "Weld splatters",
+        "value": "Weld splatters"
+      },
+      {
+        "label": "Stress mark on container",
+        "value": "Stress mark on container"
+      },
+      {
+        "label": "Flat weld",
+        "value": "Flat weld"
+      },
+      {
+        "label": "Weld poor appearance",
+        "value": "Weld poor appearance"
+      },
+      {
+        "label": "Low torque",
+        "value": "Low torque"
+      },
+      {
+        "label": "Blow holes on weld",
+        "value": "Blow holes on weld"
+      },
+      {
+        "label": "Weld centering adjustment",
+        "value": "Weld centering adjustment"
+      },
+      {
+        "label": "Electrodes change",
+        "value": "Electrodes change"
+      },
+      {
+        "label": "Values variation",
+        "value": "Values variation"
+      },
+      {
+        "label": "Slaughter not working",
+        "value": "Slaughter not working"
+      },
+      {
+        "label": "Slaughter not working",
+        "value": "Slaughter not working"
+      },
+      {
+        "label": "More batteries reject at sct2",
+        "value": "More batteries reject at sct2"
+      },
+      {
+        "label": "More batteries reject at sct2",
+        "value": "More batteries reject at sct2"
+      },
+      {
+        "label": "Machine not on in auto mode",
+        "value": "Machine not on in auto mode"
+      },
+      {
+        "label": "Power trip",
+        "value": "Power trip"
+      },
+      {
+        "label": "Plattern temperature Low",
+        "value": "Plattern temperature Low"
+      },
+      {
+        "label": "Plattern temperature High",
+        "value": "Plattern temperature High"
+      },
+      {
+        "label": "Improper Cover pickup",
+        "value": "Improper Cover pickup"
+      },
+      {
+        "label": "Post bend",
+        "value": "Post bend"
+      },
+      {
+        "label": "Platen centering adjustments",
+        "value": "Platen centering adjustments"
+      },
+      {
+        "label": "Material Sticking",
+        "value": "Material Sticking"
+      },
+      {
+        "label": "Material improper Melting",
+        "value": "Material improper Melting"
+      },
+      {
+        "label": "Heat seal Leaks",
+        "value": "Heat seal Leaks"
+      },
+      {
+        "label": "Fe system not working",
+        "value": "Fe system not working"
+      },
+      {
+        "label": "Lack of Labels",
+        "value": "Lack of Labels"
+      },
+      {
+        "label": "Lack of Covers",
+        "value": "Lack of Covers"
+      },
+      {
+        "label": "Charge-Eye improper pickup",
+        "value": "Charge-Eye improper pickup"
+      },
+      {
+        "label": "Charge-Eye improper placing",
+        "value": "Charge-Eye improper placing"
+      },
+      {
+        "label": "Long-short not working",
+        "value": "Long-short not working"
+      },
+      {
+        "label": "Lack of Charge eye",
+        "value": "Lack of Charge eye"
+      },
+      {
+        "label": "Water leakage",
+        "value": "Water leakage"
+      },
+      {
+        "label": "Probe improper centering",
+        "value": "Probe improper centering"
+      },
+      {
+        "label": "Conveyor not rotate",
+        "value": "Conveyor not rotate"
+      },
+      {
+        "label": "Post Step",
+        "value": "Post Step"
+      },
+      {
+        "label": "Post bend",
+        "value": "Post bend"
+      },
+      {
+        "label": "Post poor appearance",
+        "value": "Post poor appearance"
+      },
+      {
+        "label": "Improper Centering of mould",
+        "value": "Improper Centering of mould"
+      },
+      {
+        "label": "Gauge not insert",
+        "value": "Gauge not insert"
+      },
+      {
+        "label": "Oxygen",
+        "value": "Oxygen"
+      },
+      {
+        "label": "Lpg",
+        "value": "Lpg"
+      },
+      {
+        "label": "Chiller water",
+        "value": "Chiller water"
+      },
+      {
+        "label": "Cooling water",
+        "value": "Cooling water"
+      },
+      {
+        "label": "Probes",
+        "value": "Probes"
+      },
+      {
+        "label": "Improper engraving appearance",
+        "value": "Improper engraving appearance"
+      },
+      {
+        "label": "Engraving machine not on",
+        "value": "Engraving machine not on"
+      },
+      {
+        "label": "Double time marking",
+        "value": "Double time marking"
+      },
+      {
+        "label": "Improper appearence",
+        "value": "Improper appearence"
+      },
+      {
+        "label": "Machine not on in auto mode",
+        "value": "Machine not on in auto mode"
+      },
+      {
+        "label": "Power trip",
+        "value": "Power trip"
+      },
+      {
+        "label": "Air Pressure low",
+        "value": "Air Pressure low"
+      },
+      {
+        "label": "Balance pressure low",
+        "value": "Balance pressure low"
+      },
+      {
+        "label": "Jigs centering adjustments",
+        "value": "Jigs centering adjustments"
+      },
+      {
+        "label": "Bladders Failures",
+        "value": "Bladders Failures"
+      },
+      {
+        "label": "Bladder",
+        "value": "Bladder"
+      },
+      {
+        "label": "Lack of Foam sheets",
+        "value": "Lack of Foam sheets"
+      },
+      {
+        "label": "Lack of Skids",
+        "value": "Lack of Skids"
+      },
+      {
+        "label": "Forklift delay",
+        "value": "Forklift delay"
+      },
+      {
+        "label": "Commuication meeting",
+        "value": "Commuication meeting"
+      },
+      {
+        "label": "Safety training",
+        "value": "Safety training"
+      },
+      {
+        "label": "Compressed air",
+        "value": "Compressed air"
+      },
+      {
+        "label": "No schedule",
+        "value": "No schedule"
+      },
+      {
+        "label": "Planned shutdown",
+        "value": "Planned shutdown"
+      },
+      {
+        "label": "Audit",
+        "value": "Audit"
+      },
+      {
+        "label": "Trails",
+        "value": "Trails"
+      },
+      {
+        "label": "Jh Time",
+        "value": "Jh Time"
+      },
+      {
+        "label": "Pm",
+        "value": "Pm"
+      },
+      {
+        "label": "Power cut",
+        "value": "Power cut"
+      },
+      {
+        "label": "Milk break",
+        "value": "Milk break"
+      },
+      {
+        "label": "Tea Break",
+        "value": "Tea Break"
+      },
+      {
+        "label": "Dinner Break",
+        "value": "Dinner Break"
+      },
+      {
+        "label": "Manpower Shortage",
+        "value": "Manpower Shortage"
+      },
+      {
+        "label": "Calibration",
+        "value": "Calibration"
+      },
+      {
+        "label": "Cork spray",
+        "value": "Cork spray"
+      },
+      {
+        "label": "Heat seal plattern cleaning",
+        "value": "Heat seal plattern cleaning"
+      },
+      {
+        "label": "Skid Unloading",
+        "value": "Skid Unloading"
+      },
+      {
+        "label": "Standard Loss-Line",
+        "value": "Standard Loss-Line"
+      },
+      {
+        "label": "Training",
+        "value": "Training"
+      },
+      {
+        "label": "Utilities",
+        "value": "Utilities"
+      },
+      {
+        "label": "Management Loss",
+        "value": "Management Loss"
+      },
+      {
+        "label": "Trials",
+        "value": "Trials"
+      },
+      {
+        "label": "Power Cut",
+        "value": "Power Cut"
+      },
+      {
+        "label": "Manpower",
+        "value": "Manpower"
+      },
+      {
+        "label": "Envelope stacking",
+        "value": "Envelope stacking"
+      },
+      {
+        "label": "Robot",
+        "value": "Robot"
+      },
+      {
+        "label": "Duff Weighing",
+        "value": "Duff Weighing"
+      },
+      {
+        "label": "Intercell Welding",
+        "value": "Intercell Welding"
+      },
+      {
+        "label": "WCC",
+        "value": "WCC"
+      },
+      {
+        "label": "SCT1",
+        "value": "SCT1"
+      },
+      {
+        "label": "SCT2",
+        "value": "SCT2"
+      },
+      {
+        "label": "Heat Sealing",
+        "value": "Heat Sealing"
+      },
+      {
+        "label": "Charge-Eye",
+        "value": "Charge-Eye"
+      },
+      {
+        "label": "Post Burning",
+        "value": "Post Burning"
+      },
+      {
+        "label": "Engraving",
+        "value": "Engraving"
+      },
+      {
+        "label": "Laser marking",
+        "value": "Laser marking"
+      },
+      {
+        "label": "Leak Testing",
+        "value": "Leak Testing"
+      },
+      {
+        "label": "Breaks",
+        "value": "Breaks"
+      },
+      {
+        "label": "Preventive Maintenance",
+        "value": "Preventive Maintenance"
+      },
+      {
+        "label": "Type Changeover",
+        "value": "Type Changeover"
+      },
+      {
+        "label": "Breaks",
+        "value": "Breaks"
+      },
+      {
+        "label": "Preventive Maintenance",
+        "value": "Preventive Maintenance"
+      },
+      {
+        "label": "Changeover",
+        "value": "Changeover"
+      },
+      {
+        "label": "Corking",
+        "value": "Corking"
+      },
+      {
+        "label": "Variant Changeover",
+        "value": "Variant Changeover"
+      },
+      {
+        "label": "JH",
+        "value": "JH"
+      }
+    ],
+    "LineSelected": null,
+    "SectionSelected": null,
+    "Sections": [
+      {
+        "label": "Assembly",
+        "value": 2
+      },
+      {
+        "label": "Finishing",
+        "value": 4
+      },
+      {
+        "label": "Formation",
+        "value": 3
+      },
+      {
+        "label": "Overall",
+        "value": 0
+      },
+      {
+        "label": "Plate Preparation",
+        "value": 1
+      }
+    ],
+    "SelectedTableData": null,
+    "SubSectionSelected": null,
+    "SubStation": [],
+    "SubStationSelected": null,
+    "Sub_Sections": [],
+    "Table_data": [
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Disc Wheel Timing Change",
+        "ID": 1,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Disc Wheel"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Double plate pickup",
+        "ID": 2,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Plates improper pickup",
+        "ID": 3,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Plates improper drop at main track",
+        "ID": 4,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Track"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Greasing blade",
+        "ID": 5,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Knurling Station"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Vaccum blower not working",
+        "ID": 6,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Blower"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Vaccum blower trip",
+        "ID": 7,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Blower"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Vaccum low",
+        "ID": 8,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Blower"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Infeed belt damage",
+        "ID": 9,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Overhead belt damage",
+        "ID": 10,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Vaccum filter replacement",
+        "ID": 11,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Filter"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Spray mark sensor not working",
+        "ID": 12,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Separator uncoiler not working in ultrasonic mode",
+        "ID": 13,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Uncoiler"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Double plate sensor not working",
+        "ID": 14,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Feeder magzine not rotate",
+        "ID": 15,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Floor chain not working",
+        "ID": 16,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Track-1 dock chain",
+        "ID": 17,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Track"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Lug cleaning setup not working",
+        "ID": 19,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Track-2 dock chain",
+        "ID": 20,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Track"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Separator Uneven",
+        "ID": 21,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Knurling Station"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Separator cross Knurling",
+        "ID": 22,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Knurling Station"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Separator Cutting",
+        "ID": 23,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Knurling Station"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Plates Jam/stuck at knurling",
+        "ID": 24,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Knurling Station"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Lack of Positive plates",
+        "ID": 25,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Lack of Glass mat",
+        "ID": 26,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Cutter Blade change",
+        "ID": 27,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Knurling Station"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Bm lug cleaning Brush",
+        "ID": 28,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Suction Cups",
+        "ID": 29,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Pocket Conveyor pockets bend",
+        "ID": 30,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Pocket conveyor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Lack of Negative Plates",
+        "ID": 31,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Lack of P.E Separator",
+        "ID": 32,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Pocket Conveyor Timing Change",
+        "ID": 33,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Pocket conveyor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Machine not on in auto mode",
+        "ID": 34,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "De system not working",
+        "ID": 35,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Disc Wheel finger damage",
+        "ID": 36,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Disc Wheel"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Flap setup not working",
+        "ID": 37,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Cuttoff valve not working",
+        "ID": 38,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Feeder"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Track-1 Sensor not working",
+        "ID": 39,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Track-2 Sensor not working",
+        "ID": 40,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Plate control Sensor not working",
+        "ID": 41,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Disc wheel Sensor not working",
+        "ID": 42,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Envelope stacking",
+        "EquipmentKey": 1,
+        "Fault_Code": "Jam Sensor not working",
+        "ID": 43,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Sensor"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Machine not on in auto mode",
+        "ID": 44,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Hot cuts",
+        "ID": 45,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Improper aligning of groups",
+        "ID": 46,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Improper bonding of lugs",
+        "ID": 47,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Blow holes on strap",
+        "ID": 48,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Improper fluxing of groups",
+        "ID": 49,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Mounting height variation",
+        "ID": 50,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Improper ejection of groups",
+        "ID": 51,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Uneven lead flow to mould",
+        "ID": 52,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Post height variation",
+        "ID": 53,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Strap/Post stuck into mould",
+        "ID": 54,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Strap/Post crack",
+        "ID": 55,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Mold centering adjustments",
+        "ID": 56,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Lead pot temperature Low",
+        "ID": 57,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Lead pot"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Lead leakage in mold",
+        "ID": 58,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Water leakage in mold",
+        "ID": 59,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Lead extra flash",
+        "ID": 60,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Mold temperature Low",
+        "ID": 61,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Mold temperature High",
+        "ID": 62,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Left pipe temperature Low",
+        "ID": 63,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Left pipe temperature High",
+        "ID": 64,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Right pipe temperature Low",
+        "ID": 65,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Right pipe temperature High",
+        "ID": 66,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Cross block temperature Low",
+        "ID": 67,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Cross block temperature High",
+        "ID": 68,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Pump elbow temperature Low",
+        "ID": 69,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Improper jig box rotation",
+        "ID": 70,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Pump elbow temperature High",
+        "ID": 71,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Balance Groups",
+        "ID": 72,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Mold"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Chiller water",
+        "ID": 73,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Alloys",
+        "ID": 74,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Lack of Flux",
+        "ID": 75,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Lack of Shims",
+        "ID": 76,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Lack of Containers",
+        "ID": 77,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Input "
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Flux brush change",
+        "ID": 78,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Cos Lug cleaning Brush change",
+        "ID": 79,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Flux brush belt wornout",
+        "ID": 80,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Flux brush not rotate",
+        "ID": 81,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Vibrator table up \u0026 down issue",
+        "ID": 82,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Aligning \u0026 Fluxing"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Unloading table up \u0026 down issue",
+        "ID": 83,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Unloading"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Robot",
+        "EquipmentKey": 3,
+        "Fault_Code": "Robo not ON in auto mode",
+        "ID": 85,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Robot",
+        "EquipmentKey": 3,
+        "Fault_Code": "Robot stuck",
+        "ID": 86,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Robot",
+        "EquipmentKey": 3,
+        "Fault_Code": "Improper gripping of groups",
+        "ID": 87,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Robot",
+        "EquipmentKey": 3,
+        "Fault_Code": "Improper placing of groups",
+        "ID": 88,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Duff Weighing",
+        "EquipmentKey": 4,
+        "Fault_Code": "Machine not on in auto mode",
+        "ID": 89,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Duff Weighing",
+        "EquipmentKey": 4,
+        "Fault_Code": "Battery continuously rejecting",
+        "ID": 90,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Power trip",
+        "ID": 91,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Machine not on in auto mode",
+        "ID": 92,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "More batteries rework as a cell short",
+        "ID": 93,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Weld splatters",
+        "ID": 94,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Stress mark on container",
+        "ID": 95,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Flat weld",
+        "ID": 96,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Weld poor appearance",
+        "ID": 97,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Low torque",
+        "ID": 98,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Blow holes on weld",
+        "ID": 99,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Weld centering adjustment",
+        "ID": 100,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Intercell Welding",
+        "EquipmentKey": 5,
+        "Fault_Code": "Electrodes change",
+        "ID": 101,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "WCC",
+        "EquipmentKey": 6,
+        "Fault_Code": "Values variation",
+        "ID": 102,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "SCT1",
+        "EquipmentKey": 7,
+        "Fault_Code": "Slaughter not working",
+        "ID": 103,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "SCT2",
+        "EquipmentKey": 8,
+        "Fault_Code": "Slaughter not working",
+        "ID": 104,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "SCT2",
+        "EquipmentKey": 8,
+        "Fault_Code": "More batteries reject at sct2",
+        "ID": 105,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "SCT1",
+        "EquipmentKey": 7,
+        "Fault_Code": "More batteries reject at sct2",
+        "ID": 106,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Machine not on in auto mode",
+        "ID": 107,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Power trip",
+        "ID": 108,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Plattern temperature Low",
+        "ID": 109,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Plattern temperature High",
+        "ID": 110,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Improper Cover pickup",
+        "ID": 111,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Post bend",
+        "ID": 112,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Platen centering adjustments",
+        "ID": 113,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Material Sticking",
+        "ID": 114,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Material improper Melting",
+        "ID": 115,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Heat seal Leaks",
+        "ID": 116,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Fe system not working",
+        "ID": 117,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Lack of Labels",
+        "ID": 118,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Heat Sealing",
+        "EquipmentKey": 9,
+        "Fault_Code": "Lack of Covers",
+        "ID": 119,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Charge-Eye",
+        "EquipmentKey": 10,
+        "Fault_Code": "Charge-Eye improper pickup",
+        "ID": 120,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Charge-Eye",
+        "EquipmentKey": 10,
+        "Fault_Code": "Charge-Eye improper placing",
+        "ID": 121,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Charge-Eye",
+        "EquipmentKey": 10,
+        "Fault_Code": "Long-short not working",
+        "ID": 122,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Charge-Eye",
+        "EquipmentKey": 10,
+        "Fault_Code": "Lack of Charge eye",
+        "ID": 123,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Water leakage",
+        "ID": 124,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Probe improper centering",
+        "ID": 125,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Conveyor not rotate",
+        "ID": 126,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Post Step",
+        "ID": 127,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Post bend",
+        "ID": 128,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Post poor appearance",
+        "ID": 129,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Improper Centering of mould",
+        "ID": 130,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Gauge not insert",
+        "ID": 131,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Oxygen",
+        "ID": 132,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Lpg",
+        "ID": 133,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Chiller water",
+        "ID": 134,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Cooling water",
+        "ID": 135,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Post Burning",
+        "EquipmentKey": 11,
+        "Fault_Code": "Probes",
+        "ID": 136,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Engraving",
+        "EquipmentKey": 12,
+        "Fault_Code": "Improper engraving appearance",
+        "ID": 137,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Engraving",
+        "EquipmentKey": 12,
+        "Fault_Code": "Engraving machine not on",
+        "ID": 138,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Laser marking",
+        "EquipmentKey": 13,
+        "Fault_Code": "Double time marking",
+        "ID": 139,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Laser marking",
+        "EquipmentKey": 13,
+        "Fault_Code": "Improper appearence",
+        "ID": 140,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Machine not on in auto mode",
+        "ID": 141,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Power trip",
+        "ID": 142,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Air Pressure low",
+        "ID": 143,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Balance pressure low",
+        "ID": 144,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Jigs centering adjustments",
+        "ID": 145,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Bladders Failures",
+        "ID": 146,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Leak Testing",
+        "EquipmentKey": 14,
+        "Fault_Code": "Bladder",
+        "ID": 147,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Skid Unloading",
+        "EquipmentKey": 15,
+        "Fault_Code": "Lack of Foam sheets",
+        "ID": 148,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Skid Unloading",
+        "EquipmentKey": 15,
+        "Fault_Code": "Lack of Skids",
+        "ID": 149,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Skid Unloading",
+        "EquipmentKey": 15,
+        "Fault_Code": "Forklift delay",
+        "ID": 150,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Commuication meeting",
+        "ID": 151,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Training",
+        "EquipmentKey": 17,
+        "Fault_Code": "Safety training",
+        "ID": 152,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Utilities",
+        "EquipmentKey": 18,
+        "Fault_Code": "Compressed air",
+        "ID": 153,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Management Loss",
+        "EquipmentKey": 19,
+        "Fault_Code": "No schedule",
+        "ID": 154,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Management Loss",
+        "EquipmentKey": 19,
+        "Fault_Code": "Planned shutdown",
+        "ID": 155,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Management Loss",
+        "EquipmentKey": 19,
+        "Fault_Code": "Audit",
+        "ID": 156,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Trials",
+        "EquipmentKey": 20,
+        "Fault_Code": "Trails",
+        "ID": 157,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Jh Time",
+        "ID": 158,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Pm",
+        "ID": 159,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Power Cut",
+        "EquipmentKey": 21,
+        "Fault_Code": "Power cut",
+        "ID": 160,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Milk break",
+        "ID": 161,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Tea Break",
+        "ID": 162,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Dinner Break",
+        "ID": 163,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Manpower",
+        "EquipmentKey": 22,
+        "Fault_Code": "Manpower Shortage",
+        "ID": 164,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Management Loss",
+        "EquipmentKey": 19,
+        "Fault_Code": "Calibration",
+        "ID": 165,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Cork spray",
+        "ID": 166,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Standard Loss-Line",
+        "EquipmentKey": 16,
+        "Fault_Code": "Heat seal plattern cleaning",
+        "ID": 167,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Skid Unloading",
+        "ID": 168,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Standard Loss-Line",
+        "ID": 169,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Training",
+        "ID": 170,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Utilities",
+        "ID": 171,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Management Loss",
+        "ID": 172,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Trials",
+        "ID": 173,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Power Cut",
+        "ID": 174,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Manpower",
+        "ID": 175,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Others"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Envelope stacking",
+        "ID": 176,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Robot",
+        "ID": 177,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Duff Weighing",
+        "ID": 178,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Intercell Welding",
+        "ID": 179,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "WCC",
+        "ID": 180,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "SCT1",
+        "ID": 181,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "SCT2",
+        "ID": 182,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Heat Sealing",
+        "ID": 183,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Charge-Eye",
+        "ID": 184,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Post Burning",
+        "ID": 185,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Engraving",
+        "ID": 186,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Laser marking",
+        "ID": 187,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Unplanned",
+        "Equipment": "Cast On Strap",
+        "EquipmentKey": 2,
+        "Fault_Code": "Leak Testing",
+        "ID": 188,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": "Machine"
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Breaks",
+        "ID": 190,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Preventive Maintenance",
+        "ID": 191,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Type Changeover",
+        "ID": 192,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Breaks",
+        "ID": 193,
+        "Section": "Plate Preparation",
+        "SectionKey": 1,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Preventive Maintenance",
+        "ID": 194,
+        "Section": "Plate Preparation",
+        "SectionKey": 1,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Changeover",
+        "ID": 195,
+        "Section": "Plate Preparation",
+        "SectionKey": 1,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": "",
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Corking",
+        "ID": 196,
+        "Section": "Plate Preparation",
+        "SectionKey": 1,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "Variant Changeover",
+        "ID": 197,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": null
+      },
+      {
+        "Description": null,
+        "Downtime_Type": "Planned",
+        "Equipment": null,
+        "EquipmentKey": null,
+        "Fault_Code": "JH",
+        "ID": 212,
+        "Section": "Assembly",
+        "SectionKey": 2,
+        "SubSection": null,
+        "SubSectionKey": null,
+        "SubStation": ""
+      }
+    ],
+    "update": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.Description \u003d None\n\tself.custom.DowntimeType \u003d None\n\tself.custom.EquipmentSelected \u003d None\n\tself.custom.FaultCodeSelected \u003d None\n\tself.custom.SectionSelected \u003d None\n\tself.custom.SubSectionSelected \u003d None\n\tself.getChild(\"root\").getChild(\"fc_dropdown\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_cancel_pb\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_footer\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Description": {
+      "persistent": true
+    },
+    "custom.DownTimeType": {
+      "persistent": true
+    },
+    "custom.DowntimeTypeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_downtime_type/dttype_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.EquipmentSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_equipment/equipment_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Equipments": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "SectionKey": "{view.custom.SectionSelected}",
+            "SubSectionKey": "{view.custom.SubSectionSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_Equipment",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.FaultCodeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_fault_code/faultcode_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.FaultCodes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "DowntimeType": "{view.custom.DowntimeTypeSelected}",
+            "EquipmentKey": "{view.custom.EquipmentSelected}",
+            "SectionKey": "{view.custom.SectionSelected}",
+            "SubSectionKey": "{view.custom.SubSectionSelected}",
+            "SubStation": "{view.custom.SubStationSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_Faultcode",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.SectionSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_section/section_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Sections": {
+      "binding": {
+        "config": {
+          "queryPath": "KPI/FaultCodeConfiguration/Get_Section",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\tself.custom.SectionSelected \u003d None\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.SelectedTableData": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_Faultcode_table/faultcode_table.props.selection.data[0]"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SubSectionSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_sub_section/sub_section_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SubStation": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Equipment": "{view.custom.EquipmentSelected}",
+            "Section": "{view.custom.SectionSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_SubStation",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.SubStationSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_sub_station/substation_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Sub_Sections": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Section": "{view.custom.SectionSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_SubSection",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\tself.custom.SubSectionSelected \u003d None\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Table_data": {
+      "binding": {
+        "config": {
+          "queryPath": "KPI/FaultCodeConfiguration/GetFaultcode_Table",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " CONFIGURATION \u003e FAULTCODE CONFIGURATION",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "FAULT CODE CONFIGURATION",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_0"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "backgroundColor": "#B4D342",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": 1,
+            "fontWeight": "bold",
+            "margin": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "FAULT CODE",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title2"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.SectionSelected \u003d None\n\tself.view.custom.SubSectionSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003dNone\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.Description \u003d None\n\tself.view.custom.update \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_cancel_pb\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d True\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\t\n\n\t\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add_button"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": "0 "
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/add_circle"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "marginBottom": 10,
+                    "marginRight": "10px",
+                    "marginTop": 10
+                  },
+                  "text": "ADD",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.SectionSelected \u003d None\n\tself.view.custom.SubSectionSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003dNone\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.Description \u003d None\n\tself.view.custom.update \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_cancel_pb\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d False\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "delete_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/delete"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "marginBottom": 10,
+                    "marginTop": "10px"
+                  },
+                  "text": "DELETE",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "220px",
+              "shrink": 0
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "center"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_1"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": 1,
+            "fontWeight": "bold",
+            "margin": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "key": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ID",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "ID"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubSectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section ID"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": "",
+                    "overflowWrap": "break-word",
+                    "textOverflow": "clip"
+                  },
+                  "visible": true,
+                  "width": 120
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubStation",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section ID"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment_ID",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Fault Code"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Downtime_Type",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "DownTime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 80
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Description",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Description"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "120%"
+                }
+              ]
+            },
+            "events": {
+              "component": {
+                "onRowClick": {
+                  "config": {
+                    "script": "\tvalue \u003d event.value\n\t\n\t\n\tself.view.custom.SectionSelected \u003d value[\u0027SectionKey\u0027]\n\tself.view.custom.SubSectionSelected \u003d value[\u0027SubSectionKey\u0027]\n\tself.view.custom.DowntimeTypeSelected\u003d value[\u0027Downtime_Type\u0027]\n\tself.view.custom.EquipmentSelected \u003d value[\u0027EquipmentKey\u0027]\n\tself.view.custom.SubStationSelected \u003d value[\u0027SubStation\u0027]\n\tself.view.custom.FaultCodeSelected \u003d value[\u0027Fault_Code\u0027]\n\tself.view.custom.Description \u003d value[\u0027Description\u0027]\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "faultcode_table"
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Table_data"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "padding": "10px",
+                "textOverflow": "clip"
+              },
+              "cells": {
+                "style": {
+                  "overflowWrap": "normal",
+                  "paddingRight": "5px"
+                }
+              },
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ID",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "ID"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 30
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Section",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Section"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 100
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubSection",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 100
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Equipment"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": "",
+                    "overflowWrap": "break-word",
+                    "textOverflow": "clip"
+                  },
+                  "visible": true,
+                  "width": "170%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubStation",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Station"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "100%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Fault_Code",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Fault Code"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "100%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Downtime_Type",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "DownTime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Description",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Description"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "110%"
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "SectionKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "SubSectionKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "EquipmentKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "dragOrderable": false,
+              "emptyMessage": {
+                "noData": {
+                  "text": "No Open Tickets"
+                }
+              },
+              "headerStyle": {
+                "overflowX": "hidden"
+              },
+              "pager": {
+                "bottom": false,
+                "style": {
+                  "overflowX": "hidden"
+                }
+              },
+              "rows": {
+                "style": {
+                  "overflowWrap": "break-word",
+                  "overflowX": "hidden",
+                  "textOverflow": "clip"
+                }
+              },
+              "style": {
+                "boxShadow": "2px 2px #D3D3D3",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "textOverflow": "clip"
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "fc_Faultcode_table"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "margin": "1px",
+            "marginLeft": "10px",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "padding": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Section"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "section_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Sections"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Section"
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_section"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Sub Section ID"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "sub_section_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Sub_Sections"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "..../fc_Faultcode_table/faultcode_table.props.selection.data[0].SubSection"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Sub Section ID..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_sub_section"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.SectionSelected} \u003d 1"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Downtime Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "dttype_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.DownTimeType"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Downtime Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": "Unplanned"
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_downtime_type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Equipment"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "equipment_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Equipments"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Equipment..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_equipment"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.DowntimeTypeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "marginTop": "0px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Sub Station"
+                },
+                "meta": {
+                  "name": "Markdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "substation_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.SubStation"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Sub Station"
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_sub_station"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.DowntimeTypeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Fault Code"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Description"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "description_TextField"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Description"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Description...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_description"
+            },
+            "position": {
+              "basis": "520px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "basis": "150px",
+          "display": false,
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start",
+          "style": {
+            "margin": "1px",
+            "padding": "1px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Close the dropdowns (editing options)\n\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_footer\").position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 10,
+                "borderBottomRightRadius": 10,
+                "borderTopLeftRadius": 10,
+                "borderTopRightRadius": 10
+              },
+              "text": "cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_cancel_pb"
+        },
+        "position": {
+          "basis": "50px",
+          "display": false
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "marginLeft": "10px",
+            "marginRight": "10px",
+            "marginTop": 0
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Get Input from user\n   \tsection \u003d self.view.custom.SectionSelected\n   \tsubsec \u003d self.view.custom.SubSectionSelected\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\t\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None:\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_Confirmation\",\n\t\t\ttitle \u003d \"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue)\n\t\t\t\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\n\t\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "SAVE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "Save",
+                  "pageScope": true,
+                  "script": "\t# Get Input from user\n   \tsection \u003d self.view.custom.SectionSelected\n   \tsubsec \u003d self.view.custom.SubSectionSelected\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n   \tdescription \u003d self.view.custom.Description\n   \tsub_station \u003d self.view.custom.SubStationSelected\n\tupdate \u003d self.view.custom.update\n\t\n\tif sub_station is None:\n\t\tsub_station \u003d \"\"\n\t# inserting data\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None:\n\t\tif update \u003d\u003d False:\n\t\t\tsystem.db.execUpdate(\"KPI/FaultCodeConfiguration/Insert_FaultCode_Data\", {\n\t\t\t\t \"Section\" :section,\n\t\t\t\t \"SubSection\"  :subsec,\n\t\t\t\t \"Equipment\"  :equipment,\n\t\t\t\t \"FaultCode\"  :faultcode,\n\t\t\t\t \"DowntimeType\"  :dt_type,\n\t\t\t\t \"Description\" :description,\n\t\t\t\t \"SubStation\" :sub_station}\n\t\t\t\t )\n\t\t# Updating Data\n\t\telse:\n\t\t\tsystem.db.execUpdate(\"KPI/FaultCodeConfiguration/Update_FaultCode_Data\", {\n\t\t\t \"Section\"  :section,\n\t\t\t \"SubSection\" :subsec,\n\t\t \t\"Equipment\" :equipment,\n\t\t\t\"FaultCode\"  :faultcode,\n\t\t\t\"DowntimeType\"  :dt_type,\n\t\t\t\"Description\" :description\n\t\t\t }\n\t\t\t ) \n\telse:\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\t\"Popup/DTTracker_warning\",\n\t\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\t\ttitle \u003d \"Warning\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\t# Reset fields only after successful insert\n\tself.view.custom.SectionSelected \u003d None\n\tself.view.custom.SubSectionSelected \u003dNone\n\tself.view.custom.EquipmentSelected \u003d None\n\tself.view.custom.SubStationSelected \u003d None\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.Description \u003d None\n\t# Refreshing the table\n\tself.view.refreshBinding(\"custom.Table_data\")\n\t# Closing the Confirmation Popup\n\tsystem.perspective.closePopup(\u0027\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Get Input from user\n\tsection \u003d self.view.custom.SectionSelected\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\t\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None:\n\t\t\tsystem.perspective.openPopup(\u0027deleteconfirmation\u0027,\n\t\t\t\"Popup/delete_Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue)\n\t\t\t\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\t\ttitle \u003d \"Warning\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\n\t\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "delete_button"
+            },
+            "position": {
+              "basis": "200px",
+              "display": false
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "Delete",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "delete",
+                  "pageScope": true,
+                  "script": "\t\t\t# Get Input from user\n\tsection \u003d self.view.custom.SectionSelected\n   \tsubsec \u003d self.view.custom.SubSectionSelected\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\t\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None:\n\t\tsystem.db.execUpdate(\"KPI/FaultCodeConfiguration/Delete_Faultcode_Data\", {\n\t\t\t \"Section\" :section,\n\t\t\t \"Subsec\"  :subsec,\n\t\t\t \"Equipment\"  :equipment,\n\t\t\t \"FaultCode\" :faultcode,\n\t\t\t \"DtType\" :dt_type}\n\t\t\t )\n\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\t\ttitle \u003d \"Warning\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t)\n\t# Reset fields only after successful insert\n\tself.view.custom.Description \u003d None\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.SectionSelected \u003d None\n\tself.view.custom.SubSectionSelected \u003d None\n \tself.view.custom.SubStationSelected \u003d None\n \t# Refreshing the table\n\tself.view.refreshBinding(\"custom.Table_data\")\n\t# Closing the confirmation popup\n\tsystem.perspective.closePopup(\u0027deleteconfirmation\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Clear the selected data\n\tself.view.custom.Description \u003d None\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.SectionSelected \u003d None\n\tself.view.custom.SubSectionSelected \u003d None"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "CLEAR",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "80px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginTop": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

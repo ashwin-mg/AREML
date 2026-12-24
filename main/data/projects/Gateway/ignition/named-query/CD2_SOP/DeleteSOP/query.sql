@@ -1,0 +1,1 @@
+DELETE FROM CD2_ChangeOver_SOP_Logs WHERE ID = :sopId

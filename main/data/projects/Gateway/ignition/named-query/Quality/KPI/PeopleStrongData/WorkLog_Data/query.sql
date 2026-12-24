@@ -1,0 +1,1 @@
+select count(*) from peoplestrongdata where cast(entrytimestamp as date) = cast(getdate() as date)  and lower(department) like lower(concat('%',:department,'%'))

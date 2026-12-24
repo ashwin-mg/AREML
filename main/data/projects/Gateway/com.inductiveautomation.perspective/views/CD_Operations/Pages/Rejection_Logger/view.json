@@ -1,0 +1,2133 @@
+{
+  "custom": {
+    "Comments": "",
+    "DefectcodeSelected": null,
+    "Defectcodes": [],
+    "LineSelected": null,
+    "Lines": [
+      {
+        "label": "A",
+        "value": 11
+      },
+      {
+        "label": "B",
+        "value": 12
+      },
+      {
+        "label": "C",
+        "value": 13
+      },
+      {
+        "label": "D",
+        "value": 14
+      },
+      {
+        "label": "E",
+        "value": 15
+      },
+      {
+        "label": "F",
+        "value": 16
+      },
+      {
+        "label": "G",
+        "value": 17
+      },
+      {
+        "label": "H",
+        "value": 18
+      },
+      {
+        "label": "I",
+        "value": 19
+      },
+      {
+        "label": "J",
+        "value": 20
+      }
+    ],
+    "MachineSelected": null,
+    "Plant": [
+      {
+        "label": "CD2",
+        "value": 2
+      }
+    ],
+    "PlantSelected": 2,
+    "Process": [],
+    "ProcessSelected": null,
+    "Reciepes": [],
+    "RecipeSelected": null,
+    "RejectionCount": 0,
+    "RejectionTypes": [],
+    "RejectiontypeSelected": null,
+    "date": "2026-12-23",
+    "itemcode_selected": null,
+    "itemcodes": [],
+    "machines": [],
+    "plantKey": 2,
+    "shiftSelected": null,
+    "shifts": [
+      {
+        "label": "A",
+        "value": "A"
+      },
+      {
+        "label": "B",
+        "value": "B"
+      },
+      {
+        "label": "C",
+        "value": "C"
+      }
+    ]
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\t# Clear \u0026 Reset the data\n\tself.custom.LineSelected \u003d None\n\tself.custom.MachineSelected \u003d None\n\tself.custom.DefectcodeSelected \u003d None\n\tself.custom.RejectionCount \u003d 0\n\tself.custom.shiftSelected \u003d None\n\tself.custom.itemcode_selected \u003d None\n\tself.custom.RejectiontypeSelected \u003d None\n\tself.custom.ProcessSelected \u003d None\n\tself.custom.RecipeSelected \u003d None\n\tself.getChild(\"root\").getChild(\"fc_Date\").getChild(\"DateTimeInput\").props.value \u003d system.date.now()\n"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "permissions": {
+    "securityLevels": [],
+    "type": "AllOf"
+  },
+  "propConfig": {
+    "custom.Comments": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_comments/TextArea.props.text"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.DefectcodeSelected": {
+      "persistent": true
+    },
+    "custom.Defectcodes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "{view.custom.plantKey}",
+            "Process": "{view.custom.ProcessSelected}",
+            "RejectionType": "{view.custom.RejectiontypeSelected}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/Get_Defect_codes",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.LineSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_line/line_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Lines": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "plant_id": "{view.custom.plantKey}"
+          },
+          "queryPath": "CD_Operations/Hierarchy/GetLine",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Plant": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Name": "{session.custom.cdPlant.PlantName}"
+          },
+          "queryPath": "CD_Operations/Utility/getPlant",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.PlantSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_plant/plant_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Process": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "{view.custom.plantKey}",
+            "RejectionType": "{view.custom.RejectiontypeSelected}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/Get_RejectionProcess",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Reciepes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "LineKey": "{view.custom.LineSelected}",
+            "MachineKey": "{view.custom.MachineSelected}",
+            "PlantKey": "{view.custom.plantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/Get_Mold_Name",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.RecipeSelected": {
+      "persistent": true
+    },
+    "custom.RejectionCount": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_rejectionCount/FlexContainer/NumericEntryField.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.RejectionTypes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "{view.custom.plantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/Get_RejectionTypes",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.RejectiontypeSelected": {
+      "persistent": true
+    },
+    "custom.itemcode_selected": {
+      "persistent": true
+    },
+    "custom.itemcodes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "MoldName": "{view.custom.RecipeSelected}",
+            "PlantKey": "{view.custom.plantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/Rejection/Get_ItemCode",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.machines": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "linekey": "{view.custom.LineSelected}",
+            "plant_id": "{view.custom.plantKey}"
+          },
+          "queryPath": "CD_Operations/Hierarchy/GetMachine",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.plantKey": {
+      "binding": {
+        "config": {
+          "path": "session.custom.cdPlant.PlantKey"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.shiftSelected": {
+      "persistent": true
+    },
+    "custom.shifts": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 710,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Plant"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color:white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "plant_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Plant"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.plantKey"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "enabled": false,
+              "placeholder": {
+                "text": "Section ..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_plant"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Line"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "line_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Lines"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Line..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": null
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_line",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Defect Code"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "faultcode_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Defectcodes"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.DefectcodeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.view.custom.RejectionCount \u003d 0"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "FaultCode..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_DefectCodes"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 11,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 11,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 11,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Rejection Count"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tif self.getSibling(\"NumericEntryField\").props.value \u003e 0:\n\t    self.getSibling(\"NumericEntryField\").props.value -\u003d 1"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_0"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/horizontal_rule"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "align": "center",
+                  "format": "0,0",
+                  "inputBounds": {
+                    "minimum": 0
+                  },
+                  "spinner": {
+                    "enabled": false
+                  },
+                  "style": {
+                    "classes": "Components/NumericEntry",
+                    "fontSize": 25,
+                    "marginLeft": "20px",
+                    "marginRight": "20px"
+                  },
+                  "value": 0
+                },
+                "type": "ia.input.numeric-entry-field"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tself.getSibling(\"NumericEntryField\").props.value+\u003d1\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/add"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_rejectionCount"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 12,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 12,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 12,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 80
+        },
+        "props": {
+          "alignItems": "flex-start",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Clear \u0026 reset the selected data\n\tself.view.custom.LineSelected \u003d None\n\tself.view.custom.MachineSelected \u003d None\n\tself.view.custom.DefectcodeSelected \u003d None\n\tself.view.custom.RejectionCount \u003d 0\n\tself.view.custom.Comments \u003d \u0027\u0027\n\tself.view.custom.itemcode_selected \u003d None\n\tself.view.custom.shiftSelected \u003d None\n\tself.view.custom.date \u003d None\n\tself.parent.getChild(\"fc_Date\").getChild(\"DateTimeInput\").props.value \u003d None\n\tself.view.custom.ProcessSelected \u003d None\n\tself.view.custom.RejectiontypeSelected \u003d None\n\tself.view.custom.RecipeSelected \u003d None\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "clearButton"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 7,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 7,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 7,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 2,
+              "span": 3
+            }
+          ],
+          "height": 50
+        },
+        "props": {
+          "style": {
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "classes": "Components/save_clear_button",
+            "margin": "2px",
+            "outlineStyle": "none"
+          },
+          "text": "CLEAR"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "binding": "\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003eMachine\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e"
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "514px"
+            },
+            "props": {
+              "source": "\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003eMachine\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e",
+              "style": {
+                "classes": "Header/sub_title",
+                "marginLeft": 15
+              },
+              "text": "Rejection Logger",
+              "textStyle": {
+                "classes": "Header/sub_title",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header"
+        },
+        "position": {
+          "basis": "45px",
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            }
+          ],
+          "height": 40,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1A4257",
+            "border": "1px solid #0E2337",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderRadius": "8px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "marginBottom": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Comments"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "TextArea"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "placeholder": "Comments...",
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.text-area"
+          }
+        ],
+        "meta": {
+          "name": "fc_comments"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 2.5,
+              "rowIndex": 3,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 4,
+              "rowIndex": 3,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": -0.5,
+              "rowIndex": 1,
+              "span": 12
+            }
+          ],
+          "height": 152
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "machines"
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "514px"
+            },
+            "props": {
+              "text": "Quality \u003e Rejection Logger",
+              "textStyle": {
+                "classes": "Header/BreadCrumbs"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_breadcrumbs"
+        },
+        "position": {
+          "basis": "30px",
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            }
+          ],
+          "height": 30
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 2,
+              "rowIndex": 2,
+              "span": 1
+            },
+            {
+              "colIndex": 11,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 2,
+              "span": 1
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 1,
+              "span": 1
+            }
+          ],
+          "height": 37
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Get Input from user\n\tDefectcode \u003d self.view.custom.DefectcodeSelected\n\tline \u003d self.view.custom.LineSelected\n\tplant \u003d self.view.custom.plantKey\n\trejection_count \u003d self.view.custom.RejectionCount\n\tcomments \u003d self.view.custom.Comments\n\treciepe \u003d self.view.custom.RecipeSelected\n\tmachine \u003d self.view.custom.MachineSelected\n\tdate \u003d self.view.custom.date\n\tshift \u003d self.view.custom.shiftSelected\n\titemcode \u003d self.view.custom.itemcode_selected\n\tprocess \u003d self.view.custom.ProcessSelected\n\trejecttype \u003d self.view.custom.RejectiontypeSelected\n\n\tif all(v not in (None, \u0027\u0027) for v in [line, plant, reciepe, machine, Defectcode, date, shift, itemcode, process, rejecttype]) and rejection_count not in (None, 0):\n\t\tif Defectcode \u003d\u003d \"Others\" and (comments is None or comments \u003d\u003d \u0027\u0027):\n\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\u0027warning\u0027,\n\t\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\t\ttitle\u003d\"Warning\",\n\t\t\t\tparams\u003d{\"Message\": \"A comment is required when the fault code is set to \u0027Others\u0027.\"},\n\t\t\t\tshowCloseIcon\u003dFalse,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\t\telse:\n\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\u0027warning\u0027,\n\t\t\t\t\"CD_Operations/Popups/DTTracker_Confirmation\",\n\t\t\t\ttitle\u003d\"Confirmation\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tparams\u003d{\"Message\": \"Please complete all required fields before submitting\"},\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "saveButton"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 2,
+              "name": "sm",
+              "order": 0.5,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 2,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 2,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 2,
+              "span": 3
+            }
+          ],
+          "height": 50
+        },
+        "props": {
+          "style": {
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "classes": "Components/save_clear_button",
+            "margin": "2px",
+            "outlineStyle": "none"
+          },
+          "text": "SAVE"
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "Save",
+              "pageScope": true,
+              "script": "\timport sys\n\tlogger \u003d system.util.getLogger(\"CD_Operations Rejection\")\n\tDefectcode \u003d self.view.custom.DefectcodeSelected\n\tline \u003d self.view.custom.LineSelected\n\tplant \u003d self.view.custom.plantKey\n\trejection_count \u003d self.view.custom.RejectionCount\n\tcomments \u003d self.view.custom.Comments\n\trecipe \u003d self.view.custom.RecipeSelected\n\tmachine \u003d self.view.custom.MachineSelected\n\tcreated_by \u003d self.session.props.auth.user.userName\n\tdate \u003d self.view.custom.date\n\tshift \u003d self.view.custom.shiftSelected\n\titemcode \u003d self.view.custom.itemcode_selected\n\tprocess \u003d self.view.custom.ProcessSelected\n\trejecttype \u003d self.view.custom.RejectiontypeSelected\n\n\tif all(v is not None for v in [Defectcode, line, machine, plant, rejection_count, date, shift, process, rejecttype]):\n\t\ttry:\n\t\t\tsystem.db.execUpdate(\"CD_Operations/KPI/Rejection/Insert_rejection\", {\n\t\t\t\t\"PlantKey\": plant,\n\t\t\t\t\"LineKey\": line,\n\t\t\t\t\"MachineKey\": machine,\n\t\t\t\t\"Recipe\": recipe,\n\t\t\t\t\"DefectCode\": Defectcode,\n\t\t\t\t\"RejectionCount\": rejection_count,\n\t\t\t\t\"Comments\": comments,\n\t\t\t\t\"CreatedBy\": created_by,\n\t\t\t\t\"Date\": date,\n\t\t\t\t\"Shift\": shift,\n\t\t\t\t\"ItemCode\": itemcode,\n\t\t\t\t\"Process\": process,\n\t\t\t\t\"RejectionType\": rejecttype,\n\t\t\t\t\"SectionKey\": None,\n\t\t\t\t\"ClassKey\": None,\n\t\t\t\t\"SubClassKey\": None,\n\t\t\t\t\"CategoryKey\": None\n\t\t\t})\n\t\t\tself.view.custom.DefectcodeSelected \u003d None\n\t\t\tself.view.custom.RejectionCount \u003d 0\n\t\t\tself.view.custom.Comments \u003d \u0027\u0027\n\t\t\tsystem.perspective.closePopup(\u0027\u0027)\n\t\texcept Exception as e:\n\t\t\tlogger.error(\"RejectionTracker insert failed\")\n\t\t\tlogger.error(str(sys.exc_info()))\n\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\u0027error\u0027,\n\t\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\t\ttitle\u003d\"Error\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue,\n\t\t\t\tparams\u003d{\"Message\": \"Error inserting rejection data: \" + str(e)}\n\t\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Recipe"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Reciepes"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.RecipeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Reciepe..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Recipe"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Machine"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.machines"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.MachineSelected"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Machines..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Machine_0"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Date"
+            },
+            "meta": {
+              "name": "Markdown_1"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e\u0026nbsp;*\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.formattedValue": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.date"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "format": "yyyy-MM-DD",
+              "inputProps": {
+                "style": {
+                  "classes": "",
+                  "fontSize": "18px",
+                  "fontWeight": "bold"
+                }
+              },
+              "pickerType": "date",
+              "style": {
+                "fontSize": "18px",
+                "padding": "5px"
+              },
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1798004791565
+                ],
+                "$ts": 1798004791565
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "fc_Date"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Shift"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e\u0026nbsp;*\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "line_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.shifts"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.shiftSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Shift..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_shift",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "ItemCode"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "itemcode_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.itemcodes"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.itemcode_selected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "overflow": "value",
+              "placeholder": {
+                "text": "PartNumber..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style",
+                "overflow": "auto"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_ItemCode"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 8
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 8
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 8
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px",
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Rejection Type"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.RejectionTypes"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.RejectiontypeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Rejection Types..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_RejectionType"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Process"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Process"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.ProcessSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Process..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Process"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 10.5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 10.5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 10.5,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "breakpoints": [
+        {
+          "minWidth": 200,
+          "name": "sm"
+        },
+        {
+          "minWidth": 400,
+          "name": "md"
+        },
+        {
+          "minWidth": 1000,
+          "name": "lg"
+        }
+      ],
+      "currentBreakpoint": "lg",
+      "gutters": {
+        "horizontal": 4
+      },
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.column"
+  }
+}

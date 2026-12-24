@@ -1,0 +1,225 @@
+{
+  "custom": {},
+  "params": {
+    "IC_Deviation": "value",
+    "IC_StdTime": "value",
+    "Instances": [],
+    "Loading_Deviation": null,
+    "Loading_StdTime": "value",
+    "SPV_Deviation": "value",
+    "SPV_StdTime": "value",
+    "Unloading_Deviation": "value",
+    "Unloading_StdTime": 7
+  },
+  "propConfig": {
+    "params.IC_Deviation": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.IC_StdTime": {
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.Instances": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.Loading_Deviation": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Loading_StdTime": {
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.SPV_Deviation": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.SPV_StdTime": {
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.Unloading_Deviation": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Unloading_StdTime": {
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": "auto",
+      "width": "auto"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "1015px"
+            },
+            "props": {
+              "text": "FEEDBACK",
+              "textStyle": {
+                "fontSize": "32PX",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "AUTO"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.Instances"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[2].Deviation": {
+            "binding": {
+              "config": {
+                "path": "view.params.Unloading_Deviation"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[2].Std_Time": {
+            "binding": {
+              "config": {
+                "path": "view.params.Unloading_StdTime"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "path": "ChangeOverSOP_New/Reasons",
+          "style": {
+            "padding": "5px",
+            "paddingLeft": "5px"
+          }
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tlogger \u003d system.util.getLogger(\"Feed back\")\n\tinstances \u003d self.parent.parent.getChild(\"FlexRepeater\").props.instances\n\tfor inst in instances:\n\t\treason \u003d inst[\"otherReason\"] if inst[\"SelectedReason\"] \u003d\u003d \"Other\" else inst[\"SelectedReason\"]\n\t\tparams \u003d {\n\t\t\t\"sopId\":inst[\"sopID\"],\n\t\t\t\"deviationReason\":reason,\n\t\t\t\"stdTime\":inst[\"Std_Time\"],\n\t\t\t\"phase\":inst[\"Phase\"],\n\t\t\t\"correctiveReason\":inst[\"CorrectiveReason\"],\n\t\t\t\"deviation\":inst[\"Deviation\"]\n\t\t}\n\t\t\n\t\ttry:\n\t\t\taffetcted \u003d system.db.execUpdate(\"\", params)\n\t\t\tlogger.info(\"Rows affected by EndTime update steps logs: %s\" % affetcted)\n\t\t\tif affected \u003d\u003d 0:\n\t\t\t\tlogger.warn(\"WARNING: Feedback histroy is not saved\")\n\t\texcept Exception as e:\n\t\t\tlogger.error(\"DB Error executing EndTime Named Query\")\n\t\n\tsystem.perspective.closePopup(\"FEEDBACK\")\n\tsystem.perspective.sendMessage(\"ResetSOP\", payload\u003d{})\n    "
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_submit"
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#00AC00",
+                "borderStyle": "none",
+                "marginRight": "50px",
+                "outlineStyle": "none",
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "text": "Submit"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\"FEEDBACK\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#AAAAAA",
+                "borderStyle": "none",
+                "marginLeft": "50px",
+                "outlineStyle": "none",
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_submit"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "paddingBottom": 13,
+            "paddingTop": 13
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-evenly",
+      "style": {
+        "classes": "MobileScreen/background_color"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "5101c2d004df3d31637fb697f61ba5bb9745ae6d5ffe7b5be12913eef8c41fef",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:19Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "line_Id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_Id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "item_code",
+        "sqlType": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+SELECT distinct MoldName FROM CD2_Recipe_Details_Master where  MachineName = :MachineName 

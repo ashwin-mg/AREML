@@ -1,0 +1,280 @@
+{
+  "custom": {},
+  "params": {
+    "display": true,
+    "dropdown": false,
+    "imagePath": "",
+    "label": "Home",
+    "svgViewBox": "0 0 32 32",
+    "target": "value",
+    "viewDrop": true
+  },
+  "propConfig": {
+    "params.display": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.dropdown": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.imagePath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.svgViewBox": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.target": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewDrop": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 60,
+      "width": 347
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.navigate(self.parent.custom.path)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "dashboard (6)"
+            },
+            "position": {
+              "basis": "28px"
+            },
+            "propConfig": {
+              "props.viewBox": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.svgViewBox"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "d": "m173.7 107v16c0 .796-.221 1.559-.615 2.121-.394.563-.928.879-1.485.879h-11.2c-.557 0-1.091-.316-1.485-.879-.394-.562-.615-1.325-.615-2.121v-7.132c.341.087.692.132 1.05.132 3.284 0 5.95-3.809 5.95-8.5s-2.666-8.5-5.95-8.5c-.181 0-.36.012-.536.034.385-.633.953-1.034 1.586-1.034h7v6c0 .796.221 1.559.615 2.121.394.563.928.879 1.485.879zm-11.2 14v-1c0-.552-.314-1-.7-1s-.7.448-.7 1v1c0 .552.314 1 .7 1s.7-.448.7-1zm2.8 0v-4c0-.552-.314-1-.7-1s-.7.448-.7 1v4c0 .552.314 1 .7 1s.7-.448.7-1zm2.8 0v-3c0-.552-.314-1-.7-1s-.7.448-.7 1v3c0 .552.314 1 .7 1s.7-.448.7-1zm2.8 0v-7c0-.552-.314-1-.7-1s-.7.448-.7 1v7c0 .552.314 1 .7 1s.7-.448.7-1zm-2.1-22.981c.503.082.972.422 1.316.963l3.038 4.773c.227.358.389.785.475 1.245h-4.129c-.186 0-.364-.105-.495-.293-.131-.187-.205-.442-.205-.707zm-4.954 10.481c-.337 3.113-2.223 5.5-4.496 5.5-2.511 0-4.55-2.913-4.55-6.5 0-3.247 1.671-5.942 3.85-6.423v5.423c0 1.105.627 2 1.4 2zm-3.796-7.423c1.951.431 3.495 2.636 3.796 5.423h-3.796z",
+                          "name": "path",
+                          "type": "path"
+                        }
+                      ],
+                      "name": "group",
+                      "transform": "matrix(1.429 0 0 1 -75.143 0)",
+                      "type": "group"
+                    }
+                  ],
+                  "name": "group",
+                  "transform": "translate(-144 -96)",
+                  "type": "group"
+                }
+              ]
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.props.text \u003d\u003d\u0027Tickets\u0027:\n\t\turl \u003d self.session.props.gateway.address\n\t\tticketUrl \u003d \u0027%s/data/perspective/client/MaintenanceTickets\u0027%url\n\t\tsystem.perspective.navigate(url\u003dticketUrl,newTab\u003dTrue)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.label"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "1em",
+                "fontWeight": "500",
+                "overflow": "hidden",
+                "paddingLeft": "15px"
+              },
+              "textStyle": {
+                "overflow": "hidden",
+                "overflowWrap": "normal",
+                "textOverflow": "clip",
+                "whiteSpace": "nowrap"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "domId": "Dropdown",
+              "name": "dropdown"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.dropdown"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.viewDrop"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": null,
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "material/expand_less"
+                        },
+                        {
+                          "input": false,
+                          "output": "material/expand_more"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.sendMessage(\u0027unselect\u0027,{\u0027selectMenu\u0027:self.view.params.label})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "100px",
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.display"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "overflow": "hidden",
+            "paddingLeft": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tif self.page.props.path!\u003dself.view.params.target:\t\n\t\tsystem.perspective.navigate(self.view.params.target)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "domId": "Header",
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "config": {
+            "path": "page.props.path"
+          },
+          "transforms": [
+            {
+              "code": "\treturn \u0027Menu/HeaderSelection\u0027 if self.view.params.label.replace(\" \", \"\") in value else \u0027\u0027",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "cursor": "pointer",
+        "marginBottom": "5px",
+        "overflow": "hidden",
+        "padding": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

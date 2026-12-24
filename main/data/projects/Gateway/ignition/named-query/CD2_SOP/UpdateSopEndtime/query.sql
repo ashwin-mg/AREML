@@ -1,0 +1,1 @@
+UPDATE [CD2_ChangeOver_SOP_Logs] SET endTime = GETDATE() WHERE ID = :sopId

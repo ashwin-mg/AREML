@@ -1,0 +1,1 @@
+select Linekey as value , ltrim(rtrim(linename)) as label from cd2_line

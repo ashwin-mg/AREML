@@ -1,0 +1,2 @@
+DELETE FROM ItemCodeToLine
+WHERE ID =:ID

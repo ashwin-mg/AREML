@@ -1,0 +1,1502 @@
+﻿
+================================================================================
+ENDPOINT: /data/api/v1/modules/healthy
+================================================================================
+Total items: 26
+  - UDP and TCP Drivers [com.inductiveautomation.opcua.drivers.tcpudp] v7.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Omron Driver [com.inductiveautomation.opcua.drivers.omron] v5.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - MQTT Distributor [com.cirruslink.mqtt.distributor.gateway] v5.0.4 (b2026072816) | State=ACTIVE | License=Activated
+  - MariaDB JDBC Driver [com.inductiveautomation.jdbc.mariadb] v1.3.8 (b2026071409) | State=ACTIVE | License=Free
+  - BACnet Driver [com.inductiveautomation.opcua.drivers.bacnet] v3.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - MQTT Engine [com.cirruslink.mqtt.engine.gateway] v5.0.4 (b2026072816) | State=ACTIVE | License=Activated
+  - PostgreSQL JDBC Driver [com.inductiveautomation.jdbc.postgresql] v1.3.8 (b2026071409) | State=ACTIVE | License=Free
+  - MQTT Transmission [com.cirruslink.mqtt.transmission.gateway] v5.0.4 (b2026072816) | State=ACTIVE | License=Activated
+  - Siemens Drivers [com.inductiveautomation.opcua.drivers.siemens] v7.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Mitsubishi Driver [com.inductiveautomation.opcua.drivers.mitsubishi] v2.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Micro800 Driver [com.inductiveautomation.opcua.drivers.micro800] v2.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Modbus Driver [com.inductiveautomation.opcua.drivers.modbus] v8.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Allen-Bradley Driver [com.inductiveautomation.opcua.drivers.ablegacy] v7.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Perspective [com.inductiveautomation.perspective] v3.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Reporting [com.inductiveautomation.reporting] v7.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Symbol Factory [com.inductiveautomation.symbol-factory] v8.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Alarm Notification [com.inductiveautomation.alarm-notification] v7.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - MSSQL JDBC Driver [com.inductiveautomation.jdbc.mssql] v1.3.8 (b2026071409) | State=ACTIVE | License=Free
+  - IEC 61850 Driver [com.inductiveautomation.opcua.drivers.iec61850] v2.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - OPC-UA [com.inductiveautomation.opcua] v10.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Legacy DNP3 Driver [com.inductiveautomation.opcua.drivers.dnp3] v5.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Logix Driver [com.inductiveautomation.opcua.drivers.logix] v6.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - Azure Injector [com.cirruslink.injector.azure.gateway] v5.0.4 (b2026072816) | State=ACTIVE | License=Activated
+  - Historian Core [com.inductiveautomation.historian] v1.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - SQL Historian [com.inductiveautomation.historian.sql] v1.3.8 (b2026071409) | State=ACTIVE | License=Activated
+  - DNP3 Driver [com.inductiveautomation.opcua.drivers.dnp3v2] v2.3.8 (b2026071409) | State=ACTIVE | License=Activated
+
+================================================================================
+ENDPOINT: /data/api/v1/gateway-network/connections
+================================================================================
+{
+    "items":  [
+
+              ],
+    "metadata":  {
+                     "total":  0,
+                     "matching":  0,
+                     "limit":  -1,
+                     "offset":  0
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/database-connection
+================================================================================
+Total items: 11
+  --- Name: ABD1_Traceability | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://10.128.0.10:1420",
+    "username":  "Axcend_User",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "cwcQuG7kWXWtpUtbxA",
+                                  "encrypted_key":  "2HcknLFAdBzyc1peoVGFKz5D12ZWj5IHERvb1tzcNgG80oh4sDftKw",
+                                  "iv":  "TAQFGbgYVxY1Dyv0",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk1MDc4OTcwLCJ6aXAiOiJERUYifQ",
+                                  "tag":  "4_ILM707ptEXLlx2FNhNvQ"
+                              }
+                 },
+    "connectionProps":  "databaseName=ASSY_TEST3",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverProfile":  "",
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: CD2 | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://10.211.0.47",
+    "username":  "sa",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "E8jC017I8iB3M8tqV5M",
+                                  "encrypted_key":  "-yyYtuvsNY41SkY80BCvnCLhRuw8UqDAXRwJsHrpBY1V3nIuxyScHQ",
+                                  "iv":  "JCcvR3-ToyOJahxH",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg5MjA2ODQzLCJ6aXAiOiJERUYifQ",
+                                  "tag":  "voGpDd25YUTYGEVgeG_YOg"
+                              }
+                 },
+    "connectionProps":  "databaseName=CD2_MACHINE_DATA",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: DAQs | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://10.111.0.234",
+    "username":  "quality",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "6gO31EAo7Yp4M9s6gwIKaJ8",
+                                  "encrypted_key":  "_VC2J9TzzZPixdyBy7uZ-eZxf_J5wzEwPhfZh9xUf5THbcJzjt9ewA",
+                                  "iv":  "6Ex2m6NzJPWPoA3o",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjA3LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "6rjbYWLNmV5D9AwPtf9Lfw"
+                              }
+                 },
+    "connectionProps":  "databaseName=DAQs",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: EMS | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://arsrvg002",
+    "username":  "fof1",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "emvPg-n3c4ffWSSkGg",
+                                  "encrypted_key":  "D4TzwKdKT_v69y7H71lmTeymMcWNSCqjQw1U3BzLtR14iPMvkxw3Pw",
+                                  "iv":  "cST8HOwsqxS5eDs5",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjA3LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "Ht3Dlqsj-ciyc9kMUpJkqQ"
+                              }
+                 },
+    "connectionProps":  "databaseName=ARGCEnMS",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: Localhost_Read | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://arsrvg032\\SQLEXPRESS:1433",
+    "username":  "axcend_user",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "-xK4uswgU43NVak",
+                                  "encrypted_key":  "WQw2Enz-6DUlGGyvkMmrW6cMZZdtFQ5XzGTbAKB2J-J_gZF3_AOZRg",
+                                  "iv":  "QiM0IcA52xujohWF",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk2Mjk3MTk5LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "hCez8Fsi0sDp5N1k_0J_NQ"
+                              }
+                 },
+    "connectionProps":  "databaseName=areml",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  10,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverProfile":  "",
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: Traceability | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://10.211.0.47",
+    "username":  "sa",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "PJSrYzs0sEQNr20xw7E",
+                                  "encrypted_key":  "6_PHf1XTdeu-OHKMoruM57DjQfSHqVa7LJfpUfKfq7Mo2AAfWme2Nw",
+                                  "iv":  "PPgD0T_KMh4KJdYe",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg5NTUxNDgxLCJ6aXAiOiJERUYifQ",
+                                  "tag":  "hzaCgmpWBqWBKQt7XVFbBg"
+                              }
+                 },
+    "connectionProps":  "databaseName=Assy_Test1",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  10,
+    "poolMaxIdle":  -1,
+    "poolMinIdle":  0,
+    "poolMaxWait":  120000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  60000
+}
+  --- Name: Tracebility_PLP | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://10.211.0.47",
+    "username":  "sa",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "kOHyzaisouUkodhsLuc",
+                                  "encrypted_key":  "FnmsiwQbCqtfbFxagFkfJL3S4uc6Xi_6yE11X-XbKJmdd1QygORvTw",
+                                  "iv":  "jxqbTdzXcZNfTmc1",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk1NjkxMTE2LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "0BPhYMxnlg9bLckWRSZZNg"
+                              }
+                 },
+    "connectionProps":  "databaseName=ABD2_PLP_1",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverProfile":  "",
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: localhost | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://arsrvg032\\SQLEXPRESS:1433",
+    "username":  "axcend_user",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "i_5f7TgKbMeQITE",
+                                  "encrypted_key":  "hykL2uuzo4OIw1Oov1kFqUP26RMDajhf5A15aQQ9kh6IXtGwRBMZkA",
+                                  "iv":  "WkASO5WU3-ukVox9",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk2MzAwMzQ1LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "B0civhdCGCymXnSInF5cFA"
+                              }
+                 },
+    "connectionProps":  "databaseName=areml",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  -1,
+    "poolMaxIdle":  -1,
+    "poolMinIdle":  0,
+    "poolMaxWait":  60000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverProfile":  "localhost_failover",
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: localhost_Dev | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://ARGCDV003\\SQLEXPRESS:1433",
+    "username":  "axcend_user",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "fPdjBSK8vZOvRZ4",
+                                  "encrypted_key":  "kQ2Fmu9M2zauk7k04GzSDPY-bc7opahftaZakkfdwAEyD0V5CpDfWQ",
+                                  "iv":  "mqmeb5N3KtvKHA-4",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjA3LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "0y3BZQwJKoykLy9KFawZWw"
+                              }
+                 },
+    "connectionProps":  "databaseName=areml",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: localhost_downtime | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://arsrvg032\\SQLEXPRESS:1433",
+    "username":  "axcend_user",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "Sq83v1XHsZtleY4",
+                                  "encrypted_key":  "CUm5TqhxbxM6wGfPvC-BMaXGQaUQ_-Uk2gJEt-Tzq3OFtzUMv5T1aA",
+                                  "iv":  "i8UsJch_8A6Dn2XO",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk2MjI1NDEwLCJ6aXAiOiJERUYifQ",
+                                  "tag":  "W7Q_eZEXGnZrG_ptmaR1-Q"
+                              }
+                 },
+    "connectionProps":  "databaseName=areml",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverProfile":  "",
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+  --- Name: localhost_failover | Enabled: True | Collection: core
+{
+    "driver":  "Microsoft SQLServer",
+    "translator":  "MSSQL",
+    "includeSchemaInTableName":  false,
+    "connectURL":  "jdbc:sqlserver://arsrvg032\\SQLEXPRESS:1433",
+    "username":  "axcend_user",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "tiGfWM7pmhJueoQ",
+                                  "encrypted_key":  "U5kPTkbrfxXVep2uErfVl7QSlZoHezFwXSuU2aaGrRyt0xywmFEFsQ",
+                                  "iv":  "E9UWCf1QHQu0rB7Y",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk2ODA3NTUyLCJ6aXAiOiJERUYifQ",
+                                  "tag":  "5yuxTH_Fkhux1oe15_Gs-g"
+                              }
+                 },
+    "connectionProps":  "databaseName=areml",
+    "connectionResetParams":  "",
+    "defaultTransactionLevel":  "DEFAULT",
+    "poolInitSize":  0,
+    "poolMaxActive":  8,
+    "poolMaxIdle":  8,
+    "poolMinIdle":  0,
+    "poolMaxWait":  5000,
+    "validationQuery":  "SELECT 1",
+    "testOnBorrow":  true,
+    "testOnReturn":  false,
+    "testWhileIdle":  false,
+    "evictionRate":  -1,
+    "evictionTests":  3,
+    "evictionTime":  1800000,
+    "failoverProfile":  "",
+    "failoverMode":  "STANDARD",
+    "slowQueryLogThreshold":  60000,
+    "validationSleepTime":  10000
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/opc-connection
+================================================================================
+Total items: 2
+  --- Name: ARSRVG037-GridCasting | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "com.inductiveautomation.OpcUaServerType",
+                    "readOnly":  true
+                },
+    "settings":  {
+                     "endpoint":  {
+                                      "discoveryUrl":  "opc.tcp://10.211.0.47:49320",
+                                      "endpointUrl":  "opc.tcp://10.211.0.47:49320",
+                                      "securityPolicy":  "Basic256Sha256",
+                                      "securityMode":  "SignAndEncrypt",
+                                      "hostOverride":  ""
+                                  },
+                     "authentication":  {
+                                            "authenticationType":  "USERNAME",
+                                            "username":  "Axcend_OPC",
+                                            "password":  {
+                                                             "type":  "Embedded",
+                                                             "data":  "@{ciphertext=DgoBXriXXzYkoGrAMpQd7zcgyQ; encrypted_key=DA0qnADlDWo57hLv5BqC_hldb_l7UiXroPm_iNOg8Pclt3XKuweePQ; iv=fZcAzp-KC4zmIPJ1; protected=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk0Mzg4OTk1LCJ6aXAiOiJERUYifQ; tag=LxjywiIjRAKBJg4Sp1ZV4Q}"
+                                                         }
+                                        },
+                     "keepAlive":  {
+                                       "failuresAllowed":  1,
+                                       "interval":  15000,
+                                       "timeout":  10000
+                                   },
+                     "advanced":  {
+                                      "connectTimeout":  5000,
+                                      "acknowledgeTimeout":  5000,
+                                      "requestTimeout":  60000,
+                                      "sessionTimeout":  120000,
+                                      "maxPerOperation":  8192,
+                                      "maxReferencesPerNode":  8192,
+                                      "maxPendingPublishRequests":  2,
+                                      "maxNotificationsPerPublish":  65535,
+                                      "maxMessageSize":  33554432,
+                                      "maxArrayLength":  2147483647,
+                                      "maxStringLength":  2147483647,
+                                      "browseOrigin":  "OBJECTS_FOLDER",
+                                      "deprecatedDataTypeDictionarySupport":  false,
+                                      "timestampSource":  "OPC_PREFER_SOURCE"
+                                  },
+                     "security":  {
+                                      "certificateValidationEnabled":  true,
+                                      "keyStoreAlias":  "client",
+                                      "keyStoreAliasPassword":  {
+                                                                    "type":  "Embedded",
+                                                                    "data":  "@{ciphertext=Dw7lrr7Kc91lMg; encrypted_key=ZVezZ8Br63OZgzfi8L9Y-71NwCi0A6KPAKGogxRxwkpyQVEOGsJCzA; iv=QFrsw0KHJ8lyLKwe; protected=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk0MzcyNzM1LCJ6aXAiOiJERUYifQ; tag=KDIzNlSzI2pTb-8nu2RU2w}"
+                                                                }
+                                  },
+                     "failover":  {
+                                      "enabled":  false,
+                                      "threshold":  3,
+                                      "discoveryUrl":  "",
+                                      "endpointUrl":  "",
+                                      "hostOverride":  ""
+                                  },
+                     "configVersion":  2
+                 }
+}
+  --- Name: Ignition OPC UA Server | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "com.inductiveautomation.OpcUaServerType",
+                    "readOnly":  false
+                },
+    "settings":  {
+                     "endpoint":  {
+                                      "discoveryUrl":  "opc.tcp://localhost:62541/discovery",
+                                      "endpointUrl":  "opc.tcp://localhost:62541",
+                                      "securityPolicy":  "Basic256Sha256",
+                                      "securityMode":  "SignAndEncrypt",
+                                      "hostOverride":  ""
+                                  },
+                     "authentication":  {
+                                            "authenticationType":  "USERNAME",
+                                            "username":  "opcuauser",
+                                            "password":  {
+                                                             "type":  "Embedded",
+                                                             "data":  "@{ciphertext=19oxmeY2OVvCig; encrypted_key=Mml5-6_UnwckluX9t6UJdaOsoBVZ50shzeNLk4oWRnDIBwqwdEq1vA; iv=5kVai7kYcwXISDvx; protected=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjE3LCJ6aXAiOiJERUYifQ; tag=-IB2EXMinLykQ4WFcsOIlw}"
+                                                         }
+                                        },
+                     "keepAlive":  {
+                                       "failuresAllowed":  1,
+                                       "interval":  15000,
+                                       "timeout":  10000
+                                   },
+                     "advanced":  {
+                                      "connectTimeout":  5000,
+                                      "acknowledgeTimeout":  5000,
+                                      "requestTimeout":  60000,
+                                      "sessionTimeout":  120000,
+                                      "maxPerOperation":  8192,
+                                      "maxReferencesPerNode":  8192,
+                                      "maxPendingPublishRequests":  2,
+                                      "maxNotificationsPerPublish":  65535,
+                                      "maxMessageSize":  33554432,
+                                      "maxArrayLength":  2147483647,
+                                      "maxStringLength":  2147483647,
+                                      "browseOrigin":  "OBJECTS_FOLDER",
+                                      "deprecatedDataTypeDictionarySupport":  false,
+                                      "timestampSource":  "OPC_PREFER_SOURCE"
+                                  },
+                     "security":  {
+                                      "certificateValidationEnabled":  true,
+                                      "keyStoreAlias":  "client",
+                                      "keyStoreAliasPassword":  {
+                                                                    "type":  "Embedded",
+                                                                    "data":  "@{ciphertext=rWRIlh0HjVN0CQ; encrypted_key=DMDTo8r8Il0vYLVr20XrqUdgrtG3SWE4G2MLp3gjYvB0rkk8L-DShw; iv=LFXLLV8TxKjyR6Ap; protected=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjE3LCJ6aXAiOiJERUYifQ; tag=QK7UeQF2xYyoTfVxWb3ORw}"
+                                                                }
+                                  },
+                     "failover":  {
+                                      "enabled":  false,
+                                      "threshold":  3,
+                                      "discoveryUrl":  "",
+                                      "endpointUrl":  "",
+                                      "hostOverride":  ""
+                                  },
+                     "configVersion":  2
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/gateway-network-incoming
+================================================================================
+{
+    "items":  [
+
+              ],
+    "metadata":  {
+                     "total":  0,
+                     "matching":  0,
+                     "limit":  -1,
+                     "offset":  0
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/gateway-network-outgoing
+================================================================================
+{
+    "items":  [
+
+              ],
+    "metadata":  {
+                     "total":  0,
+                     "matching":  0,
+                     "limit":  -1,
+                     "offset":  0
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/gateway-network-settings
+================================================================================
+ERR: The remote server returned an error: (404) Not Found.
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/tag-provider
+================================================================================
+Total items: 8
+  --- Name: Azure Injector | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "MANAGED",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  false
+                },
+    "settings":  {
+                     "nonUseCount":  1
+                 }
+}
+  --- Name: MQTT Distributor | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "MANAGED",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  false
+                },
+    "settings":  {
+                     "nonUseCount":  2
+                 }
+}
+  --- Name: MQTT Engine | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "MANAGED",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  false
+                },
+    "settings":  {
+                     "nonUseCount":  2
+                 }
+}
+  --- Name: MQTT Transmission | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "MANAGED",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  false
+                },
+    "settings":  {
+                     "nonUseCount":  2
+                 }
+}
+  --- Name: Sample_Tags | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "STANDARD",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  true
+                },
+    "settings":  {
+                     "defaultDatasourceName":  null,
+                     "readPermissions":  {
+                                             "type":  "AllOf",
+                                             "securityLevels":  [
+
+                                                                ]
+                                         },
+                     "readOnly":  false,
+                     "writePermissions":  {
+                                              "type":  "AllOf",
+                                              "securityLevels":  [
+
+                                                                 ]
+                                          },
+                     "editPermissions":  {
+                                             "type":  "AllOf",
+                                             "securityLevels":  [
+
+                                                                ]
+                                         },
+                     "valuePersistence":  "Database"
+                 }
+}
+  --- Name: Software_Health_Monitoring | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "STANDARD",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  true
+                },
+    "settings":  {
+                     "defaultDatasourceName":  null,
+                     "readPermissions":  {
+                                             "type":  "AllOf",
+                                             "securityLevels":  [
+
+                                                                ]
+                                         },
+                     "readOnly":  false,
+                     "writePermissions":  {
+                                              "type":  "AllOf",
+                                              "securityLevels":  [
+
+                                                                 ]
+                                          },
+                     "editPermissions":  {
+                                             "type":  "AllOf",
+                                             "securityLevels":  [
+
+                                                                ]
+                                         },
+                     "valuePersistence":  "Database"
+                 }
+}
+  --- Name: System | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "MANAGED",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  false
+                },
+    "settings":  {
+                     "nonUseCount":  0
+                 }
+}
+  --- Name: default | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "STANDARD",
+                    "allowBackfill":  false,
+                    "enableTagReferenceStore":  true
+                },
+    "settings":  {
+                     "defaultDatasourceName":  null,
+                     "readPermissions":  {
+                                             "type":  "AllOf",
+                                             "securityLevels":  [
+
+                                                                ]
+                                         },
+                     "readOnly":  false,
+                     "writePermissions":  {
+                                              "type":  "AllOf",
+                                              "securityLevels":  [
+
+                                                                 ]
+                                          },
+                     "editPermissions":  {
+                                             "type":  "AllOf",
+                                             "securityLevels":  [
+
+                                                                ]
+                                         },
+                     "valuePersistence":  "Database"
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/store-and-forward-engine
+================================================================================
+Total items: 11
+  --- Name: ABD1_Traceability | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  30000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: CD2 | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  5000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "forwardingSchedule":  "",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: DAQs | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  5000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "forwardingSchedule":  "",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: EMS | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  5000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "forwardingSchedule":  "",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: Localhost_Read | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  30000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: Traceability | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  5000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "forwardingSchedule":  "",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: Tracebility_PLP | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  30000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: localhost | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  5000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "forwardingSchedule":  "",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: localhost_Dev | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  5000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "forwardingSchedule":  "",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: localhost_downtime | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  30000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+  --- Name: localhost_failover | Enabled: True | Collection: core
+{
+    "timeThresholdMs":  30000,
+    "forwardRateMs":  1000,
+    "forwardingPolicy":  "ALL",
+    "isThirdParty":  false,
+    "dataThreshold":  10000,
+    "batchSize":  10000,
+    "scanRateMs":  100,
+    "primaryMaintenancePolicy":  {
+                                     "action":  "PREVENT_NEW_DATA",
+                                     "limit":  {
+                                                   "limitType":  "COUNT",
+                                                   "value":  0
+                                               }
+                                 },
+    "secondaryMaintenancePolicy":  {
+                                       "action":  "PREVENT_NEW_DATA",
+                                       "limit":  {
+                                                     "limitType":  "COUNT",
+                                                     "value":  0
+                                                 }
+                                   }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/ignition/system-properties
+================================================================================
+ERR: The remote server returned an error: (404) Not Found.
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.inductiveautomation.opcua/device
+================================================================================
+Total items: 9
+  --- Name: 10.202.1.152 | Enabled: False | Collection: core
+{
+    "profile":  {
+                    "type":  "CompactLogix",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.202.1.152",
+                                          "localAddress":  "",
+                                          "timeout":  2000,
+                                          "path":  "1,0"
+                                      },
+                     "advanced":  {
+                                      "disableAutomaticBrowse":  false,
+                                      "showStringArrays":  false,
+                                      "statusPollRate":  1000,
+                                      "concurrentRequests":  2
+                                  }
+                 }
+}
+  --- Name: ARSRVG037 | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "LogixDriver",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.211.0.47",
+                                          "port":  49302,
+                                          "localAddress":  "",
+                                          "timeout":  2000,
+                                          "connectionPath":  ""
+                                      },
+                     "advanced":  {
+                                      "automaticRebrowseEnabled":  true,
+                                      "identityRequestFrequency":  5000,
+                                      "cipConnectionSize":  500,
+                                      "cipConnectionTimeout":  16000,
+                                      "slotNumber":  0,
+                                      "concurrentRequests":  2
+                                  }
+                 }
+}
+  --- Name: MicroLogix_1400 | Enabled: False | Collection: core
+{
+    "profile":  {
+                    "type":  "MicroLogix",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.202.1.162",
+                                          "localAddress":  "",
+                                          "timeout":  60000,
+                                          "path":  "1,0"
+                                      },
+                     "advanced":  {
+                                      "disableProcessorBrowse":  false,
+                                      "useZeroTnsConnections":  false,
+                                      "browseCacheTimeout":  240000
+                                  }
+                 }
+}
+  --- Name: Quality | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "ControlLogix",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.202.1.152",
+                                          "localAddress":  "",
+                                          "timeout":  2000,
+                                          "path":  "1,0"
+                                      },
+                     "advanced":  {
+                                      "disableAutomaticBrowse":  false,
+                                      "showStringArrays":  false,
+                                      "statusPollRate":  1000,
+                                      "slotNumber":  0,
+                                      "concurrentRequests":  2
+                                  }
+                 }
+}
+  --- Name: Quality_test | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "CompactLogix",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.202.1.102",
+                                          "localAddress":  "",
+                                          "timeout":  2000,
+                                          "path":  "1,0"
+                                      },
+                     "advanced":  {
+                                      "disableAutomaticBrowse":  false,
+                                      "showStringArrays":  false,
+                                      "statusPollRate":  1000,
+                                      "concurrentRequests":  2
+                                  }
+                 }
+}
+  --- Name: Sample_Device | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "ProgrammableSimulatorDevice"
+                },
+    "settings":  {
+                     "repeat":  true,
+                     "timeIntervalRate":  1000,
+                     "legacyMode":  true
+                 }
+}
+  --- Name: Strip | Enabled: False | Collection: core
+{
+    "profile":  {
+                    "type":  "MicroLogix",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.202.1.152",
+                                          "localAddress":  "",
+                                          "timeout":  1996,
+                                          "path":  "1,0"
+                                      },
+                     "advanced":  {
+                                      "disableProcessorBrowse":  false,
+                                      "useZeroTnsConnections":  false,
+                                      "browseCacheTimeout":  240000
+                                  }
+                 }
+}
+  --- Name: check | Enabled: False | Collection: core
+{
+    "profile":  {
+                    "type":  "CompactLogix"
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.215.9.223",
+                                          "timeout":  2000
+                                      },
+                     "advanced":  {
+                                      "disableAutomaticBrowse":  false,
+                                      "showStringArrays":  false,
+                                      "statusPollRate":  1000,
+                                      "concurrentRequests":  2
+                                  }
+                 }
+}
+  --- Name: stripCasting | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "LogixDriver",
+                    "browsePath":  ""
+                },
+    "settings":  {
+                     "connectivity":  {
+                                          "hostname":  "10.202.1.152",
+                                          "port":  44818,
+                                          "localAddress":  "",
+                                          "timeout":  2000,
+                                          "connectionPath":  "1,0"
+                                      },
+                     "advanced":  {
+                                      "automaticRebrowseEnabled":  true,
+                                      "identityRequestFrequency":  5000,
+                                      "cipConnectionSize":  500,
+                                      "cipConnectionTimeout":  16000,
+                                      "slotNumber":  0,
+                                      "concurrentRequests":  2
+                                  }
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.inductiveautomation.historian/historian-provider
+================================================================================
+Total items: 6
+  --- Name: CD2 | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "SqlHistorian"
+                },
+    "settings":  {
+                     "database":  "CD2",
+                     "partition":  {
+                                       "enabled":  true,
+                                       "size":  1,
+                                       "sizeUnits":  "MONTH",
+                                       "partitionSeedQueryLimit":  2,
+                                       "optimized":  false,
+                                       "optimizedWindowSeconds":  60
+                                   },
+                     "pruning":  {
+                                     "enabled":  false,
+                                     "age":  1,
+                                     "ageUnits":  "YEAR"
+                                 },
+                     "trackSce":  true,
+                     "staleMultiplier":  2
+                 }
+}
+  --- Name: DAQs | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "SqlHistorian"
+                },
+    "settings":  {
+                     "database":  "DAQs",
+                     "partition":  {
+                                       "enabled":  true,
+                                       "size":  1,
+                                       "sizeUnits":  "MONTH",
+                                       "partitionSeedQueryLimit":  2,
+                                       "optimized":  false,
+                                       "optimizedWindowSeconds":  60
+                                   },
+                     "pruning":  {
+                                     "enabled":  false,
+                                     "age":  1,
+                                     "ageUnits":  "YEAR"
+                                 },
+                     "trackSce":  true,
+                     "staleMultiplier":  2
+                 }
+}
+  --- Name: EMS | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "SqlHistorian"
+                },
+    "settings":  {
+                     "database":  "EMS",
+                     "partition":  {
+                                       "enabled":  true,
+                                       "size":  1,
+                                       "sizeUnits":  "MONTH",
+                                       "partitionSeedQueryLimit":  2,
+                                       "optimized":  false,
+                                       "optimizedWindowSeconds":  60
+                                   },
+                     "pruning":  {
+                                     "enabled":  false,
+                                     "age":  1,
+                                     "ageUnits":  "YEAR"
+                                 },
+                     "trackSce":  true,
+                     "staleMultiplier":  2
+                 }
+}
+  --- Name: Traceability | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "SqlHistorian"
+                },
+    "settings":  {
+                     "database":  "Traceability",
+                     "partition":  {
+                                       "enabled":  true,
+                                       "size":  1,
+                                       "sizeUnits":  "MONTH",
+                                       "partitionSeedQueryLimit":  2,
+                                       "optimized":  false,
+                                       "optimizedWindowSeconds":  60
+                                   },
+                     "pruning":  {
+                                     "enabled":  false,
+                                     "age":  1,
+                                     "ageUnits":  "YEAR"
+                                 },
+                     "trackSce":  true,
+                     "staleMultiplier":  2
+                 }
+}
+  --- Name: localhost | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "SqlHistorian"
+                },
+    "settings":  {
+                     "database":  "localhost",
+                     "partition":  {
+                                       "enabled":  true,
+                                       "size":  1,
+                                       "sizeUnits":  "MONTH",
+                                       "partitionSeedQueryLimit":  2,
+                                       "optimized":  false,
+                                       "optimizedWindowSeconds":  60
+                                   },
+                     "pruning":  {
+                                     "enabled":  false,
+                                     "age":  1,
+                                     "ageUnits":  "YEAR"
+                                 },
+                     "trackSce":  true,
+                     "staleMultiplier":  2
+                 }
+}
+  --- Name: localhost_Dev | Enabled: True | Collection: core
+{
+    "profile":  {
+                    "type":  "SqlHistorian"
+                },
+    "settings":  {
+                     "database":  "localhost_Dev",
+                     "partition":  {
+                                       "enabled":  true,
+                                       "size":  1,
+                                       "sizeUnits":  "MONTH",
+                                       "partitionSeedQueryLimit":  2,
+                                       "optimized":  false,
+                                       "optimizedWindowSeconds":  60
+                                   },
+                     "pruning":  {
+                                     "enabled":  false,
+                                     "age":  1,
+                                     "ageUnits":  "YEAR"
+                                 },
+                     "trackSce":  true,
+                     "staleMultiplier":  2
+                 }
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.distributor.gateway/general
+================================================================================
+ERR: The remote server returned an error: (404) Not Found.
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.distributor.gateway/user
+================================================================================
+Total items: 2
+  --- Name: AREML | Enabled: True | Collection: core
+{
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "rkXSY5AmoT3G2g",
+                                  "encrypted_key":  "wzMjC3zxd9UeuFHFmYx120hmF7lOppPZ0E1fMzn-9vWhKnRUN-bOYw",
+                                  "iv":  "l-gl1zGkwBuAPQBo",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjE3LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "vcztRQc0L7BAdp2kFzqR8g"
+                              }
+                 },
+    "ACLs":  "RW #"
+}
+  --- Name: admin | Enabled: True | Collection: core
+{
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "a7M_pX2AqQ-t0A",
+                                  "encrypted_key":  "SnBi8hWMdkn4GuH8JYH5C81xYdzb90u2BKBrCkxZNYCBMflJVNqd4Q",
+                                  "iv":  "Lsl1Xt4p0jXshDSc",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjE3LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "yI29beHNcNHqOz3Ln8L-hw"
+                              }
+                 },
+    "ACLs":  "RW #"
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.engine.gateway/general
+================================================================================
+ERR: The remote server returned an error: (404) Not Found.
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.engine.gateway/server
+================================================================================
+Total items: 1
+  --- Name: Chariot SCADA | Enabled: True | Collection: core
+{
+    "url":  "tcp://10.220.1.10:1883",
+    "serverSet":  "Default Set",
+    "username":  "AREML",
+    "password":  {
+                     "type":  "Embedded",
+                     "data":  {
+                                  "ciphertext":  "BtFoDNk_uoFpsw",
+                                  "encrypted_key":  "5dlsIYX7lEVXdnj6PDxCeXRG1UGqseFUY5e3ICWAmwhOcxH3VWLlPQ",
+                                  "iv":  "lC0evb0C50JYYQxZ",
+                                  "protected":  "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzg3NzQwMjE3LCJ6aXAiOiJERUYifQ",
+                                  "tag":  "_i3L0dyPQRV071IQbjrWvQ"
+                              }
+                 },
+    "hostnameVerification":  true,
+    "cleanSession":  true,
+    "keepAlive":  30,
+    "includeSparkplugDataTypes":  true,
+    "enableLegacyStateMessages":  false,
+    "enablePrimaryHostSubscriptions":  false,
+    "legacyStateHostnameVerification":  true
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.engine.gateway/server-set
+================================================================================
+Total items: 1
+  --- Name: Default Set | Enabled: True | Collection: core
+{
+    "primaryHostEnabled":  true
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.engine.gateway/default-namespace
+================================================================================
+Total items: 2
+  --- Name: Elecsys | Enabled: True | Collection: core
+{
+    "namespaceType":  "Elecsys",
+    "subscription":  "tags/#,RBE/#,JPG/#,sys/#,cmd/#",
+    "rootFolder":  "",
+    "defaultTagsEnabled":  true,
+    "unsTagsEnabled":  false,
+    "unsFolderPrefix":  "UNS"
+}
+  --- Name: Sparkplug B | Enabled: True | Collection: core
+{
+    "namespaceType":  "SparkplugB",
+    "subscription":  "spBv1.0/#",
+    "rootFolder":  "",
+    "defaultTagsEnabled":  true,
+    "unsTagsEnabled":  false,
+    "unsFolderPrefix":  "UNS"
+}
+
+================================================================================
+ENDPOINT: /data/api/v1/resources/list/com.cirruslink.mqtt.engine.gateway/custom-namespace
+================================================================================
+Total items: 1
+  --- Name: ABD2_BW1 | Enabled: True | Collection: core
+{
+    "subscription":  "streamsql/ABD2_BW1",
+    "qos1":  false,
+    "rootFolder":  "ABD2_BW",
+    "tagName":  "ABD2_BW1",
+    "jsonPayload":  false,
+    "charset":  "UTF_8",
+    "writableTags":  true,
+    "numbersAsFloats":  false
+}

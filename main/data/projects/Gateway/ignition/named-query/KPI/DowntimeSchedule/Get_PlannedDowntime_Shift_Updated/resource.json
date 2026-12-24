@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost_Dev",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "5e95775b88cd2c4ad438504bcaea75c8ae64bb359b0813cab63749d1e18b1253",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-10-07T05:00:12Z"
+    },
+    "parameters": [
+      {
+        "type": "QueryString",
+        "identifier": "shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "line",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "shiftStr",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "startDate",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "section",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "subsection",
+        "sqlType": 7
+      }
+    ]
+  }
+}

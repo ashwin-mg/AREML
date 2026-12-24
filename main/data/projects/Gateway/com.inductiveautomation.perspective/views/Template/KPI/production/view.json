@@ -1,0 +1,467 @@
+{
+  "custom": {
+    "select": false
+  },
+  "params": {
+    "actual": "Running",
+    "area": "value",
+    "availability": 18,
+    "oee": 0,
+    "performance": 0,
+    "quality": 20,
+    "section": "SEC01",
+    "select": false,
+    "sub_area": "SUBSEC01",
+    "target": "value",
+    "title": "",
+    "uptime": ""
+  },
+  "propConfig": {
+    "custom.select": {
+      "binding": {
+        "config": {
+          "path": "view.params.select"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.actual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.area": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.availability": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.oee": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.performance": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.quality": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.section": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.select": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.sub_area": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.target": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.uptime": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 371,
+      "width": 1750
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "path": "material/restore"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.title"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Header/Andon/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.custom.select:\n\t\theader \u003d \"Production\"\n\t\ttempPath \u003d \"Template/KPI/production_value\"\n\t\ttarget_tagpath \u003d \"kpi_line_trgproduction\"\n\t\tactual_tagpath \u003d \"kpi_line_production\"\n\t\tsection \u003d self.view.params.section\n\t\tsub_area \u003d self.view.params.sub_area\n\t\tsystem.perspective.navigate(\n\t\t    view\u003d\"Page/KPI/KPI_Production\",\n\t\t    params\u003d{\n\t\t        \u0027header\u0027: header ,\n\t\t        \u0027temp_path\u0027: tempPath,\n\t\t        \u0027target_tagpath\u0027: target_tagpath,\n\t\t        \u0027actual_tagpath\u0027:actual_tagpath,\n\t\t        \u0027section\u0027 :section,\n\t\t        \u0027sub_area\u0027 :sub_area\n\t\t        }\n\t\t    )"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "production"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.actual": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.actual"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.target": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.target"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "header": "Production"
+              },
+              "path": "Template/KPI/production_value",
+              "style": {
+                "marginRight": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.custom.select:\n\t\theader \u003d \"OEE\"\n\t\ttempPath \u003d \"Template/KPI/round_graph\"\n\t\ttagpath \u003d \"kpi_line_oee\"\n\t\tsection \u003d self.view.params.section\n\t\tsub_area \u003d self.view.params.sub_area\n\t\tsystem.perspective.navigate(\n\t\t\tview \u003d \"Template/KPI/Kpi_Value\",\n\t\t\tparams\u003d {\u0027header\u0027 :header,\n\t\t\t\t\t  \u0027temp_path\u0027 :tempPath,\n\t\t\t\t\t  \u0027tagpath\u0027 : tagpath,\n\t\t\t\t\t  \u0027section\u0027 :section,\n\t\t\t\t\t  \u0027sub_area\u0027 :sub_area}\n\t\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "oee"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.oee"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "header": "OEE",
+                "sub_header_left": "",
+                "sub_header_right": "",
+                "value_left": "",
+                "value_right": ""
+              },
+              "path": "Template/KPI/round_graph",
+              "style": {
+                "marginRight": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.custom.select:\n\t\theader \u003d \"Availability\"\n\t\ttempPath \u003d \"Template/KPI/round_graph\"\n\t\ttagpath \u003d \"kpi_line_availability\"\n\t\tsection \u003d self.view.params.section\n\t\tsub_area \u003d self.view.params.sub_area\n\t\tsystem.perspective.navigate(\n\t\t\tview \u003d \"Template/KPI/Kpi_Value\",\n\t\t\tparams\u003d {\u0027header\u0027 :header,\n\t\t\t\t\t  \u0027temp_path\u0027 :tempPath,\n\t\t\t\t\t  \u0027tagpath\u0027 : tagpath,\n\t\t\t\t\t  \u0027section\u0027 :section,\n\t\t\t\t\t  \u0027sub_area\u0027 :sub_area}\n\t\t\t)\n\t\t\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "availability"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.path": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.params.section}\u003d\u0027SEC01\u0027,\u0027[default]Edge Nodes/AREML/ABD2/P02/\u0027+{view.params.section}+\u0027/\u0027+{view.params.sub_area}+\u0027/\u0027,\u0027[default]Edge Nodes/AREML/ABD2/P02/\u0027+{view.params.section}+\u0027/\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.availability"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "header": "Availability",
+                "sub_header_left": "",
+                "sub_header_right": "",
+                "value_left": "",
+                "value_right": ""
+              },
+              "path": "Template/KPI/round_graph",
+              "style": {
+                "marginRight": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.custom.select:\n\t\theader \u003d \"Performance\"\n\t\ttempPath \u003d \"Template/KPI/round_graph\"\n\t\ttagpath \u003d \"kpi_line_performance\"\n\t\tsection \u003d self.view.params.section\n\t\tsub_area \u003d self.view.params.sub_area\n\t\tsystem.perspective.navigate(\n\t\t\tview \u003d \"Template/KPI/Kpi_Value\",\n\t\t\tparams\u003d {\u0027header\u0027 :header,\n\t\t\t\t\t  \u0027temp_path\u0027 :tempPath,\n\t\t\t\t\t  \u0027tagpath\u0027 : tagpath,\n\t\t\t\t\t  \u0027section\u0027 :section,\n\t\t\t\t\t  \u0027sub_area\u0027 :sub_area}\n\t\t\t)\n\t\t\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "performance"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.performance"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "header": "Performance",
+                "sub_header_left": "",
+                "sub_header_right": "",
+                "value_left": "",
+                "value_right": ""
+              },
+              "path": "Template/KPI/round_graph",
+              "style": {
+                "marginRight": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.custom.select:\n\t\theader \u003d \"Quality\"\n\t\ttempPath \u003d \"Template/KPI/round_graph\"\n\t\ttagpath \u003d \"kpi_line_quality\"\n\t\tsection \u003d self.view.params.section\n\t\tsub_area \u003d self.view.params.sub_area\n\t\tsystem.perspective.navigate(\n\t\t\tview \u003d \"Template/KPI/Kpi_Value\",\n\t\t\tparams\u003d {\u0027header\u0027 :header,\n\t\t\t\t\t  \u0027temp_path\u0027 :tempPath,\n\t\t\t\t\t  \u0027tagpath\u0027 : tagpath,\n\t\t\t\t\t  \u0027section\u0027 :section,\n\t\t\t\t\t  \u0027sub_area\u0027 :sub_area}\n\t\t)\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "quality"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.quality"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "header": "Quality",
+                "popupHeader": "Quality",
+                "sub_header_left": "",
+                "sub_header_right": "",
+                "tagPath": "kpi_line_quality",
+                "tempPath": "Template/KPI/round_graph",
+                "value_left": "",
+                "value_right": ""
+              },
+              "path": "Template/KPI/round_graph",
+              "style": {
+                "marginRight": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.custom.select:\n\t\theader \u003d \"Uptime\"\n\t\ttempPath \u003d \"Template/KPI/round_graph\"\n\t\ttagpath \u003d \"kpi_line_uptime\"\n\t\tsection \u003d self.view.params.section\n\t\tsub_area \u003d self.view.params.sub_area\n\t\tsystem.perspective.navigate(\n\t\t\tview \u003d \"Template/KPI/Kpi_Value\",\n\t\t\tparams\u003d {\u0027header\u0027 :header,\n\t\t\t\t\t  \u0027temp_path\u0027 :tempPath,\n\t\t\t\t\t  \u0027tagpath\u0027 : tagpath,\n\t\t\t\t\t  \u0027section\u0027 :section,\n\t\t\t\t\t  \u0027sub_area\u0027 :sub_area}\n\t\t\t)\n\t\t\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "uptime"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.uptime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "header": "Uptime",
+                "popupHeader": "Uptime",
+                "sub_header_left": "",
+                "sub_header_right": "",
+                "tagPath": "kpi_line_uptime",
+                "tempPath": "Template/KPI/round_graph",
+                "value_left": "",
+                "value_right": ""
+              },
+              "path": "Template/KPI/round_graph",
+              "style": {
+                "marginRight": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "100%",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#052C40",
+        "color": "#FFFFFF",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "custom": {
+    "actual_value": 250000,
+    "current_mold": "ZN",
+    "cycle_time": "value",
+    "grid_weight_before_pasting": "value",
+    "line_name": "Expander Line",
+    "mold_change_time": "16:00",
+    "next_mold": "GN",
+    "paste_weight_before_pasting": "value",
+    "plate_weight_after_pasting": "value",
+    "quality_loss": "value",
+    "target": 180,
+    "target_value": 300000
+  },
+  "params": {},
+  "propConfig": {
+    "custom.actual_value": {
+      "persistent": true
+    },
+    "custom.current_mold": {
+      "persistent": true
+    },
+    "custom.cycle_time": {
+      "persistent": true
+    },
+    "custom.grid_weight_before_pasting": {
+      "persistent": true
+    },
+    "custom.line_name": {
+      "persistent": true
+    },
+    "custom.mold_change_time": {
+      "persistent": true
+    },
+    "custom.next_mold": {
+      "persistent": true
+    },
+    "custom.paste_weight_before_pasting": {
+      "persistent": true
+    },
+    "custom.plate_weight_after_pasting": {
+      "persistent": true
+    },
+    "custom.quality_loss": {
+      "persistent": true
+    },
+    "custom.target": {
+      "persistent": true
+    },
+    "custom.target_value": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.line_name"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Header/Title"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "CurentMold"
+                    },
+                    "position": {
+                      "basis": ""
+                    },
+                    "props": {
+                      "text": "Current Mold:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value1"
+                    },
+                    "position": {
+                      "basis": "",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.current_mold} + \" |\""
+                          },
+                          "enabled": false,
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": " ZN |",
+                      "textStyle": {
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "NextMold"
+                    },
+                    "position": {
+                      "basis": ""
+                    },
+                    "props": {
+                      "text": "Next change over:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value2"
+                    },
+                    "position": {
+                      "basis": "",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.next_mold}+ \"|\" + {view.custom.mold_change_time}"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "685px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "-15px"
+                    },
+                    "props": {
+                      "text": "Target"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "83px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.target}+ \" gm\""
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "color": "#00FF00"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "275px"
+                },
+                "props": {
+                  "justify": "space-around",
+                  "style": {
+                    "classes": "Header/DetailsCard"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Details"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Header/Details"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "GridWeight"
+                },
+                "position": {
+                  "basis": "330px"
+                },
+                "propConfig": {
+                  "props.params.Value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.grid_weight_before_pasting"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "Title": "GRID WEIGHT",
+                    "Unit": "(BEFORE PASTING) (gms)"
+                  },
+                  "path": "Template/chart_view"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "PasteWeight"
+                },
+                "position": {
+                  "basis": "330px"
+                },
+                "propConfig": {
+                  "props.params.Value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.paste_weight_before_pasting"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "Title": "PASTE WEIGHT",
+                    "Unit": "(BEFORE PASTING) (gms)"
+                  },
+                  "path": "Template/chart_view"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "PlateWeight"
+                },
+                "position": {
+                  "basis": "330px"
+                },
+                "propConfig": {
+                  "props.params.Value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.plate_weight_after_pasting"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "Title": "PLATE WEIGHT",
+                    "Unit": "(AFTER PASTING) (gms)"
+                  },
+                  "path": "Template/chart_view"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "PlateThroughput"
+                },
+                "position": {
+                  "basis": "330px"
+                },
+                "propConfig": {
+                  "props.params.ActualValue": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.actual_value"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.params.TargetValue": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.target_value"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "Title": "PLATE THROUGHPUT",
+                    "Unit": "(NUMBER OF PLATES)"
+                  },
+                  "path": "Template/panel_view"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "CycleTime"
+                },
+                "position": {
+                  "basis": "330px"
+                },
+                "propConfig": {
+                  "props.params.Value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.cycle_time"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "Title": "CYCLE TIME",
+                    "Unit": "(METERS PER MIN)"
+                  },
+                  "path": "Template/chart_view"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "QualityLoss"
+                },
+                "position": {
+                  "basis": "330px"
+                },
+                "propConfig": {
+                  "props.params.Value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.quality_loss"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "Title": "QUALITY LOSS",
+                    "Unit": "(NO OF PLATES)"
+                  },
+                  "path": "Template/chart_view"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,957 @@
+{
+  "custom": {
+    "id": 3,
+    "isCurrent": true,
+    "releaseDate": "01-07-2026",
+    "releaseDateRaw": {
+      "$": [
+        "ts",
+        192,
+        1784201566099
+      ],
+      "$ts": 1782844200000
+    },
+    "releaseNotes": "### ABD2\r\n\r\n#### Bug Fixes\r\n- Fixed the Unplanned Downtime calculation by adding the missing condition `DowntimeSeconds \u003e\u003d 120` seconds in the tags query.\r\n- Verified that **Total Downtime** now correctly matches the sum of **Planned Downtime** and **Unplanned Downtime**.\r\n- Jira: https://axcend.atlassian.net/browse/CRPMS-119\r\n\r\n### Version History Screen\r\n\r\n#### Features\r\n- Introduced the **Version History Screen** for tracking application/report versions.\r\n- Displays version number, release date, and change summary.\r\n- Improves release transparency, auditability, and change tracking.\r\n\r\n### Daily Auto-Generated Production Report\r\n\r\n#### Features\r\n- Added an automated **Daily Production Report** for ABD2 Assembly.\r\n- Report is generated automatically every day at **7:30 AM**.\r\n- Consolidates production data from all three shifts for the previous production day.\r\n- Eliminates manual report preparation.\r\n- Provides consistent and timely production performance insights.\r\n\r\n### CD2\r\n\r\n#### Features\r\n- Enhanced the **Changeover SOP** by adding the **Insert Change – Online** and **Insert Change – Offline** options.\r\n- Added SOP steps for **Robo Setting**.\r\n- Added SOP steps for **Insert Change – Online**.\r\n- Added SOP steps for **Insert Change – Offline**.",
+    "releaseType": "Minor Release",
+    "releasedBy": "Admin",
+    "valueColor": "#47FF47",
+    "versionNo": "v1.34.0"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.id": {
+      "persistent": true
+    },
+    "custom.isCurrent": {
+      "persistent": true
+    },
+    "custom.releaseDate": {
+      "persistent": true
+    },
+    "custom.releaseDateRaw": {
+      "persistent": true
+    },
+    "custom.releaseNotes": {
+      "persistent": true
+    },
+    "custom.releaseType": {
+      "persistent": true
+    },
+    "custom.releasedBy": {
+      "persistent": true
+    },
+    "custom.valueColor": {
+      "persistent": true
+    },
+    "custom.versionNo": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 997
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_pageHeader"
+                },
+                "position": {
+                  "basis": "38px"
+                },
+                "props": {
+                  "text": "Version History",
+                  "textStyle": {
+                    "fontSize": 30,
+                    "fontWeight": "bolder"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_pageSubHeader"
+                },
+                "position": {
+                  "basis": "22px"
+                },
+                "props": {
+                  "text": "Track every release, review what changed.",
+                  "textStyle": {
+                    "color": "#7B8CA6",
+                    "fontSize": 14,
+                    "fontWeight": "400"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_pageTitle"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "icn_add"
+                },
+                "position": {
+                  "basis": "20px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/add",
+                  "style": {
+                    "marginRight": "6px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "lbl_add"
+                },
+                "props": {
+                  "text": "Add New Version",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 15,
+                    "fontWeight": "700"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.openPopup(\n\t\tid\u003d\"VersionFormPopup\",\n\t\tview\u003d\"VersionTemplates/VersionForm\",\n\t\tparams\u003d{\n\t\t\t\"mode\": \"Add\",\n\t\t\t\"id\": 0,\n\t\t\t\"versionNo\": \"\",\n\t\t\t\"releaseDate\": system.date.now(),\n\t\t\t\"releaseType\": \"Major Release\",\n\t\t\t\"releasedBy\": \"System Administrator\",\n\t\t\t\"releaseNotes\": \"\",\n\t\t\t\"isCurrent\": False\n\t\t},\n\t\ttitle\u003d\"Add New Version\",\n\t\tposition\u003d{\"width\": 520, \"height\": 660}\n\t)\n\t\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_addVersion"
+            },
+            "position": {
+              "basis": "170px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.auth.user.userName"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn True if value.lower() \u003d\u003d \u0027nikhil\u0027 or value.lower() \u003d\u003d \u0027avin\u0027 or value.lower() \u003d\u003d \u0027mohan\u0027 or value.lower() \u003d\u003d \u0027akash\u0027 or value.lower() \u003d\u003d \u0027anil (axcend)\u0027 or value.lower() \u003d\u003d \u0027anil(axcend)\u0027 else False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignItems": "center",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#4747FF",
+                "borderRadius": "10px",
+                "boxShadow": "rgba(71, 71, 255, 0.35) 0px 6px 14px 0px",
+                "cursor": "pointer",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_pageHeader"
+        },
+        "position": {
+          "basis": "60px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "fxr_cards"
+        },
+        "position": {
+          "basis": "150px"
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "queryPath": "Versions/GetSummary"
+              },
+              "transforms": [
+                {
+                  "code": "\tsummary \u003d value\n\t\n\tif summary.getRowCount() \u003d\u003d 0:\n\t\treturn []\n\t\n\trow \u003d 0\n\t\n\treturn [\n\t\t{\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"cardHeader\": \"Total Release\",\n\t\t\t\"vaueColor\": \"#FFF\",\n\t\t\t\"cardValue\": summary.getValueAt(row, \"TotalRelease\")\n\t\t},\n\t\t{\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"cardHeader\": \"Major Release\",\n\t\t\t\"vaueColor\": \"#FFAC47\",\n\t\t\t\"cardValue\": summary.getValueAt(row, \"MajorRelease\")\n\t\t},\n\t\t{\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"cardHeader\": \"Minor Release\",\n\t\t\t\"vaueColor\": \"#47FF47\",\n\t\t\t\"cardValue\": summary.getValueAt(row, \"MinorRelease\")\n\t\t},\n\t\t{\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"cardHeader\": \"Patch Release\",\n\t\t\t\"vaueColor\": \"#FFFF47\",\n\t\t\t\"cardValue\": summary.getValueAt(row, \"PatchRelease\")\n\t\t},\n\t\t{\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"cardHeader\": \"Current Version\",\n\t\t\t\"vaueColor\": \"#FFF\",\n\t\t\t\"cardValue\": summary.getValueAt(row, \"CurrentVersion\")\n\t\t}\n\t]",
+                  "type": "script"
+                },
+                {
+                  "code": "\treturn value if value else []",
+                  "type": "script"
+                }
+              ],
+              "type": "query"
+            }
+          }
+        },
+        "props": {
+          "elementStyle": {
+            "marginBottom": "16px",
+            "marginRight": "16px"
+          },
+          "justify": "space-between",
+          "path": "VersionTemplates/CardView",
+          "style": {
+            "marginBottom": "8px",
+            "marginTop": "18px"
+          },
+          "useDefaultViewWidth": false,
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "icn_info"
+                    },
+                    "position": {
+                      "basis": "40px"
+                    },
+                    "props": {
+                      "color": "#4747FF",
+                      "path": "material/info"
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_versionDetails"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "bolder",
+                        "marginLeft": "10px"
+                      },
+                      "text": "Version Details"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\tv \u003d self.view\n\tif not v.custom.id:\n\t\treturn\n\t\n\tsystem.perspective.openPopup(\n\t\tid\u003d\"VersionFormPopup\",\n\t\tview\u003d\"VersionTemplates/VersionForm\",\n\t\tparams\u003d{\n\t\t\t\"mode\": \"Edit\",\n\t\t\t\"id\": v.custom.id,\n\t\t\t\"versionNo\": v.custom.versionNo,\n\t\t\t\"releaseDate\": v.custom.releaseDateRaw,\n\t\t\t\"releaseType\": v.custom.releaseType,\n\t\t\t\"releasedBy\": v.custom.releasedBy,\n\t\t\t\"releaseNotes\": v.custom.releaseNotes,\n\t\t\t\"isCurrent\": v.custom.isCurrent\n\t\t},\n\t\ttitle\u003d\"Edit Version\",\n\t\tposition\u003d{\"width\": 520, \"height\": 660}\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "icn_edit"
+                    },
+                    "position": {
+                      "basis": "22px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.auth.user.userName"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn True if value.lower() \u003d\u003d \u0027nikhil\u0027 or value.lower() \u003d\u003d \u0027avin\u0027 or value.lower() \u003d\u003d \u0027mohan\u0027 or value.lower() \u003d\u003d \u0027akash\u0027 or value.lower() \u003d\u003d \u0027anil (axcend)\u0027 or value.lower() \u003d\u003d \u0027anil(axcend)\u0027 else False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "color": "#47D1FF",
+                      "path": "material/edit",
+                      "style": {
+                        "cursor": "pointer",
+                        "marginRight": "18px"
+                      },
+                      "tooltip": "Edit this version"
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\tv \u003d self.view\n\tif not v.custom.id:\n\t\treturn\n\t\n\tsystem.db.execUpdate(\"Versions/DeleteVersion\", {\"Id\": v.custom.id})\n\tsystem.perspective.sendMessage(\"RefreshVersionHistory\", payload\u003d{})\n\t\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "icn_delete"
+                    },
+                    "position": {
+                      "basis": "22px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.auth.user.userName"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn True if value.lower() \u003d\u003d \u0027nikhil\u0027 or value.lower() \u003d\u003d \u0027avin\u0027 or value.lower() \u003d\u003d \u0027mohan\u0027 or value.lower() \u003d\u003d \u0027akash\u0027 or value.lower() \u003d\u003d \u0027anil (axcend)\u0027 or value.lower() \u003d\u003d \u0027anil(axcend)\u0027 else False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "color": "#FF5C5C",
+                      "path": "material/delete",
+                      "style": {
+                        "cursor": "pointer"
+                      },
+                      "tooltip": "Delete this version"
+                    },
+                    "type": "ia.display.icon"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_header"
+                },
+                "position": {
+                  "basis": "45px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "style": {
+                    "paddingLeft": "10px",
+                    "paddingRight": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_versionValue"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.versionNo"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "textStyle": {
+                        "fontSize": "30px",
+                        "fontWeight": "bolder"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_versionType"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.isCurrent"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#4747FF1A",
+                        "borderBottomLeftRadius": "10px",
+                        "borderBottomRightRadius": "10px",
+                        "borderColor": "#4747FF",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "10px",
+                        "borderTopRightRadius": "10px",
+                        "borderWidth": "1px",
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginBottom": "10px",
+                        "marginTop": "10px",
+                        "paddingLeft": "10px",
+                        "paddingRight": "10px"
+                      },
+                      "text": "Current Release",
+                      "textStyle": {
+                        "color": "#4747FF",
+                        "fontSize": 16,
+                        "fontWeight": 500
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_version"
+                },
+                "position": {
+                  "basis": "50px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "100px",
+                    "marginTop": "40px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_releaseDate"
+                    },
+                    "position": {
+                      "basis": "20%"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "text": "Release Date :",
+                      "textStyle": {
+                        "fontSize": "18px",
+                        "fontWeight": "bolder"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_releaseDateValue"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.releaseDate"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "textStyle": {
+                        "fontSize": "18px",
+                        "fontWeight": "500"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_releaseDate"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "100px",
+                    "marginTop": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_releaseBy"
+                    },
+                    "position": {
+                      "basis": "20%"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "text": "Release By :",
+                      "textStyle": {
+                        "fontSize": "18px",
+                        "fontWeight": "bolder"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_releaseByValue"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.releasedBy"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "textStyle": {
+                        "fontSize": "18px",
+                        "fontWeight": "500"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_releaseBy"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "100px",
+                    "marginTop": "8px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_releaseType"
+                    },
+                    "position": {
+                      "basis": "20%"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "text": "Release Type :",
+                      "textStyle": {
+                        "fontSize": "18px",
+                        "fontWeight": "bolder"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_releaseTypeValue"
+                    },
+                    "propConfig": {
+                      "props.style.backgroundColor": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.valueColor"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "{value}+\u00271A\u0027",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.style.borderColor": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.valueColor"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.releaseType"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.textStyle.color": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.valueColor"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderBottomLeftRadius": "10px",
+                        "borderBottomRightRadius": "10px",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": "10px",
+                        "borderTopRightRadius": "10px",
+                        "borderWidth": "1px",
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginBottom": "10px",
+                        "marginTop": "10px",
+                        "paddingLeft": "10px",
+                        "paddingRight": "10px"
+                      },
+                      "textStyle": {
+                        "fontSize": 16,
+                        "fontWeight": 500
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_releaseType"
+                },
+                "position": {
+                  "basis": "50px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "100px",
+                    "marginTop": "8px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_ReleaseNote"
+                    },
+                    "position": {
+                      "basis": "20%"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "500",
+                        "marginRight": "40px"
+                      },
+                      "text": "Release Notes :",
+                      "textStyle": {
+                        "fontSize": "18px",
+                        "fontWeight": "bolder"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Markdown"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.source": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.releaseNotes"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "18px"
+                      }
+                    },
+                    "type": "ia.display.markdown"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_releaseNotes"
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "100px",
+                    "marginTop": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc_versionDetails"
+            },
+            "position": {
+              "basis": "150px",
+              "grow": 2
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#0A1C33",
+                "border": "1px solid #173A5E",
+                "borderRadius": "14px",
+                "boxShadow": "rgba(0, 0, 0, 0.25) 0px 8px 20px 0px",
+                "marginRight": "20px",
+                "padding": "16px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "icn_info"
+                    },
+                    "position": {
+                      "basis": "40px"
+                    },
+                    "props": {
+                      "color": "#FFAC47",
+                      "path": "material/history"
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_versionHistory"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "bolder",
+                        "marginLeft": "10px"
+                      },
+                      "text": "Version History"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_header"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "style": {
+                    "paddingLeft": "10px",
+                    "paddingRight": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexRepeater"
+                },
+                "position": {
+                  "basis": "320px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "config": {
+                        "queryPath": "Versions/GetVersionHistory"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tdata \u003d system.dataset.toPyDataSet(value)\n\t\n\tresults \u003d []\n\t\n\treleaseTypeColors \u003d {\n\t\t\"Major Release\": \"#FFAC47\",\n\t\t\"Minor Release\": \"#47FF47\",\n\t\t\"Patch Release\": \"#FFFF47\",\n\t\t\"Feature Release\": \"#47D1FF\",\n\t\t\"Initial Release\": \"#FFFFFF\"\n\t}\n\t\n\tfor row in data:\n\t\n\t\tresults.append({\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"isCurrebtVersion\": bool(row[\"IsCurrent\"]),\n\t\t\t\"releaseBy\": row[\"ReleasedBy\"],\n\t\t\t\"releaseDate\": system.date.format(row[\"ReleaseDate\"], \"dd-MM-yyyy\"),\n\t\t\t\"version\": row[\"VersionNo\"],\n\t\t\t\"valueColor\": releaseTypeColors.get(\n\t\t\t\trow[\"ReleaseType\"],\n\t\t\t\t\"#FFFFFF\"\n\t\t\t),\n\t\t\t\"releaseType\": row[\"ReleaseType\"],\n\t\t\t\"versionId\": row[\"Id\"]\n\t\t})\n\t\n\treturn results",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "query"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d None and len(currentValue.value) \u003e 0:\n\t\tli_obj \u003d currentValue.value\n\t\tfirst_obj \u003d li_obj[0].value\n\t\tsystem.perspective.print(\"data is {}\".format(first_obj))\n\t\tversionId \u003d first_obj[\u0027versionId\u0027].value\n\t\tvalueColor \u003d first_obj[\u0027valueColor\u0027].value\n\t\tsystem.perspective.print(\"Values are {} {}\".format(versionId,valueColor))\n\t\tsystem.perspective.sendMessage(\"UpdateVersionDetails\", payload\u003d{\u0027versionId\u0027:versionId,\u0027valueColor\u0027:valueColor})"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "elementStyle": {
+                    "marginRight": "10px",
+                    "marginTop": "15px"
+                  },
+                  "path": "VersionTemplates/HistoryCard",
+                  "style": {
+                    "marginBottom": 10,
+                    "marginLeft": 10,
+                    "marginRight": 10
+                  },
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              }
+            ],
+            "meta": {
+              "name": "fc_versionHistory"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#0A1C33",
+                "border": "1px solid #173A5E",
+                "borderRadius": "14px",
+                "boxShadow": "rgba(0, 0, 0, 0.25) 0px 8px 20px 0px",
+                "padding": 16
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_versions"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "isCurrent": "value",
+      "releaseDate": "value",
+      "releaseNotes": "value",
+      "releaseType": "value",
+      "releasedBy": "value",
+      "versionNo": "value"
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "MobileScreen/background_color",
+        "padding": 15
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "UpdateVersionDetails",
+          "pageScope": true,
+          "script": "\tversionId \u003d payload[\u0027versionId\u0027]\n\tvalueColor \u003d payload[\u0027valueColor\u0027]\n\tds \u003d system.db.execQuery(\n\t\t\"Versions/GetVersionDetails\",\n\t\t{\n\t\t\t\"versionId\": versionId\n\t\t}\n\t)\n\t\n\tif ds.getRowCount() \u003e 0:\n\t\tself.view.custom.versionNo \u003d ds.getValueAt(0, \"VersionNo\")\n\t\tself.view.custom.releaseDateRaw \u003d ds.getValueAt(0, \"ReleaseDate\")\n\t\tself.view.custom.releaseDate \u003d system.date.format(\n\t\t\t\tds.getValueAt(0, \"ReleaseDate\"),\n\t\t\t\t\"dd-MM-yyyy\"\n\t\t\t)\n\t\tself.view.custom.releaseType \u003d ds.getValueAt(0, \"ReleaseType\")\n\t\tself.view.custom.releasedBy \u003d ds.getValueAt(0, \"ReleasedBy\")\n\t\tself.view.custom.releaseNotes \u003d ds.getValueAt(0, \"ReleaseNotes\")\n\t\tself.view.custom.isCurrent \u003d bool(ds.getValueAt(0, \"IsCurrent\"))\n\t\tself.view.custom.valueColor \u003d valueColor\n\t\tself.view.custom.id \u003d versionId",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "RefreshVersionHistory",
+          "pageScope": true,
+          "script": "\t# Refresh the summary cards and the history list\n\tself.getChild(\"fxr_cards\").refreshBinding(\"props.instances\")\n\tself.getChild(\"fc_versions/fc_versionHistory/FlexRepeater\").refreshBinding(\"props.instances\")\n\t\n\tversionId \u003d self.view.custom.id\n\tds \u003d None\n\tif versionId:\n\t\tds \u003d system.db.execQuery(\"Versions/GetVersionDetails\", {\"versionId\": versionId})\n\t\n\tif ds is not None and ds.getRowCount() \u003e 0:\n\t\tself.view.custom.versionNo \u003d ds.getValueAt(0, \"VersionNo\")\n\t\tself.view.custom.releaseDateRaw \u003d ds.getValueAt(0, \"ReleaseDate\")\n\t\tself.view.custom.releaseDate \u003d system.date.format(ds.getValueAt(0, \"ReleaseDate\"), \"dd-MM-yyyy\")\n\t\tself.view.custom.releaseType \u003d ds.getValueAt(0, \"ReleaseType\")\n\t\tself.view.custom.releasedBy \u003d ds.getValueAt(0, \"ReleasedBy\")\n\t\tself.view.custom.releaseNotes \u003d ds.getValueAt(0, \"ReleaseNotes\")\n\t\tself.view.custom.isCurrent \u003d bool(ds.getValueAt(0, \"IsCurrent\"))\n\telse:\n\t\t# selected version no longer exists (deleted) - fall back to the most recent one\n\t\thistoryDs \u003d system.db.execQuery(\"Versions/GetVersionHistory\", {})\n\t\tif historyDs.getRowCount() \u003e 0:\n\t\t\tnewId \u003d historyDs.getValueAt(0, \"Id\")\n\t\t\tsystem.perspective.sendMessage(\"UpdateVersionDetails\", payload\u003d{\u0027versionId\u0027: newId, \u0027valueColor\u0027: \u0027#4747FF\u0027})\n\t\telse:\n\t\t\tself.view.custom.id \u003d 0\n\t\t\tself.view.custom.versionNo \u003d \"—\"\n\t\t\tself.view.custom.releaseDate \u003d \"\"\n\t\t\tself.view.custom.releaseType \u003d \"\"\n\t\t\tself.view.custom.releasedBy \u003d \"\"\n\t\t\tself.view.custom.releaseNotes \u003d \"No versions available yet. Click **Add New Version** to create one.\"\n\t\t\tself.view.custom.isCurrent \u003d False",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

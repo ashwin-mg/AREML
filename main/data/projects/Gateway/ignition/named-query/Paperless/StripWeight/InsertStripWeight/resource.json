@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "f572d0277080d15f2e4774175df3c4c493eb38f4ac5c4a06802dfe923a38ace9",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-11-12T11:40:47Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "stripType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "specWeightKg",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actualWeightKg",
+        "sqlType": 3
+      }
+    ]
+  }
+}

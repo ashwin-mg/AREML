@@ -1,0 +1,33 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ReportViewer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "page": 1,
+          "pageCount": 3,
+          "params": {
+            "CurrentDateTime": "2026-11-13 12:00:00"
+          },
+          "source": "Daily_report_rev5"
+        },
+        "type": "ia.reporting.report-viewer"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

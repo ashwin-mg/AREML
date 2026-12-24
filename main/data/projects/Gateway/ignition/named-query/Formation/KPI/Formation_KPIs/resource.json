@@ -1,0 +1,60 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "CD2",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "02efd4379ff60d55cffe82d1085d427532e2b2be445788fada6290e00e7c743c",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:18Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "startdatetime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "standard_cycletime",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "quality",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "planned_downtime",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "cavity",
+        "sqlType": 2
+      }
+    ]
+  }
+}

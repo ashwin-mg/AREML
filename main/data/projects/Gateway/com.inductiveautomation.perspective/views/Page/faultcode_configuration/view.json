@@ -1,0 +1,3169 @@
+{
+  "custom": {
+    "Description": null,
+    "DownTimeType": [
+      {
+        "label": "Planned",
+        "value": "Planned"
+      },
+      {
+        "label": "Unplanned",
+        "value": "Unplanned"
+      }
+    ],
+    "DowntimeType": null,
+    "DowntimeTypeSelected": null,
+    "EquipmentSelected": null,
+    "Equipments": [],
+    "FaultCodeSelected": null,
+    "FaultCodes": [],
+    "Line": {
+      "$": [
+        "ds",
+        192,
+        1797909573773
+      ],
+      "$columns": [
+        {
+          "data": [],
+          "name": "value",
+          "type": "Integer"
+        },
+        {
+          "data": [],
+          "name": "label",
+          "type": "String"
+        }
+      ]
+    },
+    "LossType": [],
+    "LossTypeSelected": null,
+    "SectionSelected": 1,
+    "Sections": [
+      {
+        "label": "Overall",
+        "value": 0
+      },
+      {
+        "label": "Plate Preparation",
+        "value": 1
+      },
+      {
+        "label": "Assembly",
+        "value": 2
+      },
+      {
+        "label": "Formation",
+        "value": 3
+      },
+      {
+        "label": "Finishing",
+        "value": 4
+      }
+    ],
+    "SelectedTableData": null,
+    "SubSectionSelected": null,
+    "SubStation": [],
+    "SubStationSelected": "",
+    "Sub_Sections": [
+      {
+        "label": "Oxide Mill",
+        "value": 0
+      },
+      {
+        "label": "Casting",
+        "value": 1
+      },
+      {
+        "label": "Pasting",
+        "value": 2
+      },
+      {
+        "label": "Curing",
+        "value": 3
+      }
+    ],
+    "Table_data": [],
+    "deleteMode": true,
+    "update": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.Description \u003d None\n\tself.custom.DowntimeType \u003d None\n\tself.custom.EquipmentSelected \u003d None\n\tself.custom.FaultCodeSelected \u003d None\n\tself.custom.SectionSelected \u003d self.params.section\n\tself.custom.SubSectionSelected \u003d self.params.subSection\n\tself.getChild(\"root\").getChild(\"fc_dropdown\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_cancel_pb\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_footer\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "section": 1,
+    "subSection": 3
+  },
+  "propConfig": {
+    "custom.Description": {
+      "persistent": true
+    },
+    "custom.DownTimeType": {
+      "persistent": true
+    },
+    "custom.DowntimeTypeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_downtime_type/dttype_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.EquipmentSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_equipment/equipment_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Equipments": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "SectionKey": "{view.params.section}",
+            "SubSectionKey": "{view.params.subSection}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_Equipment",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.FaultCodeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_fault_code/faultcode_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.FaultCodes": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "DowntimeType": "{view.custom.DowntimeTypeSelected}",
+            "EquipmentKey": "{view.custom.EquipmentSelected}",
+            "LossType": "{view.custom.LossTypeSelected}",
+            "SectionKey": "{view.params.section}",
+            "SubSectionKey": "{view.params.subSection}",
+            "SubStation": "{view.custom.SubStationSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_Faultcode",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Line": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "SectionKey": "{view.params.section}",
+            "SubSectionKey": "{view.params.subSection}"
+          },
+          "queryPath": "Quality/KPI/BreakdownTracker/Get_Lines"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.LineSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_dropdown/fc_line/dttype_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tif not value:\n\t\treturn None\n\telif int(self.params.section) \u003d\u003d 2:\n\t\treturn None\n\telse:\n\t\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.LossType": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "DowntimeType": "{view.custom.DowntimeTypeSelected}",
+            "SectionKey": "{view.params.section}",
+            "SubSectionKey": "{view.params.subSection}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_LossType",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.LossTypeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_Loss_Type/Loss_Type_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SectionSelected": {
+      "binding": {
+        "config": {
+          "path": "view.params.section"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Sections": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "queryPath": "KPI/FaultCodeConfiguration/Get_Section",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\tself.custom.SectionSelected \u003d self.params.section\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.SelectedTableData": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_Faultcode_table/faultcode_table.props.selection.data[0]"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SubSectionSelected": {
+      "binding": {
+        "config": {
+          "path": "view.params.subSection"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SubStation": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Equipment": "{view.custom.EquipmentSelected}",
+            "Section": "{view.custom.SectionSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_SubStation",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.SubStationSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_sub_station/substation_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Sub_Sections": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Section": "{view.custom.SectionSelected}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/Get_SubSection",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\tself.custom.SubSectionSelected \u003d None\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Table_data": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "SectionKey": "{view.params.section}",
+            "SubSectionKey": "{view.params.subSection}"
+          },
+          "queryPath": "KPI/FaultCodeConfiguration/GetFaultcode_Table",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.deleteMode": {
+      "persistent": true
+    },
+    "params.section": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif int(self.params.section) \u003d\u003d 2:\n\t\tself.params.subSection \u003d None"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.subSection": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " CONFIGURATION \u003e FAULTCODE CONFIGURATION",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "FAULT CODE CONFIGURATION",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_0"
+        },
+        "position": {
+          "basis": "35PX",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#8BB3DB21",
+            "border": "1px solid #0E2337",
+            "borderRadius": "8px",
+            "boxShadow": "inset 0px 1px 2px rgba(255, 255, 255, 0.1)",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label",
+              "visible": false
+            },
+            "props": {
+              "text": "FAULT CODE",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title2"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "#\tself.view.custom.SectionSelected \u003d None\n#\tself.view.custom.SubSectionSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003dNone\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.Description \u003d \u0027\u0027\n\tself.view.custom.update \u003d False\n\tself.view.custom.deleteMode \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n#\tself.parent.parent.parent.getChild(\"fc_cancel_pb\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d True\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\t\n\n\t\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "icon": {
+                      "path": "material/add_circle"
+                    },
+                    "width": 20
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "marginBottom": "5px",
+                    "marginRight": "10px",
+                    "marginTop": "5px"
+                  },
+                  "text": "ADD",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "#\tself.view.custom.SectionSelected \u003d None\n#\tself.view.custom.SubSectionSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003dNone\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.Description \u003d \u0027\u0027\n\tself.view.custom.update \u003d True\n\tself.view.custom.deleteMode \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n#\tself.parent.parent.parent.getChild(\"fc_cancel_pb\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d True\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\t\n\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "edit_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "icon": {
+                      "path": "material/create"
+                    },
+                    "width": 20
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "marginBottom": "5px",
+                    "marginRight": "10px",
+                    "marginTop": "5px"
+                  },
+                  "text": "EDIT",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "#\tself.view.custom.SectionSelected \u003d None\n#\tself.view.custom.SubSectionSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003dNone\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.view.custom.Description \u003d \u0027\u0027\n\tself.view.custom.update \u003d False\n\tself.view.custom.deleteMode \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n#\tself.parent.parent.parent.getChild(\"fc_cancel_pb\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d False\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "delete_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "icon": {
+                      "path": "material/delete"
+                    },
+                    "width": 20
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "marginBottom": "5px",
+                    "marginRight": "10px",
+                    "marginTop": "5px"
+                  },
+                  "text": "DELETE",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\twidth \u003d self.page.props.dimensions.screen.width\n\tif width \u003c\u003d 450:\n\t\tsystem.perspective.openPopup(\n            id\u003d\"uploadpopup\",\n            view\u003d\"Popup/File_UploadPopup\",\n            params\u003d{},\n            modal\u003dTrue,\n            showCloseIcon\u003dFalse,\n            Draggable \u003d False,\n            backgroundDismissible \u003d True)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t    \tid\u003d\"uploadpopup\", \n\t    \tview\u003d\"Popup/File_UploadPopup\",\n\t    \tparams\u003d{},\n\t    \tmodal\u003dTrue,\n\t    \tshowCloseIcon\u003dFalse,\n\t    \tDraggable \u003d False,\n\t    \tbackgroundDismissible \u003d True)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_Upload",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "text": "FaultCode Upload"
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/backup",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\timport system\n\t\n\twb \u003d XSSFWorkbook()\n\tsheet \u003d wb.createSheet(\"DowntimeFaultCodes\")\n\t\n\tSectionKey \u003d self.view.params.section\n\tSubSectionKey \u003d self.view.params.subSection\n\t\n\tparams \u003d {\n\t    \"SectionKey\": SectionKey,\n\t    \"SubSectionKey\": SubSectionKey\n\t}\n\t\n\tdata \u003d system.db.execQuery(\"KPI/FaultCodeConfiguration/GetFaultcode_Table\", params)\n\t\n\tif str(self.view.params.section) \u003d\u003d str(2):\n\t    headers \u003d [\"Sl.No\", \"Equipment\", \"DowntimeType\", \"LossType\", \"FaultCode\", \"Description\"]\n\telif str(self.view.params.section) \u003d\u003d str(1) and str(self.view.params.subSection) \u003d\u003d str(2):\n\t\theaders \u003d [\"Sl.No\", \"Line Number\", \"Equipment\", \"DowntimeType\", \"LossType\", \"FaultCode\", \"Description\"]\n\t\n\theaderRow \u003d sheet.createRow(0)\n\tfor i, h in enumerate(headers):\n\t    headerRow.createCell(i).setCellValue(h)\n\t\n\trowIndex \u003d 1\n\tserial \u003d 1\n\tfor row in data:\n\t\tif str(self.view.params.section) \u003d\u003d str(2):\n\t\t\texcelRow \u003d sheet.createRow(rowIndex)\n\t\t\texcelRow.createCell(0).setCellValue(serial)\n\t\t\texcelRow.createCell(1).setCellValue(str(row[\"Equipment\"] or \"\"))\n\t\t\texcelRow.createCell(2).setCellValue(str(row[\"Downtime_Type\"] or \"\"))\n\t\t\texcelRow.createCell(3).setCellValue(str(row[\"LossType\"] or \"\"))\n\t\t\texcelRow.createCell(4).setCellValue(str(row[\"Fault_Code\"] or \"\"))\n\t\t\texcelRow.createCell(5).setCellValue(str(row[\"Description\"] or \"\"))\n\t\telif str(self.view.params.section) \u003d\u003d str(1) and str(self.view.params.subSection) \u003d\u003d str(2):\n\t\t\texcelRow \u003d sheet.createRow(rowIndex)\n\t\t\texcelRow.createCell(0).setCellValue(serial)\n\t\t\texcelRow.createCell(1).setCellValue(str(row[\"LineName\"] or \"\"))\n\t\t\texcelRow.createCell(2).setCellValue(str(row[\"Equipment\"] or \"\"))\n\t\t\texcelRow.createCell(3).setCellValue(str(row[\"Downtime_Type\"] or \"\"))\n\t\t\texcelRow.createCell(4).setCellValue(str(row[\"LossType\"] or \"\"))\n\t\t\texcelRow.createCell(5).setCellValue(str(row[\"Fault_Code\"] or \"\"))\n\t\t\texcelRow.createCell(6).setCellValue(str(row[\"Description\"] or \"\"))\n\t\t\n\t\trowIndex +\u003d 1\n\t\tserial +\u003d 1\n\t\n\toutput \u003d ByteArrayOutputStream()\n\twb.write(output)\n\tbytesData \u003d output.toByteArray()\n\tfileName \u003d system.date.format(system.date.now(), \u0027yyyyMMdd\u0027) + \"_DowntimeFaultCodes_Template.xlsx\"\n\t\n\tsystem.perspective.download(\n\t    filename\u003dfileName,\n\t    data\u003dbytesData\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_DownloadTemplate",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "text": "Download Template",
+                    "width": ""
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/settings_system_daydream",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tsystem.perspective.openPopup(id\u003d\u0027ADD_EQUIPMENT\u0027, view\u003d\u0027Page/AddEquipments\u0027, params\u003d{\u0027section\u0027:self.view.params.section,\u0027subsection\u0027:self.view.params.subSection}, title\u003d\u0027Add Equipment\u0027, showCloseIcon\u003dTrue,modal\u003dTrue)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Add Equipment"
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/add_to_photos",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "400px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "justify": "flex-end",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_1"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#8BB3DB21",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Close the dropdowns (editing options)\n\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_footer\").position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 10,
+                "borderBottomRightRadius": 10,
+                "borderTopLeftRadius": 10,
+                "borderTopRightRadius": 10
+              },
+              "text": "cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_cancel_pb"
+        },
+        "position": {
+          "basis": "50px",
+          "display": false
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "marginLeft": "10px",
+            "marginRight": "10px",
+            "marginTop": 0
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "key": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ID",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "ID"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubSectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section ID"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": "",
+                    "overflowWrap": "break-word",
+                    "textOverflow": "clip"
+                  },
+                  "visible": true,
+                  "width": 120
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubStation",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section ID"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment_ID",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Fault Code"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Downtime_Type",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "DownTime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 80
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Description",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Description"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "120%"
+                }
+              ]
+            },
+            "events": {
+              "component": {
+                "onRowClick": {
+                  "config": {
+                    "script": "\tvalue \u003d event.value\n#\tself.view.custom.SectionSelected \u003d value[\u0027SectionKey\u0027]\n#\tself.view.custom.SubSectionSelected \u003d value[\u0027SubSectionKey\u0027]\n\tself.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_line\").getChild(\"dttype_dropdown\").props.value \u003d value[\u0027LineKey\u0027]\n\tself.view.custom.DowntimeTypeSelected\u003d value[\u0027Downtime_Type\u0027]\n\tself.view.custom.LossTypeSelected \u003d value[\u0027LossType\u0027]\n\tself.view.custom.EquipmentSelected \u003d value[\u0027EquipmentKey\u0027]\n\tself.view.custom.SubStationSelected \u003d value[\u0027SubStation\u0027]\n\tself.view.custom.FaultCodeSelected \u003d value[\u0027Fault_Code\u0027]\n\tself.view.custom.Description \u003d value[\u0027Description\u0027]\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "faultcode_table"
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.columns[5].visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.section}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif not value:\n\t\treturn False\n\telif int(value) !\u003d 2:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Table_data"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "padding": "10px",
+                "textOverflow": "clip"
+              },
+              "cells": {
+                "style": {
+                  "overflowWrap": "normal",
+                  "paddingRight": "5px"
+                }
+              },
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ID",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "ID"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": 30
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "Serial_No",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Serial_No"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 100
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Section",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Section"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 100
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubSection",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 100
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubStation",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Station"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "100%"
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "LineNameAndDiscription",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Line Name"
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Downtime_Type",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "DownTime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "LossType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Equipment"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": "",
+                    "overflowWrap": "break-word",
+                    "textOverflow": "clip"
+                  },
+                  "visible": true,
+                  "width": "170%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Fault_Code",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Fault Code"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "100%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Description",
+                  "filter": {
+                    "boolean": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": true,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Description"
+                  },
+                  "justify": "left",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "N/A",
+                    "strict": true
+                  },
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "110%"
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "SectionKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "SubSectionKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "EquipmentKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "LineKey",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "dragOrderable": false,
+              "emptyMessage": {
+                "noData": {
+                  "text": "Upload to Configure Downtime Fault Code."
+                }
+              },
+              "headerStyle": {
+                "overflowX": "hidden"
+              },
+              "pager": {
+                "bottom": false,
+                "style": {
+                  "overflowX": "hidden"
+                }
+              },
+              "rows": {
+                "style": {
+                  "overflowWrap": "break-word",
+                  "overflowX": "hidden",
+                  "textOverflow": "clip"
+                }
+              },
+              "style": {
+                "boxShadow": "2px 2px #D3D3D3",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "textOverflow": "clip"
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "fc_Faultcode_table"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "margin": "1px",
+            "marginLeft": "10px",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "padding": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Section"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "section_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Sections"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.section"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\treturn int(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "enabled": false,
+                  "placeholder": {
+                    "text": "Select Section"
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_section"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Sub Section ID"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "sub_section_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Sub_Sections"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.subSection"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn int(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "enabled": false,
+                  "placeholder": {
+                    "text": "Select Sub Section ID..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_sub_section"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.section}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif not value:\n\t\treturn False\n\telif int(value) \u003d\u003d 1:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Line Name"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "dttype_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Line"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Line..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_line"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.section}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif not value:\n\t\treturn False\n\telif int(value) \u003d\u003d 1:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Downtime Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "dttype_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.DownTimeType"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Downtime Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_downtime_type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Loss Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "Loss_Type_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.LossType"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Loss Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_Loss_Type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Fault Code"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Equipment"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "equipment_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "if(!{view.custom.deleteMode}, if(lower({.../fc_downtime_type/dttype_dropdown.props.value})\u003d\u0027planned\u0027,False,True),False)"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Equipments"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Equipment..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_equipment"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.DowntimeTypeSelected"
+                  },
+                  "enabled": false,
+                  "transforms": [
+                    {
+                      "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "marginTop": "0px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Sub Station"
+                },
+                "meta": {
+                  "name": "Markdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "substation_dropdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "if(!{view.custom.deleteMode},if(lower({.../fc_downtime_type/dttype_dropdown.props.value})\u003d\u0027planned\u0027,False,True),False)"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.SubStation"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Sub Station"
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_sub_station"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.DowntimeTypeSelected"
+                  },
+                  "enabled": false,
+                  "transforms": [
+                    {
+                      "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Description"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "description_TextField"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Description"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Description...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_description"
+            },
+            "position": {
+              "basis": "520px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "basis": "150px",
+          "display": false,
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start",
+          "style": {
+            "margin": "1px",
+            "padding": "1px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Get Input from user\n   \tsection \u003d self.view.params.section\n   \tsubsec \u003d self.view.params.subSection\n   \tline \u003d self.view.custom.LineSelected\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\t\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None and (line !\u003d None if section \u003d\u003d 2 else True):\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_Confirmation\",\n\t\t\ttitle \u003d \"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue)\n\t\t\t\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\n\t\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save_button"
+            },
+            "position": {
+              "basis": "200px",
+              "display": false
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "SAVE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "Save",
+                  "pageScope": true,
+                  "script": "\t# Get Input from user\n   \tsection \u003d self.view.params.section\n   \tsubsec \u003d self.view.params.subSection\n   \tline \u003d self.view.custom.LineSelected\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n   \tloss_type \u003d self.view.custom.LossTypeSelected\n   \tdescription \u003d self.view.custom.Description\n   \tsub_station \u003d self.view.custom.SubStationSelected\n\tupdate \u003d self.view.custom.update\n\tuserName \u003d self.session.props.auth.user.userName\n\t\n\tif sub_station is None:\n\t\tsub_station \u003d \"\"\n\t# inserting data\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None and (line !\u003d None if section \u003d\u003d 2 else True):\n\t\tif update \u003d\u003d False:\n\t\t\tsystem.db.execUpdate(\"KPI/FaultCodeConfiguration/Insert_FaultCode_Data\", {\n\t\t\t\t \"Section\" :section,\n\t\t\t\t \"SubSection\"  :subsec,\n\t\t\t\t \"LineKey\"\t:line,\n\t\t\t\t \"Equipment\"  :equipment,\n\t\t\t\t \"FaultCode\"  :faultcode,\n\t\t\t\t \"DowntimeType\"  :dt_type,\n\t\t\t\t \"LossType\":loss_type,\n\t\t\t\t \"Description\" :description,\n\t\t\t\t \"SubStation\" :sub_station,\n\t\t\t\t \"userName\" :userName}\n\t\t\t\t )\n\t\t# Updating Data\n\t\telse:\n\t\t\tsystem.db.execUpdate(\"KPI/FaultCodeConfiguration/Update_FaultCode_Data\", {\n\t\t\t \"Section\"  :section,\n\t\t\t \"SubSection\" :subsec,\n\t\t\t \"LineKey\"\t:line,\n\t\t \t\"Equipment\" :equipment,\n\t\t \t\"LossType\":loss_type,\n\t\t\t\"FaultCode\"  :faultcode,\n\t\t\t\"DowntimeType\"  :dt_type,\n\t\t\t\"Description\" :description,\n\t\t\t\"userName\" :userName\n\t\t\t }\n\t\t\t)\n\telse:\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\t\"Popup/DTTracker_warning\",\n\t\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\t\ttitle \u003d \"Warning\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\t# Reset fields only after successful insert\n\tself.view.custom.EquipmentSelected \u003d None\n\tself.view.custom.SubStationSelected \u003d None\n\tself.view.custom.LineSelected \u003d None\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.Description \u003d None\n\t# Refreshing the table\n\tself.view.refreshBinding(\"custom.Table_data\")\n\t# Closing the Confirmation Popup\n\tsystem.perspective.closePopup(\u0027\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Get Input from user\n\tsection \u003d self.view.params.section\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\t\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None:\n\t\t\tsystem.perspective.openPopup(\u0027deleteconfirmation\u0027,\n\t\t\t\"Popup/delete_Confirmation\",\n\t\t\tparams\u003d{ \"message_handler\": \"delete\"},\n\t\t\ttitle \u003d \"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue)\n\t\t\t\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\t\ttitle \u003d \"Warning\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t\t)\n\n\t\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "delete_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "DELETE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "delete",
+                  "pageScope": true,
+                  "script": "\t\t\t# Get Input from user\n\tsection \u003d self.view.params.section\n   \tsubsec \u003d self.view.params.subSection\n   \tequipment \u003d self.view.custom.EquipmentSelected\n   \tfaultcode \u003d self.view.custom.FaultCodeSelected\n   \tdt_type \u003d self.view.custom.DowntimeTypeSelected\n   \tfc_id \u003d self.view.custom.SelectedTableData.ID\n\t\n\tif section !\u003d None and faultcode !\u003d None and dt_type !\u003d None:\n\t\tsystem.db.execUpdate(\"KPI/FaultCodeConfiguration/Delete_Faultcode_Data\", {\n\t\t\t \"ID\" :fc_id}\n\t\t\t )\n#\t\tsystem.db.execQuery(\"KPI/FaultCodeConfiguration/Delete_Faultcode_Data\", {\n#\t\t\t \"Section\" :section,\n#\t\t\t \"Subsec\"  :subsec,\n#\t\t\t \"Equipment\"  :equipment,\n#\t\t\t \"FaultCode\" :faultcode,\n#\t\t\t \"DtType\" :dt_type}\n#\t\t\t )\n\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\t\ttitle \u003d \"Warning\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue\n\t\t)\n\t# Reset fields only after successful insert\n\tself.view.custom.Description \u003d None\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n#\tself.view.custom.SectionSelected \u003d None\n#\tself.view.custom.SubSectionSelected \u003d None\n \tself.view.custom.SubStationSelected \u003d None\n \t# Refreshing the table\n\tself.view.refreshBinding(\"custom.Table_data\")\n\t# Closing the confirmation popup\n\tsystem.perspective.closePopup(\u0027deleteconfirmation\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Clear the selected data\n\tself.view.custom.Description \u003d \u0027\u0027\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.EquipmentSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_line\").getChild(\"dttype_dropdown\").props.value \u003d None\n#\tself.view.custom.SectionSelected \u003d None\n#\tself.view.custom.SubSectionSelected \u003d None"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "CLEAR",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Close the dropdowns (editing options)\n\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_footer\").position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "marginBottom": 10,
+                "marginTop": 10
+              },
+              "text": "CANCEL",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "80px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginTop": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "file_upload",
+          "pageScope": true,
+          "script": "\tfileData \u003d payload[\"fileData\"]\n\tuserName \u003d payload[\"userName\"]\n\tsectionKey \u003d self.view.params.section\n\tsubSectionKey \u003d self.view.params.subSection\n\tABD2.FileUpload.upload_DowntimeFaultCode(fileData, userName, sectionKey, subSectionKey)\n\tself.view.refreshBinding(\"custom.Table_data\")",
+          "sessionScope": false,
+          "viewScope": true
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

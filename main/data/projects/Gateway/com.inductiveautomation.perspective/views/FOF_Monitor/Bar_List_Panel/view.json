@@ -1,0 +1,305 @@
+{
+  "custom": {},
+  "params": {
+    "badgeBg": "rgba(52,211,153,0.15)",
+    "badgeColor": "#34D399",
+    "badgeText": "Normal",
+    "barColor": "#22D3EE",
+    "columnTitle": "Label",
+    "data": {
+      "columns": [
+        "label",
+        "value"
+      ],
+      "data": [
+        {
+          "label": "Assembly_New",
+          "value": 1091.3
+        },
+        {
+          "label": "ABD2_L2_COS",
+          "value": 57.9
+        },
+        {
+          "label": "ABD2_L2_COS",
+          "value": 33.6
+        },
+        {
+          "label": "ABD2_L2_COS",
+          "value": 11.2
+        }
+      ]
+    },
+    "maxValue": 100,
+    "title": "Bar List",
+    "trackColor": "#0A1B2B",
+    "valueFormat": "0,0.0"
+  },
+  "propConfig": {
+    "params.badgeBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.badgeColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.badgeText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.barColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.columnTitle": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.maxValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.trackColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.valueFormat": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 260,
+      "width": 500
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_title"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.title"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "FOF_Monitor/SectionTitle"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lbl_badge"
+            },
+            "position": {
+              "display": false
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.badgeBg"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.badgeColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.badgeText"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "FOF_Monitor/Badge"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "header_row"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "marginBottom": "10px",
+            "marginLeft": "14px",
+            "marginRight": "14px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "bkp_col": [
+                {
+                  "field": "label",
+                  "header": {
+                    "title": "Label"
+                  },
+                  "width": 90
+                },
+                {
+                  "field": "value",
+                  "header": {
+                    "title": ""
+                  },
+                  "progressBar": [
+                    {
+                      "field": "label",
+                      "header": {
+                        "title": "Label"
+                      },
+                      "width": 90
+                    },
+                    {
+                      "field": "value",
+                      "header": {
+                        "title": ""
+                      },
+                      "progressBar": {
+                        "bar": {
+                          "color": "#22D3EE"
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "#0A1B2B"
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.0",
+                          "justify": "right"
+                        }
+                      },
+                      "render": "number"
+                    }
+                  ],
+                  "render": "number"
+                }
+              ]
+            },
+            "meta": {
+              "name": "tbl_bars"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.columns": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.data.columns"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.data.data"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "classes": "FOF_Monitor/TableComponents/Body"
+              },
+              "headerStyle": {
+                "classes": "FOF_Monitor/TableComponents/Header"
+              },
+              "pager": {
+                "bottom": false
+              },
+              "pagination": false,
+              "rows": {
+                "height": "40px",
+                "striped": {
+                  "color": {
+                    "even": "#132F4C",
+                    "odd": "#1E3F62"
+                  }
+                },
+                "style": {
+                  "classes": "FOF_Monitor/TableComponents/Row"
+                }
+              },
+              "selection": {
+                "enableRowSelection": false
+              },
+              "showFilter": false,
+              "striping": {
+                "header": false,
+                "rows": false
+              },
+              "style": {
+                "classes": "FOF_Monitor/Table"
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "tableContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#132F4C",
+            "padding": "14px",
+            "paddingBottom": "0px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/SectionPanel"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

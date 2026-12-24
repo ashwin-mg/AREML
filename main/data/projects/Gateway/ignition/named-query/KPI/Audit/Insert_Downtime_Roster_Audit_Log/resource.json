@@ -1,0 +1,90 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "f78badc2b9a6ea36dc6ca4e135cf2cba33f54dec3da787c54ede39ba2f21d3fc",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Ananya",
+      "timestamp": "2026-12-04T04:22:08Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Schedule_Type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Section_Key",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Sub_Section_Key",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "File_Name",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Performed_By",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Upload_Status",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Email_Status",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Message",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Details",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Recipients",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Plant_Key",
+        "sqlType": 3
+      }
+    ]
+  }
+}

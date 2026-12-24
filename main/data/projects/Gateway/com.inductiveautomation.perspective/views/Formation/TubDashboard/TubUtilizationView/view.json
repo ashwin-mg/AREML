@@ -1,0 +1,586 @@
+{
+  "custom": {
+    "colors": [
+      {
+        "color": "#FFFF66",
+        "statusName": "Electrolyte nearing peak temp."
+      },
+      {
+        "color": "#B5E4B5",
+        "statusName": "Ready to Load"
+      },
+      {
+        "color": "#D8ECFF",
+        "statusName": "Under Charging"
+      },
+      {
+        "color": "#005B8F",
+        "statusName": "Charging Completed – To be unloaded"
+      },
+      {
+        "color": "#E93F4A",
+        "statusName": "Priority order to unload"
+      },
+      {
+        "color": "#F2C4D2",
+        "statusName": "Tub down"
+      },
+      {
+        "color": "#B9B9B9",
+        "statusName": "Not in use"
+      }
+    ],
+    "statusInstances": [
+      {
+        "StatusColor": "#FFFF66",
+        "notification": 0,
+        "statusName": "Electrolyte nearing peak temp."
+      },
+      {
+        "StatusColor": "#B5E4B5",
+        "notification": 0,
+        "statusName": "Ready to Load"
+      },
+      {
+        "StatusColor": "#D8ECFF",
+        "notification": 0,
+        "statusName": "Under Charging"
+      },
+      {
+        "StatusColor": "#005B8F",
+        "notification": 0,
+        "statusName": "Charging Completed – To be unloaded"
+      },
+      {
+        "StatusColor": "#E93F4A",
+        "notification": 0,
+        "statusName": "Priority order to unload"
+      },
+      {
+        "StatusColor": "#F2C4D2",
+        "notification": 0,
+        "statusName": "Tub down"
+      },
+      {
+        "StatusColor": "#B9B9B9",
+        "notification": 0,
+        "statusName": "Not in use"
+      }
+    ],
+    "tubInstances": [
+      {
+        "notification": 0,
+        "status": "Under Charging",
+        "tubNumber": 1
+      },
+      {
+        "notification": 0,
+        "status": "Tub down",
+        "tubNumber": 2
+      },
+      {
+        "notification": 2,
+        "status": "Under Charging",
+        "tubNumber": 3
+      },
+      {
+        "notification": 0,
+        "status": "Under Charging",
+        "tubNumber": 4
+      },
+      {
+        "notification": 0,
+        "status": "Under Charging",
+        "tubNumber": 5
+      },
+      {
+        "notification": 0,
+        "status": "Under Charging",
+        "tubNumber": 6
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 7
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 8
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 9
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 10
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 11
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 12
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 13
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 14
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 15
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 16
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 17
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 18
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 19
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 20
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 21
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 22
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 23
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 24
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 25
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 26
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 27
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 28
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 29
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 30
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 31
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 32
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 33
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 34
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 35
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 36
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 37
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 38
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 39
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 40
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 41
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 42
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 43
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 44
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 45
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 46
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 47
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 48
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 49
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 50
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 51
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 52
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 53
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 54
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 55
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 56
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 57
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 58
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 59
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 60
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 61
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 62
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 63
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 64
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 65
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 66
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 67
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 68
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 69
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 70
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 71
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 72
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 73
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 74
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 75
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 76
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 77
+      },
+      {
+        "notification": 0,
+        "status": "UnderCharging",
+        "tubNumber": 78
+      }
+    ],
+    "tubStatus": [
+      {
+        "key": "value"
+      },
+      {}
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.colors": {
+      "persistent": true
+    },
+    "custom.statusInstances": {
+      "binding": {
+        "config": {
+          "path": "view.custom.colors"
+        },
+        "transforms": [
+          {
+            "code": "\n\tstatus_instances \u003d []\n\t\n\tfor item in value:\n\t\tstatus_name \u003d item.get(\"statusName\", \"\")\n\t\tcolor \u003d item.get(\"color\", \"#FFFFFF\")\n\n\t\t# Example notification text — customize as you like\n\t\tnotification \u003d 0\n\n\t\tstatus_instances.append({\n\t\t\t\"statusName\": status_name,\n\t\t\t\"StatusColor\": color,\n\t\t\t\"notification\": notification\n\t\t})\n\t\n\treturn status_instances",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.tubInstances": {
+      "persistent": true
+    },
+    "custom.tubStatus": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 971,
+      "width": 1425
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "280px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tubInstances"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn value\n\n\tinstances \u003d []\n\n\t# Example: You can later replace this with database/tag-driven logic\n\tfor i in range(1, value + 1):\n\t\tinstance \u003d {\n\t\t\t\"tubNumber\": i,\n\t\t\t\"status\": \"Under Charging\",  # default or placeholder\n\t\t\t\"notification\": 0           # default value\n\t\t}\n\t\tinstances.append(instance)\n\n\treturn instances",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "space-around",
+          "alignItems": "flex-start",
+          "elementPosition": {
+            "basis": "65px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "path": "Formation/TubTemplate/Tub",
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater_0"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.custom.statusInstances"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t\treturn value\n\t\tinstances \u003d []\n\t\n\t\t# Example: You can later replace this with database/tag-driven logic\n\t\tfor i in range(1, value + 1):\n\t\t\tinstance \u003d {\n\t\t\t\t\"tubNumber\": i,\n\t\t\t\t\"status\": \"Under Charging\",  # default or placeholder\n\t\t\t\t\"notification\": 0           # default value\n\t\t\t}\n\t\t\tinstances.append(instance)\n\t\n\t\treturn instances",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elementPosition": {
+            "basis": "195px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "path": "Formation/TubTemplate/StatusTab",
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

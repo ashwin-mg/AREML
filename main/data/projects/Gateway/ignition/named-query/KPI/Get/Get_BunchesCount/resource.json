@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "DAQs",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "28b4ff904286b800bcec16758fd8621292eaad53232e54d3119a0886fc312500",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-09-24T07:47:04Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "shiftStart",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "shiftEnd",
+        "sqlType": 8
+      },
+      {
+        "type": "QueryString",
+        "identifier": "table",
+        "sqlType": 7
+      }
+    ]
+  }
+}

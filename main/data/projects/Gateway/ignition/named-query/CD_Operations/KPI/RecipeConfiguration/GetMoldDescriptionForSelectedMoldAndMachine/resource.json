@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "cacheUnit": "SEC",
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "CD_PMS",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "c3f313ecba93db47da94f14a496f0d90edcd8d05abca71dfa7ea1ea425c97b72",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-12-23T07:24:43Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "recipe",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 2
+      }
+    ]
+  }
+}

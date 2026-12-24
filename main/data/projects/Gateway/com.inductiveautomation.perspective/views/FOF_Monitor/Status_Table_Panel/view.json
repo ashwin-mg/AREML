@@ -1,0 +1,248 @@
+{
+  "custom": {},
+  "params": {
+    "badgeBg": "rgba(52,211,153,0.15)",
+    "badgeColor": "#34D399",
+    "badgeText": "Running",
+    "columns": [
+      {
+        "field": "col1",
+        "header": {
+          "title": "Column 1"
+        },
+        "width": 200
+      },
+      {
+        "field": "col2",
+        "header": {
+          "title": "Column 2"
+        }
+      }
+    ],
+    "data": {
+      "columns": [
+        "col1",
+        "col2"
+      ],
+      "data": []
+    },
+    "title": "Status"
+  },
+  "propConfig": {
+    "params.badgeBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.badgeColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.badgeText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.columns": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_title"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.title"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "FOF_Monitor/SectionTitle"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lbl_badge"
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.badgeBg"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.badgeColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.badgeText"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "FOF_Monitor/Badge"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "header_row"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "marginBottom": "10px",
+            "marginLeft": "14px",
+            "marginRight": "14px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "tbl_data"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.columns": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.columns"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.data.data"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "classes": "FOF_Monitor/TableComponents/Body"
+              },
+              "emptyMessage": {
+                "noData": {
+                  "text": "No data Available"
+                }
+              },
+              "headerStyle": {
+                "classes": "FOF_Monitor/TableComponents/Header"
+              },
+              "pager": {
+                "activeOption": 50,
+                "options": [
+                  25,
+                  50,
+                  75,
+                  100,
+                  100
+                ],
+                "style": {
+                  "color": "#FFFFFF"
+                }
+              },
+              "pagination": false,
+              "rows": {
+                "height": "40px",
+                "highlight": {
+                  "color": "#FFFFFF82"
+                },
+                "striped": {
+                  "color": {
+                    "even": "#132F4C",
+                    "odd": "#1E3F62"
+                  }
+                },
+                "style": {
+                  "classes": "FOF_Monitor/TableComponents/Row"
+                }
+              },
+              "selection": {
+                "enableRowSelection": false
+              },
+              "showFilter": false,
+              "striping": {
+                "header": false,
+                "rows": false
+              },
+              "style": {
+                "classes": "FOF_Monitor/Table"
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "tableContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#132F4C",
+            "padding": "14px",
+            "paddingBottom": "0px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/SectionPanel"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

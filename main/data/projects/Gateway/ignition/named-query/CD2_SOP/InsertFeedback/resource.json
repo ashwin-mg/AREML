@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "a419d83736f13a1d2d303f89c59eb15b867abfec833de34d4c2eecdf9446cbe4",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:18Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "sopId",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "phase",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "stdTime",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "deviation",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "deviationReason",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "correctiveReason",
+        "sqlType": 7
+      }
+    ]
+  }
+}

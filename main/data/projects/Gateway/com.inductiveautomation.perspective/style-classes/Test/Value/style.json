@@ -1,0 +1,28 @@
+{
+  "base": {
+    "style": {
+      "fontFamily": "Helvetica",
+      "fontSize": "100px",
+      "fontWeight": "bold",
+      "paddingLeft": "10px",
+      "paddingRight": "10px",
+      "textAlign": "center"
+    }
+  },
+  "variants": [
+    {
+      "media": {
+        "feature": "maxWidth",
+        "value": "1500px"
+      },
+      "style": {
+        "fontFamily": "Helvetica",
+        "fontSize": "60px",
+        "fontWeight": "bold",
+        "paddingLeft": "7px",
+        "paddingRight": "7px",
+        "textAlign": "center"
+      }
+    }
+  ]
+}

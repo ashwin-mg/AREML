@@ -1,0 +1,30 @@
+INSERT INTO PLP_Mst_PlateTypes
+(
+    part_number,
+    part_description,
+    plate_type,
+    pasting_pos_neg,
+    uom,
+    mean_value,
+    max_value,
+    pasting_machine,
+    line_number,
+    section,
+    plant_id,
+    created_by
+)
+VALUES
+(
+    :part_number,
+    :part_description,
+    :plate_type,
+    :pasting_pos_neg,
+    :uom,
+    :mean_value,
+    :max_value,
+    :pasting_machine,
+    :line_number,
+    :section,
+    :plant_id,
+    :created_by
+);

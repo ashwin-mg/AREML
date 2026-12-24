@@ -1,0 +1,360 @@
+{
+  "custom": {},
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tnow \u003d system.date.now()\n\tminutes \u003d system.date.getMinute(now)\n\tseconds \u003d system.date.getSecond(now)\n\tformattedDate \u003d system.date.format(now, \"yyyy-MM-dd HH:mm:ss\")\n\tself.getChild(\"root\").getChild(\"fc_section\").getChild(\"Label_5\").props.text \u003d formattedDate\n\t\n\t\n#\t# Only proceed on exact 2-minute marks (00, 02, 04, ... minutes), at second 0\n#\tif minutes % 1 \u003d\u003d 0 and seconds \u003d\u003d 0:\n#\t\ttry:\n#\t\t\tformattedDate \u003d system.date.format(now, \"yyyy-MM-dd HH:mm:ss\")\n#\t\t\tself.props.text \u003d formattedDate\n#\t\texcept Exception as e:\n#\t\t\tsystem.perspective.print(\"Failed to update date %s: %s\" % (prop_path, str(e)))"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "line_1": 1,
+    "line_2": 2
+  },
+  "propConfig": {
+    "params.line_1": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.line_2": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1142
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "Section:",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_6"
+            },
+            "props": {
+              "style": {
+                "marginLeft": "5px"
+              },
+              "text": "PLP-Pasting",
+              "textStyle": {
+                "backgroundColor": "#37c881",
+                "borderBottomLeftRadius": "3px",
+                "borderBottomRightRadius": "3px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "3px",
+                "borderTopRightRadius": "3px",
+                "color": "#000000",
+                "fontSize": "16px",
+                "fontWeight": "500",
+                "padding": "3px",
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "props": {
+              "text": "Shift:",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_7"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]Shift/ShiftCode"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginLeft": "5px"
+              },
+              "textStyle": {
+                "backgroundColor": "#37c881",
+                "borderBottomLeftRadius": "3px",
+                "borderBottomRightRadius": "3px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "3px",
+                "borderTopRightRadius": "3px",
+                "color": "#000000",
+                "fontSize": "16px",
+                "fontWeight": "500",
+                "padding": "3px",
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_4"
+            },
+            "props": {
+              "text": "Last Updated:",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_5"
+            },
+            "propConfig": {
+              "custom.currentTime": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[System]Gateway/CurrentDateTime"
+                  },
+                  "type": "tag"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\t\n\t\n\tnow \u003d system.date.now()\n\tminutes \u003d system.date.getMinute(now)\n\tseconds \u003d system.date.getSecond(now)\n\t\n\t\n\t# Only proceed on exact 2-minute marks (00, 02, 04, ... minutes), at second 0\n\tif minutes % 1 \u003d\u003d 0 and seconds \u003d\u003d 0:\n\t\ttry:\n\t\t\tformattedDate \u003d system.date.format(now, \"yyyy-MM-dd HH:mm:ss\")\n\t\t\tself.props.text \u003d formattedDate\n\t\texcept Exception as e:\n\t\t\tsystem.perspective.print(\"Failed to update date %s: %s\" % (prop_path, str(e)))"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginLeft": "5px"
+              },
+              "text": "2026-10-27 11:31:11",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_section"
+        },
+        "position": {
+          "basis": "45px"
+        },
+        "props": {
+          "style": {
+            "boxShadow": "0px 6px 12px rgba(0, 0, 0, 0.45)",
+            "paddingLeft": "10px",
+            "paddingRight": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "320px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.params.line": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.line_1"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Line 0{}\".format(value) if value else \"\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "Pasting-KPI/KPI_Overview_Template"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "boxShadow": "6px 0px 12px rgba(0, 0, 0, 0.45)"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "5px",
+              "display": false
+            },
+            "props": {
+              "style": {
+                "backgroundColor": ""
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "320px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.params.line": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.line_2"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Line 0{}\".format(value) if value else \"\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "Pasting-KPI/KPI_Overview_Template"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_1"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "boxShadow": "-6px 0px 12px rgba(0, 0, 0, 0.35)",
+                "marginLeft": "15px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_lines"
+        },
+        "position": {
+          "basis": "45px",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#081521"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

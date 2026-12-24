@@ -1,0 +1,1 @@
+select lineId from line where linekey = :linekey 

@@ -1,0 +1,2855 @@
+{
+  "custom": {
+    "Change_over_type": "Low",
+    "Changeover_Type": null,
+    "ID": null,
+    "MatrixID": null,
+    "Mold_From": null,
+    "Mold_to": null,
+    "NegativePlate": null,
+    "Operator": null,
+    "Phase": null,
+    "PositivePlate": null,
+    "Sector": null,
+    "Standard_Time": null,
+    "Step": null,
+    "Step_ChangeOver_Type": null,
+    "Table_steps": null,
+    "bottle_neck": null,
+    "cos_cycle_time": null,
+    "cycleTime": null,
+    "cycle_time": "",
+    "item_code": null,
+    "lineid_selected": null,
+    "mold_selected": null,
+    "negative_plate_per_battery": null,
+    "plantid_selected": 1,
+    "positive_plate_per_battery": null,
+    "table_details": null,
+    "update": true
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "#\tself.custom.cycle_time \u003d None\n#\tself.custom.line_id \u003dNone\n#\tself.custom.mold_type \u003d None\n#\tself.custom.plant_id \u003d None \n#\tself.custom.ID \u003d None\n\tself.getChild(\"root\").getChild(\"fc_dropdown\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_footer\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Changeover_Type": {
+      "persistent": true
+    },
+    "custom.MatrixID": {
+      "persistent": true
+    },
+    "custom.Mold_From": {
+      "persistent": true
+    },
+    "custom.Mold_to": {
+      "persistent": true
+    },
+    "custom.Operator": {
+      "persistent": true
+    },
+    "custom.Phase": {
+      "persistent": true
+    },
+    "custom.Standard_Time": {
+      "persistent": true
+    },
+    "custom.Step": {
+      "persistent": true
+    },
+    "custom.Step_ChangeOver_Type": {
+      "persistent": true
+    },
+    "custom.Table_steps": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Changeover_Type": "{view.custom.Change_over_type}"
+          },
+          "queryPath": "SOP_AK/Mould_Matrix_Config_steps"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.table_details": {
+      "binding": {
+        "config": {
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "SOP_AK/Mould_Matrix_Config"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1014,
+      "width": 1245
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " CONFIGURATION \u003e MOULD CONFIGURATION",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "MOULD CONFIGURATION",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header"
+        },
+        "position": {
+          "basis": "35PX",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "backgroundColor": "#8BB3DB21",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label",
+                      "visible": false
+                    },
+                    "props": {
+                      "text": "MOLD",
+                      "textStyle": {
+                        "classes": "Header/KIOSK/sub_title2"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\t# this is an add activity\n\tself.view.custom.update \u003d False \n\t\t\t\n\t# clear all the fields \t\n\tself.view.custom.Mold_From\u003d \u0027\u0027\n\tself.view.custom.Mold_to\u003d\u0027\u0027\n\tself.view.custom.Changeover_Type\u003d\u0027\u0027\n\t\n\t# Display dropdowns \u0026 footer\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\t# Color change for selected button\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\t\n\t# Display Save button\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").props.text \u003d \"Save\"\n\t\n\n\t\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "add_button"
+                        },
+                        "position": {
+                          "basis": "120px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.image.icon.color": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style.backgroundColor": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "image": {
+                            "icon": {
+                              "path": "material/add_circle"
+                            }
+                          },
+                          "style": {
+                            "borderStyle": "none",
+                            "marginLeft": "15px",
+                            "outlineStyle": "none"
+                          },
+                          "text": "ADD",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 16
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.custom.update \u003d True\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.item_code \u003d None\n\tself.view.custom.cycleTime \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.mold_selected \u003d None\n\tself.view.custom.plantid_selected \u003d 1\n\tself.view.custom.bottle_neck \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.Sector \u003d None\n\t\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").props.text \u003d \"Update\""
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "edit_button"
+                        },
+                        "position": {
+                          "basis": "120px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.image.icon.color": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style.backgroundColor": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "image": {
+                            "icon": {
+                              "path": "material/edit"
+                            }
+                          },
+                          "style": {
+                            "borderStyle": "none",
+                            "marginLeft": "15px",
+                            "outlineStyle": "none"
+                          },
+                          "text": "EDIT",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 16
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.custom.Mold_From \u003d \u0027\u0027\n\tself.view.custom.Mold_to \u003d \u0027\u0027\n\tself.view.custom.Changeover_Type \u003d \u0027\u0027\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\tself.view.custom.update \u003d False"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "delete_button"
+                        },
+                        "position": {
+                          "basis": "120px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.image.icon.color": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style.backgroundColor": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "image": {
+                            "icon": {
+                              "path": "material/delete"
+                            }
+                          },
+                          "style": {
+                            "borderStyle": "none",
+                            "marginLeft": "15px",
+                            "outlineStyle": "none"
+                          },
+                          "text": "DELETE",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 16
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": [
+                              {
+                                "config": {
+                                  "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\timport system\n\t\n\tdata \u003d system.db.execQuery(\"SOP_AK/Mould_Matrix_Config\")\n\t\n\tmodels \u003d set()\n\t\n\tfor row in data:\n\t    models.add(row[\"Mold_From\"])\n\t    models.add(row[\"Mold_To\"])\n\t\n\tmodels \u003d sorted(list(models))\n\t\n\tmatrix \u003d {}\n\t\n\tfor row in data:\n\t    matrix[(row[\"Mold_From\"], row[\"Mold_To\"])] \u003d row[\"ChangeOver_Type\"]\n\t\n\twb \u003d XSSFWorkbook()\n\tsheet \u003d wb.createSheet(\"MoldMatrix\")\n\t\n\t# Header\n\theader \u003d sheet.createRow(0)\n\theader.createCell(0).setCellValue(\"Model\")\n\t\n\tfor col, model in enumerate(models, start\u003d1):\n\t    header.createCell(col).setCellValue(model)\n\t\n\t# Rows\n\tfor rowIdx, moldFrom in enumerate(models, start\u003d1):\n\t\n\t    row \u003d sheet.createRow(rowIdx)\n\t    row.createCell(0).setCellValue(moldFrom)\n\t\n\t    for colIdx, moldTo in enumerate(models, start\u003d1):\n\t\n\t        if moldFrom \u003d\u003d moldTo:\n\t            value \u003d \"NA\"\n\t        else:\n\t            value \u003d matrix.get((moldFrom, moldTo), \"\")\n\t\n\t        row.createCell(colIdx).setCellValue(value)\n\t\n\toutput \u003d ByteArrayOutputStream()\n\twb.write(output)\n\t\n\tsystem.perspective.download(\n\t    \"MoldMatrix.xlsx\",\n\t    output.toByteArray()\n\t)\n\t\n\twb.close()"
+                                },
+                                "scope": "G",
+                                "type": "script"
+                              },
+                              {
+                                "config": {
+                                  "script": "    data \u003d self.parent.parent.parent.getChild(\"mold_table\").props.data\n    headers \u003d list(data.getColumnNames())\n    headers.pop(3) \n    rows \u003d [\n        [data.getValueAt(r, c) for c in range(data.getColumnCount()) if c !\u003d 3]\n        for r in range(data.getRowCount())\n    ]\n    newData \u003d system.dataset.toDataSet(headers, rows)\n    excel \u003d system.dataset.toExcel(True, [newData])\n    system.perspective.download(\"Mold_Data.xlsx\", excel)"
+                                },
+                                "enabled": false,
+                                "scope": "G",
+                                "type": "script"
+                              }
+                            ]
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "path": "material/cloud_download",
+                          "style": {
+                            "cursor": "pointer",
+                            "marginLeft": "15px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "    system.perspective.openPopup(\n        id\u003d\"mouldUploadPopup\",\n        view\u003d\"mouldconfigpopup/Popup\",\n        params\u003d{\u0027From\u0027:\u0027MoldMatrix\u0027},\n        title\u003d\"Upload Mold Matrix\",\n        modal\u003dTrue,\n        draggable\u003dTrue\n    )\n\n#    system.util.invokeLater(lambda: system.perspective.sendMessage(\n#        messageType\u003d\"insertmoldmatrix\",\n#        scope\u003d\"session\"\n#    ), 300)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon_0"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "path": "material/cloud_upload",
+                          "style": {
+                            "cursor": "pointer",
+                            "marginLeft": "15px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": [
+                              {
+                                "config": {
+                                  "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\timport system\n\t\n\twb \u003d XSSFWorkbook()\n\tsheet \u003d wb.createSheet(\"MoldMatrix\")\n\t\n\t# Header Row\n\theaderRow \u003d sheet.createRow(0)\n\t\n\theaderRow.createCell(0).setCellValue(\"Model\")\n\theaderRow.createCell(1).setCellValue(\"Model_1\")\n\theaderRow.createCell(2).setCellValue(\"Model_2\")\n\t\n\t# Sample Data Row 1\n\trow1 \u003d sheet.createRow(1)\n\trow1.createCell(0).setCellValue(\"Model_1\")\n\trow1.createCell(1).setCellValue(\"NA\")\n\trow1.createCell(2).setCellValue(\"Low\")\n\t\n\t# Sample Data Row 2\n\trow2 \u003d sheet.createRow(2)\n\trow2.createCell(0).setCellValue(\"Model_2\")\n\trow2.createCell(1).setCellValue(\"High\")\n\trow2.createCell(2).setCellValue(\"NA\")\n\t\n\t# Auto-size columns\n\tfor col in range(3):\n\t    sheet.autoSizeColumn(col)\n\t\n\t# Download\n\toutput \u003d ByteArrayOutputStream()\n\twb.write(output)\n\t\n\tsystem.perspective.download(\n\t    filename\u003d\"MoldMatrixTemplate.xlsx\",\n\t    data\u003doutput.toByteArray()\n\t)\n\t\n\twb.close()"
+                                },
+                                "scope": "G",
+                                "type": "script"
+                              },
+                              {
+                                "config": {
+                                  "script": "    data \u003d self.parent.parent.parent.getChild(\"mold_table\").props.data\n    headers \u003d list(data.getColumnNames())\n    headers.pop(3)\n    emptyData \u003d system.dataset.toDataSet(headers, [])\n    excel \u003d system.dataset.toExcel(True, [emptyData])\n    system.perspective.download(\"Mold_Template.xlsx\", excel)"
+                                },
+                                "enabled": false,
+                                "scope": "G",
+                                "type": "script"
+                              }
+                            ]
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon_1"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "path": "material/settings_system_daydream",
+                          "style": {
+                            "cursor": "pointer",
+                            "marginLeft": "15px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "480px"
+                    },
+                    "props": {
+                      "alignItems": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_header_1"
+                },
+                "position": {
+                  "basis": "55px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "backgroundColor": "#8BB3DB21",
+                    "borderBottomLeftRadius": "10px",
+                    "borderBottomRightRadius": "10px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "10px",
+                    "borderTopRightRadius": "10px",
+                    "borderWidth": 1,
+                    "color": "#FFFFFF",
+                    "fontWeight": "bold",
+                    "margin": "1px",
+                    "marginBottom": "10px",
+                    "marginTop": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onRowClick": {
+                      "config": {
+                        "script": "    selection \u003d self.props.selection.data\n    \n    if not selection:\n        return\n    \n    row \u003d selection[0]\n    \n    self.view.custom.Change_over_type \u003d row.get(\"ChangeOver_Type\", \"\")"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "mold_table"
+                },
+                "position": {
+                  "basis": "436px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.data": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.table_details"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].ChangeOver_Type": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Changeover_Type"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].ID": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.MatrixID"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Mold_From": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Mold_From"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Mold_To": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Mold_to"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "bodyStyle": {
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": "0px",
+                    "textOverflow": "clip"
+                  },
+                  "cells": {
+                    "style": {
+                      "overflowWrap": "normal",
+                      "paddingRight": "5px"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "ID",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": false,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "Mold_From",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "justify": "center",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "Mold_To",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "justify": "center",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "ChangeOver_Type",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "justify": "center",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": false,
+                      "width": ""
+                    }
+                  ],
+                  "dragOrderable": false,
+                  "emptyMessage": {
+                    "noData": {
+                      "text": "No Open Tickets"
+                    }
+                  },
+                  "headerStyle": {
+                    "backgroundColor": "#1A4257",
+                    "borderStyle": "none",
+                    "color": "#FFF",
+                    "fontSize": "16px",
+                    "lineHeight": "30px",
+                    "outlineStyle": "none",
+                    "overflowX": "hidden",
+                    "textAlign": "center"
+                  },
+                  "pager": {
+                    "bottom": false,
+                    "style": {
+                      "overflowX": "hidden"
+                    }
+                  },
+                  "rows": {
+                    "style": {
+                      "overflowWrap": "break-word",
+                      "overflowX": "hidden",
+                      "textOverflow": "clip"
+                    }
+                  },
+                  "style": {
+                    "borderStyle": "none",
+                    "boxShadow": "2px 2px #D3D3D3",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": 0,
+                    "textOverflow": "clip"
+                  }
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "DeleteMold",
+                      "pageScope": true,
+                      "script": "\t# implement your handler here\n\tparams \u003d payload[\u0027params\u0027]\n\tdelete_id \u003d params.get(\u0027ID\u0027)\n\tsystem.db.execQuery(\u0027KPI/Configuraion/Delete_Mold_Data\u0027,{\u0027ID\u0027:delete_id})\n\tself.view.refreshBinding(\u0027custom.table_details\u0027)",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.display.table"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Mold From"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "expression": "if({view.custom.update} \u003d True, False, True)"
+                              },
+                              "enabled": false,
+                              "type": "expr"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Mold_From"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter Mold From...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_item_code"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": "5px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Mold To"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "expression": "if({view.custom.update} \u003d True, False, True)"
+                              },
+                              "enabled": false,
+                              "type": "expr"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Mold_to"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter Mold To...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_mold_id"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": "5px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "ChangeOver Type"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Changeover_Type"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter ChangeOver Type...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_Sector"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": 5,
+                        "overflow": "visible"
+                      },
+                      "wrap": "wrap"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_dropdown"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "flex-start",
+                  "style": {
+                    "margin": "1px",
+                    "padding": "1px"
+                  },
+                  "wrap": "wrap"
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "data_populate",
+                      "pageScope": true,
+                      "script": "\tRowData \u003d payload[\u0027rowData\u0027]\n\tplant_Id \u003d RowData.get(\u0027Plant_ID\u0027)\n\tline_id \u003d RowData.get(\u0027Line_ID\u0027)\n\tmold \u003d RowData.get(\u0027Mold\u0027)\n\tcycle_time \u003d RowData.get(\u0027CycleTime\u0027)\n\t\n\tself.view.custom.cycle_time \u003d cycle_time\n\tself.view.custom.line_id \u003d line_id\n\tself.view.custom.plant_id \u003d plant_Id\n\tself.view.custom.mold_type \u003d mold\n\t\n\tself.view.custom.update \u003d True\n\tself.position.display \u003d True\n\tself.getChild(\"fc_plant_id\").getChild(\"NumericEntryField\").props.enabled \u003d False\n\tself.getChild(\"fc_line_id\").getChild(\"NumericEntryField\").props.enabled \u003d False\n\tself.getChild(\"fc_mold_type\").getChild(\"TextField\").props.enabled \u003d False\n\t",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": [
+                          {
+                            "config": {
+                              "script": "\t\t# Get Input from user\n\tmold_from \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_item_code\").getChild(\"TextField\").props.text\n\tmold_to \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_mold_id\").getChild(\"TextField\").props.text\n\tChangeOver_Type \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_Sector\").getChild(\"TextField\").props.text\t\n\tID \u003d self.view.custom.MatrixID\n\t\n\tif mold_from !\u003d None and mold_to !\u003d None and ChangeOver_Type !\u003d None  :\n\t\tif self.props.text \u003d\u003d \u0027Save\u0027:\n\t\t\tsystem.perspective.print(\u00271\u0027)\n\t\t\tdata\u003dsystem.db.execQuery(\"SOP_AK/InsertMoldMatrix\", {\n\t\t\t\t \"Mold_From\" :mold_from,\n\t\t\t\t \"Mold_To\"  :mold_to,\n\t\t\t\t \"ChangeOver_Type\" :ChangeOver_Type})\n\t\t\tsystem.perspective.openPopup(id\u003d\u0027WARN\u0027, view\u003d\u0027mouldconfigpopup/WarningPopup\u0027, params\u003d{\u0027text\u0027:data[0][\u0027Message\u0027]},showCloseIcon\u003dTrue, modal\u003dTrue)\n\t\telif self.props.text \u003d\u003d \"Update\" and ID !\u003d None :\n\t\t\tsystem.perspective.print(\u0027UpdateQuery\u0027)\n\t\t\tdata\u003dsystem.db.execQuery(\"SOP_AK/UpdateMoldMatrix\", {\n\t\t\t \"Mold_From\" :mold_from,\n\t\t\t \"Mold_To\"  :mold_to,\n\t\t\t \"ChangeOver_Type\" :ChangeOver_Type,\n\t\t\t  \"Id\":ID}) \n\t\t\tsystem.perspective.openPopup(id\u003d\u0027WARN\u0027, view\u003d\u0027mouldconfigpopup/WarningPopup\u0027, params\u003d{\u0027text\u0027:data[0][\u0027Message\u0027]},showCloseIcon\u003dTrue, modal\u003dTrue)\n\tself.view.custom.Mold_From\u003d\u0027\u0027\n\tself.view.custom.Mold_to\u003d\u0027\u0027\n\tself.view.custom.Changeover_Type\u003d\u0027\u0027\n\tself.view.refreshBinding(\"custom.table_details\")\n\t#system.perspective.closePopup(\u0027\u0027)\n\tsystem.perspective.sendMessage(\"CloseFooter\", payload\u003d{})\n\n\t"
+                            },
+                            "scope": "G",
+                            "type": "script"
+                          },
+                          {
+                            "config": {
+                              "script": "\t# Get Input from user\n\tmold_from \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_item_code\").getChild(\"TextField\").props.text\n\tmold_to \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_mold_id\").getChild(\"TextField\").props.text\n\tChangeOver_Type \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_Sector\").getChild(\"TextField\").props.text\t\n\tID \u003d self.view.custom.MatrixID\n\t\n\tif mold_from !\u003d None and mold_to !\u003d None and ChangeOver_Type !\u003d None  :\n\t\tif self.props.text \u003d\u003d \u0027Save\u0027:\n\t\t\tsystem.perspective.print(\u00271\u0027)\n\t\t\tsystem.db.execQuery(\"SOP_AK/InsertMoldMatrix\", {\n\t\t\t\t \"Mold_From\" :mold_from,\n\t\t\t\t \"Mold_To\"  :mold_to,\n\t\t\t\t \"ChangeOver_Type\" :ChangeOver_Type})\n\t\telif self.props.text \u003d\u003d \"Update\" and ID !\u003d None :\n\t\t\tsystem.perspective.print(\u0027UpdateQuery\u0027)\n\t\t\tsystem.db.execQuery(\"SOP_AK/UpdateMoldMatrix\", {\n\t\t\t \"Mold_From\" :mold_from,\n\t\t\t \"Mold_To\"  :mold_to,\n\t\t\t \"ChangeOver_Type\" :ChangeOver_Type,\n\t\t\t  \"Id\":ID}) \n\tself.view.custom.Mold_From\u003d\u0027\u0027\n\tself.view.custom.Mold_to\u003d\u0027\u0027\n\tself.view.custom.Changeover_Type\u003d\u0027\u0027\n\tself.view.refreshBinding(\"custom.table_details\")\n\tsystem.perspective.closePopup(\u0027\u0027)\n\tsystem.perspective.sendMessage(\"CloseFooter\", payload\u003d{})\n\n\t\n"
+                            },
+                            "enabled": false,
+                            "scope": "G",
+                            "type": "script"
+                          }
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "name": "save_button"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "SAVE",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tId \u003d self.view.custom.MatrixID\n\tsystem.db.execUpdate(\"SOP_AK/DisableMoldMatrix_Specific\", {\n\t\t\"Id\": Id}\n\t\t )\t\n\tself.view.refreshBinding(\"custom.table_details\")\n\tself.view.custom.MatrixID \u003d\u0027\u0027\n\tself.view.custom.Mold_From\u003d\u0027\u0027\n\tself.view.custom.Mold_to\u003d\u0027\u0027\n\tself.view.custom.Changeover_Type\u003d\u0027\u0027\n\tsystem.perspective.closePopup(\u0027\u0027)\n\tsystem.perspective.sendMessage(\"CloseFooter\", payload\u003d{})\n"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "delete_button"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "display": false
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "DELETE",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.custom.cycleTime \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.mold_selected \u003d \u0027\u0027\n\tself.view.custom.plantid_selected \u003d None\n\tself.view.custom.ID \u003d None\n\tself.view.custom.bottle_neck \u003d None\n\tself.view.custom.item_code \u003d \u0027\u0027\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.view.custom.Sector \u003d \u0027\u0027\n\tself.view.custom.Mold_From \u003d \u0027\u0027\n\tself.view.custom.Mold_to \u003d \u0027\u0027\n\tself.view.custom.Changeover_Type \u003d \u0027\u0027"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "cancel_button"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "CLEAR",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "cancel_pb"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "CANCEL",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "scripts": {
+                      "customMethods": [],
+                      "extensionFunctions": null,
+                      "messageHandlers": [
+                        {
+                          "messageType": "CloseFooter",
+                          "pageScope": true,
+                          "script": "\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"",
+                          "sessionScope": false,
+                          "viewScope": false
+                        }
+                      ]
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_footer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "justify": "space-evenly",
+                  "style": {
+                    "marginTop": 10
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "position": "left"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label",
+                      "visible": false
+                    },
+                    "props": {
+                      "text": "MOLD",
+                      "textStyle": {
+                        "classes": "Header/KIOSK/sub_title2"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.custom.ID\u003d\u0027\u0027\n\tself.view.custom.Step_ChangeOver_Type\u003d\u0027\u0027\n\tself.view.custom.Phase\u003d\u0027\u0027\n\tself.view.custom.Step\u003d\u0027\u0027\n\tself.view.custom.Standard_Time\u003d\u0027\u0027\n\tself.view.custom.Operator\u003d\u0027\u0027\n\tself.view.custom.cycle_time\u003d\u0027\u0027\n\t\n\t# Display dropdowns \u0026 footer\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\t# Color change for selected button\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\t\n\t# Display Save button\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").props.text \u003d \"Save\"\n\t\n\n\t\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "add_button"
+                        },
+                        "position": {
+                          "basis": "120px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.image.icon.color": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style.backgroundColor": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "image": {
+                            "icon": {
+                              "path": "material/add_circle"
+                            }
+                          },
+                          "style": {
+                            "borderStyle": "none",
+                            "marginLeft": "15px",
+                            "outlineStyle": "none"
+                          },
+                          "text": "ADD",
+                          "textStyle": {
+                            "color": "",
+                            "fontSize": 16
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.custom.update \u003d True\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.item_code \u003d None\n\tself.view.custom.cycleTime \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.mold_selected \u003d None\n\tself.view.custom.plantid_selected \u003d 1\n\tself.view.custom.bottle_neck \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.Sector \u003d None\n\t\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").props.text \u003d \"Update\""
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "edit_button"
+                        },
+                        "position": {
+                          "basis": "120px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.image.icon.color": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style.backgroundColor": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "image": {
+                            "icon": {
+                              "path": "material/edit"
+                            }
+                          },
+                          "style": {
+                            "borderStyle": "none",
+                            "marginLeft": "15px",
+                            "outlineStyle": "none"
+                          },
+                          "text": "EDIT",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 16
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.custom.ID \u003d None\n\tself.view.custom.cycle_time \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.mold_selected \u003d None\n\tself.view.custom.plantid_selected \u003d None\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\tself.view.custom.update \u003d False"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "delete_button"
+                        },
+                        "position": {
+                          "basis": "120px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.image.icon.color": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style.backgroundColor": {
+                            "binding": {
+                              "config": {
+                                "path": "this.props.textStyle.color"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "image": {
+                            "icon": {
+                              "path": "material/delete"
+                            }
+                          },
+                          "style": {
+                            "borderStyle": "none",
+                            "marginLeft": "15px",
+                            "outlineStyle": "none"
+                          },
+                          "text": "DELETE",
+                          "textStyle": {
+                            "color": "#FFFFFF",
+                            "fontSize": 16
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": [
+                              {
+                                "config": {
+                                  "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\t\n\tchangeoverType \u003d self.view.custom.Change_over_type\n\t\n\t# Get data\n\tquery \u003d \"SOP_AK/Mould_Matrix_Config_steps\"   # Named Query\n\tds \u003d system.db.execQuery(query, {\n\t    \"Changeover_Type\": changeoverType\n\t})\n\t\n\twb \u003d XSSFWorkbook()\n\tsheet \u003d wb.createSheet(changeoverType)\n\t\n\t# Headers\n\theaders \u003d [\n\t    \"Phase\",\n\t    \"Sub S. No.\",\n\t    \"Step\",\n\t    \"Standard Time (Min)\",\n\t    \"Operator\"\n\t]\n\t\n\theaderRow \u003d sheet.createRow(0)\n\t\n\tfor col, header in enumerate(headers):\n\t    headerRow.createCell(col).setCellValue(header)\n\t\n\trowIndex \u003d 1\n\tsubStepNo \u003d 1\n\tcurrentPhase \u003d None\n\t#system.dataset.toPyDataSet(ds)\n\tfor row in ds:\n\t\n\t    phase \u003d row[\"Phase\"]\n\t    step \u003d row[\"Step\"]\n\t    stdTime \u003d row[\"Standard_Time_Mins\"]\n\t    operator \u003d row[\"Operator\"]\n\t\n\t    excelRow \u003d sheet.createRow(rowIndex)\n\t\n\t    # Show phase only once\n\t    if phase !\u003d currentPhase:\n\t        excelRow.createCell(0).setCellValue(str(phase))\n\t        currentPhase \u003d phase\n\t        subStepNo \u003d 1\n\t    else:\n\t        excelRow.createCell(0).setCellValue(\"\")\n\t\n\t    excelRow.createCell(1).setCellValue(subStepNo)\n\t    excelRow.createCell(2).setCellValue(str(step))\n\t    excelRow.createCell(3).setCellValue(float(stdTime or 0))\n\t    excelRow.createCell(4).setCellValue(str(operator or \"\"))\n\t\n\t    subStepNo +\u003d 1\n\t    rowIndex +\u003d 1\n\t\n\t# Auto size columns\n\tfor i in range(len(headers)):\n\t    sheet.autoSizeColumn(i)\n\t\n\t# Download\n\toutputStream \u003d ByteArrayOutputStream()\n\twb.write(outputStream)\n\twb.close()\n\t\n\tfileName \u003d \"{}_ChangeoverSteps.xlsx\".format(changeoverType)\n\t\n\tsystem.perspective.download(\n\t    fileName,\n\t    outputStream.toByteArray(),\n\t    \"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\"\n\t)"
+                                },
+                                "scope": "G",
+                                "type": "script"
+                              },
+                              {
+                                "config": {
+                                  "script": "    data \u003d self.parent.parent.parent.getChild(\"mold_table_0\").props.data\n    excel \u003d system.dataset.toExcel(True, [data])\n    system.perspective.download(\"Step_Phase_Mold_Data.xlsx\", excel)"
+                                },
+                                "enabled": false,
+                                "scope": "G",
+                                "type": "script"
+                              }
+                            ]
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon_0"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "path": "material/cloud_download",
+                          "style": {
+                            "cursor": "pointer",
+                            "marginLeft": "15px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": {
+                              "config": {
+                                "script": "    system.perspective.openPopup(\n        id\u003d\"mouldUploadPopup\",\n        view\u003d\"mouldconfigpopup/Popup\",\n        params\u003d{\u0027From\u0027:\u0027Steps\u0027},\n        title\u003d\"Upload SOP Steps\",\n        modal\u003dTrue,\n        draggable\u003dTrue\n    )"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "path": "material/cloud_upload",
+                          "style": {
+                            "cursor": "pointer",
+                            "marginLeft": "15px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      },
+                      {
+                        "events": {
+                          "dom": {
+                            "onClick": [
+                              {
+                                "config": {
+                                  "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\t\n\twb \u003d XSSFWorkbook()\n\t\n\tsheetNames \u003d [\n\t    \"A_Low Complexity\",\n\t    \"B_High Complexity\"\n\t]\n\t\n\tfor sheetName in sheetNames:\n\t\n\t    sheet \u003d wb.createSheet(sheetName)\n\t\n\t    headers \u003d [\n\t        \"S. No.\",\n\t        \"Activity\",\n\t        \"Sub S. No.\",\n\t        \"Sub Activities\",\n\t        \"Responsible Operator\",\n\t        \"Time\"\n\t    ]\n\t\n\t    headerRow \u003d sheet.createRow(0)\n\t\n\t    for col, header in enumerate(headers):\n\t        headerRow.createCell(col).setCellValue(header)\n\t\n\t    row \u003d sheet.createRow(1)\n\t\n\t    row.createCell(0).setCellValue(1)\n\t    row.createCell(1).setCellValue(\"Mold Unloading\")\n\t    row.createCell(2).setCellValue(\"1.1\")\n\t    row.createCell(3).setCellValue(\"Switch OFF Auto/Cycle Start\")\n\t    row.createCell(4).setCellValue(\"Loading Operator\")\n\t    row.createCell(5).setCellValue(168)\n\t\n\toutput \u003d ByteArrayOutputStream()\n\twb.write(output)\n\t\n\tsystem.perspective.download(\n\t    \"ChangeoverStepsTemplate.xlsx\",\n\t    output.toByteArray()\n\t)\n\t\n\twb.close()"
+                                },
+                                "scope": "G",
+                                "type": "script"
+                              },
+                              {
+                                "config": {
+                                  "script": "    data \u003d self.parent.parent.parent.getChild(\"mold_table_0\").props.data\n    headers \u003d list(data.getColumnNames())\n    emptyData \u003d system.dataset.toDataSet(headers, [])\n    excel \u003d system.dataset.toExcel(True, [emptyData])\n    system.perspective.download(\"Mold_step_phase_Template.xlsx\", excel)"
+                                },
+                                "enabled": false,
+                                "scope": "G",
+                                "type": "script"
+                              }
+                            ]
+                          }
+                        },
+                        "meta": {
+                          "name": "Icon_1"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "path": "material/settings_system_daydream",
+                          "style": {
+                            "cursor": "pointer",
+                            "marginLeft": "15px"
+                          }
+                        },
+                        "type": "ia.display.icon"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "480px"
+                    },
+                    "props": {
+                      "alignItems": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_header_1"
+                },
+                "position": {
+                  "basis": "55px",
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "backgroundColor": "#8BB3DB21",
+                    "borderBottomLeftRadius": "10px",
+                    "borderBottomRightRadius": "10px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "10px",
+                    "borderTopRightRadius": "10px",
+                    "borderWidth": 1,
+                    "color": "#FFFFFF",
+                    "fontWeight": "bold",
+                    "margin": "1px",
+                    "marginBottom": "10px",
+                    "marginTop": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onRowClick": {
+                      "config": {
+                        "script": "\trow \u003d event.rowIndex\n\tdata \u003d self.props.selection.data[0]#self.props.data\n\tself.view.custom.ID \u003d self.props.selection.data[0].ID\n\tself.view.custom.lineid_selected \u003d data.get(\u0027Line_ID\u0027)#data.getValueAt(row,\u0027Line_ID\u0027)\n\tself.view.custom.item_code \u003d data.get(\u0027Item_Code\u0027)#data.getValueAt(row, \u0027Item_Code\u0027)\n\tself.view.custom.cycleTime \u003d data.get(\u0027CycleTime\u0027)#data.getValueAt(row, \u0027CycleTime\u0027)\n\tself.view.custom.mold_selected \u003d data.get(\u0027Mold_ID\u0027)#data.getValueAt(row, \u0027Mold_ID\u0027)\n\tself.view.custom.cos_cycle_time \u003d data.get(\u0027COS_CycleTime\u0027)\n\tself.view.custom.plantid_selected \u003d 1\n\tself.view.custom.bottle_neck \u003d data.get(\u0027BottleNeck\u0027)#data.getValueAt(row, \u0027BottleNeck\u0027).ID\n\tself.view.custom.positive_plate_per_battery \u003d data.get(\u0027PosCount_Batt\u0027)\n\tself.view.custom.negative_plate_per_battery\u003d data.get(\u0027NegCount_Batt\u0027)\n\tself.view.custom.PositivePlate\u003d data.get(\u0027PosPlate\u0027)\n\tself.view.custom.NegativePlate\u003d data.get(\u0027NegPlate\u0027)\n\tself.view.custom.Sector \u003ddata.get(\u0027Sector\u0027)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "mold_table_0"
+                },
+                "position": {
+                  "basis": "436px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.data": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Table_steps"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Changeover_Type": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Step_ChangeOver_Type"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].ID": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.ID"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Operator": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Operator"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Phase": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Phase"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Standard_Time_Mins": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Standard_Time"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.selection.data[0].Step": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.Step"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "bodyStyle": {
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": "0px",
+                    "textOverflow": "clip"
+                  },
+                  "cells": {
+                    "style": {
+                      "overflowWrap": "normal",
+                      "paddingRight": "5px"
+                    }
+                  },
+                  "dragOrderable": false,
+                  "emptyMessage": {
+                    "noData": {
+                      "text": "No Open Tickets"
+                    }
+                  },
+                  "headerStyle": {
+                    "backgroundColor": "#1A4257",
+                    "borderStyle": "none",
+                    "color": "#FFF",
+                    "fontSize": "16px",
+                    "lineHeight": "30px",
+                    "outlineStyle": "none",
+                    "overflowX": "hidden",
+                    "textAlign": "center"
+                  },
+                  "pager": {
+                    "bottom": false,
+                    "style": {
+                      "overflowX": "hidden"
+                    }
+                  },
+                  "rows": {
+                    "style": {
+                      "overflowWrap": "break-word",
+                      "overflowX": "hidden",
+                      "textOverflow": "clip"
+                    }
+                  },
+                  "style": {
+                    "borderStyle": "none",
+                    "boxShadow": "2px 2px #D3D3D3",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": 0,
+                    "textOverflow": "clip"
+                  }
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "DeleteMold",
+                      "pageScope": true,
+                      "script": "\t# implement your handler here\n\tparams \u003d payload[\u0027params\u0027]\n\tdelete_id \u003d params.get(\u0027ID\u0027)\n\tsystem.db.execQuery(\u0027KPI/Configuraion/Delete_Mold_Data\u0027,{\u0027ID\u0027:delete_id})\n\tself.view.refreshBinding(\u0027custom.table_details\u0027)",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.display.table"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "ID"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "expression": "if({view.custom.update} \u003d True, False, True)"
+                              },
+                              "enabled": false,
+                              "type": "expr"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.ID"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter ID",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_id"
+                    },
+                    "position": {
+                      "basis": "250px",
+                      "display": false
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": "5px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Changeover_Type"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "expression": "if({view.custom.update} \u003d True, False, True)"
+                              },
+                              "enabled": false,
+                              "type": "expr"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.Step_ChangeOver_Type"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter Chnageovertype..",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_Changeover"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": "5px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Phase"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.Phase"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter Phase...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_Phase"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": 5,
+                        "overflow": "visible"
+                      },
+                      "wrap": "wrap"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Step"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.Step"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter Steps...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_Step"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": 5,
+                        "overflow": "visible"
+                      },
+                      "wrap": "wrap"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Standard_Time_Mins"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "NumericEntryField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.Standard_Time"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "type": "ia.input.numeric-entry-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_Standard_Time_Mins"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": 5,
+                        "overflow": "visible"
+                      },
+                      "wrap": "wrap"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Operator"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.Operator"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter Operator...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_Operator"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px",
+                        "marginTop": 5,
+                        "overflow": "visible"
+                      },
+                      "wrap": "wrap"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_dropdown"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "flex-start",
+                  "style": {
+                    "margin": "1px",
+                    "padding": "1px"
+                  },
+                  "wrap": "wrap"
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "data_populate",
+                      "pageScope": true,
+                      "script": "\tRowData \u003d payload[\u0027rowData\u0027]\n\tplant_Id \u003d RowData.get(\u0027Plant_ID\u0027)\n\tline_id \u003d RowData.get(\u0027Line_ID\u0027)\n\tmold \u003d RowData.get(\u0027Mold\u0027)\n\tcycle_time \u003d RowData.get(\u0027CycleTime\u0027)\n\t\n\tself.view.custom.cycle_time \u003d cycle_time\n\tself.view.custom.line_id \u003d line_id\n\tself.view.custom.plant_id \u003d plant_Id\n\tself.view.custom.mold_type \u003d mold\n\t\n\tself.view.custom.update \u003d True\n\tself.position.display \u003d True\n\tself.getChild(\"fc_plant_id\").getChild(\"NumericEntryField\").props.enabled \u003d False\n\tself.getChild(\"fc_line_id\").getChild(\"NumericEntryField\").props.enabled \u003d False\n\tself.getChild(\"fc_mold_type\").getChild(\"TextField\").props.enabled \u003d False\n\t",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\t# Get Input from user\n\tId \u003d self.view.custom.ID\n\tChangeover \u003d self.view.custom.Step_ChangeOver_Type\n\tPhase \u003d self.view.custom.Phase\n\tStep \u003d self.view.custom.Step\n\tOperator \u003d self.view.custom.Operator\n\tStandard_Time \u003d self.view.custom.Standard_Time\n\t\n\tif Id !\u003d None and Changeover !\u003d None and Phase !\u003d None:\n\t\tif self.props.text \u003d\u003d \"Save\":\n\t\t\tsystem.perspective.print(\u00271\u0027)\n\t\t\tdata\u003dsystem.db.execQuery(\"SOP_AK/InsertMoldMatrixSteps\", {\n\t\t\t\t \"ChangeOver_Type\": Changeover,\n\t\t\t\t \"Phase\": Phase,\n\t\t\t\t \"Step\": Step,\n\t\t\t\t \"Operator\": Operator,\n\t\t\t\t \"Standard_Time_Mins\": Standard_Time\n\t\t\t})\n\t\t\tsystem.perspective.openPopup(id\u003d\u0027WARN\u0027, view\u003d\u0027mouldconfigpopup/WarningPopup\u0027, params\u003d{\u0027text\u0027:data[0][\u0027Message\u0027]},showCloseIcon\u003dTrue, modal\u003dTrue)\n\t\telif self.props.text \u003d\u003d \"Update\" and Id !\u003d None:\n\t\t\tsystem.perspective.print(\u00271\u0027)\n\t\t\tdata\u003dsystem.db.execQuery(\"SOP_AK/UpdateMoldMatrixSteps\", {\n\t\t\t\t \"ID\": Id,\n\t\t\t\t \"Changeover\": Changeover,\n\t\t\t\t \"Phase\": Phase,\n\t\t\t\t \"Step\": Step,\n\t\t\t\t \"Operator\": Operator,\n\t\t\t\t \"Standard_Time_Mins\": Standard_Time\n\t\t\t})\n\t\t\tsystem.perspective.openPopup(id\u003d\u0027WARN\u0027, view\u003d\u0027mouldconfigpopup/WarningPopup\u0027, params\u003d{\u0027text\u0027:data[0][\u0027Message\u0027]},showCloseIcon\u003dTrue, modal\u003dTrue)\n\t\n\tself.view.custom.ID \u003d \u0027\u0027\n\tself.view.custom.Step_ChangeOver_Type \u003d \u0027\u0027\n\tself.view.custom.Phase \u003d \u0027\u0027\n\tself.view.custom.Step \u003d \u0027\u0027\n\tself.view.custom.Operator \u003d \u0027\u0027\n\tself.view.custom.Standard_Time \u003d \u0027\u0027\n\tself.parent.position.display \u003d False\n\tself.view.refreshBinding(\"custom.Table_steps\")\n\tsystem.perspective.sendMessage(\"CloseStepsFooter\", payload\u003d{})\n\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "save_button"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "SAVE",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\t# Get Input from user\n\tId \u003d self.view.custom.ID\n\tsystem.db.execUpdate(\"SOP_AK/DisableMoldstepsScecific\", {\n\t\t\"ID\": Id}\n\t\t )\t\n\tself.view.refreshBinding(\"custom.Table_steps\")\n\tsystem.perspective.sendMessage(\"CloseStepsFooter\", payload\u003d{})\n\tself.view.custom.ID \u003d\u0027\u0027\n\tself.view.custom.Operator\u003d\u0027\u0027\n\tself.view.custom.Phase\u003d\u0027\u0027\n\tself.view.custom.Step\u003d\u0027\u0027\n\tsystem.perspective.closePopup(\u0027\u0027)\n\n\t\n"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "delete_button"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "display": false
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "DELETE",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.custom.cycleTime \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.mold_selected \u003d \u0027\u0027\n\tself.view.custom.plantid_selected \u003d None\n\tself.view.custom.ID \u003d None\n\tself.view.custom.bottle_neck \u003d None\n\tself.view.custom.item_code \u003d \u0027\u0027\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.view.custom.Sector \u003d \u0027\u0027\n\tself.view.custom.ID \u003d \u0027\u0027\n\tself.view.custom.Step_ChangeOver_Type \u003d \u0027\u0027\n\tself.view.custom.Phase \u003d \u0027\u0027\n\tself.view.custom.Step \u003d \u0027\u0027\n\tself.view.custom.Standard_Time \u003d \u0027\u0027\n\tself.view.custom.Operator \u003d \u0027\u0027"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "cancel_button"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "CLEAR",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "cancel_pb"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "15px",
+                        "marginTop": "10px",
+                        "outlineStyle": "none"
+                      },
+                      "text": "CANCEL",
+                      "textStyle": {
+                        "fontSize": 18
+                      }
+                    },
+                    "scripts": {
+                      "customMethods": [],
+                      "extensionFunctions": null,
+                      "messageHandlers": [
+                        {
+                          "messageType": "CloseStepsFooter",
+                          "pageScope": true,
+                          "script": "\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"",
+                          "sessionScope": false,
+                          "viewScope": false
+                        }
+                      ]
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_footer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "justify": "space-evenly",
+                  "style": {
+                    "marginTop": 10
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "position": "right"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "SplitContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "split": {
+            "position": "30Nikhil%",
+            "visible": false
+          }
+        },
+        "type": "ia.container.split"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "file_upload_Mold",
+          "pageScope": true,
+          "script": "\tfileData \u003d payload[\"fileData\"]\n\tuserName \u003d payload[\"userName\"]\n\tABD2.FileUpload.upload_MoldMatrix(fileData, userName)\n\tself.view.refreshBinding(\"custom.table_details\")",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "file_upload_Step",
+          "pageScope": true,
+          "script": "\tfileData \u003d payload[\"fileData\"]\n\tuserName \u003d payload[\"userName\"]\n\tABD2.FileUpload.upload_MoldSteps(fileData, userName)\n\tself.view.refreshBinding(\"custom.Table_steps\")",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

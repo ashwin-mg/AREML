@@ -1,0 +1,1040 @@
+{
+  "custom": {},
+  "params": {
+    "machine": "GC-01",
+    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/GC"
+  },
+  "propConfig": {
+    "custom.colors": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "achievement": "{/root/fcGridTableRow/Achievement.custom.rawVal}",
+            "actualCasts": "{/root/fcGridTableRow/ActualCasts.custom.rawVal}",
+            "feedTemp": "{/root/fcGridTableRow/FeedTemp.custom.rawVal}",
+            "ladleTemp": "{/root/fcGridTableRow/LadleTemp.custom.rawVal}",
+            "machine": "{view.params.machine}",
+            "microStops": "{/root/fcGridTableRow/MicroStops.custom.rawVal}",
+            "oee": "{/root/fcGridTableRow/OEE.custom.rawVal}",
+            "plannedMin": "{/root/fcGridTableRow/PlannedMin.custom.rawVal}",
+            "production": "{/root/fcGridTableRow/Production.custom.rawVal}",
+            "reject": "{/root/fcGridTableRow/RejectRemelt.custom.rawVal}",
+            "stdCasts": "{/root/fcGridTableRow/StdCasts.custom.rawVal}",
+            "target": "{/root/fcGridTableRow/Target.custom.rawVal}",
+            "thickness": "{/root/fcGridTableRow/Thickness.custom.rawVal}",
+            "unplannedMin": "{/root/fcGridTableRow/UnplannedMin.custom.rawVal}",
+            "weight": "{/root/fcGridTableRow/Weight.custom.rawVal}"
+          },
+          "queryPath": "GridCasting/GetRowColors",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    },
+    "params.machine": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 40,
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Mold"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "machine": "{view.params.machine}",
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/{machine}/kpi_machine_name"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "expression": "if(isGood({value}) \u0026\u0026 !isNull({value}) \u0026\u0026 trim(toStr({value})) !\u003d \u0027\u0027, toStr({value}), \u0027--\u0027)",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "whiteSpace": "nowrap"
+                  },
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "20px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "machine": "{view.params.machine}",
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/{machine}/kpi_machine_name"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "expression": "isGood({value}) \u0026\u0026 !isNull({value}) \u0026\u0026 trim(toStr({value})) !\u003d \u0027\u0027",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  },
+                  "props.color": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "machine": "{view.params.machine}",
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}/{machine}/kpi_machine_status"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "expression": "if(!isGood({value}) || isNull({value}), \u0027lightgrey\u0027, if(toStr({value}) \u003d \u00271\u0027 || toStr({value}) \u003d \u0027true\u0027, \u0027#2ECC71\u0027, if(toStr({value}) \u003d \u00270\u0027 || toStr({value}) \u003d \u0027false\u0027, \u0027#F04438\u0027, \u0027lightgrey\u0027)))",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "material/lens",
+                  "style": {
+                    "padding": "2px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "fcMachine"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "center",
+              "justify": "center",
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderBottomLeftRadius": "3px",
+                "borderLeftColor": "#46FAF7",
+                "borderLeftStyle": "solid",
+                "borderLeftWidth": "5px",
+                "borderRight": "1px solid #20445C",
+                "borderTopLeftRadius": "3px",
+                "fontWeight": 600,
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Mold"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_grid_mold_name"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "expression": "if(isGood({value}) \u0026\u0026 !isNull({value}) \u0026\u0026 trim(toStr({value})) !\u003d \u0027\u0027, toStr({value}), \u0027--\u0027)",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.textStyle.color": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.text"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"Not Updated\":\n\t\treturn \"#FF4D4F\"\n\telse:\n\t\treturn \"#FFFFFF\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "OEE"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_oee"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value) * 100.0\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027OEE_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({this.custom.rawVal} \u003d 0, \u00270.0 %\u0027, numberFormat({this.custom.rawVal}, \u00270.00\u0027) + \u0027 %\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "PlannedMin"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_planned_downtime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027PLANNED_MIN_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({this.custom.rawVal} \u003d 0, \u00270.0\u0027, numberFormat({this.custom.rawVal}, \u00270.##\u0027))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "UnplannedMin"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_unplanned_downtime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027UNPLANNED_MIN_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "MicroStops"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_micro_stoppage_time"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027MICRO_STOPS_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Weight"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_quality_weight_g"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027WEIGHT_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270.0\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Thickness"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_gridCpK_thickness"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027THICKNESS_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270.00\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RejectRemelt"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1.2
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_rejection"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027REJECT_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({this.custom.rawVal} \u003d 0, \u00270.0\u0027, numberFormat({this.custom.rawVal}, \u00270.##\u0027))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "LadleTemp"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_process_ladle_degC"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027LADLE_TEMP_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "FeedTemp"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_process_feed_degC"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027FEED_TEMP_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "StdCasts"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_grid_standard_cpm"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027STD_CASTS_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({this.custom.rawVal} \u003d 0, \u00270.0\u0027, numberFormat({this.custom.rawVal}, \u00270.#\u0027))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "ActualCasts"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_actual_cycle_time"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027ACTUAL_CASTS_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({this.custom.rawVal} \u003d 0, \u00270.0\u0027, numberFormat({this.custom.rawVal}, \u00270.#\u0027))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Production"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_production"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027PRODUCTION_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u0027#,##0\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Target"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_machine_trgproduction"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value)\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027TARGET_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u0027#,##0\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Achievement"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.rawVal": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "machine": "{view.params.machine}",
+                      "tagPath": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{tagPath}/{machine}/kpi_grid_ach"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\ttry:\n\t\tif not quality.isGood() or value is None or str(value).strip() \u003d\u003d \"\":\n\t\t\treturn 0.0\n\t\treturn float(value) * 100.0\n\texcept:\n\t\treturn 0.0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(isNull({view.custom.colors}) || len({view.custom.colors}) \u003d 0, \u0027#FFFFFF\u0027, coalesce({view.custom.colors[0][\u0027ACHIEVEMENT_color\u0027]}, \u0027#FFFFFF\u0027)), \u0027#FFFFFF\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({this.custom.rawVal}, \u00270\u0027) + \u0027%\u0027"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottom": "1px solid #20445C",
+                "borderRight": "1px solid #20445C",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fcGridTableRow"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#282E39",
+            "color": "#FFFFFF"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,628 @@
+[
+  {
+    "name": "Alarm_Tag",
+    "parameters": {
+      "enableAlarm": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "highAlarmTag": {
+        "dataType": "String",
+        "value": null
+      },
+      "lowAlarmTag": {
+        "dataType": "String",
+        "value": null
+      },
+      "nominalSetpointTag": {
+        "dataType": "String",
+        "value": null
+      },
+      "processTag": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "",
+    "tags": [
+      {
+        "dataType": "Float4",
+        "datasource": "localhost",
+        "executionMode": "FixedRate",
+        "executionRate": 1000,
+        "name": "high_setpoint",
+        "query": "with data as (\r\nSELECT top 1\r\n      {[.]process_tag}, {[.]nominal_setpoint_tag} as sp_tag,{[.]high_setpoint_tag} as hi_sp_tag\r\n      \r\n  FROM {[.]tablename}\r\n  where datetime \u003e \u0027{[~]Edge Nodes/AREML/Shift[0,2]}\u0027\r\n  order by datetime desc\r\n)\r\nSelect \r\n(sp_tag + hi_sp_tag)\r\nfrom data;",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "String",
+        "name": "high_setpoint_tag",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{highAlarmTag}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "datasource": "localhost",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "low_setpoint",
+        "query": "with data as (\r\nSELECT top 1\r\n      {[.]process_tag}, {[.]nominal_setpoint_tag} as sp_tag,{[.]low_setpoint_tag} as hi_sp_tag\r\n      \r\n  FROM {[.]tablename}\r\n  where datetime \u003e \u0027{[~]Edge Nodes/AREML/Shift[0,2]}\u0027\r\n  order by datetime desc\r\n)\r\nSelect \r\n(sp_tag - hi_sp_tag)\r\nfrom data;",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "String",
+        "name": "low_setpoint_tag",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{lowAlarmTag}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "nominal_setpoint_tag",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{nominalSetpointTag}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "process_tag",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{processTag}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "DB Column Name": "Lead_Pot_Temp_Obs",
+        "alarms": [
+          {
+            "CustomEmailMessage": {
+              "bindType": "Expression",
+              "value": "runScript(\u0027Utility.Email.processValueEmail\u0027,0,{tableName},{processTag},if({[.]process_value}\u003e\u003d{[.]high_setpoint},\"high alarm\", \"low alarm\"))"
+            },
+            "CustomEmailSubject": {
+              "bindType": "Expression",
+              "value": "concat(\"Quality Alert \",{[.]line_name})"
+            },
+            "activePipeline": "AREML/MachineStatus",
+            "mode": "OutsideValues",
+            "name": "Out of Range",
+            "setpointA": {
+              "bindType": "Tag",
+              "value": "[.]low_setpoint"
+            },
+            "setpointB": {
+              "bindType": "Tag",
+              "value": "[.]high_setpoint"
+            }
+          }
+        ],
+        "dataType": "Float4",
+        "datasource": "localhost",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "process_value",
+        "query": "SELECT top 1\r\n      {[.]process_tag} as processValue\r\n      \r\n  FROM {[.]tablename}\r\n  \r\n  order by datetime desc",
+        "queryType": "Select",
+        "table_name": {
+          "bindType": "parameter",
+          "binding": "{table_name}"
+        },
+        "tagType": "AtomicTag",
+        "tooltip": {
+          "bindType": "parameter",
+          "binding": "{table_name}"
+        },
+        "valueSource": "db"
+      },
+      {
+        "dataType": "String",
+        "name": "shiftstart",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{shiftStart}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "tablename",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{tableName}"
+        },
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "Assembly_Alarm_Parent",
+    "parameters": {
+      "Enable": {
+        "dataType": "Integer",
+        "value": 1
+      },
+      "Line": {
+        "dataType": "Integer",
+        "value": 0
+      },
+      "shiftStart": {
+        "dataType": "String",
+        "value": null
+      },
+      "tableName": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "",
+    "tags": [
+      {
+        "dataType": "Boolean",
+        "name": "in_use",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{Enable}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "line_name",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{Line}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "tablename",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{tableName}"
+        },
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "Assembly_Alarm_SP",
+    "tagType": "UdtType",
+    "typeId": "Assembly_Alarms/Assembly_Alarm_Parent",
+    "tags": [
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "elbow_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "elbow_temp_low_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "lead_pot_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "lead_pot_temp_low_sp",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "left_pipe_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "left_pipe_temp_low_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "mold1_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "mold1_temp_low_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "mold3_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "mold3_temp_low_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "mold4_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "mold4_temp_low_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "right_pipe_temp_hi_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "FixedRate",
+        "executionRate": 60000,
+        "name": "right_pipe_temp_low_sp",
+        "query": "",
+        "queryType": "Select",
+        "tagType": "AtomicTag",
+        "valueSource": "db"
+      }
+    ]
+  },
+  {
+    "name": "Assembly_Alarms",
+    "tagType": "UdtType",
+    "typeId": "Assembly_Alarms/Assembly_Alarm_Parent",
+    "tags": [
+      {
+        "name": "elbow_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Elbow_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Elbow_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Elbow_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Elbow_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "lead_pot_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Lead_Pot_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Lead_Pot_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Lead_Pot_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Lead_Pot_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "left_pipe_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Left_Pipe_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Left_Pipe_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Left_Pipe_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Left_Pipe_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mold1_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Mold1_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Mold1_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Mold1_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Mold1_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mold3_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Mold3_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Mold3_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Mold3_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Mold3_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mold4_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Mold4_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Mold4_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Mold4_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Mold4_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "mold_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Mold_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Mold_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Mold_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Mold_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      },
+      {
+        "name": "right_pipe_temperature",
+        "parameters": {
+          "highAlarmTag": {
+            "dataType": "String",
+            "value": "Right_Pipe_High_Alarm"
+          },
+          "lowAlarmTag": {
+            "dataType": "String",
+            "value": "Right_Pipe_Low_Alarm"
+          },
+          "nominalSetpointTag": {
+            "dataType": "String",
+            "value": "Right_Pipe_Temp_Sp"
+          },
+          "processTag": {
+            "dataType": "String",
+            "value": "Right_Pipe_Temp_Obs"
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "Assembly_Alarms/Alarm_Tag",
+        "tags": [
+          {
+            "name": "tablename",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{tableName}"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,222 @@
+{
+  "custom": {},
+  "params": {
+    "id": "",
+    "message": "",
+    "msgHandler": "",
+    "params": {}
+  },
+  "propConfig": {
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.message": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.msgHandler": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.params": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 246,
+      "width": 650
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Ic_Confirmation"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "props": {
+              "path": "material/assignment_turned_in",
+              "style": {
+                "marginLeft": "10px"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "lbl_Confirmation"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Header/Andon/sub_title",
+                "marginLeft": "10px"
+              },
+              "text": "Confirmation"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_Header"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#12283f"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Markdown"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "propConfig": {
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "view.params.message"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "markdown": {
+            "escapeHtml": false
+          },
+          "style": {
+            "fontSize": "18px",
+            "marginBottom": "30px",
+            "marginLeft": "15px",
+            "marginRight": "15px",
+            "marginTop": "30px",
+            "textAlign": "start"
+          }
+        },
+        "type": "ia.display.markdown"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.view.params.msgHandler and self.view.params.msgHandler !\u003d \u0027\u0027:\n\t\tsystem.perspective.sendMessage(self.view.params.msgHandler, payload\u003dself.view.params.params)\n\t\tsystem.perspective.closePopup(self.view.params.id)\n\telse:\n\t\tsystem.perspective.closePopup(self.view.params.id)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/check"
+                }
+              },
+              "style": {
+                "backgroundColor": "#00AC00",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginRight": "50px",
+                "outlineStyle": "none",
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "text": "Confirm",
+              "textStyle": {
+                "fontSize": "16px"
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(self.view.params.id)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button_0"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/cancel"
+                }
+              },
+              "style": {
+                "backgroundColor": "#AAAAAA",
+                "marginLeft": "50px",
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "text": "Cancel",
+              "textStyle": {
+                "fontSize": "16px"
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_Submit"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-around",
+          "style": {
+            "paddingBottom": "10px",
+            "paddingTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderStyle": "none",
+        "classes": "MobileScreen/background_color",
+        "outlineStyle": "none"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

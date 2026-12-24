@@ -1,0 +1,198 @@
+{
+  "custom": {},
+  "params": {
+    "header": "Inlet Water",
+    "high": 30,
+    "low": 0,
+    "range": "480+15*C",
+    "unit": "rpm",
+    "unitColor": "#FFFFFF",
+    "value": 28.4,
+    "valueColor": "#FFFFFF"
+  },
+  "propConfig": {
+    "params.header": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.high": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.low": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.range": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unitColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.valueColor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 100,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lblHeader"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.header"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#8b95a7",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "letterSpacing": "0.5px"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lblValue"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(toFloat({view.params.value}) \u003c {view.params.low} || toFloat({view.params.value}) \u003e {view.params.high}, \"#ff4d5e\", \"#ffffff\"), \"#ffffff\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.value"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "36px",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lblUnit"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "try(if(toFloat({view.params.value}) \u003c {view.params.low} || toFloat({view.params.value}) \u003e {view.params.high}, \"#ff4d5e\", \"#ffffff\"), \"#ffffff\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.params.unit"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "16px",
+                "marginLeft": "4px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fcValues"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "baseline",
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "lblRange"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.range"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#6b7280",
+            "fontSize": "15px"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "backgroundColor": "#0b1220",
+        "border": "1px solid #1f2a3c",
+        "borderRadius": "8px",
+        "overflow": "hidden",
+        "padding": "8px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "3b7466fb0b3e3cd579891a4c9bde9830c7c2c6ff991128f90d904e8039ecb604",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:17Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FormId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sessionId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "formUid",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MoldName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MachineId",
+        "sqlType": 7
+      }
+    ]
+  }
+}

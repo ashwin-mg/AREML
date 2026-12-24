@@ -1,0 +1,1 @@
+Delete from CD2_FaultCodes Where FaultKey = :FaultKey

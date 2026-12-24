@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "afd4707a71b7145aff7db23cd2f735c81bb27bb17a1fedc39002fb0a49573586",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:17Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "plant",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "section",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "line",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "from_variant",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "to_variant",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "changed_By",
+        "sqlType": 7
+      }
+    ]
+  }
+}

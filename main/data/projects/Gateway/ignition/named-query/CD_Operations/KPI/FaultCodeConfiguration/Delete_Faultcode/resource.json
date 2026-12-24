@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "cacheUnit": "SEC",
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "CD_PMS",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "a101950da6dc5f1567f905fa13f91973395d7e27ee6182792e68da9fa58cb2c4",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-12-23T11:55:34Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "FaultKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "updated_by",
+        "sqlType": 7
+      }
+    ]
+  }
+}

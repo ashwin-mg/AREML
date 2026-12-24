@@ -1,0 +1,128 @@
+{
+  "custom": {},
+  "params": {
+    "instances": [
+      {
+        "key": "Oxide Conversion",
+        "unit": "Kgs oxide / Kg Lead"
+      },
+      {
+        "key": "Oxide Production Rate",
+        "unit": "Kgs/Hr"
+      },
+      {
+        "key": "Specific Energy Consumption",
+        "unit": "kWh / Kg oxide"
+      },
+      {
+        "key": "Mill Temperature",
+        "unit": "°C"
+      },
+      {
+        "key": "Mill Weight",
+        "unit": "Kgs"
+      },
+      {
+        "key": "Free Lead",
+        "unit": "%"
+      },
+      {
+        "key": "Aparent Density",
+        "unit": "%"
+      },
+      {
+        "key": "Acid Absorption",
+        "unit": "%"
+      }
+    ],
+    "title": "Oxide Mill"
+  },
+  "propConfig": {
+    "params.instances": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 600,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_space"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.title"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Header/Andon/label"
+          },
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementStyle": {
+            "borderBottomColor": "#AAAAAA",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": 1,
+            "borderTopStyle": "none"
+          },
+          "path": "Quality/Template/KeyUnit_label",
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

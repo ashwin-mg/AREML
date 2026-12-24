@@ -1,0 +1,4316 @@
+{
+  "custom": {
+    "BWTableName": "ABD2_BW1",
+    "BunchRejectionsPerRecipe": [
+      {
+        "AvgBunchQty": 45,
+        "Recipe": "G16HA",
+        "RejectedBunches": 0,
+        "TotalBunchQty": 5400,
+        "TotalCount": 120,
+        "TotalRejectionCount": 0
+      }
+    ],
+    "BunchWeightDelta": [
+      {
+        "Bunch_wt_nonop": 4.070000171661377,
+        "Bunch_wt_op": 4.974999904632568,
+        "Datetime": 1793353176000,
+        "HeavierSide": "Within Threshold",
+        "ID": 2229772,
+        "WeightDifference": 0.9049997329711914
+      }
+    ],
+    "BunchesProduced": 121,
+    "HourlyProduction": [
+      {
+        "actual_production": 10435,
+        "production_color": "#FF4D4F",
+        "t_stamp": "15:00",
+        "target_production": 14047.000000000002
+      },
+      {
+        "actual_production": 2294,
+        "production_color": "#FF4D4F",
+        "t_stamp": "16:00",
+        "target_production": 16856.4
+      }
+    ],
+    "Hourly_Production_Updated": null,
+    "JamOccurrences": 0,
+    "MixerTableName": "ABD2_MIXER_1",
+    "RejectionsPerRecipe": [],
+    "TotalDowntimes": [
+      {
+        "ProcessName": "Catcher",
+        "TotalDowntimeInMin": 21.69
+      },
+      {
+        "ProcessName": "COS",
+        "TotalDowntimeInMin": 9
+      },
+      {
+        "ProcessName": "ENVS",
+        "TotalDowntimeInMin": 10.23
+      },
+      {
+        "ProcessName": "Hopper",
+        "TotalDowntimeInMin": 24.41
+      },
+      {
+        "ProcessName": "HS",
+        "TotalDowntimeInMin": 3.47
+      },
+      {
+        "ProcessName": "Mixer",
+        "TotalDowntimeInMin": 0.28
+      }
+    ],
+    "TotalMicroStoppages": [
+      {
+        "ProcessName": "Catcher",
+        "TotalDowntimeInMin": 15.77
+      },
+      {
+        "ProcessName": "COS",
+        "TotalDowntimeInMin": 1.98
+      },
+      {
+        "ProcessName": "Hopper",
+        "TotalDowntimeInMin": 17.34
+      },
+      {
+        "ProcessName": "HS",
+        "TotalDowntimeInMin": 2.13
+      },
+      {
+        "ProcessName": "Mixer",
+        "TotalDowntimeInMin": 0.28
+      }
+    ],
+    "TotalUnplannedDowntime": [],
+    "actual": 12729,
+    "availability": "64.23",
+    "catcherStatus": "Running",
+    "currentPastDetails": [
+      {
+        "Batch_No": 25146,
+        "Datetime": 1793351550000,
+        "Density": 4.230000019073486,
+        "Pentration": 33.5
+      }
+    ],
+    "currentTime": {
+      "$": [
+        "ts",
+        192,
+        1793353233207
+      ],
+      "$ts": 1793353233207
+    },
+    "hopperStatus": "Running",
+    "lastJamOccurrence": "00:00",
+    "lineIndex": 0,
+    "lineKey": 1,
+    "lines": {
+      "$": [
+        "ds",
+        192,
+        1793348228057
+      ],
+      "$columns": [
+        {
+          "data": [
+            "Line 1",
+            "Line 2",
+            "Line 3",
+            "Line 4"
+          ],
+          "name": "label",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Line 01",
+            "Line 02",
+            "Line 03",
+            "Line 04"
+          ],
+          "name": "value",
+          "type": "String"
+        }
+      ]
+    },
+    "mixerStatus": "Running",
+    "numberOfMixes": 1,
+    "oee": "49.33",
+    "performance": "76.8",
+    "quality": "100",
+    "recipeDetails": [
+      {
+        "AvgBunchQty": 45,
+        "Recipe": "G16HA",
+        "TotalBunchQty": 5400,
+        "TotalCount": 120
+      }
+    ],
+    "rejectionCount": 0,
+    "runningTypes": [
+      {
+        "label": "G16HA",
+        "value": "G16HA"
+      }
+    ],
+    "selectedLine": "Line 01",
+    "selectedLineForMixer": "Mixer-01",
+    "selectedLineForOEE": "Line-01",
+    "selectedLineForPPM": "Line_01",
+    "selectedPlateType": null,
+    "shift": "B",
+    "shiftEnd": "2026-10-30 22:10:00.000",
+    "shiftStart": "2026-10-30 14:10:00.000",
+    "target": "16574",
+    "test": null,
+    "totalUnplannedDowntime": 3.87
+  },
+  "params": {
+    "line": ""
+  },
+  "propConfig": {
+    "custom.BWTableName": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_line_dropdown/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\treturn int(value[len(value)-1])\n\t",
+            "type": "script"
+          },
+          {
+            "code": "\treturn \"ABD2_BW{}\".format(value) if value else \u0027\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.BunchRejectionsPerRecipe": {
+      "binding": {
+        "config": {
+          "struct": {
+            "recipeDetails": "{view.custom.recipeDetails}",
+            "rejectionsPerRecipe": "{view.custom.RejectionsPerRecipe}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": " \n    rejections \u003d value.get(\"rejectionsPerRecipe\", [])\n\n    recipes \u003d value.get(\"recipeDetails\", [])\n \n    # Create lookup for rejection count by recipe/part number\n\n    rejectionLookup \u003d {}\n \n    for rejection in rejections:\n\n        recipe \u003d rejection.get(\"Batery_PartNumber\")\n\n        rejectionCount \u003d rejection.get(\"TotalRejectionCount\", 0)\n \n        rejectionLookup[recipe] \u003d rejectionCount\n \n    # Calculate rejected bunches for each recipe\n\n    result \u003d []\n \n    for recipeData in recipes:\n \n        recipe \u003d recipeData.get(\"Recipe\")\n\n        totalCount \u003d recipeData.get(\"TotalCount\", 0)\n \n        totalRejectionCount \u003d rejectionLookup.get(recipe, 0)\n \n        if totalCount:\n\n            rejectedBunches \u003d int(round(\n\n                float(totalRejectionCount) / float(totalCount)\n\n            ))\n\n        else:\n\n            rejectedBunches \u003d 0\n \n        result.append({\n\n            \"Recipe\": recipe,\n\n            \"TotalCount\": totalCount,\n\n            \"TotalRejectionCount\": totalRejectionCount,\n\n            \"RejectedBunches\": rejectedBunches,\n\n            \"AvgBunchQty\": recipeData.get(\"AvgBunchQty\", 0),\n\n            \"TotalBunchQty\": recipeData.get(\"TotalBunchQty\", 0)\n\n        })\n \n    return result\n ",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.BunchWeightDelta": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "table": "{view.custom.BWTableName}"
+          },
+          "queryPath": "KPI/Get/Get_BunchWeightDelta",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.BunchesProduced": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "shiftEnd": "{view.custom.shiftEnd}",
+            "shiftStart": "{view.custom.shiftStart}",
+            "table": "{view.custom.BWTableName}"
+          },
+          "queryPath": "KPI/Get/Get_BunchesCount",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value[0][\u0027BunchesProduced\u0027] if len(value) else 0",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.HourlyProduction": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForPPM}",
+            "runningType": "{view.custom.selectedPlateType}",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_HourlyProductionCount",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\n\n    # ---------------------------------------------------------\n    # Configuration\n    # ---------------------------------------------------------\n\n    lineName \u003d self.custom.selectedLineForPPM\n    lineKey \u003d self.custom.lineKey\n    shift \u003d self.custom.shift\n    \n    \n    shiftStart \u003d self.custom.shiftStart\n    currentTime \u003d system.date.now()\n    lineIndex \u003d self.custom.lineIndex\n\n    planned_downtime \u003d self.getChild(\"root\").getChild(\"fc_kpiCards\").getChild(\"fc_downtime\").getChild(\"lbl_oeeValue\").props.text\n\n    tagPath \u003d \u0027[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{}/kpi_line_stdppm\u0027.format(lineIndex)\n\n    # ---------------------------------------------------------\n    # Read target PPM\n    # ---------------------------------------------------------\n\n    targetPPMValue \u003d system.tag.readBlocking([tagPath])[0]\n\n    targetPPM \u003d targetPPMValue.value\n\n    if targetPPM is None:\n        targetPPM \u003d 0\n\n    targetPPM \u003d float(targetPPM)\n\n    # ---------------------------------------------------------\n    # Calculate effective shift minutes\n    # ---------------------------------------------------------\n\n    minutesElapsed \u003d system.date.minutesBetween(\n        system.date.parse(shiftStart),\n        currentTime\n    )\n\n    minutesElapsed \u003d max(0, minutesElapsed)\n\n    effectiveShiftMinutes \u003d max(\n        0,\n        minutesElapsed - planned_downtime\n    )\n\n    if minutesElapsed \u003e 0:\n        effectiveMultiplier \u003d (\n            float(effectiveShiftMinutes) / minutesElapsed\n        )\n    else:\n        effectiveMultiplier \u003d 0\n\n   \n\n\n    # ---------------------------------------------------------\n    # Get actual hourly production data\n    # ---------------------------------------------------------\n\n#    path \u003d \u0027KPI/Get/Get_HourlyProductionCount\u0027\n#\n#    params \u003d {\n#        \u0027line\u0027: lineName,\n#        \u0027shiftStart\u0027: \u00272026-10-30 06:10:00\u0027,\n#        \u0027shift\u0027: shift,\n#        \u0027runningType\u0027: \u0027\u0027\n#    }\n#\n#    value \u003d system.db.execQuery(path, parameters\u003dparams)\n\n\n    # ---------------------------------------------------------\n    # Aggregate actual production by timestamp\n    # ---------------------------------------------------------\n\n    actualHourlyData \u003d {}\n\n    for row in value:\n\n        tStamp \u003d row[\u0027t_stamp\u0027]\n\n        actualProduction \u003d row[\u0027actual_production\u0027]\n\n        if actualProduction is None:\n            actualProduction \u003d 0\n\n        if tStamp not in actualHourlyData:\n            actualHourlyData[tStamp] \u003d 0\n\n        actualHourlyData[tStamp] +\u003d float(actualProduction)\n\n\n\n\t# ---------------------------------------------------------\n\t# Generate hourly intervals from shift start until now\n\t# ---------------------------------------------------------\n\t\n\t\n\t\n\thourStart \u003d system.date.parse(shiftStart)\n\t#hourStart.getTime() \u003c currentTime.getTime()\n\t\n\t\n\t\n\t\n\thourlyData \u003d []\n\t\n\t\n\twhile hourStart.getTime() \u003c currentTime.getTime():\n\t\n\t    # Calculate next clock-hour boundary\n\t    minutesToNextHour \u003d 60 - system.date.getMinute(hourStart)\n\t    \n\t    \n\t\n\t    nextHour \u003d system.date.addMinutes(\n\t        hourStart,\n\t        minutesToNextHour\n\t    )\n\t\n\t    # Do not exceed current time\n\t    if nextHour.getTime() \u003e currentTime.getTime():\n\t        hourEnd \u003d nextHour #currentTime\n\t    else:\n\t        hourEnd \u003d nextHour\n\t\n\t    # Calculate elapsed minutes for this interval\n\t    originalMinutes \u003d system.date.minutesBetween(\n\t        hourStart,\n\t        hourEnd\n\t    )\n\t\n\t    # Calculate effective minutes\n\t    effectiveMinutes \u003d originalMinutes * effectiveMultiplier\n\t\n\t    # Calculate target production\n\t    targetProduction \u003d effectiveMinutes * targetPPM\n\t\n\t    # Interval ending timestamp\n\t    tStamp \u003d system.date.format(hourEnd, \"HH:00\")\n\t\n\t    # Get actual production\n\t    actualProduction \u003d actualHourlyData.get(tStamp, 0)\n\t\n\t    # Production color\n\t    if actualProduction \u003e\u003d targetProduction:\n\t        productionColor \u003d \u0027#00D492\u0027\n\t    else:\n\t        productionColor \u003d \u0027#FF4D4F\u0027\n\t\n\t    \n#\t    result.append({\n#            \u0027t_stamp\u0027: tStamp,\n#            \u0027actual_production\u0027: actualProduction,\n#            \u0027target_production\u0027: targetProduction,\n#            \u0027production_color\u0027: productionColor\n#        })\n\t    \n\t    \n\t    \n\t    \n\t    hourlyData.append({\n\t\n\t        \u0027t_stamp\u0027: tStamp,\n\t        \u0027actual_production\u0027: actualProduction,\n\t        \u0027target_production\u0027: targetProduction,\n\t        \u0027production_color\u0027: productionColor\n\t\n\t    })\n\t\n\t    \n\t\n\t    # Move to next interval\n\t    hourStart \u003d hourEnd\n\n \n\n\n    # ---------------------------------------------------------\n    # Final validation\n    # ---------------------------------------------------------\n\n\n    return hourlyData",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Hourly_Production_Updated": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForPPM}",
+            "runningType": "{view.custom.selectedPlateType}",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_HourlyProductionCount (2)",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------------------------------------------------------\n    # Get distinct running types\n    # ---------------------------------------------------------\n    \n    obj \u003d ABD2.KPI.Get.Production(system.date.now())\n    #time_difference \u003d system.date.minutesBetween(Utility.Date.parseDate(self.custom.shiftStart), Utility.Date.parseDate(system.date.now()))\n    planned_downtime \u003d obj.scheduled_planned_downtime_lx(self.custom.lineKey,1,2)\n#    effective_time \u003d (time_difference*(480-planned_downtime)/480)\n    \n    \n    \n    path \u003d \u0027KPI/Get/Get_DistinctRunningTypes\u0027\n\n    params \u003d {\n        \u0027line\u0027: self.custom.selectedLineForPPM,\n        \u0027shiftStart\u0027: self.custom.shiftStart,\n        \u0027shift\u0027: self.custom.shift\n    }\n\n    recipeList \u003d []\n\n    runningTypes \u003d system.db.execQuery(path, params)\n\n    for row in runningTypes:\n        runningType \u003d row[\u0027value\u0027]\n\n        if runningType is not None:\n            runningType \u003d str(runningType).strip()\n\n            if runningType:\n                recipeList.append(runningType)\n\n\n    # ---------------------------------------------------------\n    # Get plate type max values\n    # ---------------------------------------------------------\n    plateTypes \u003d {}\n\n    if recipeList:\n\n        placeholders \u003d \",\".join(recipeList)\n\n        path \u003d \u0027ABD2/Plate_Prep/GetPlateTypeDetails\u0027\n\n        params \u003d {\n            \u0027section\u0027: \u0027PLP\u0027,\n            \u0027line\u0027: self.custom.lineKey,\n            \u0027recipeList\u0027: placeholders\n        }\n\n        plateDetails \u003d system.db.execQuery(path, params)\n\n        for row in plateDetails:\n\n            plateType \u003d row[\u0027plate_type\u0027]\n\n            if plateType is not None:\n\n                plateType \u003d str(plateType).strip()\n\n                maxValue \u003d row[\u0027max_value\u0027]\n\n                if maxValue is None:\n                    maxValue \u003d 0\n\n                plateTypes[plateType] \u003d maxValue\n\n\n    # ---------------------------------------------------------\n    # Combine hourly production\n    #\n    # value contains:\n    # t_stamp\n    # Running_Type\n    # actual_production\n    # minutes\n    # ---------------------------------------------------------\n    hourlyData \u003d {}\n    hourlyOrder \u003d []\n\n    for row in value:\n\n        tStamp \u003d row[\u0027t_stamp\u0027]\n        runningType \u003d row[\u0027Running_Type\u0027]\n\n        actualProduction \u003d row[\u0027actual_production\u0027]\n\n        if actualProduction is None:\n            actualProduction \u003d 0\n\n        minutes \u003d row[\u0027minutes\u0027]\n\n        if minutes is None:\n            minutes \u003d 0\n\n\n        minutes \u003d (minutes*(480-planned_downtime)/480)\n        # -----------------------------------------------------\n        # Get max value for this running/plate type\n        # -----------------------------------------------------\n        maxValue \u003d 0\n\n        if runningType is not None:\n\n            runningType \u003d str(runningType).strip()\n\n            maxValue \u003d plateTypes.get(runningType, 0)\n\n            # Case-insensitive lookup if exact match isn\u0027t found\n            if maxValue \u003d\u003d 0:\n\n                for plateType in plateTypes:\n\n                    if plateType.lower() \u003d\u003d runningType.lower():\n                        maxValue \u003d plateTypes[plateType]\n                        break\n\n\n        # -----------------------------------------------------\n        # Calculate target production\n        # -----------------------------------------------------\n        targetProduction \u003d minutes * maxValue\n\n\n        # -----------------------------------------------------\n        # Create hour if not already present\n        # -----------------------------------------------------\n        if tStamp not in hourlyData:\n\n            hourlyData[tStamp] \u003d {\n                \u0027t_stamp\u0027: tStamp,\n                \u0027actual_production\u0027: 0,\n                \u0027target_production\u0027: 0\n            }\n\n            hourlyOrder.append(tStamp)\n\n\n        # -----------------------------------------------------\n        # Add production for multiple running types\n        # -----------------------------------------------------\n        hourlyData[tStamp][\u0027actual_production\u0027] +\u003d actualProduction\n\n        hourlyData[tStamp][\u0027target_production\u0027] +\u003d targetProduction\n\n\n    # ---------------------------------------------------------\n    # Create final result\n    # ---------------------------------------------------------\n    result \u003d []\n\n    for tStamp in hourlyOrder:\n\n        data \u003d hourlyData[tStamp]\n\n        actualProduction \u003d data[\u0027actual_production\u0027]\n        targetProduction \u003d data[\u0027target_production\u0027]\n\n\n        # -----------------------------------------------------\n        # Production color\n        # -----------------------------------------------------\n        if actualProduction \u003e\u003d targetProduction:\n            productionColor \u003d \u0027#00D492\u0027\n        else:\n            productionColor \u003d \u0027#FF4D4F\u0027\n\n\n        result.append({\n            \u0027t_stamp\u0027: tStamp,\n            \u0027actual_production\u0027: actualProduction,\n            \u0027target_production\u0027: targetProduction,\n            \u0027production_color\u0027: productionColor\n        })\n\n\n    return result",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.JamOccurrences": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "equipment": "\"Catcher,SAB\"",
+            "lineKey": "{view.custom.lineKey}",
+            "section": "1",
+            "shiftEnd": "{view.custom.shiftEnd}",
+            "shiftStart": "{view.custom.shiftStart}",
+            "subSection": "2"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_JamOccurrances",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value[0].get(\u0027JamCount\u0027) if len(value) else 0",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.MixerTableName": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_line_dropdown/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\treturn int(value[len(value)-1])",
+            "type": "script"
+          },
+          {
+            "code": "\treturn \"ABD2_MIXER_{}\".format(value) if value else \u0027\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.RejectionsPerRecipe": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.lineKey}",
+            "section": "1",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}",
+            "subSection": "2"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_RejectionCountPerRecipe",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.TotalDowntimes": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLine}",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_Total_Downtime",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.TotalMicroStoppages": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLine}",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_Total_Downtime_MicroStoppage",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.TotalUnplannedDowntime": {
+      "persistent": true
+    },
+    "custom.actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_line_production"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else 0",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.availability": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_line_availability"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value * 100 if value else 0",
+            "type": "script"
+          },
+          {
+            "formatType": "numeric",
+            "formatValue": "#.##",
+            "type": "format"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.catcherStatus": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForOEE}",
+            "processName": "\"Catcher\"",
+            "section": "\"PLP\""
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_LineStatus"
+        },
+        "transforms": [
+          {
+            "code": "\tif value.getRowCount():\n\t\treturn value[0][\u0027Status\u0027]",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else \u0027Not Found\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.currentPastDetails": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "table": "{view.custom.MixerTableName}"
+          },
+          "queryPath": "KPI/Get/GetCurrentRecipeDetails",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.currentTime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[System]Gateway/CurrentDateTime"
+        },
+        "type": "tag"
+      },
+      "onChange": {
+        "enabled": null,
+        "script": "\t\n\t\n\tnow \u003d system.date.now()\n\tminutes \u003d system.date.getMinute(now)\n\tseconds \u003d system.date.getSecond(now)\n\t\n\t\n\t# Only proceed on exact 2-minute marks (00, 02, 04, ... minutes), at second 0\n\tif minutes % 1 \u003d\u003d 0 and seconds \u003d\u003d 0:\n\t\n\t\tcustom_properties \u003d [\n\t\t\"custom.BWTableName\",\n\t\t\"custom.BunchWeightDelta\",\n\t\t\"custom.BunchesProduced\",\n\t\t\"custom.HourlyProduction\",\n\t\t\"custom.JamOccurrences\",\n\t\t\"custom.MixerTableName\",\n\t\t\"custom.TotalDowntimes\",\n\t\t\"custom.TotalMicroStoppages\",\n\t\t\"custom.actual\",\n\t\t\"custom.catcherStatus\",\n\t\t\"custom.currentPastDetails\",\n\t\t\"custom.hopperStatus\",\n\t\t\"custom.mixerStatus\",\n\t\t\"custom.numberOfMixes\",\n\t\t\"custom.rejectionCount\",\n\t\t\"custom.runningTypes\",\n\t\t\"custom.selectedLine\",\n\t\t\"custom.selectedPlateType\",\n\t\t\"custom.shift\",\n\t\t\"custom.shiftEnd\",\n\t\t\"custom.shiftStart\",\n\t\t\"custom.target\",\n\t\t\"custom.totalUnplannedDowntime\",\n\t\t\"custom.quality\",\n\t\t\"custom.availability\",\n\t\t]\n\t\t\n\t\tfor prop_path in custom_properties:\n\t\t\ttry:\n\t\t\t\tself.refreshBinding(prop_path)\n\t\t\texcept Exception as e:\n\t\t\t\tsystem.perspective.print(\"Failed to refresh %s: %s\" % (prop_path, str(e)))"
+      },
+      "persistent": true
+    },
+    "custom.hopperStatus": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForOEE}",
+            "processName": "\"Hopper\"",
+            "section": "\"PLP\""
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_LineStatus"
+        },
+        "transforms": [
+          {
+            "code": "\tif value.getRowCount():\n\t\treturn value[0][\u0027Status\u0027]",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else \u0027Not Found\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.lastJamOccurrence": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "equipment": "\"Catcher,SAB\"",
+            "lineKey": "{view.custom.lineKey}",
+            "section": "1",
+            "shiftEnd": "{view.custom.shiftEnd}",
+            "shiftStart": "{view.custom.shiftStart}",
+            "subSection": "2"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_JamOccurrances",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value[0].get(\u0027LatestStartTime\u0027) if len(value) else \u002700:00\u0027",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else \u002700:00\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.lineIndex": {
+      "binding": {
+        "config": {
+          "path": "view.custom.lineKey"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value -1 if value \u003e 0 else -1",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.lineKey": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "entitykey": "{view.custom.BWTableName}"
+          },
+          "queryPath": "KPI/Get/Get_Linekey"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else 0",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.lines": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "section": "1",
+            "subSection": "2"
+          },
+          "queryPath": "KPI/Get/GetLines"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.mixerStatus": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForMixer}",
+            "processName": "\"Mixer\"",
+            "section": "\"PLP\""
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_LineStatus"
+        },
+        "transforms": [
+          {
+            "code": "\tif value.getRowCount():\n\t\treturn value[0][\u0027Status\u0027]",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else \u0027Not Found\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.numberOfMixes": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "shiftEnd": "{view.custom.shiftEnd}",
+            "shiftStart": "{view.custom.shiftStart}",
+            "table": "{view.custom.MixerTableName}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_NumberOfMixes",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value[0].get(\u0027Mixes\u0027) if len(value) else 0",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.oee": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_line_oee"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value * 100 if value else 0",
+            "type": "script"
+          },
+          {
+            "formatType": "numeric",
+            "formatValue": "#.##",
+            "type": "format"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.performance": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_line_performance"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value * 100 if value else 0",
+            "type": "script"
+          },
+          {
+            "formatType": "numeric",
+            "formatValue": "#.##",
+            "type": "format"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.quality": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_line_quality"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value * 100 if value else 0",
+            "type": "script"
+          },
+          {
+            "formatType": "numeric",
+            "formatValue": "#.##",
+            "type": "format"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.recipeDetails": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "endDateTime": "{view.custom.shiftEnd}",
+            "startDateTime": "{view.custom.shiftStart}",
+            "tableName": "{view.custom.BWTableName}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_RecipeDetails",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.rejectionCount": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.lineKey}",
+            "section": "1",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}",
+            "subSection": "2"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_RejectionCount",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value[0].get(\u0027TotalRejectionCount\u0027) if len(value) else 0",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else 0",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.runningTypes": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForPPM}",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_DistinctRunningTypes",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.selectedLine": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_line_dropdown/Dropdown.props.value"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedLineForMixer": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_line_dropdown/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value.replace(\u0027Line\u0027,\u0027Mixer\u0027).replace(\u0027 \u0027,\u0027-\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedLineForOEE": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_line_dropdown/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value.replace(\u0027 \u0027,\u0027-\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedLineForPPM": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_line_dropdown/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value.replace(\u0027 \u0027,\u0027_\u0027)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedPlateType": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_graphHeader/drpd_plateType.props.value"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.shift": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftCode"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.shiftEnd": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftEndDate"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is not None:\n\t\tparsedDate \u003d system.date.parse(value, \"MMM dd, yyyy, hh:mm:ss a\")\n\t\tadjustedDate \u003d system.date.addHours(parsedDate, 0)\n\t\tformattedDate \u003d system.date.format(adjustedDate, \"yyyy-MM-dd HH:mm:ss.SSS\")\n\t\treturn formattedDate\n\telse:\n\t\treturn \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.shiftStart": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftStartDate"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is not None:\n\t\tparsedDate \u003d system.date.parse(value, \"MMM dd, yyyy, hh:mm:ss a\")\n\t\tadjustedDate \u003d system.date.addHours(parsedDate, 0)\n\t\tformattedDate \u003d system.date.format(adjustedDate, \"yyyy-MM-dd HH:mm:ss.SSS\")\n\t\treturn formattedDate\n\telse:\n\t\treturn \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_line_trgproduction"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value if value else 0",
+            "type": "script"
+          },
+          {
+            "formatType": "numeric",
+            "formatValue": "#.##",
+            "type": "format"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.test": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "line": "{view.custom.selectedLineForPPM}",
+            "runningType": "{view.custom.selectedPlateType}",
+            "shift": "{view.custom.shift}",
+            "shiftStart": "{view.custom.shiftStart}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "KPI/Get/Get_HourlyProductionCount (2)",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------------------------------------------------------\n    # Get distinct running types\n    # ---------------------------------------------------------\n    \n    obj \u003d ABD2.KPI.Get.Production(system.date.now())\n    #time_difference \u003d system.date.minutesBetween(Utility.Date.parseDate(self.custom.shiftStart), Utility.Date.parseDate(system.date.now()))\n    planned_downtime \u003d obj.scheduled_planned_downtime_lx(self.custom.lineKey,1,2)\n#    effective_time \u003d (time_difference*(480-planned_downtime)/480)\n    \n    \n    \n    path \u003d \u0027KPI/Get/Get_DistinctRunningTypes\u0027\n\n    params \u003d {\n        \u0027line\u0027: self.custom.selectedLineForPPM,\n        \u0027shiftStart\u0027: self.custom.shiftStart,\n        \u0027shift\u0027: self.custom.shift\n    }\n\n    recipeList \u003d []\n\n    runningTypes \u003d system.db.execQuery(path, params)\n\n    for row in runningTypes:\n        runningType \u003d row[\u0027value\u0027]\n\n        if runningType is not None:\n            runningType \u003d str(runningType).strip()\n\n            if runningType:\n                recipeList.append(runningType)\n\n\n    # ---------------------------------------------------------\n    # Get plate type max values\n    # ---------------------------------------------------------\n    plateTypes \u003d {}\n\n    if recipeList:\n\n        placeholders \u003d \",\".join(recipeList)\n\n        path \u003d \u0027ABD2/Plate_Prep/GetPlateTypeDetails\u0027\n\n        params \u003d {\n            \u0027section\u0027: \u0027PLP\u0027,\n            \u0027line\u0027: self.custom.lineKey,\n            \u0027recipeList\u0027: placeholders\n        }\n\n        plateDetails \u003d system.db.execQuery(path, params)\n\n        for row in plateDetails:\n\n            plateType \u003d row[\u0027plate_type\u0027]\n\n            if plateType is not None:\n\n                plateType \u003d str(plateType).strip()\n\n                maxValue \u003d row[\u0027max_value\u0027]\n\n                if maxValue is None:\n                    maxValue \u003d 0\n\n                plateTypes[plateType] \u003d maxValue\n\n\n    # ---------------------------------------------------------\n    # Combine hourly production\n    #\n    # value contains:\n    # t_stamp\n    # Running_Type\n    # actual_production\n    # minutes\n    # ---------------------------------------------------------\n    hourlyData \u003d {}\n    hourlyOrder \u003d []\n\n    for row in value:\n\n        tStamp \u003d row[\u0027t_stamp\u0027]\n        runningType \u003d row[\u0027Running_Type\u0027]\n\n        actualProduction \u003d row[\u0027actual_production\u0027]\n\n        if actualProduction is None:\n            actualProduction \u003d 0\n\n        minutes \u003d row[\u0027minutes\u0027]\n\n        if minutes is None:\n            minutes \u003d 0\n\n\n        minutes \u003d (minutes*(480-planned_downtime)/480)\n        # -----------------------------------------------------\n        # Get max value for this running/plate type\n        # -----------------------------------------------------\n        maxValue \u003d 0\n\n        if runningType is not None:\n\n            runningType \u003d str(runningType).strip()\n\n            maxValue \u003d plateTypes.get(runningType, 0)\n\n            # Case-insensitive lookup if exact match isn\u0027t found\n            if maxValue \u003d\u003d 0:\n\n                for plateType in plateTypes:\n\n                    if plateType.lower() \u003d\u003d runningType.lower():\n                        maxValue \u003d plateTypes[plateType]\n                        break\n\n\n        # -----------------------------------------------------\n        # Calculate target production\n        # -----------------------------------------------------\n        targetProduction \u003d minutes * maxValue\n\n\n        # -----------------------------------------------------\n        # Create hour if not already present\n        # -----------------------------------------------------\n        if tStamp not in hourlyData:\n\n            hourlyData[tStamp] \u003d {\n                \u0027t_stamp\u0027: tStamp,\n                \u0027actual_production\u0027: 0,\n                \u0027target_production\u0027: 0\n            }\n\n            hourlyOrder.append(tStamp)\n\n\n        # -----------------------------------------------------\n        # Add production for multiple running types\n        # -----------------------------------------------------\n        hourlyData[tStamp][\u0027actual_production\u0027] +\u003d actualProduction\n\n        hourlyData[tStamp][\u0027target_production\u0027] +\u003d targetProduction\n\n\n    # ---------------------------------------------------------\n    # Create final result\n    # ---------------------------------------------------------\n    result \u003d []\n\n    for tStamp in hourlyOrder:\n\n        data \u003d hourlyData[tStamp]\n\n        actualProduction \u003d data[\u0027actual_production\u0027]\n        targetProduction \u003d data[\u0027target_production\u0027]\n\n\n        # -----------------------------------------------------\n        # Production color\n        # -----------------------------------------------------\n        if actualProduction \u003e\u003d targetProduction:\n            productionColor \u003d \u0027#00D492\u0027\n        else:\n            productionColor \u003d \u0027#FF4D4F\u0027\n\n\n        result.append({\n            \u0027t_stamp\u0027: tStamp,\n            \u0027actual_production\u0027: actualProduction,\n            \u0027target_production\u0027: targetProduction,\n            \u0027production_color\u0027: productionColor\n        })\n\n\n    return result",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.totalUnplannedDowntime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "lineIndex": "{view.custom.lineIndex}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC02/L0{lineIndex}/kpi_unplanned_downtime"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.line": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.lines"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.line"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "color": "#FFFFFF",
+                "icon": {
+                  "color": "#FFFFFF"
+                },
+                "text": "Select"
+              },
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "color": "#D5D5D5",
+                "fontSize": "14px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_line_dropdown"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_production"
+                },
+                "props": {
+                  "text": "Production",
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_actual"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "12px",
+                    "marginLeft": "10px"
+                  },
+                  "text": "Actual:",
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_actualValue"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.actual"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "3px"
+                  },
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "18px",
+                    "fontWeight": "600"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_target"
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "10px"
+                  },
+                  "text": "Target:",
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "14px",
+                    "fontWeight": "500"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_targetValue"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.target"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "3px"
+                  },
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "18px",
+                    "fontWeight": "600"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_ProductionDetails"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "justify": "space-between",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "btn_mixer"
+                },
+                "position": {
+                  "basis": "80px"
+                },
+                "propConfig": {
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.mixerStatus"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value.lower() \u003d\u003d \u0027running\u0027:\n\t\treturn \u0027#37c881\u0027\n\telif value.lower() \u003d\u003d \u0027down\u0027:\n\t\treturn \u0027#E69138\u0027\n\telif value.lower() \u003d\u003d \u0027idle\u0027:\n\t\treturn \u0027#d8ae2d\u0027\n\telse:\n\t\treturn \u0027#d5d5d5\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "color": "#000000"
+                  },
+                  "text": "Mixer"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "btn_Hopper"
+                },
+                "position": {
+                  "basis": "80px"
+                },
+                "propConfig": {
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.hopperStatus"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value.lower() \u003d\u003d \u0027running\u0027:\n\t\treturn \u0027#37c881\u0027\n\telif value.lower() \u003d\u003d \u0027down\u0027:\n\t\treturn \u0027#E69138\u0027\n\telif value.lower() \u003d\u003d \u0027idle\u0027:\n\t\treturn \u0027#d8ae2d\u0027\n\telse:\n\t\treturn \u0027#d5d5d5\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "color": "#000000",
+                    "marginLeft": "10px"
+                  },
+                  "text": "Hopper"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "btn_catcher"
+                },
+                "position": {
+                  "basis": "80px"
+                },
+                "propConfig": {
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.catcherStatus"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value.lower() \u003d\u003d \u0027running\u0027:\n\t\treturn \u0027#37c881\u0027\n\telif value.lower() \u003d\u003d \u0027down\u0027:\n\t\treturn \u0027#E69138\u0027\n\telif value.lower() \u003d\u003d \u0027idle\u0027:\n\t\treturn \u0027#d8ae2d\u0027\n\telse:\n\t\treturn \u0027#d5d5d5\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "color": "#000000",
+                    "marginLeft": "10px"
+                  },
+                  "text": "Catcher"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "fc_lineButtons"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "justify": "flex-end",
+              "style": {
+                "marginLeft": "20px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_productionCount"
+        },
+        "position": {
+          "basis": "35px"
+        },
+        "props": {
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_oee"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "OEE",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_oeeValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.oee"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn str(value) + \" %\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.oee"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "#FFFFFF",
+                          "inputType": "range",
+                          "mappings": [
+                            {
+                              "input": {
+                                "max": 40,
+                                "min": 0
+                              },
+                              "output": "#FF4747"
+                            },
+                            {
+                              "input": {
+                                "max": 85,
+                                "min": 40
+                              },
+                              "output": "#E69138"
+                            },
+                            {
+                              "input": {
+                                "max": 100,
+                                "min": 85
+                              },
+                              "output": "#37C881"
+                            }
+                          ],
+                          "outputType": "color",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_oeeCard"
+            },
+            "position": {
+              "basis": "170px"
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "padding": "10px",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_oee"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "Availability",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_oeeValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.availability"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn str(value)+\" %\" if value else \u00270 %\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.availability"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "#FFFFFF",
+                          "inputType": "range",
+                          "mappings": [
+                            {
+                              "input": {
+                                "max": 40,
+                                "min": 0
+                              },
+                              "output": "#FF4747"
+                            },
+                            {
+                              "input": {
+                                "max": 85,
+                                "min": 40
+                              },
+                              "output": "#E69138"
+                            },
+                            {
+                              "input": {
+                                "max": 100,
+                                "min": 85
+                              },
+                              "output": "#37C881"
+                            }
+                          ],
+                          "outputType": "color",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_arCard"
+            },
+            "position": {
+              "basis": "170px"
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_oee"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "Performance",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_oeeValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.performance"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn str(value) + \" %\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.performance"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "#FFFFFF",
+                          "inputType": "range",
+                          "mappings": [
+                            {
+                              "input": {
+                                "max": 40,
+                                "min": 0
+                              },
+                              "output": "#FF4747"
+                            },
+                            {
+                              "input": {
+                                "max": 85,
+                                "min": 40
+                              },
+                              "output": "#E69138"
+                            },
+                            {
+                              "input": {
+                                "max": 100,
+                                "min": 85
+                              },
+                              "output": "#37C881"
+                            }
+                          ],
+                          "outputType": "color",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_prCard"
+            },
+            "position": {
+              "basis": "170px"
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_oee"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "Quality",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_oeeValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.quality"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn str(value)+\" %\" if value else \u00271 %\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.quality"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "#FFFFFF",
+                          "inputType": "range",
+                          "mappings": [
+                            {
+                              "input": {
+                                "max": 40,
+                                "min": 0
+                              },
+                              "output": "#FF4747"
+                            },
+                            {
+                              "input": {
+                                "max": 85,
+                                "min": 40
+                              },
+                              "output": "#E69138"
+                            },
+                            {
+                              "input": {
+                                "max": 100,
+                                "min": 85
+                              },
+                              "output": "#37C881"
+                            }
+                          ],
+                          "outputType": "color",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_qrCard"
+            },
+            "position": {
+              "basis": "170px"
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_oee"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "Downtime (Mins)",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_oeeValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.TotalDowntimes"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif len(value):\n\t\tfor obj in value:\n\t\t\tif obj.get(\u0027ProcessName\u0027) \u003d\u003d \u0027Catcher\u0027:\n\t\t\t\treturn obj.get(\u0027TotalDowntimeInMin\u0027)\n\t\t\t\n\t\t\t\n\t\t",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_downtime"
+            },
+            "position": {
+              "basis": "170px"
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_oee"
+                },
+                "props": {
+                  "text": "Unplanned | Micro Stoppage (Mins)",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_oeeValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "struct": {
+                          "Micro": "{view.custom.TotalMicroStoppages}",
+                          "Unplanned": "{view.custom.TotalUnplannedDowntime}",
+                          "catcherUnplannedDowntime": "{view.custom.totalUnplannedDowntime}"
+                        },
+                        "waitOnAll": true
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tmicro \u003d value.get(\u0027Micro\u0027)\n\tunplanned \u003d value.get(\u0027Unplanned\u0027)\n\tcatcherUnplanned \u003d value.get(\u0027catcherUnplannedDowntime\u0027)\n\tmicroValue \u003d 0\n\tunplannedValue \u003d 0\n\tif len(micro):\n\t\tfor obj in micro:\n\t\t\tif obj.get(\u0027ProcessName\u0027) \u003d\u003d \u0027Catcher\u0027:\n\t\t\t\tmicroValue \u003d obj.get(\u0027TotalDowntimeInMin\u0027)\n\tif len(unplanned):\n\t\tfor obj in unplanned:\n\t\t\tif obj.get(\u0027ProcessName\u0027) \u003d\u003d \u0027Catcher\u0027:\n\t\t\t\tunplannedValue \u003d obj.get(\u0027TotalDowntimeInMin\u0027)\t\t\t\n\t\t\t\n\t\t\n\t\n\treturn str(round(catcherUnplanned,1))+\" | \"+str(microValue)",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn value if value else \"0 | 0\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr-struct"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_unplannedDowntime"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px",
+                "paddingBottom": "10px",
+                "paddingTop": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_kpiCards"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "props": {
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_graphHeader"
+            },
+            "props": {
+              "text": "Hourly Production vs Target(No. of Plates)",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lbl_plateType"
+            },
+            "props": {
+              "text": "Plate Type :",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "14px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "drpd_plateType"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.runningTypes"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Select"
+              },
+              "showClearIcon": true,
+              "style": {
+                "backgroundColor": "#80808000",
+                "borderStyle": "none",
+                "color": "#00ACAC",
+                "cursor": "pointer",
+                "fontSize": "14px",
+                "fontWeight": "bold",
+                "outlineStyle": "none"
+              },
+              "value": null
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_graphHeader"
+        },
+        "position": {
+          "basis": "25px"
+        },
+        "props": {
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "bk": [
+                {
+                  "actual_production": 42,
+                  "production_color": "#FF4D4F",
+                  "t_stamp": "08:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 47,
+                  "production_color": "#FF4D4F",
+                  "t_stamp": "09:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 51,
+                  "production_color": "#00D492",
+                  "t_stamp": "10:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 45,
+                  "production_color": "#FF4D4F",
+                  "t_stamp": "11:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 38,
+                  "production_color": "#FF4D4F",
+                  "t_stamp": "12:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 49,
+                  "production_color": "#FF4D4F",
+                  "t_stamp": "13:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 53,
+                  "production_color": "#00D492",
+                  "t_stamp": "14:00",
+                  "target_production": 50
+                },
+                {
+                  "actual_production": 46,
+                  "production_color": "#FF4D4F",
+                  "t_stamp": "15:00",
+                  "target_production": 50
+                }
+              ]
+            },
+            "meta": {
+              "name": "XYChart"
+            },
+            "position": {
+              "basis": "245px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.dataSources.example": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.HourlyProduction"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "background": {
+                "color": "#FFFFFF00",
+                "render": "color"
+              },
+              "dataSources": {},
+              "series": [
+                {
+                  "candlestick": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "stacked": false,
+                      "stroke": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0,
+                        "width": 0
+                      }
+                    },
+                    "high": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "low": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "column": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "height": null,
+                      "stacked": false,
+                      "stroke": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0,
+                        "width": 0
+                      },
+                      "width": null
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "data": {
+                    "source": "example",
+                    "x": "t_stamp",
+                    "y": "blank_left"
+                  },
+                  "defaultState": {
+                    "visible": true
+                  },
+                  "hiddenInLegend": true,
+                  "label": {
+                    "text": "blank_left"
+                  },
+                  "line": {
+                    "appearance": {
+                      "bullets": [
+                        {
+                          "deriveFieldsFromData": {
+                            "fill": {
+                              "color": "",
+                              "opacity": ""
+                            },
+                            "rotation": "",
+                            "stroke": {
+                              "color": "",
+                              "opacity": "",
+                              "width": ""
+                            }
+                          },
+                          "enabled": false,
+                          "fill": {
+                            "color": "",
+                            "opacity": 1
+                          },
+                          "heatRules": {
+                            "dataField": "",
+                            "enabled": false,
+                            "max": 100,
+                            "min": 2
+                          },
+                          "label": {
+                            "hideOversized": true,
+                            "position": {
+                              "dx": 0,
+                              "dy": 0
+                            },
+                            "text": "{value}",
+                            "truncate": true
+                          },
+                          "radius": 5,
+                          "render": "circle",
+                          "rotation": 0,
+                          "stroke": {
+                            "color": "",
+                            "opacity": 1,
+                            "width": 1
+                          },
+                          "tooltip": {
+                            "background": {
+                              "color": "",
+                              "opacity": 1
+                            },
+                            "cornerRadius": 3,
+                            "enabled": true,
+                            "getFillFromObject": true,
+                            "pointerLength": 4,
+                            "text": "{name}: [bold]{valueY}[/]"
+                          }
+                        }
+                      ],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 0,
+                        "width": 0
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "name": "blank_left",
+                  "render": "column",
+                  "stepLine": {
+                    "appearance": {
+                      "bullets": [
+                        {
+                          "deriveFieldsFromData": {
+                            "fill": {
+                              "color": "",
+                              "opacity": ""
+                            },
+                            "rotation": "",
+                            "stroke": {
+                              "color": "",
+                              "opacity": "",
+                              "width": ""
+                            }
+                          },
+                          "enabled": true,
+                          "fill": {
+                            "color": "",
+                            "opacity": 1
+                          },
+                          "heatRules": {
+                            "dataField": "",
+                            "enabled": false,
+                            "max": 100,
+                            "min": 2
+                          },
+                          "label": {
+                            "hideOversized": true,
+                            "position": {
+                              "dx": 0,
+                              "dy": 0
+                            },
+                            "text": "{value}",
+                            "truncate": true
+                          },
+                          "radius": 5,
+                          "render": "circle",
+                          "rotation": 0,
+                          "stroke": {
+                            "color": "",
+                            "opacity": 1,
+                            "width": 1
+                          },
+                          "tooltip": {
+                            "background": {
+                              "color": "",
+                              "opacity": 1
+                            },
+                            "cornerRadius": 3,
+                            "enabled": true,
+                            "getFillFromObject": true,
+                            "pointerLength": 4,
+                            "text": "{name}: [bold]{valueY}[/]"
+                          }
+                        }
+                      ],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 0,
+                        "width": 0
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "tooltip": {
+                    "background": {
+                      "color": "",
+                      "opacity": 1
+                    },
+                    "cornerRadius": 3,
+                    "enabled": false,
+                    "pointerLength": 4,
+                    "text": "{name}: [bold]{valueY}[/]"
+                  },
+                  "visible": true,
+                  "xAxis": "time",
+                  "yAxis": "target_production",
+                  "zIndex": -1
+                },
+                {
+                  "candlestick": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "stacked": false,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      }
+                    },
+                    "high": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "low": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "column": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "#67B7DC",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "height": null,
+                      "stacked": false,
+                      "stroke": {
+                        "color": "#67B7DC",
+                        "opacity": 1,
+                        "width": 0
+                      },
+                      "width": null
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "data": {
+                    "source": "example",
+                    "x": "t_stamp",
+                    "y": "target_production"
+                  },
+                  "defaultState": {
+                    "visible": true
+                  },
+                  "hiddenInLegend": false,
+                  "label": {
+                    "text": "target_production"
+                  },
+                  "line": {
+                    "appearance": {
+                      "bullets": [
+                        {
+                          "deriveFieldsFromData": {
+                            "fill": {
+                              "color": "",
+                              "opacity": ""
+                            },
+                            "rotation": "",
+                            "stroke": {
+                              "color": "",
+                              "opacity": "",
+                              "width": ""
+                            }
+                          },
+                          "enabled": false,
+                          "fill": {
+                            "color": "",
+                            "opacity": 1
+                          },
+                          "heatRules": {
+                            "dataField": "",
+                            "enabled": false,
+                            "max": 100,
+                            "min": 2
+                          },
+                          "height": 10,
+                          "label": {
+                            "hideOversized": true,
+                            "position": {
+                              "dx": 0,
+                              "dy": 0
+                            },
+                            "text": "{value}",
+                            "truncate": true
+                          },
+                          "radius": 5,
+                          "render": "circle",
+                          "rotation": 0,
+                          "stroke": {
+                            "color": "",
+                            "opacity": 1,
+                            "width": 1
+                          },
+                          "tooltip": {
+                            "background": {
+                              "color": "",
+                              "opacity": 1
+                            },
+                            "cornerRadius": 3,
+                            "enabled": true,
+                            "getFillFromObject": true,
+                            "pointerLength": 4,
+                            "text": "{name}:[bold]{valueY}[/]"
+                          },
+                          "width": 10
+                        }
+                      ],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 1,
+                        "width": 3
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "name": "target_production",
+                  "render": "column",
+                  "stepLine": {
+                    "appearance": {
+                      "bullets": [
+                        {
+                          "deriveFieldsFromData": {
+                            "fill": {
+                              "color": "",
+                              "opacity": ""
+                            },
+                            "rotation": "",
+                            "stroke": {
+                              "color": "",
+                              "opacity": "",
+                              "width": ""
+                            }
+                          },
+                          "enabled": true,
+                          "fill": {
+                            "color": "",
+                            "opacity": 1
+                          },
+                          "heatRules": {
+                            "dataField": "",
+                            "enabled": false,
+                            "max": 100,
+                            "min": 2
+                          },
+                          "height": 10,
+                          "label": {
+                            "hideOversized": true,
+                            "position": {
+                              "dx": 0,
+                              "dy": 0
+                            },
+                            "text": "{value}",
+                            "truncate": true
+                          },
+                          "radius": 5,
+                          "render": "circle",
+                          "rotation": 0,
+                          "stroke": {
+                            "color": "",
+                            "opacity": 1,
+                            "width": 1
+                          },
+                          "tooltip": {
+                            "background": {
+                              "color": "",
+                              "opacity": 1
+                            },
+                            "cornerRadius": 3,
+                            "enabled": true,
+                            "getFillFromObject": true,
+                            "pointerLength": 4,
+                            "text": "{name}:[bold]{valueY}[/]"
+                          },
+                          "width": 10
+                        }
+                      ],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 1,
+                        "width": 3
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "tooltip": {
+                    "background": {
+                      "color": "",
+                      "opacity": 1
+                    },
+                    "cornerRadius": 3,
+                    "enabled": true,
+                    "pointerLength": 4,
+                    "text": "{name}:[bold]{valueY}[/]"
+                  },
+                  "visible": true,
+                  "xAxis": "time",
+                  "yAxis": "target_production",
+                  "zIndex": 0
+                },
+                {
+                  "candlestick": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "stacked": false,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      }
+                    },
+                    "high": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "low": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "column": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "production_color",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "production_color",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "#00D492",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "height": null,
+                      "stacked": false,
+                      "stroke": {
+                        "color": "#00D492",
+                        "opacity": 1,
+                        "width": 0
+                      },
+                      "width": null
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "data": {
+                    "source": "example",
+                    "x": "t_stamp",
+                    "y": "actual_production"
+                  },
+                  "defaultState": {
+                    "visible": true
+                  },
+                  "hiddenInLegend": false,
+                  "label": {
+                    "text": "actual_production"
+                  },
+                  "line": {
+                    "appearance": {
+                      "bullets": [
+                        {
+                          "deriveFieldsFromData": {
+                            "fill": {
+                              "color": "",
+                              "opacity": ""
+                            },
+                            "rotation": "",
+                            "stroke": {
+                              "color": "",
+                              "opacity": "",
+                              "width": ""
+                            }
+                          },
+                          "enabled": false,
+                          "fill": {
+                            "color": "",
+                            "opacity": 1
+                          },
+                          "heatRules": {
+                            "dataField": "",
+                            "enabled": false,
+                            "max": 100,
+                            "min": 2
+                          },
+                          "height": 10,
+                          "label": {
+                            "position": {
+                              "dx": 0,
+                              "dy": 0
+                            },
+                            "text": "{value}"
+                          },
+                          "render": "circle",
+                          "rotation": 0,
+                          "stroke": {
+                            "color": "",
+                            "opacity": 1,
+                            "width": 1
+                          },
+                          "tooltip": {
+                            "background": {
+                              "color": "",
+                              "opacity": 1
+                            },
+                            "cornerRadius": 3,
+                            "enabled": true,
+                            "pointerLength": 4,
+                            "text": "{name}:[bold]{valueY}[/]"
+                          },
+                          "width": 10
+                        }
+                      ],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 1,
+                        "width": 3
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "name": "actual_production",
+                  "render": "column",
+                  "stepLine": {
+                    "appearance": {
+                      "bullets": [
+                        {
+                          "deriveFieldsFromData": {
+                            "fill": {
+                              "color": "",
+                              "opacity": ""
+                            },
+                            "rotation": "",
+                            "stroke": {
+                              "color": "",
+                              "opacity": "",
+                              "width": ""
+                            }
+                          },
+                          "enabled": true,
+                          "fill": {
+                            "color": "",
+                            "opacity": 1
+                          },
+                          "heatRules": {
+                            "dataField": "",
+                            "enabled": false,
+                            "max": 100,
+                            "min": 2
+                          },
+                          "height": 10,
+                          "label": {
+                            "position": {
+                              "dx": 0,
+                              "dy": 0
+                            },
+                            "text": "{value}"
+                          },
+                          "render": "circle",
+                          "rotation": 0,
+                          "stroke": {
+                            "color": "",
+                            "opacity": 1,
+                            "width": 1
+                          },
+                          "tooltip": {
+                            "background": {
+                              "color": "",
+                              "opacity": 1
+                            },
+                            "cornerRadius": 3,
+                            "enabled": true,
+                            "pointerLength": 4,
+                            "text": "{name}:[bold]{valueY}[/]"
+                          },
+                          "width": 10
+                        }
+                      ],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 1,
+                        "width": 3
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "tooltip": {
+                    "background": {
+                      "color": "",
+                      "opacity": 1
+                    },
+                    "cornerRadius": 3,
+                    "enabled": true,
+                    "pointerLength": 4,
+                    "text": "{name}:[bold]{valueY}[/]"
+                  },
+                  "visible": true,
+                  "xAxis": "time",
+                  "yAxis": "target_production",
+                  "zIndex": 0
+                },
+                {
+                  "candlestick": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "stacked": false,
+                      "stroke": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0,
+                        "width": 0
+                      }
+                    },
+                    "high": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "low": {
+                      "x": "",
+                      "y": ""
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "column": {
+                    "appearance": {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "fill": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": "",
+                        "min": ""
+                      },
+                      "height": null,
+                      "stacked": false,
+                      "stroke": {
+                        "color": "#FFFFFF00",
+                        "opacity": 0,
+                        "width": 0
+                      },
+                      "width": null
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "data": {
+                    "source": "example",
+                    "x": "t_stamp",
+                    "y": "blank_right"
+                  },
+                  "defaultState": {
+                    "visible": true
+                  },
+                  "hiddenInLegend": true,
+                  "label": {
+                    "text": "blank_right"
+                  },
+                  "line": {
+                    "appearance": {
+                      "bullets": [],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 0,
+                        "width": 0
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "name": "blank_right",
+                  "render": "column",
+                  "stepLine": {
+                    "appearance": {
+                      "bullets": [],
+                      "connect": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 0
+                      },
+                      "minDistance": 0.5,
+                      "stroke": {
+                        "color": "",
+                        "dashArray": "",
+                        "opacity": 0,
+                        "width": 0
+                      },
+                      "tensionX": 1,
+                      "tensionY": 1
+                    },
+                    "open": {
+                      "x": "",
+                      "y": ""
+                    }
+                  },
+                  "tooltip": {
+                    "enabled": false
+                  },
+                  "visible": true,
+                  "xAxis": "time",
+                  "yAxis": "target_production",
+                  "zIndex": -1
+                }
+              ],
+              "style": {
+                "margin": 0,
+                "padding": 0
+              },
+              "xAxes": [
+                {
+                  "appearance": {
+                    "font": {
+                      "size": "",
+                      "weight": 500
+                    },
+                    "grid": {
+                      "color": "",
+                      "dashArray": "",
+                      "minDistance": 60,
+                      "opacity": 0,
+                      "position": 0.5
+                    },
+                    "inside": false,
+                    "labels": {
+                      "color": "",
+                      "horizontalCenter": "middle",
+                      "opacity": 1,
+                      "rotation": 0,
+                      "verticalCenter": "middle"
+                    },
+                    "opposite": false
+                  },
+                  "category": {
+                    "break": {
+                      "enabled": false,
+                      "endCategory": "",
+                      "size": 0.05,
+                      "startCategory": ""
+                    }
+                  },
+                  "date": {
+                    "baseInterval": {
+                      "count": 1,
+                      "enabled": false,
+                      "skipEmptyPeriods": false,
+                      "timeUnit": "hour"
+                    },
+                    "break": {
+                      "enabled": false,
+                      "endDate": "",
+                      "size": 0.05,
+                      "startDate": ""
+                    },
+                    "format": "M/d",
+                    "inputFormat": "yyyy-MM-ddkk:mm:ss",
+                    "range": {
+                      "max": "",
+                      "min": "",
+                      "useStrict": false
+                    }
+                  },
+                  "inversed": false,
+                  "label": {
+                    "color": "",
+                    "enabled": true,
+                    "text": "Time"
+                  },
+                  "name": "time",
+                  "render": "category",
+                  "tooltip": {
+                    "background": {
+                      "color": "",
+                      "opacity": 1
+                    },
+                    "cornerRadius": 3,
+                    "enabled": true,
+                    "pointerLength": 4,
+                    "text": ""
+                  },
+                  "value": {
+                    "break": {
+                      "enabled": false,
+                      "endValue": 100,
+                      "size": 0.05,
+                      "startValue": 0
+                    },
+                    "format": "#,###.##",
+                    "logarithmic": false,
+                    "range": {
+                      "max": "",
+                      "min": "",
+                      "useStrict": false
+                    }
+                  },
+                  "visible": true
+                }
+              ],
+              "yAxes": [
+                {
+                  "appearance": {
+                    "font": {
+                      "size": "",
+                      "weight": 500
+                    },
+                    "grid": {
+                      "color": "",
+                      "dashArray": "",
+                      "minDistance": null,
+                      "opacity": 0,
+                      "position": 0.5
+                    },
+                    "inside": false,
+                    "labels": {
+                      "color": "",
+                      "horizontalCenter": "middle",
+                      "opacity": 1,
+                      "rotation": 0,
+                      "verticalCenter": "middle"
+                    },
+                    "opposite": false
+                  },
+                  "category": {
+                    "break": {
+                      "enabled": false,
+                      "endCategory": "",
+                      "size": 0.05,
+                      "startCategory": ""
+                    }
+                  },
+                  "date": {
+                    "baseInterval": {
+                      "count": 1,
+                      "enabled": false,
+                      "skipEmptyPeriods": false,
+                      "timeUnit": "hour"
+                    },
+                    "break": {
+                      "enabled": false,
+                      "endDate": "",
+                      "size": 0.05,
+                      "startDate": ""
+                    },
+                    "format": "M/d/yyyyHH:mm:ss",
+                    "inputFormat": "yyyy-MM-ddkk:mm:ss",
+                    "range": {
+                      "max": "",
+                      "min": "",
+                      "useStrict": false
+                    }
+                  },
+                  "inversed": false,
+                  "label": {
+                    "color": "",
+                    "enabled": true,
+                    "text": "Target"
+                  },
+                  "name": "target_production",
+                  "render": "value",
+                  "tooltip": {
+                    "background": {
+                      "color": "",
+                      "opacity": 1
+                    },
+                    "cornerRadius": 3,
+                    "enabled": true,
+                    "pointerLength": 4,
+                    "text": ""
+                  },
+                  "value": {
+                    "break": {
+                      "enabled": false,
+                      "endValue": 100,
+                      "size": 0.05,
+                      "startValue": 0
+                    },
+                    "format": "#,###.##",
+                    "logarithmic": false,
+                    "range": {
+                      "max": "",
+                      "min": "",
+                      "useStrict": false
+                    }
+                  },
+                  "visible": true
+                }
+              ]
+            },
+            "type": "ia.chart.xy"
+          }
+        ],
+        "meta": {
+          "name": "fc_graph"
+        },
+        "position": {
+          "basis": "250px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginTop": "10px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_shiftKpi"
+            },
+            "props": {
+              "text": "Shift Wise KPI",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_shiftKpi"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_bunchesProduced"
+                    },
+                    "props": {
+                      "text": "Bunches Produced",
+                      "textStyle": {
+                        "color": "#AAAAAA",
+                        "fontSize": "14px",
+                        "fontWeight": "600",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_lbl_bunchesProducedValue"
+                    },
+                    "position": {
+                      "basis": "70%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.BunchesProduced"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value if value else 0",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "color": "#D5D5D5",
+                        "fontSize": "20px",
+                        "fontWeight": "bold",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_bunchProduced"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "padding": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "fc_devider"
+                },
+                "position": {
+                  "basis": "2px"
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#D5D5D5",
+                    "marginBottom": "10px",
+                    "marginTop": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_bunchesRejected"
+                    },
+                    "props": {
+                      "text": "Bunches Rejected",
+                      "textStyle": {
+                        "color": "#AAAAAA",
+                        "fontSize": "14px",
+                        "fontWeight": "600",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_lbl_bunchesRejectedValue"
+                    },
+                    "position": {
+                      "basis": "70%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.BunchRejectionsPerRecipe"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tbunchesRejected \u003d 0\n\tfor obj in value:\n\t\tbunchesRejected +\u003d obj.get(\u0027RejectedBunches\u0027)\n\treturn bunchesRejected",
+                              "type": "script"
+                            },
+                            {
+                              "code": "\treturn value if value else 0",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "color": "#FF4747",
+                        "fontSize": "20px",
+                        "fontWeight": "bold",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_bunchRejected"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "padding": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc_bunches"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_bunchesRejected"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "Catcher Jamming Occurrences",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_lbl_bunchesRejectedValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.JamOccurrences"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_bunchesRejected_0"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lastJamOccurrence"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \"00:00\"",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn \"Last Occurence : {}\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_catcherJamming"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_bunchesWeight"
+                },
+                "props": {
+                  "text": "Bunch Weight (Operator vs Non-Operator)",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_lbl_bunchesWeightValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.BunchWeightDelta"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value[0].get(\u0027WeightDifference\u0027) if len(value) else 0",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn value if value \u003e\u003d 0 else value * -1",
+                          "type": "script"
+                        },
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#.##",
+                          "type": "format"
+                        },
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\treturn str(value)+\" g\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_bunchesThreshold"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "props": {
+                  "text": "Threshold \u003c\u003d 3 g",
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_catcherJamming_0"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.borderColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.BunchWeightDelta"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value[0].get(\u0027HeavierSide\u0027) if len(value) else \u0027NA\u0027",
+                      "type": "script"
+                    },
+                    {
+                      "code": "\treturn \u0027#37c881\u0027 if value \u003d\u003d \u0027Within Threshold\u0027 else \u0027#FF4747\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "borderWidth": "1px",
+                "marginLeft": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_shiftWiseKPI"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_pasteMixKpi"
+            },
+            "props": {
+              "text": "Current Paste Mix Quality KPIs",
+              "textStyle": {
+                "color": "#D5D5D5",
+                "fontSize": "16px",
+                "fontWeight": "500"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_pasteMixKpi"
+        },
+        "props": {
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_currentMix"
+                },
+                "props": {
+                  "text": "Current Paste Mix ID",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_currentMixValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.currentPastDetails"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn int(value[0].get(\u0027Batch_No\u0027)) if len(value) else \u0027XX\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#00ACAC",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_dumpStart"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "props": {
+                  "text": "Dump Start Time: 11:28",
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_currentPaste"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_pasteDensity"
+                },
+                "props": {
+                  "text": "Paste Density",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_densityValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.currentPastDetails"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value[0].get(\u0027Density\u0027) if len(value) else 0",
+                          "type": "script"
+                        },
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#.##",
+                          "type": "format"
+                        },
+                        {
+                          "code": "\treturn str(value)+\" g/cc\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_penetration"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "props": {
+                  "text": "4.20 +- 0.1 g/cc",
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_pasteDensity"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_penetration"
+                },
+                "props": {
+                  "text": "Penetration",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_penetrationValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.currentPastDetails"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value[0].get(\u0027Pentration\u0027) if len(value) else 0",
+                          "type": "script"
+                        },
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#.##",
+                          "type": "format"
+                        },
+                        {
+                          "code": "\treturn str(value)+\" mm\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_threshold"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "props": {
+                  "text": "33.5 +\u003d 2 mm",
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_penetration"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_pasteConsumption"
+                },
+                "props": {
+                  "text": "Paste Consumption Time",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_pasteConsumptionValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "props": {
+                  "text": "0 mins",
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_threshold"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "props": {
+                  "text": "spec: 25 +- 2 mins",
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_consumptionTime"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_numberofMixes"
+                },
+                "props": {
+                  "text": "Number of Mixes (Shift)",
+                  "textStyle": {
+                    "color": "#AAAAAA",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_numberOdMixesValue"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.numberOfMixes"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#D5D5D5",
+                    "fontSize": "20px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lbl_startTime"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "props": {
+                  "text": "Start Time : 6:00",
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px",
+                    "fontWeight": "600",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_mixes"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#26384b",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginLeft": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_pasteMixCards"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "props": {
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#081521",
+        "marginTop": "5px",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

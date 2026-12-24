@@ -1,0 +1,22 @@
+INSERT INTO dbo.ItemCodeData
+(
+    PlantKey,
+    Subclass,
+    Category,
+    MoldName,
+    item_code,
+    description,
+    createdBy,
+    Enabled
+)
+VALUES
+(
+    :plant_id,
+    :Subclass,
+    :Category,
+    :MoldName,
+    :item_code,
+    :description,
+    :username,
+    1
+);

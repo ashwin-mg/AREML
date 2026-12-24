@@ -1,0 +1,194 @@
+{
+  "custom": {
+    "badge": true
+  },
+  "params": {
+    "duration": "",
+    "stdtime": ""
+  },
+  "propConfig": {
+    "custom.badge": {
+      "binding": {
+        "config": {
+          "expression": "{view.params.stdtime} \u003e\u003d round({view.params.duration})"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.duration": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.stdtime": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 171,
+      "width": 451
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl1"
+        },
+        "position": {
+          "basis": "32px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.badge"
+              },
+              "enabled": false,
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn \"Congratulations!\"\n\telse:\n\t\treturn \"ATTENTION!\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Header/KIOSK/Title"
+          },
+          "text": "YOU HAVE COMPLETED ALL STEPS !"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lbl2"
+        },
+        "position": {
+          "basis": "32px",
+          "display": false,
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.badge"
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn \"YOU HAVE COMPLETED ON TIME AND WON BADGES AS\"\n\telse:\n\t\treturn \"YOU HAVE MISSED THE DEADLINE\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "text": "YOU HAVE COMPLETED ALL STEPS !",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lbl3"
+        },
+        "position": {
+          "basis": "32px",
+          "display": false,
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.badge"
+              },
+              "enabled": false,
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Header/KIOSK/sub_title2 Header/KIOSK/Title"
+          },
+          "text": "ON TIME HERO"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.sendMessage(\"FormCompelted\")\n\tsystem.perspective.closePopup(\u0027SOP_POPUP\u0027)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "btn_Claim"
+        },
+        "position": {
+          "basis": "34px"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.badge"
+              },
+              "enabled": false,
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn \u0027Claim\u0027\n\telse:\n\t\treturn \u0027Ok\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#0097C5",
+            "classes": "Components/yes_button",
+            "marginLeft": "100px",
+            "marginRight": "100px"
+          },
+          "text": "OK"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#234050",
+        "color": "#FFFFFF",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

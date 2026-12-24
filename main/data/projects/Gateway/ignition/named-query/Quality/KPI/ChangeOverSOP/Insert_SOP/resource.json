@@ -1,0 +1,85 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "8680e08fc6d3d063cf307bc3da45a4a5aa326a5e28a16c02dda29872103dd138",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SectionId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "VariantId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "InsertedBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FormId",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StepKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StepNumber",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sessionId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "formUid",
+        "sqlType": 7
+      }
+    ]
+  }
+}

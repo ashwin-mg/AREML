@@ -1,0 +1,1246 @@
+{
+  "custom": {
+    "equipments": []
+  },
+  "params": {
+    "section": "",
+    "subsection": ""
+  },
+  "propConfig": {
+    "custom.equipments": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "section": "{view.params.section}"
+          },
+          "queryPath": "KPI/Get/GetAllEquipments",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "params.section": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.subsection": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 612,
+      "width": 827
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "Add Equipments",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_0"
+        },
+        "position": {
+          "basis": "35PX",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#8BB3DB21",
+            "border": "1px solid #0E2337",
+            "borderStyle": "none",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Equipment Name"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.parent.parent.parent.getChild(\"fc_header_2\").position.display \u003d False"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter the Name",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Equipment Code"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "placeholder": "Enter the Code",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code_0"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Equipment Code"
+                },
+                "meta": {
+                  "name": "Markdown_0",
+                  "visible": false
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "32px",
+                  "display": false
+                },
+                "props": {
+                  "placeholder": "Enter the Code",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": [
+                      {
+                        "config": {
+                          "script": "\n    equipment \u003d self.parent.parent.getChild(\"fc_fault_code\").getChild(\"TextField\").props.text\n    equipmentCode \u003d self.parent.parent.getChild(\"fc_fault_code_0\").getChild(\"TextField\").props.text\n\n    table \u003d self.parent.parent.parent.getChild(\"Table\")\n    data \u003d table.props.data\n\n    # Check whether Equipment already exists in Table data\n    for row in data:\n        if row.get(\u0027Equipment\u0027) \u003d\u003d equipment:\n            self.parent.parent.parent.getChild(\"fc_header_2\").position.display \u003d True\n            return\n\n    # Add only if Equipment does not exist\n    length \u003d len(data)\n    updatedLength \u003d length + 1\n\n    table.custom.AddedValues.append({\n        \u0027SrNo\u0027: updatedLength,\n        \u0027Equipment\u0027: equipment,\n        \u0027EquipmentCode\u0027: equipmentCode\n    })\n\n    table.props.data.append({\n        \u0027SrNo\u0027: updatedLength,\n        \u0027Equipment\u0027: equipment,\n        \u0027EquipmentCode\u0027: equipmentCode\n    })\n\n    # Clear input fields\n    self.parent.parent.getChild(\"fc_fault_code\").getChild(\"TextField\").props.text \u003d \u0027\u0027\n    self.parent.parent.getChild(\"fc_fault_code_0\").getChild(\"TextField\").props.text \u003d \u0027\u0027"
+                        },
+                        "scope": "G",
+                        "type": "script"
+                      },
+                      {
+                        "config": {
+                          "script": "\tequipment \u003d self.parent.parent.getChild(\"fc_fault_code\").getChild(\"TextField\").props.text\n\tequipmentCode \u003d self.parent.parent.getChild(\"fc_fault_code_0\").getChild(\"TextField\").props.text\n\t\n\tdata \u003d self.parent.parent.parent.getChild(\"Table\").props.data\n\tlength \u003d len(data)\n\tupdatedLength \u003d length + 1\n\tself.parent.parent.parent.getChild(\"Table\").custom.AddedValues.append({\n\t\t\u0027SrNo\u0027:updatedLength,\n\t\t\u0027Equipment\u0027:equipment,\n\t\t\u0027EquipmentCode\u0027:equipmentCode\n\t})\n\tself.parent.parent.parent.getChild(\"Table\").props.data.append({\n\t\t\u0027SrNo\u0027:updatedLength,\n\t\t\u0027Equipment\u0027:equipment,\n\t\t\u0027EquipmentCode\u0027:equipmentCode\n\t})\n\tself.parent.parent.getChild(\"fc_fault_code\").getChild(\"TextField\").props.text \u003d \u0027\u0027\n\tself.parent.parent.getChild(\"fc_fault_code_0\").getChild(\"TextField\").props.text \u003d \u0027\u0027"
+                        },
+                        "enabled": false,
+                        "scope": "G",
+                        "type": "script"
+                      }
+                    ]
+                  }
+                },
+                "meta": {
+                  "name": "Button"
+                },
+                "position": {
+                  "basis": "34px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": ".../fc_fault_code/TextField.props.text"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn True if value !\u003d \u0027\u0027 else False",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "color": "#FFFFFF",
+                      "path": "material/add_circle_outline"
+                    }
+                  },
+                  "style": {
+                    "borderStyle": "none",
+                    "outlineStyle": "none"
+                  },
+                  "text": "Add"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code_1"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Equipment Code"
+                },
+                "meta": {
+                  "name": "Markdown_0",
+                  "visible": false
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "32px",
+                  "display": false
+                },
+                "props": {
+                  "placeholder": "Enter the Code",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.parent.parent.getChild(\"fc_fault_code\").getChild(\"TextField\").props.text \u003d \u0027\u0027\n\tself.parent.parent.getChild(\"fc_fault_code_0\").getChild(\"TextField\").props.text \u003d \u0027\u0027"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button"
+                },
+                "position": {
+                  "basis": "34px"
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/clear"
+                    }
+                  },
+                  "style": {
+                    "backgroundColor": "#D5D5D5",
+                    "borderStyle": "none",
+                    "color": "#000000",
+                    "outlineStyle": "none"
+                  },
+                  "text": "Clear"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code_2"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_1"
+        },
+        "position": {
+          "basis": "90px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#8BB3DB21",
+            "border": "1px solid #0E2337",
+            "borderStyle": "none",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "marginTop": "10px",
+            "paddingBottom": "10px",
+            "paddingTop": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "alignVertical": "top",
+              "style": {
+                "marginLeft": "10px"
+              },
+              "text": "This Equipment is already Exist.",
+              "textStyle": {
+                "fontSize": 10,
+                "fontWeight": "400",
+                "paddingBottom": "5px",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_2"
+        },
+        "position": {
+          "basis": "20px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#8BB3DB21",
+            "border": "1px solid #0E2337",
+            "borderStyle": "none",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "justifyContent": "center",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "custom": {
+          "AddedValues": [],
+          "AddedValues[0]": {
+            "Equipment": "Test Updated",
+            "EquipmentCode": "Test Code",
+            "SrNo": 18
+          },
+          "EditedValues": []
+        },
+        "events": {
+          "component": {
+            "onEditCellCommit": {
+              "config": {
+                "script": "\n    logger \u003d system.util.getLogger(\"EquipmentConfiguration\")\n\n    try:\n        # Update the table data\n        self.props.data[event.row][event.column] \u003d event.value\n\n        # Get the updated row\n        updatedRow \u003d dict(self.props.data[event.row])\n\n        # Create copies of existing lists\n        editedValues \u003d [\n            dict(item) for item in (self.custom.EditedValues or [])\n        ]\n        addedValues \u003d [\n            dict(item) for item in (self.custom.AddedValues or [])\n        ]\n\n        # CASE 1: Existing equipment\n        if updatedRow.get(\"EquipmentKey\") is not None:\n\n            equipmentKey \u003d updatedRow[\"EquipmentKey\"]\n            found \u003d False\n\n            for i, item in enumerate(editedValues):\n                if item.get(\"EquipmentKey\") \u003d\u003d equipmentKey:\n                    editedValues[i].update(updatedRow)\n                    found \u003d True\n                    break\n\n            if not found:\n                editedValues.append(updatedRow)\n\n            self.custom.EditedValues \u003d editedValues\n\n            logger.info(\n                \"EditedValues updated for EquipmentKey: %s\"\n                % equipmentKey\n            )\n\n        # CASE 2: Newly added equipment\n        else:\n            srNo \u003d updatedRow.get(\"SrNo\")\n\n            if srNo is None:\n                logger.warn(\"SrNo is missing; no changes were saved.\")\n                return\n\n            found \u003d False\n\n            for i, item in enumerate(addedValues):\n                if item.get(\"SrNo\") \u003d\u003d srNo:\n                    addedValues[i].update(updatedRow)\n                    found \u003d True\n                    break\n\n            if not found:\n                addedValues.append(updatedRow)\n\n            # Assign only to the existing AddedValues property\n            self.custom.AddedValues \u003d addedValues\n\n            logger.info(\n                \"%s AddedValues for SrNo: %s\"\n                % (\"Updated\" if found else \"Added\", srNo)\n            )\n\n    except Exception as e:\n        logger.error(\n            \"Failed to update equipment values: %s\" % str(e),\n            e\n        )"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "basis": "400px",
+          "grow": 1
+        },
+        "propConfig": {
+          "custom[\u0027AddedValues[0]\u0027]": {
+            "persistent": false
+          },
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.custom.equipments"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn value if value else []",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "bodyStyle": {
+            "borderStyle": "none",
+            "outlineStyle": "none",
+            "overflowWrap": "break-word",
+            "overflowX": "hidden",
+            "padding": "10px",
+            "textOverflow": "clip"
+          },
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "EquipmentKey",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": false,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": true,
+              "field": "SrNo",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Sr.No."
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": 50
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": true,
+              "field": "Equipment",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": 200
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": true,
+              "field": "EquipmentCode",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            }
+          ],
+          "headerStyle": {
+            "backgroundColor": "#1A4257",
+            "borderStyle": "none",
+            "color": "#FFF",
+            "fontSize": "16px",
+            "lineHeight": "2",
+            "outlineStyle": "none",
+            "overflowX": "hidden",
+            "textAlign": "center"
+          },
+          "rows": {
+            "style": {
+              "lineHeight": "2",
+              "overflowWrap": "break-word",
+              "overflowX": "hidden",
+              "textOverflow": "clip"
+            }
+          },
+          "style": {
+            "borderStyle": "none",
+            "marginTop": "10px",
+            "outlineStyle": "none",
+            "overflowWrap": "break-word",
+            "overflowX": "hidden",
+            "textOverflow": "clip"
+          }
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tlogger \u003d system.util.getLogger(\"EquipmentConfiguration-Insert\")\n\t\n\taddedValues \u003d self.parent.parent.getChild(\"Table\").custom.AddedValues\n\teditedValues \u003d self.parent.parent.getChild(\"Table\").custom.EditedValues\n\tsection \u003d self.view.params.section\n\tsubsection \u003d self.view.params.subsection\n\t\n\tfor obj in addedValues:\n\t\ttry:\n\t\t\tinsertPath \u003d \u0027KPI/Get/InsertEquipment\u0027\n\t\t\tinsertParams \u003d {\n\t\t\t\t\u0027equipmentName\u0027: obj[\u0027Equipment\u0027],\n\t\t\t\t\u0027equipmentCode\u0027: obj[\u0027EquipmentCode\u0027],\n\t\t\t\t\u0027section\u0027: section,\n\t\t\t\t\u0027subsection\u0027: subsection\n\t\t\t}\n\t\t\tkey \u003d system.db.execUpdate(insertPath, insertParams,getKey \u003d True)\n\t\t\t\n\t\t\tlogger.error(\"inserted data is {} and key is {}\".format(insertParams,key))\n\t\texcept Exception as e:\n\t\t\tlogger.error(\n\t            \"Failed to insert equipment values: {}\".format(str(e))\n        \t)\n        \t\n\n\tfor obj in editedValues:\n\t\ttry:\n\t\t\tupdatePath \u003d \u0027KPI/Get/UpdateEquipment\u0027\n\t\t\tupdateParams \u003d {\n\t\t\t\t\u0027equipmentKey\u0027: obj[\u0027EquipmentKey\u0027],\n\t\t\t\t\u0027equipmentName\u0027: obj[\u0027Equipment\u0027],\n\t\t\t\t\u0027equipmentCode\u0027: obj[\u0027EquipmentCode\u0027]\n\t\t\t}\n\t\t\tsystem.db.execUpdate(updatePath, updateParams)\n\t\texcept Exception as e:\n\t\t\tlogger.error(\n\t            \"Failed to update equipment values: {}\".format(str(e))\n        \t)\n        \t\n\t\t\t\n\tself.view.refreshBinding(\"custom.equipments\")\n\tself.parent.parent.getChild(\"Table\").custom.AddedValues \u003d []\n\tself.parent.parent.getChild(\"Table\").custom.EditedValues \u003d []\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "color": "#FFFFFF"
+                }
+              },
+              "style": {
+                "borderStyle": "none",
+                "outlineStyle": "none"
+              },
+              "text": "Save"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"Table\").custom.EditedValues \u003d []\n\tself.parent.parent.getChild(\"Table\").custom.AddedValues \u003d []\n\tself.view.refreshBinding(\"custom.equipments\")\n\tsystem.perspective.closePopup(id\u003d\u0027ADD_EQUIPMENT\u0027)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button_0"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "color": "#FFFFFF"
+                }
+              },
+              "style": {
+                "backgroundColor": "#D5D5D5",
+                "borderStyle": "none",
+                "color": "#2B2B2B",
+                "marginLeft": "100px",
+                "outlineStyle": "none"
+              },
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "35px"
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

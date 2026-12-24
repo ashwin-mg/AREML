@@ -1,0 +1,131 @@
+{
+  "custom": {
+    "line1_ID": 5,
+    "line1_code": "L04",
+    "line2_ID": 6,
+    "line2_code": "L05"
+  },
+  "params": {
+    "data": "L04L05"
+  },
+  "propConfig": {
+    "custom.line1_ID": {
+      "binding": {
+        "config": {
+          "expression": "toInteger(right({view.custom.line1_code},1))+1"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.line1_code": {
+      "binding": {
+        "config": {
+          "expression": "left({view.params.data},3)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.line2_ID": {
+      "binding": {
+        "config": {
+          "expression": "toInteger(right({view.custom.line2_code},1))+1"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.line2_code": {
+      "binding": {
+        "config": {
+          "expression": "right({view.params.data},3)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.data": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Line1"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.LineCode": {
+            "binding": {
+              "config": {
+                "path": "view.custom.line1_code"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.LineNumber": {
+            "binding": {
+              "config": {
+                "path": "view.custom.line1_ID"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "LinePath": {
+              "kpi_line_availability": 0.9,
+              "kpi_line_cos_cycle_time": 25,
+              "kpi_line_currentmold": "D31",
+              "kpi_line_name": "Line 5",
+              "kpi_line_oee": 0.954,
+              "kpi_line_performance": 1.06,
+              "kpi_line_plate_inv_before_cos": -432,
+              "kpi_line_prod_trg_vs_act": null,
+              "kpi_line_production": 924,
+              "kpi_line_quality": 1,
+              "kpi_line_trgproduction": 955,
+              "kpi_line_uptime": 0.9
+            }
+          },
+          "path": "Template/COS_LineView",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftStyle": "none",
+            "borderRightColor": "#555555",
+            "borderRightStyle": "solid",
+            "borderTopStyle": "none",
+            "padding": 10
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-around",
+      "style": {
+        "classes": "Page/Page"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "e535565efee34646987b0c33577e6672ff6e4687aa3a1ebc0c4efef0a56a84d3",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-10-29T07:13:29Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "equipmentKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "equipmentName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "equipmentCode",
+        "sqlType": 7
+      }
+    ]
+  }
+}

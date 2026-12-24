@@ -1,0 +1,705 @@
+{
+  "custom": {},
+  "params": {
+    "actual_tagpath": "kpi_line_production",
+    "header": "Production",
+    "line1_actual": 0,
+    "line2_actual": 0,
+    "line3_actual": 0,
+    "line4_actual": 0,
+    "line5_actual": 0,
+    "line6_actual": 0,
+    "line6_target": 0,
+    "line7_actual": 0,
+    "line8_actual": 0,
+    "target_tagpath": "kpi_line_trgproduction",
+    "temp_path": "Template/KPI/production_value"
+  },
+  "propConfig": {
+    "params.actual_tagpath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.header": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.line1_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L00/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line1_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L00/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.line2_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L01/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line2_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L01/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.line3_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L02/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line3_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L02/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.line4_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L03/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line4_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L03/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.line5_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L04/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line5_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L04/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.line6_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L05/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line6_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L05/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line7_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L06/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line7_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L06/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.line8_actual": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "actual_tagpath": "{view.params.actual_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L07/{actual_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.line8_target": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "target_tagpath": "{view.params.target_tagpath}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L07/{target_tagpath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output"
+    },
+    "params.target_tagpath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.temp_path": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1000,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tsystem.perspective.navigate(\"/Kpi\")"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "70px",
+                  "grow": 1
+                },
+                "props": {
+                  "path": "material/arrow_back_ios"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "464px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.header"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/Text"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "300px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Time"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/CurrentDateTime"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "formatType": "datetime",
+                          "formatValue": {
+                            "date": "medium",
+                            "time": "short"
+                          },
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": "10px"
+                  },
+                  "textStyle": {
+                    "classes": "Components/Andon/label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "concat(\u0027Shift: \u0027,{[default]Shift/ShiftDetails}[\u0027ShiftName\u0027])"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/label Components/Andon/Text"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "contextMenu": {
+            "style": {
+              "borderBottomLeftRadius": "10p",
+              "borderBottomRightRadius": "10p",
+              "borderTopLeftRadius": "10px",
+              "borderTopRightRadius": "10px",
+              "margin": "5px"
+            }
+          },
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "78px"
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#8BB3DB21",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances[0].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line1_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[0].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line1_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[1].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line2_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[1].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line2_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[2].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line3_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[2].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line3_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[3].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line4_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[3].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line4_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[4].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line5_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[4].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line5_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[5].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line6_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[5].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line6_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[6].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line7_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[6].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line7_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[7].actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.line8_actual"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.instances[7].target": {
+            "binding": {
+              "config": {
+                "path": "view.params.line8_target"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "space-around",
+          "elementStyle": {
+            "margin": "20px"
+          },
+          "instances": [
+            {
+              "header": "Line 1",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 2",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 3",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 4",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 5",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 6",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 7",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            },
+            {
+              "header": "Line 8",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            }
+          ],
+          "justify": "space-between",
+          "path": "Template/KPI/production_value",
+          "style": {
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "margin": "10px",
+            "marginLeft": "10px",
+            "marginRight": "10px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "space-around",
+      "direction": "column",
+      "justify": "space-between",
+      "style": {
+        "backgroundColor": "#0E1B29",
+        "classes": "MobileScreen/background_color"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,702 @@
+{
+  "custom": {},
+  "params": {
+    "Line_Name": "value",
+    "Reasons": {
+      "$": [
+        "ds",
+        192,
+        1759992214046
+      ],
+      "$columns": [
+        {
+          "data": [
+            83,
+            20
+          ],
+          "name": "Downtime",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "No Reasons Updated",
+            "Variant Changeover"
+          ],
+          "name": "Reason",
+          "type": "String"
+        }
+      ]
+    },
+    "Title": "Line Status",
+    "User": "Surjith (1025)",
+    "line_status": "Running",
+    "line_values": {
+      "Source_Ref": {
+        "tableName": "ABD2_L2_COS"
+      },
+      "item_code": "180-509-30135",
+      "kpi_line_availability": 0.69,
+      "kpi_line_best_cycletime": 2.7255,
+      "kpi_line_cos_cycle_time": 22.617802,
+      "kpi_line_currentmold": "B20",
+      "kpi_line_downtime": 118.75,
+      "kpi_line_micro_prod_lost": 7,
+      "kpi_line_name": "Line 2",
+      "kpi_line_oee": 0.5175,
+      "kpi_line_performance": 0.75,
+      "kpi_line_plate_inv_before_cos": 14,
+      "kpi_line_prod_trg_vs_act": null,
+      "kpi_line_production": 736,
+      "kpi_line_production_lost": 0,
+      "kpi_line_quality": 1,
+      "kpi_line_status": "Down",
+      "kpi_line_std_cycletime": 17,
+      "kpi_line_trgproduction": 1232,
+      "kpi_line_uptime": 0.69,
+      "kpi_recorded_downtime": 0,
+      "kpi_recorded_microstoppage": 118.75
+    },
+    "planned_downtime": 0,
+    "sub_title": "",
+    "total_downtime": 18,
+    "total_uptime": 20,
+    "unplanned_downtime": 0
+  },
+  "propConfig": {
+    "custom.diviation": {
+      "binding": {
+        "config": {
+          "expression": "(({view.params.best_cycle_time}-{view.params.current_cycle_time})/{view.params.best_cycle_time})*100.0"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      }
+    },
+    "params.Line_Name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Reasons": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.User": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.line_status": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.line_values": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.planned_downtime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sub_title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.total_downtime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.total_uptime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unplanned_downtime": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 950
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "props": {
+              "path": "material/restore"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Title"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "15px"
+              },
+              "textStyle": {
+                "classes": "Header/Andon/sub_title",
+                "fontSize": "15px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "20px",
+          "display": false
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Line Current Status:",
+                      "textStyle": {
+                        "classes": "Components/Andon/Value",
+                        "color": "#000000",
+                        "fontSize": "20px",
+                        "fontWeight": "bold",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.line_status"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Value",
+                        "color": "#000000",
+                        "fontSize": "20px",
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "CurrentStatus"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "expression": "if(\r\n    upper({view.params.line_status}) !\u003d \"RUNNING\",\r\n    \"#FF0000\",\r\n    if(\r\n        {view.params.Line_Name} \u003d \"Line 01\" || {view.params.Line_Name} \u003d \"Line 02\",\r\n        if(\r\n            {view.params.total_uptime} \u003e 80,\r\n            \"#00FF00\",\r\n            if({view.params.total_uptime} \u003e\u003d 70, \"#FFFF00\", \"#FF0000\")\r\n        ),\r\n        if(\r\n            {view.params.Line_Name} \u003d \"Line 03\" || {view.params.Line_Name} \u003d \"Line 04\",\r\n            if(\r\n                {view.params.total_uptime} \u003e 75,\r\n                \"#00FF00\",\r\n                if({view.params.total_uptime} \u003e\u003d 65, \"#FFFF00\", \"#FF0000\")\r\n            ),\r\n            \"#FF0000\"\r\n        )\r\n    )\r\n)"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderColor": "#D5D5D5",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "borderWidth": 1,
+                    "marginLeft": "20px",
+                    "marginRight": "20px",
+                    "paddingLeft": 10,
+                    "paddingRight": 10
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label_1"
+                                },
+                                "props": {
+                                  "text": "Total Downtime (Min):",
+                                  "textStyle": {
+                                    "classes": "Components/Andon/Text",
+                                    "fontSize": "15px",
+                                    "marginBottom": "10px",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Value"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "expression": "round({view.params.total_downtime},1)"
+                                      },
+                                      "overlayOptOut": true,
+                                      "type": "expr"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "textStyle": {
+                                    "classes": "Components/Andon/Value",
+                                    "fontSize": "20px",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "TotalDowntime"
+                            },
+                            "position": {
+                              "basis": "25%"
+                            },
+                            "props": {
+                              "alignContent": "flex-start",
+                              "direction": "column",
+                              "justify": "center",
+                              "style": {
+                                "backgroundColor": "#0E2132",
+                                "borderBottomLeftRadius": 15,
+                                "borderBottomRightRadius": 15,
+                                "borderColor": "#D5D5D5",
+                                "borderStyle": "solid",
+                                "borderTopLeftRadius": 15,
+                                "borderTopRightRadius": 15,
+                                "borderWidth": 1,
+                                "marginLeft": "5px",
+                                "marginTop": 5,
+                                "overflow": "hidden",
+                                "paddingLeft": "2px",
+                                "paddingRight": "10px"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label_1"
+                                },
+                                "position": {
+                                  "basis": "Auto"
+                                },
+                                "props": {
+                                  "text": "Planned Downtime (Min):",
+                                  "textStyle": {
+                                    "classes": "Components/Andon/Text",
+                                    "fontSize": "15px",
+                                    "marginBottom": "10px",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Value"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.params.planned_downtime"
+                                      },
+                                      "overlayOptOut": true,
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "textStyle": {
+                                    "classes": "Components/Andon/Value",
+                                    "fontSize": "20px",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "PlannedDowntime"
+                            },
+                            "position": {
+                              "basis": "25%"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "justify": "center",
+                              "style": {
+                                "backgroundColor": "#0E2132",
+                                "borderBottomLeftRadius": 15,
+                                "borderBottomRightRadius": 15,
+                                "borderColor": "#D5D5D5",
+                                "borderStyle": "solid",
+                                "borderTopLeftRadius": 15,
+                                "borderTopRightRadius": 15,
+                                "borderWidth": 1,
+                                "marginLeft": "5px",
+                                "marginTop": 5,
+                                "overflow": "hidden",
+                                "paddingLeft": "2px",
+                                "paddingRight": "10px"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label_1"
+                                },
+                                "position": {
+                                  "basis": "Auto"
+                                },
+                                "props": {
+                                  "text": "Unplanned Downtime | Micro Stoppage (Min):",
+                                  "textStyle": {
+                                    "classes": "Components/Andon/Text",
+                                    "fontSize": "15px",
+                                    "marginBottom": "10px",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Vaue"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "expression": "concat(round({view.params.unplanned_downtime},1),\u0027 | \u0027,round({view.params.line_values.kpi_recorded_microstoppage},1))"
+                                      },
+                                      "overlayOptOut": true,
+                                      "type": "expr"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "textStyle": {
+                                    "classes": "Components/Andon/Value",
+                                    "fontSize": "20px",
+                                    "textAlign": "center"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "UnPlannedDowntime"
+                            },
+                            "position": {
+                              "basis": "50%"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "justify": "center",
+                              "style": {
+                                "backgroundColor": "#0E2132",
+                                "borderBottomLeftRadius": 15,
+                                "borderBottomRightRadius": 15,
+                                "borderColor": "#D5D5D5",
+                                "borderStyle": "solid",
+                                "borderTopLeftRadius": 15,
+                                "borderTopRightRadius": 15,
+                                "borderWidth": 1,
+                                "marginLeft": "5px",
+                                "marginTop": 5,
+                                "overflow": "hidden",
+                                "paddingLeft": "2px",
+                                "paddingRight": "10px"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "40%",
+                          "grow": 1
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Downtime"
+                    },
+                    "position": {
+                      "basis": "60%"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "justify": "space-evenly"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_1"
+                        },
+                        "position": {
+                          "basis": "Auto"
+                        },
+                        "props": {
+                          "text": "Top 3 Reasons:",
+                          "textStyle": {
+                            "classes": "Components/Andon/Text",
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "if(len({view.params.Reasons}) \u003e 0, {view.params.Reasons}[0, \u0027Reason\u0027], \u0027-\u0027)\r\n"
+                              },
+                              "overlayOptOut": true,
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/Andon/Text",
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_2"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "if(len({view.params.Reasons}) \u003e 1, {view.params.Reasons}[1, \u0027Reason\u0027], \u0027-\u0027)\r\n"
+                              },
+                              "overlayOptOut": true,
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/Andon/Text",
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_3"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "if(len({view.params.Reasons}) \u003e 2, {view.params.Reasons}[2, \u0027Reason\u0027], \u0027-\u0027)"
+                              },
+                              "overlayOptOut": true,
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/Andon/Text",
+                            "fontSize": "15px",
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Reasons"
+                    },
+                    "position": {
+                      "basis": "40%"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "backgroundColor": "#0E2132",
+                        "borderBottomLeftRadius": 15,
+                        "borderBottomRightRadius": 15,
+                        "borderColor": "#D5D5D5",
+                        "borderStyle": "solid",
+                        "borderTopLeftRadius": 15,
+                        "borderTopRightRadius": 15,
+                        "borderWidth": 1,
+                        "marginLeft": "5px",
+                        "marginTop": 5,
+                        "overflow": "hidden",
+                        "paddingLeft": "2px",
+                        "paddingRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Status"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "paddingLeft": "2px",
+                "paddingRight": "5px"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#052C40",
+        "color": "#FFFFFF"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

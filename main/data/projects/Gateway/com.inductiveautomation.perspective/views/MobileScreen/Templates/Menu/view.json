@@ -1,0 +1,78 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 78,
+      "width": 460
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Menu"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "path": "material/dehaze",
+          "style": {
+            "padding": "5px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "imgLogo"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/AREML_logo.png",
+          "style": {
+            "padding": "5px"
+          }
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "lblName"
+        },
+        "position": {
+          "basis": "",
+          "grow": 1
+        },
+        "props": {
+          "text": "AMREL",
+          "textStyle": {
+            "classes": "Header/Andon/sub_title",
+            "fontSize": "30px"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderBottomColor": "#204459",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "1pt",
+        "borderLeftStyle": "none",
+        "borderRightStyle": "none",
+        "borderTopStyle": "none"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

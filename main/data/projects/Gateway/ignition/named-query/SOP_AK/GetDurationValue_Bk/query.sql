@@ -1,0 +1,31 @@
+
+--SELECT 
+--    :phaseId AS phaseLogID,
+--
+--    SUM(DATEDIFF(SECOND, sl.startDatetime, sl.endDatetime)) AS total_duration_sec,
+--
+--    SUM(DATEDIFF(SECOND, sl.startDatetime, sl.endDatetime)) / 60.0 AS total_duration_min
+--
+--FROM phase_logs p
+--
+--INNER JOIN changeoverstandardsteps s 
+--    ON p.phase = s.phase
+--
+--INNER JOIN ChangeOver_SOP_Logs cl
+--    ON p.sop_id = cl.ID
+--
+--INNER JOIN Mold_Matrix_Abd2 mm
+--    ON cl.from_variant = mm.Mold_From
+--   AND cl.to_variant = mm.Mold_To
+--
+--LEFT JOIN step_logs sl 
+--    ON s.id = sl.step_id 
+--   AND sl.sop_log_id = p.sop_id
+--
+--WHERE 
+--    p.sop_id = :sopId
+--    AND p.id = :phaseId
+--    AND s.Changeover_Type = mm.ChangeOver_Type
+--    AND sl.startDatetime IS NOT NULL
+--    AND sl.endDatetime IS NOT NULL;
+

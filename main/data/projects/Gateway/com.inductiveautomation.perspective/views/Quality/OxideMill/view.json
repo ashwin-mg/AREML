@@ -1,0 +1,893 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "400px"
+        },
+        "props": {
+          "params": {
+            "instances": [
+              {
+                "key": "Oxide Conversion",
+                "unit": "Kgs oxide / Kg Lead"
+              },
+              {
+                "key": "Oxide Production Rate",
+                "unit": "Kgs/Hr"
+              },
+              {
+                "key": "Specific Energy Consumption",
+                "unit": "kWh / Kg oxide"
+              },
+              {
+                "key": "Mill Temperature",
+                "unit": "°C"
+              },
+              {
+                "key": "Mill Weight",
+                "unit": "Kgs"
+              },
+              {
+                "key": "Free Lead",
+                "unit": "%"
+              },
+              {
+                "key": "Aparent Density",
+                "unit": "%"
+              },
+              {
+                "key": "Acid Absorption",
+                "unit": "%"
+              }
+            ],
+            "title": "Oxide Mill"
+          },
+          "path": "Quality/Template/TableView",
+          "style": {
+            "borderBottomColor": "#AAAAAA",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": 1
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP1"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[3].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/mill_temperature_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[3].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/mill_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/mill_weight_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/mill_weight_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[5].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/free_lead_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/aparent_density"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[7].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant1_Quality_Tags/acid_absorption_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Oxide Plant 1",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {},
+              {},
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              }
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP2"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[3].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/mill_temperature_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[3].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/mill_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/mill_weight_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/mill_weight_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[5].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/free_lead_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/aparent_density"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[7].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant2_Quality_Tags/acid_absorption_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Oxide Plant 2",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {},
+              {},
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              }
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP3"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[3].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/mill_temperature_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[3].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/mill_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/mill_weight_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/mill_weight_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[5].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/free_lead_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/aparent_density"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[7].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant3_Quality_Tags/acid_absorption_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Oxide Plant 3",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {},
+              {},
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              }
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP4"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[3].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/mill_temperature_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[3].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/mill_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/mill_weight_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/mill_weight_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[5].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/free_lead_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/aparent_density"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[7].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant4_Quality_Tags/acid_absorption_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Oxide Plant 4",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {},
+              {},
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              }
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP5"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[3].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/mill_temperature_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[3].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/mill_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/mill_weight_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/mill_weight_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[5].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/free_lead_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/aparent_density"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[7].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant5_Quality_Tags/acid_absorption_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Oxide Plant 5",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {},
+              {},
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              }
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP6"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[3].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/mill_temperature_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[3].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/mill_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].key": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/mill_weight_sp"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[4].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/mill_weight_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[5].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/free_lead_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/aparent_density"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[7].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC00/Oxide_Plant6_Quality_Tags/acid_absorption_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Oxide Plant 6",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {},
+              {},
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              },
+              {
+                "key": "xx"
+              }
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "MobileScreen/background_color",
+        "padding": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

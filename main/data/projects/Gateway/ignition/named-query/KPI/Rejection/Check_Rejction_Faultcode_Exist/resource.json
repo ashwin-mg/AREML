@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "4137e26f4cd2582c5eced0931de03fbed460acda146224b0b9ed8210cf0c01f8",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "akash",
+      "timestamp": "2026-09-17T13:40:22Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "FaultCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Pos_Neg",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RejectionType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Station",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "subsection",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "section",
+        "sqlType": 2
+      }
+    ]
+  }
+}

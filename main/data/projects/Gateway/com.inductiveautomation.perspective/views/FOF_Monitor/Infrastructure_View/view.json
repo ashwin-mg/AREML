@@ -1,0 +1,699 @@
+{
+  "custom": {
+    "azureinjectormodule": {
+      "online": " 2 / 2 Agents Online",
+      "status": "Connected"
+    },
+    "smtp": "Connected"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.azureinjectormodule": {
+      "binding": {
+        "config": {
+          "struct": {
+            "AREML": "{[Azure Injector]Azure Injector Info/IoT Hub/AREML_Test/Online}",
+            "CD2": "{[Azure Injector]Azure Injector Info/IoT Hub/CD2_Test/Online}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    online \u003d 0\n\n    if value[\"AREML\"]:\n        online +\u003d 1\n\n    if value[\"CD2\"]:\n        online +\u003d 1\n\n    return {\n        \"status\": \"Connected\" if online \u003d\u003d 2 else \"Disconnected\",\n        \"online\": \" %d / 2 Agents Online\" % online\n    }",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.smtp": {
+      "binding": {
+        "config": {
+          "expression": "now(18000)\r\n"
+        },
+        "transforms": [
+          {
+            "code": "\tfrom java.net import Socket, InetSocketAddress\n\ttry:\n\t    sock \u003d Socket()\n\t    sock.connect(InetSocketAddress(\"10.120.0.104\", 25),5000)\n\t    sock.close()\n\t    return \"Connected\"\n\texcept:\n\t    return \"Disconnected\"",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1000,
+      "width": 1400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "nav_header"
+        },
+        "position": {
+          "display": false
+        },
+        "props": {
+          "params": {
+            "activeTab": "L0 - Infrastructure"
+          },
+          "path": "FOF_Monitor/Nav_Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "card_cpu"
+            },
+            "position": {
+              "basis": "1px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L0-Infrastructure_Monitoring/CPU_Percent"
+                  },
+                  "overlayOptOut": true,
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027#00BC7D\u0027 if value \u003c 85 else \u0027#FB2C36\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "CPU %",
+                "subLabel": "Alert \u003e85%",
+                "unit": "%"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_ram"
+            },
+            "position": {
+              "basis": "1px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L0-Infrastructure_Monitoring/RAM_Percent"
+                  },
+                  "overlayOptOut": true,
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027#00BC7D\u0027 if value \u003c 80 else \u0027#FB2C36\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "RAM %",
+                "subLabel": "Alert \u003e80%",
+                "unit": "%"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_disk"
+            },
+            "position": {
+              "basis": "1px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L0-Infrastructure_Monitoring/Disk_Percent"
+                  },
+                  "overlayOptOut": true,
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027#00BC7D\u0027 if value \u003c 80 else \u0027#FB2C36\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "Disk %",
+                "subLabel": "Alert \u003e80%",
+                "unit": "%"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_nic"
+            },
+            "position": {
+              "basis": "1px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L0-Infrastructure_Monitoring/NIC_TX_KBps"
+                  },
+                  "overlayOptOut": true,
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "NIC Throughput",
+                "subLabel": "of 1 Gbps link",
+                "unit": "KBps",
+                "valueColor": "#FFFFFF"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_smtp"
+            },
+            "position": {
+              "basis": "1px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\tif value.lower() \u003d\u003d \u0027connected\u0027:\n\t\treturn \"#34D399\"\n\telse:\n\t\treturn \"#E5484D\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "SMTP",
+                "subLabel": "",
+                "value": "Connected"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_azure"
+            },
+            "position": {
+              "basis": "1px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.subLabel": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.azureinjectormodule.online"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.azureinjectormodule.status"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\tif value.lower() \u003d\u003d \u0027connected\u0027:\n\t\treturn \"#34D399\"\n\telse:\n\t\treturn \"#E5484D\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "Azure Injector Module"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "stat_row"
+        },
+        "position": {
+          "basis": "130px"
+        },
+        "propConfig": {
+          "custom.valueColorCPU": {
+            "binding": {
+              "config": {
+                "path": "./card_cpu.props.params.valueColor"
+              },
+              "type": "property"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif self.custom.valueColorRAM \u003d\u003d \u0027#00BC7D\u0027:\n\t\tif self.custom.valueColorDisk \u003d\u003d \u0027#00BC7D\u0027:\n\t\t\t\tsystem.perspective.sendMessage(\n\t\t\t\t    \"UpdateTab\",\n\t\t\t\t    {\n\t\t\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t\t\t        \"color\": currentValue.value\n\t\t\t\t    }\n\t\t\t\t)\n\t\telse:\n\t\t\tsystem.perspective.sendMessage(\n\t\t\t    \"UpdateTab\",\n\t\t\t    {\n\t\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t\t        \"color\": currentValue.value\n\t\t\t    }\n\t\t\t)\n\telse:\n\t\tsystem.perspective.sendMessage(\n\t\t    \"UpdateTab\",\n\t\t    {\n\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t        \"color\": currentValue.value\n\t\t    }\n\t\t)"
+            }
+          },
+          "custom.valueColorDisk": {
+            "binding": {
+              "config": {
+                "path": "./card_disk.props.params.valueColor"
+              },
+              "type": "property"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif self.custom.valueColorRAM \u003d\u003d \u0027#00BC7D\u0027:\n\t\tif self.custom.valueColorCPU \u003d\u003d \u0027#00BC7D\u0027:\n\t\t\t\tsystem.perspective.sendMessage(\n\t\t\t\t    \"UpdateTab\",\n\t\t\t\t    {\n\t\t\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t\t\t        \"color\": currentValue.value\n\t\t\t\t    }\n\t\t\t\t)\n\t\telse:\n\t\t\tsystem.perspective.sendMessage(\n\t\t\t    \"UpdateTab\",\n\t\t\t    {\n\t\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t\t        \"color\": currentValue.value\n\t\t\t    }\n\t\t\t)\n\telse:\n\t\tsystem.perspective.sendMessage(\n\t\t    \"UpdateTab\",\n\t\t    {\n\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t        \"color\": currentValue.value\n\t\t    }\n\t\t)"
+            }
+          },
+          "custom.valueColorRAM": {
+            "binding": {
+              "config": {
+                "path": "./card_ram.props.params.valueColor"
+              },
+              "type": "property"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif self.custom.valueColorCPU \u003d\u003d \u0027#00BC7D\u0027:\n\t\tif self.custom.valueColorDisk \u003d\u003d \u0027#00BC7D\u0027:\n\t\t\t\tsystem.perspective.sendMessage(\n\t\t\t\t    \"UpdateTab\",\n\t\t\t\t    {\n\t\t\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t\t\t        \"color\": currentValue.value\n\t\t\t\t    }\n\t\t\t\t)\n\t\telse:\n\t\t\tsystem.perspective.sendMessage(\n\t\t\t    \"UpdateTab\",\n\t\t\t    {\n\t\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t\t        \"color\": currentValue.value\n\t\t\t    }\n\t\t\t)\n\telse:\n\t\tsystem.perspective.sendMessage(\n\t\t    \"UpdateTab\",\n\t\t    {\n\t\t        \"tabLabel\": \"L0-Infrastrcture\",\n\t\t        \"color\": currentValue.value\n\t\t    }\n\t\t)"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "cpu_chart"
+            },
+            "position": {
+              "basis": "330px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(245,158,11,0.15)",
+                "badgeColor": "#F5A623",
+                "badgeText": "Near threshold",
+                "data": {
+                  "columns": [
+                    "x",
+                    "value",
+                    "threshold"
+                  ],
+                  "data": [
+                    {
+                      "threshold": 85,
+                      "value": 18,
+                      "x": "09:00 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 26,
+                      "x": "09:15 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 33,
+                      "x": "09:30 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 40,
+                      "x": "09:45 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 46,
+                      "x": "10:00 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 52,
+                      "x": "10:15 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 58,
+                      "x": "10:30 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 62,
+                      "x": "10:45 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 66,
+                      "x": "11:00 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 69,
+                      "x": "11:15 AM"
+                    },
+                    {
+                      "threshold": 85,
+                      "value": 72,
+                      "x": "11:30 AM"
+                    }
+                  ]
+                },
+                "lineColor": "#F5A623",
+                "metric": "CPU_Percent",
+                "threshold": 80,
+                "thresholdColor": "#E5484D",
+                "title": "CPU %",
+                "yMax": 100,
+                "yMin": 0
+              },
+              "path": "FOF_Monitor/Line_Chart_Panel"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "ram_chart"
+            },
+            "position": {
+              "basis": "330px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(245,158,11,0.15)",
+                "badgeColor": "#F5A623",
+                "badgeText": "Near threshold",
+                "data": {
+                  "columns": [
+                    "x",
+                    "value",
+                    "threshold"
+                  ],
+                  "data": [
+                    {
+                      "threshold": 80,
+                      "value": 20,
+                      "x": "09:00 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 28,
+                      "x": "09:15 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 35,
+                      "x": "09:30 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 42,
+                      "x": "09:45 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 48,
+                      "x": "10:00 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 54,
+                      "x": "10:15 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 60,
+                      "x": "10:30 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 65,
+                      "x": "10:45 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 70,
+                      "x": "11:00 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 74,
+                      "x": "11:15 AM"
+                    },
+                    {
+                      "threshold": 80,
+                      "value": 78,
+                      "x": "11:30 AM"
+                    }
+                  ]
+                },
+                "lineColor": "#F5A623",
+                "metric": "RAM_Percent",
+                "threshold": 80,
+                "thresholdColor": "#E5484D",
+                "title": "RAM %",
+                "yMax": 100,
+                "yMin": 0
+              },
+              "path": "FOF_Monitor/Line_Chart_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_cpu_ram"
+        },
+        "position": {
+          "basis": "340px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "nic_chart"
+            },
+            "position": {
+              "basis": "260px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(52,211,153,0.15)",
+                "badgeColor": "#34D399",
+                "badgeText": "Normal",
+                "data": {
+                  "columns": [
+                    "x",
+                    "value",
+                    "threshold"
+                  ],
+                  "data": [
+                    {
+                      "threshold": null,
+                      "value": 378,
+                      "x": "09:00 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 380,
+                      "x": "09:15 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 376,
+                      "x": "09:30 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 382,
+                      "x": "09:45 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 379,
+                      "x": "10:00 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 381,
+                      "x": "10:15 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 384,
+                      "x": "10:30 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 377,
+                      "x": "10:45 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 383,
+                      "x": "11:00 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 380,
+                      "x": "11:15 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 378,
+                      "x": "11:30 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 382,
+                      "x": "11:45 AM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 381,
+                      "x": "12:00 PM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 379,
+                      "x": "12:15 PM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 382,
+                      "x": "12:30 PM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 383,
+                      "x": "01:00 PM"
+                    },
+                    {
+                      "threshold": null,
+                      "value": 382,
+                      "x": "01:30 PM"
+                    }
+                  ]
+                },
+                "lineColor": "#34D399",
+                "metric": "NIC_Total_KBps",
+                "threshold": 1024,
+                "thresholdColor": "#E5484D",
+                "title": "NIC Throughput",
+                "yMax": 100,
+                "yMin": 0
+              },
+              "path": "FOF_Monitor/Line_Chart_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_nic"
+        },
+        "position": {
+          "basis": "330px"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

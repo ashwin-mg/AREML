@@ -1,0 +1,622 @@
+{
+  "custom": {
+    "completed": true
+  },
+  "params": {
+    "MachineId": "",
+    "MoldName": "",
+    "duration": "",
+    "formId": "",
+    "itemcode": "",
+    "lineId": "",
+    "plantID": "",
+    "sopId": "",
+    "startTime": "4:25:33 PM",
+    "stdTime": "",
+    "stepDescription": "",
+    "stepNumber": "",
+    "stopTime": "",
+    "variantId": ""
+  },
+  "propConfig": {
+    "custom.completed": {
+      "binding": {
+        "config": {
+          "path": "view.params.duration"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "    if value is None or str(value).strip() \u003d\u003d \"\":\n        return True\n    return False",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.MachineId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.MoldName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.duration": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.formId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.itemcode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lineId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.plantID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sopId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.startTime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.stdTime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.stepDescription": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.stepNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.stopTime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.variantId": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 134,
+      "width": 1080
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_StepNumber"
+            },
+            "position": {
+              "basis": "100%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.stepNumber"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#00ACAC",
+                "borderBottomLeftRadius": "20px",
+                "borderBottomRightRadius": "20px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "20px",
+                "borderTopRightRadius": "20px"
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_StepNumber"
+        },
+        "position": {
+          "basis": "2.5%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.completed"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "marginLeft": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "icon_Done"
+        },
+        "position": {
+          "basis": "2.5%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.completed"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "    # Invert the boolean\n    return not bool(value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "#00D900",
+          "path": "material/check_circle",
+          "style": {
+            "marginLeft": "10px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_Step"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"Step \"+{view.params.stepNumber}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "display": false
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.completed"
+                      },
+                      "enabled": false,
+                      "type": "property"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "now()"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tstartTime \u003d value #self.view.params.startTime\n\tstandardTime \u003d self.view.params.stdTime\n\tendTime \u003d system.date.addMinutes(startTime,standardTime)\n\tminutes \u003d system.date.minutesBetween(startTime,endTime)\n\treturn \"{} minutes left\".format(minutes)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_head"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "center",
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lbl_Description"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.stepDescription"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_Details"
+        },
+        "position": {
+          "basis": "20%",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "justify": "space-evenly",
+          "style": {
+            "marginLeft": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_Text"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Std Time",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lbl_Value"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.stdTime} + \" Mins\"\r\n"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_StdTime"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "classes": "MobileScreen/background_color MobileScreen/container_border",
+            "margin": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_Text"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Started at",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.startTime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "formatType": "datetime",
+                      "formatValue": {
+                        "time": "medium"
+                      },
+                      "type": "format"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_StartTime"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "classes": "MobileScreen/background_color MobileScreen/container_border",
+            "margin": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_Text"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Stop Time",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lbl_Value"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.stopTime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "    from java.text import SimpleDateFormat\n    from java.util import Date\n\n    # If the value is None or empty string, return dash\n    if value is None or str(value).strip() \u003d\u003d \"\":\n        return \"-\"\n\n    # If the value is already a Date, use it; otherwise, try to wrap it\n    dateValue \u003d value if isinstance(value, Date) else Date(value)\n\n    # Define formatter for hh:mm:ss AM/PM\n    formatter \u003d SimpleDateFormat(\"hh:mm:ss a\")\n    return formatter.format(dateValue).upper()",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_StopTime"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "classes": "MobileScreen/background_color MobileScreen/container_border",
+            "margin": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_Text"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Duration(Mins)"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lbl_Value"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.duration"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "    if value is None or str(value).strip() \u003d\u003d \"\":\n        return \"-\"\n    else:\n        return value",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_Duration"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "classes": "MobileScreen/background_color MobileScreen/container_border",
+            "margin": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tlogger\u003d system.util.getLogger(\"CD2 CO\")\n\tsession_id \u003d str(self.session.props.device.identifier)\n\tself.parent.props.style.backgroundColor \u003d \u0027#243F4F\u0027\n\tsop_Id \u003d self.view.params.sopId\n\tsystem.db.execUpdate(\"CD2/KPI/ChangeOverSOP/Update_SOP\", { \u0027SOPId\u0027 : sop_Id })\n\tunique_id \u003d self.session.custom.formUID\t\n\tinsertedBy \u003d self.session.props.auth.user.userName\n\tplantId \u003d self.view.params.plantID\n\tlineId \u003d self.view.params.lineId\n\tMoldName \u003d self.view.params.MoldName\n\tformId \u003d self.view.params.formId\n\tstepNumber \u003d self.view.params.stepNumber + 1\n\tmachineKey \u003d self.view.params.MachineId\n\titemCode \u003d self.view.params.itemcode\n\t\n\tStepKey \u003d system.db.execQuery(\"CD2/KPI/ChangeOverSOP/Get_StepId\",{\u0027FormId\u0027:formId,\u0027StepNumber\u0027:stepNumber})\n\t\n\tform_step_number \u003d system.db.execScalar(\"CD2/KPI/ChangeOverSOP/Get_StepNumber\", {\u0027formId\u0027:formId})\n\tif (int(stepNumber-1)) \u003d\u003d form_step_number:\n\t\tsystem.perspective.openPopup(\"SOP_POPUP\",\u0027Changeover/Sop_Badges_Claim\u0027, draggable \u003d False ,showCloseIcon \u003d False, viewportBound \u003d False ,resizable \u003d False, overlayDismiss \u003d True,modal \u003d True)\n\t\tsystem.perspective.sendMessage(messageType\u003d\"StepCompleted\")\n\t\t\n\tif stepNumber \u003c\u003d form_step_number:\n\t\tinsertParams \u003d {\n\t\t\t\u0027StepKey\u0027: StepKey,\n\t\t\t\u0027PlantId\u0027: plantId,\n\t\t\t\u0027LineId\u0027: lineId,\n\t\t\t\u0027machineId\u0027: machineKey,\n\t\t\t\u0027MoldName\u0027: MoldName,\n\t\t\t\u0027FormId\u0027: formId,\n\t\t\t\u0027StepNumber\u0027:stepNumber, \n\t\t\t\u0027itemCode\u0027: itemCode, \n\t\t\t\u0027InsertedBy\u0027: insertedBy, \n\t\t\t\u0027sessionId\u0027: session_id, \n\t\t\t\u0027formUid\u0027:unique_id\n\t\t}\n\t\tsystem.db.execUpdate(\"CD2/KPI/ChangeOverSOP/Insert_SOP\", insertParams)\n\t\t\t\n\tsystem.perspective.sendMessage(messageType\u003d\"StepCompleted\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.completed"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Button",
+            "margin": "10px"
+          },
+          "text": "Mark As Complete"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center",
+      "style": {
+        "backgroundColor": "#243F4F",
+        "borderBottomLeftRadius": "18px",
+        "borderBottomRightRadius": "18px",
+        "borderColor": "#AAAAAA80",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "18px",
+        "borderTopRightRadius": "18px",
+        "borderWidth": "1px",
+        "color": "#FFFFFF",
+        "marginBottom": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

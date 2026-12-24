@@ -1,0 +1,1 @@
+SELECT Duration AS total_duration_min FROM CD2_ChangeoverType_Logs WHERE ID =  :phaseId  AND SOP_ID =  :sopId 

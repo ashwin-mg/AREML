@@ -1,0 +1,69 @@
+{
+  "custom": {
+    "now": {
+      "$": [
+        "ts",
+        192,
+        1756817973426
+      ],
+      "$ts": 1756817973426
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.now": {
+      "binding": {
+        "config": {
+          "expression": "now()"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.custom.now"
+              },
+              "transforms": [
+                {
+                  "code": "\t#def transform(self, value, quality, timestamp):\n    from com.inductiveautomation.ignition.gateway import IgnitionGateway\n    from java.util import Optional\n\n    # Access the Ignition Gateway instance and its components\n    gateway \u003d IgnitionGateway.get()\n    gan_manager \u003d gateway.getGatewayAreaNetworkManager()\n    gan_connections \u003d gan_manager.getAvailableConnections()\n    \n    # Initialize a list to hold the instances\n    instances \u003d []\n    \n    # Loop through the GAN connections and create a dictionary for each\n    for connection in gan_connections:\n        # Extract the values and handle Optional types\n        remote_network_address \u003d connection.remoteNetworkAddress\n        if isinstance(remote_network_address, Optional):  # Check if it\u0027s an Optional\n            remote_network_address \u003d remote_network_address.orElse(\"\")  # Extract the value or use an empty string\n        \n        connection_info \u003d {\n            \"remoteServerAddress\": connection.remoteServerAddress,\n            \"remoteNetworkAddress\": remote_network_address,  # Cleaned up address\n            \"direction\": connection.direction,\n            \"status\": connection.status,\n            \"inboundConnection\": connection.inboundConnection\n        }\n        \n        # Append the dictionary as an instance\n        instances.append(connection_info)\n    return instances\n",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "WatchDog/Templates/SiteEnT",
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--gtNeutral-10"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

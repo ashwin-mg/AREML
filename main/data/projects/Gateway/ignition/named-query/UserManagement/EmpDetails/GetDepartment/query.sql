@@ -1,0 +1,1 @@
+select distinct(Department) from empmaster_abd2

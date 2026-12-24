@@ -1,0 +1,75 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "88bd24a94a9219b702d36cc0e70c3384f294b804adbac9d294b59cf584c26446",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Sectionkey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubsecKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "EquipmentKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StartTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ItemCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StdCycleTime",
+        "sqlType": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,2392 @@
+{
+  "custom": {
+    "ActualValue": 796,
+    "COSCycleTime": 16.822737,
+    "CurrentMold": "B20",
+    "LineName": "Line 2",
+    "LineNumber": 2,
+    "MoldChangeTime": "##:###",
+    "MoldCycleTime": 16.5,
+    "NextMold": "##",
+    "PlateInvBfrCOS": -298,
+    "TagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L01",
+    "TargetValue": 964,
+    "best_cycletime": "14.29",
+    "dwn_time_prod_loss": 267,
+    "grt10_count": "value",
+    "item_code": null,
+    "micro_stoppage_loss": 0
+  },
+  "params": {
+    "Line": 1,
+    "LineCode": "L01",
+    "LinePath": {
+      "Downtime_ID": null,
+      "Source_Ref": {
+        "tableName": "ABD2_L2_COS"
+      },
+      "Test_Alarm": false,
+      "alarms": {
+        "elbow_temperature": {
+          "high_setpoint": 465.00003,
+          "high_setpoint_tag": "Elbow_High_Alarm",
+          "low_setpoint": 435.00003,
+          "low_setpoint_tag": "Elbow_Low_Alarm",
+          "nominal_setpoint_tag": "Elbow_Temp_Sp",
+          "process_tag": "Elbow_Temp_Obs",
+          "process_value": 450.3,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "in_use": true,
+        "lead_pot_temperature": {
+          "high_setpoint": 470.00006,
+          "high_setpoint_tag": "Lead_Pot_High_Alarm",
+          "low_setpoint": 450.00006,
+          "low_setpoint_tag": "Lead_Pot_Low_Alarm",
+          "nominal_setpoint_tag": "Lead_Pot_Temp_Sp",
+          "process_tag": "Lead_Pot_Temp_Obs",
+          "process_value": 457.7,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "left_pipe_temperature": {
+          "high_setpoint": 495,
+          "high_setpoint_tag": "Left_Pipe_High_Alarm",
+          "low_setpoint": 465,
+          "low_setpoint_tag": "Left_Pipe_Low_Alarm",
+          "nominal_setpoint_tag": "Left_Pipe_Temp_Sp",
+          "process_tag": "Left_Pipe_Temp_Obs",
+          "process_value": 474.6,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "line_name": "2",
+        "mold1_temperature": {
+          "high_setpoint": 155,
+          "high_setpoint_tag": "Mold1_High_Alarm",
+          "low_setpoint": 125,
+          "low_setpoint_tag": "Mold1_Low_Alarm",
+          "nominal_setpoint_tag": "Mold1_Temp_Sp",
+          "process_tag": "Mold1_Temp_Obs",
+          "process_value": 135.6,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "mold3_temperature": {
+          "high_setpoint": 160,
+          "high_setpoint_tag": "Mold3_High_Alarm",
+          "low_setpoint": 100,
+          "low_setpoint_tag": "Mold3_Low_Alarm",
+          "nominal_setpoint_tag": "Mold3_Temp_Sp",
+          "process_tag": "Mold3_Temp_Obs",
+          "process_value": 127.1,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "mold4_temperature": {
+          "high_setpoint": 160,
+          "high_setpoint_tag": "Mold4_High_Alarm",
+          "low_setpoint": 100,
+          "low_setpoint_tag": "Mold4_Low_Alarm",
+          "nominal_setpoint_tag": "Mold4_Temp_Sp",
+          "process_tag": "Mold4_Temp_Obs",
+          "process_value": 136.6,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "mold_temperature": {
+          "high_setpoint": null,
+          "high_setpoint_tag": "Mold_High_Alarm",
+          "low_setpoint": null,
+          "low_setpoint_tag": "Mold_Low_Alarm",
+          "nominal_setpoint_tag": "Mold_Temp_Sp",
+          "process_tag": "Mold_Temp_Obs",
+          "process_value": null,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "right_pipe_temperature": {
+          "high_setpoint": 455,
+          "high_setpoint_tag": "Right_Pipe_High_Alarm",
+          "low_setpoint": 425,
+          "low_setpoint_tag": "Right_Pipe_Low_Alarm",
+          "nominal_setpoint_tag": "Right_Pipe_Temp_Sp",
+          "process_tag": "Right_Pipe_Temp_Obs",
+          "process_value": 439,
+          "shiftstart": null,
+          "tablename": "ABD2_L2_COS"
+        },
+        "tablename": "ABD2_L2_COS"
+      },
+      "downtime_data": [
+        {
+          "data": [
+            86336,
+            86330,
+            86320,
+            86319,
+            86318,
+            86316,
+            86315,
+            86309,
+            86308,
+            86307,
+            86270,
+            86265,
+            86261,
+            86255,
+            86254,
+            86253,
+            86252,
+            86247,
+            86234,
+            86216,
+            86214,
+            86203,
+            86170,
+            86165,
+            86152,
+            86151,
+            86121,
+            86118,
+            86081,
+            86068,
+            86065,
+            86050,
+            86040,
+            86027,
+            86018,
+            85984,
+            85982,
+            85964,
+            85954,
+            85946,
+            85944,
+            85932,
+            85923,
+            85909,
+            85906,
+            85902
+          ],
+          "name": "DowntimeID",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            1781253600000,
+            1781249351997,
+            1781232065000,
+            1781231585000,
+            1781230999000,
+            1781241496000,
+            1781241269000,
+            1781243543457,
+            1781233338000,
+            1781233100000,
+            1781225853927,
+            1781224800000,
+            1781223915877,
+            1781220711847,
+            1781219520000,
+            1781218596000,
+            1781218356000,
+            1781216653523,
+            1781211431573,
+            1781205821287,
+            1781204231927,
+            1781200364187,
+            1781182649517,
+            1781182146993,
+            1781175485000,
+            1781175305000,
+            1781168811367,
+            1781168304667,
+            1781161040417,
+            1781157675443,
+            1781156920030,
+            1781153888097,
+            1781152118350,
+            1781148507790,
+            1781146657827,
+            1781140041283,
+            1781139536320,
+            1781135112210,
+            1781132251490,
+            1781131154007,
+            1781130477313,
+            1781127446407,
+            1781124995917,
+            1781119010963,
+            1781118590027,
+            1781117912013
+          ],
+          "name": "StartTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            1781258140683,
+            1781253600000,
+            1781232425000,
+            1781232065000,
+            1781231585000,
+            1781241856000,
+            1781241496000,
+            1781244127010,
+            1781233518000,
+            1781233338000,
+            1781226022187,
+            1781224925233,
+            1781224800000,
+            1781221046403,
+            1781219700000,
+            1781219520000,
+            1781218596000,
+            1781216908513,
+            1781211681770,
+            1781206486587,
+            1781204566073,
+            1781200534660,
+            1781182900827,
+            1781182397590,
+            1781176400000,
+            1781175485000,
+            1781172770437,
+            1781168472420,
+            1781161292283,
+            1781160120433,
+            1781157590387,
+            1781154053667,
+            1781152873183,
+            1781150352277,
+            1781146908830,
+            1781140208153,
+            1781139703960,
+            1781135281083,
+            1781132504277,
+            1781131405447,
+            1781130645780,
+            1781128287877,
+            1781125247840,
+            1781119180633,
+            1781118926197,
+            1781118080637
+          ],
+          "name": "EndTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            "All",
+            "All",
+            "Cast On Strap",
+            "Envelope stacking",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "All",
+            "Envelope stacking",
+            "Cast On Strap",
+            "Cast On Strap",
+            "All",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Envelope stacking",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Envelope stacking",
+            "Cast On Strap",
+            "All",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Envelope stacking",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Robot",
+            "Cast On Strap",
+            "Cast On Strap",
+            "All",
+            "Cast On Strap",
+            "Cast On Strap",
+            "All",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Envelope stacking",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap",
+            "Cast On Strap"
+          ],
+          "name": "Equipment",
+          "type": "String"
+        },
+        {
+          "data": [
+            "No schedule",
+            "No schedule",
+            "Strap struck in mould",
+            "Separator Cross Knurling",
+            "Improper Lug to strap centering",
+            "Strap struck in mould",
+            "Corkspray",
+            "JH",
+            "Double plate pickup",
+            "Corkspray",
+            "Corkspray",
+            "Shift Handover",
+            "Unloading gripper not open while unloading",
+            "Others",
+            "Group damage at unloading",
+            "Others",
+            "Corkspray",
+            "Corkspray",
+            "Corkspray",
+            "Separator Cross Knurling",
+            "Corkspray",
+            "Shift Handover",
+            "Corkspray",
+            "Unloading gripper not open while unloading",
+            "Group damage at unloading",
+            "Corkspray",
+            "Element Extractor Not in Home Position",
+            "Corkspray",
+            "Corkspray",
+            "Robot struck",
+            "Group damage at unloading",
+            "Corkspray",
+            "JH",
+            "Others",
+            "Corkspray",
+            "Shift Handover",
+            "Corkspray",
+            "Balance Groups",
+            "Corkspray",
+            "Flow marks on both Posts",
+            "Separator Roll end",
+            "COS column improper seating",
+            "Corkspray",
+            "Flow marks on both Posts",
+            "Group damage at unloading",
+            "Corkspray"
+          ],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Unplanned",
+            "Planned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Planned",
+            "Unplanned",
+            "Planned",
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Planned",
+            "Unplanned",
+            "Unplanned",
+            "Planned"
+          ],
+          "name": "DowntimeType",
+          "type": "String"
+        },
+        {
+          "data": [
+            "No schedule",
+            "No schedule",
+            "Tooling(M\u0026A)",
+            "Equipment(M\u0026A)",
+            "Equipment(M\u0026A)",
+            "Tooling(M\u0026A)",
+            "Process Adjustment",
+            "JH",
+            "Equipment(M\u0026A)",
+            "Process Adjustment",
+            "Process Adjustment",
+            "Shift Handover",
+            "Electrical Breakdown (EMBD)",
+            "Electrical Breakdown (EMBD)",
+            "Equipment(M\u0026A)",
+            "Mechanical Breakdown (MMBD)",
+            "Process Adjustment",
+            "Process Adjustment",
+            "Process Adjustment",
+            "Equipment(M\u0026A)",
+            "Process Adjustment",
+            "Shift Handover",
+            "Process Adjustment",
+            "Mechanical Breakdown (MMBD)",
+            "Equipment(M\u0026A)",
+            "Process Adjustment",
+            "Mechanical Breakdown (MMBD)",
+            "Process Adjustment",
+            "Process Adjustment",
+            "Electrical Breakdown (EMBD)",
+            "Equipment(M\u0026A)",
+            "Process Adjustment",
+            "JH",
+            "Electrical Breakdown (EMBD)",
+            "Process Adjustment",
+            "Shift Handover",
+            "Process Adjustment",
+            "Equipment(M\u0026A)",
+            "Process Adjustment",
+            "Tooling(M\u0026A)",
+            "Separator Roll end",
+            "Mechanical Breakdown (MMBD)",
+            "Process Adjustment",
+            "Tooling(M\u0026A)",
+            "Equipment(M\u0026A)",
+            "Process Adjustment"
+          ],
+          "name": "losstype",
+          "type": "String"
+        },
+        {
+          "data": [
+            4540,
+            4249,
+            360,
+            480,
+            586,
+            360,
+            227,
+            584,
+            180,
+            238,
+            169,
+            125,
+            885,
+            335,
+            180,
+            924,
+            240,
+            255,
+            250,
+            665,
+            335,
+            170,
+            251,
+            251,
+            915,
+            180,
+            3959,
+            168,
+            252,
+            2445,
+            670,
+            165,
+            755,
+            1845,
+            251,
+            167,
+            167,
+            169,
+            253,
+            251,
+            168,
+            841,
+            252,
+            170,
+            336,
+            168
+          ],
+          "name": "downtimeseconds",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20",
+            "B20"
+          ],
+          "name": "Moldname",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            "Ejection pins not getting up ",
+            "Dog chain links uneven",
+            "Stroke table position changed due to bolt loosen",
+            "Due to column C clamp bolt loosen that reason column middle drop ",
+            null,
+            null,
+            "Flop block position disturbrd",
+            null,
+            null,
+            "",
+            "NI",
+            "mold 3 temperature variation",
+            "ni",
+            "pocket conveyor pocket bend chain slip",
+            null,
+            "",
+            "",
+            "greasing issue",
+            null,
+            "",
+            null,
+            "stuffer cylinder bolts came out",
+            "Unloading group damage issue in 6th group",
+            null,
+            "Element extractor homing issue",
+            "",
+            "",
+            "robot struck",
+            "end plate bend ",
+            "",
+            null,
+            "Rotation conveyor motor cable melted",
+            null,
+            null,
+            "",
+            "nul",
+            "",
+            "dross forming",
+            "nul",
+            "latch bolt loose",
+            "",
+            "dust formed",
+            "gripper alignment disturb",
+            ""
+          ],
+          "name": "rootcause",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            "Strap removed and wax apply then dummy removed",
+            "Dog chain operator side timing adjusted",
+            "Stroke table position adjusted",
+            "C clamp bolt tightened and strap removed then started",
+            null,
+            null,
+            "Flop block position adjusted back side",
+            null,
+            null,
+            "",
+            "GRIPPEROPEN VALUE CLEANING",
+            "water flow adjusted",
+            "remove and runnig",
+            "chain set the position ",
+            null,
+            "",
+            "",
+            "change the blade",
+            null,
+            "",
+            null,
+            "bolts retightened",
+            "5\u00266 stuffer centering adjusted ",
+            null,
+            "leaner module replaced ",
+            "",
+            "",
+            "robo servo reset",
+            "removed jam groups and line running ",
+            "",
+            null,
+            "Conveyor motor cables reconnected",
+            null,
+            null,
+            "",
+            "nul",
+            "",
+            "mold cleaning done",
+            "nul",
+            "retighteing done",
+            "",
+            "cleaning done",
+            "alignment done",
+            ""
+          ],
+          "name": "immediateaction",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            "",
+            "",
+            null,
+            null,
+            null,
+            "",
+            "",
+            null,
+            null,
+            "",
+            null,
+            "",
+            null,
+            null,
+            "",
+            "",
+            "",
+            "",
+            null,
+            "",
+            null,
+            null,
+            null,
+            null,
+            "",
+            null,
+            "",
+            null,
+            null,
+            "",
+            "",
+            "",
+            null,
+            ""
+          ],
+          "name": "comments",
+          "type": "String"
+        },
+        {
+          "data": [
+            "B",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "B",
+            "B",
+            "B",
+            "B",
+            "B",
+            "B",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C",
+            "C"
+          ],
+          "name": "Shift",
+          "type": "String"
+        }
+      ],
+      "downtime_reason": null,
+      "downtime_start_time": 1781269261050,
+      "duf_reject_reasons": [
+        {
+          "data": [
+            "SCT-2 Rejected",
+            "Container Damage"
+          ],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            2,
+            1
+          ],
+          "name": "total_rejects",
+          "type": "Integer"
+        }
+      ],
+      "group_reject_reasons": [
+        {
+          "data": [
+            "QA Sample Groups"
+          ],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            4
+          ],
+          "name": "total_rejects",
+          "type": "Integer"
+        }
+      ],
+      "item_code": "180-509-31006",
+      "kpi_line_availability": 1.2954,
+      "kpi_line_best_cycletime": 14.29,
+      "kpi_line_bottle_neck_machine": "COS",
+      "kpi_line_cos_cycle_time": 16.822737,
+      "kpi_line_currentmold": "B20",
+      "kpi_line_downtime": -41.82,
+      "kpi_line_duf_rejection_count": 1,
+      "kpi_line_group_rejection_count": 4,
+      "kpi_line_micro_prod_lost": 0,
+      "kpi_line_name": "Line 2",
+      "kpi_line_nve_plates_rejection_count": 0,
+      "kpi_line_oee": 1.257823,
+      "kpi_line_performance": 0.9808,
+      "kpi_line_plate_inv_before_cos": -298,
+      "kpi_line_prod_trg_vs_act": null,
+      "kpi_line_production": 796,
+      "kpi_line_production_lost": 267,
+      "kpi_line_pve_plates_rejection_count": 0,
+      "kpi_line_quality": 0.99,
+      "kpi_line_runtime": 16454,
+      "kpi_line_status": "Running",
+      "kpi_line_std_cycletime": 16.5,
+      "kpi_line_total_cycle_time": 21314,
+      "kpi_line_trgproduction": 964,
+      "kpi_line_uptime": 1.1334436,
+      "kpi_planned_downtime": 0,
+      "kpi_recorded_downtime": 75.666664,
+      "kpi_recorded_microstoppage": 0,
+      "kpi_scheduled_downtime": 74,
+      "kpi_unplanned_downtime": 0,
+      "line_supervisor": "Moghal Thaheer",
+      "plate_reject_reasons": [
+        {
+          "data": [],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "total_rejects",
+          "type": "Integer"
+        }
+      ],
+      "rejection_data": [
+        {
+          "data": [
+            40492,
+            40490,
+            40482,
+            40481,
+            40474,
+            40473,
+            40472,
+            40471,
+            40438,
+            40437,
+            40436,
+            40433,
+            40431,
+            40427,
+            40426,
+            40425,
+            40407,
+            40406,
+            40405,
+            40404,
+            40403,
+            40378,
+            40377,
+            40376,
+            40367,
+            40366,
+            40365,
+            40344,
+            40343,
+            40342,
+            40306,
+            40305,
+            40304,
+            40303,
+            40302,
+            40301,
+            40300,
+            40290,
+            40287,
+            40250,
+            40248,
+            40246,
+            40244,
+            40242,
+            40240,
+            40238,
+            40237,
+            40236,
+            40219,
+            40218,
+            40217
+          ],
+          "name": "RejectionID",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            1781267809570,
+            1781267763100,
+            1781253756763,
+            1781253717770,
+            1781253438808,
+            1781253419729,
+            1781253392058,
+            1781253376701,
+            1781246750342,
+            1781246730230,
+            1781246708231,
+            1781246632091,
+            1781246584972,
+            1781231676701,
+            1781231663774,
+            1781231644585,
+            1781223980727,
+            1781223963734,
+            1781223942238,
+            1781223919926,
+            1781223894992,
+            1781220039686,
+            1781220023023,
+            1781220005842,
+            1781209567252,
+            1781209552879,
+            1781209531336,
+            1781201075780,
+            1781201059581,
+            1781201042000,
+            1781193541905,
+            1781193524242,
+            1781193500587,
+            1781193485916,
+            1781193467773,
+            1781193458461,
+            1781193440062,
+            1781188953560,
+            1781188866053,
+            1781166164594,
+            1781166124467,
+            1781166097980,
+            1781166082557,
+            1781166042182,
+            1781166021199,
+            1781165997936,
+            1781165978681,
+            1781165962860,
+            1781144470927,
+            1781144458894,
+            1781144437528
+          ],
+          "name": "EntryTimestamp",
+          "type": "Date"
+        },
+        {
+          "data": [
+            "DUF",
+            "Group",
+            "DUF",
+            "DUF",
+            "Group",
+            "Group",
+            "Plates",
+            "Plates",
+            "Plates",
+            "Plates",
+            "Group",
+            "DUF",
+            "Group",
+            "Plates",
+            "Plates",
+            "Group",
+            "Plates",
+            "Plates",
+            "Group",
+            "Group",
+            "Group",
+            "Plates",
+            "Plates",
+            "DUF",
+            "Plates",
+            "Plates",
+            "DUF",
+            "Plates",
+            "Plates",
+            "Group",
+            "DUF",
+            "Group",
+            "Group",
+            "Group",
+            "Plates",
+            "Plates",
+            "Group",
+            "DUF",
+            "Group",
+            "DUF",
+            "DUF",
+            "DUF",
+            "Group",
+            "Group",
+            "Group",
+            "Group",
+            "Plates",
+            "Plates",
+            "Plates",
+            "Plates",
+            "Group"
+          ],
+          "name": "RejectType",
+          "type": "String"
+        },
+        {
+          "data": [
+            "SCT2",
+            "COS",
+            "Heat sealing",
+            "SCT2",
+            "COS",
+            "COS",
+            "ENVS",
+            "ENVS",
+            "ENVS",
+            "ENVS",
+            "COS",
+            "SCT2",
+            "COS",
+            "ENVS",
+            "ENVS",
+            "COS",
+            "ENVS",
+            "ENVS",
+            "COS",
+            "COS",
+            "COS",
+            "ENVS",
+            "ENVS",
+            "SCT2",
+            "ENVS",
+            "ENVS",
+            "SCT2",
+            "ENVS",
+            "ENVS",
+            "COS",
+            "SCT2",
+            "COS",
+            "COS",
+            "COS",
+            "ENVS",
+            "ENVS",
+            "COS",
+            "SCT2",
+            "COS",
+            "Heat sealing",
+            "Heat sealing",
+            "SCT2",
+            "COS",
+            "COS",
+            "COS",
+            "COS",
+            "ENVS",
+            "ENVS",
+            "ENVS",
+            "ENVS",
+            "COS"
+          ],
+          "name": "Station",
+          "type": "String"
+        },
+        {
+          "data": [
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781202600000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000,
+            1781116200000
+          ],
+          "name": "date",
+          "type": "Date"
+        },
+        {
+          "data": [
+            "B  ",
+            "B  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  "
+          ],
+          "name": "Shift",
+          "type": "String"
+        },
+        {
+          "data": [
+            "SCT-2 Rejected",
+            "QA Sample Groups",
+            "Container Damage",
+            "SCT-2 Rejected",
+            "High Mounting Height",
+            "Cell shorts",
+            "-ve Plate",
+            "+ve Plate",
+            "-ve Plate",
+            "+ve Plate",
+            "Groups damage",
+            "SCT-2 Rejected",
+            "QA Sample Groups",
+            "-ve Plate",
+            "+ve Plate",
+            "QA Sample Groups",
+            "-ve Plate",
+            "+ve Plate",
+            "Lug Aligning in Strap",
+            "Strap Damages While Unloading",
+            "Cell shorts",
+            "-ve Plate",
+            "+ve Plate",
+            "SCT-2 Rejected",
+            "-ve Plate",
+            "+ve Plate",
+            "SCT-2 Rejected",
+            "-ve Plate",
+            "+ve Plate",
+            "QA Sample Groups",
+            "SCT-2 Rejected",
+            "Low Strap Thickness",
+            "Cell shorts",
+            "Group/plate damage while loading in",
+            "-ve Plate",
+            "+ve Plate",
+            "QA Sample Groups",
+            "SCT-2 Rejected",
+            "QA Sample Groups",
+            "Post bend",
+            "Container Damage",
+            "SCT-2 Rejected",
+            "Group/plate damage while loading in",
+            "Lug Aligning in Strap",
+            "Cell shorts",
+            "QA Sample Groups",
+            "-ve Plate",
+            "+ve Plate",
+            "-ve Plate",
+            "+ve Plate",
+            "QA Sample Groups"
+          ],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006",
+            "180-509-31006"
+          ],
+          "name": "Batery_PartNumber",
+          "type": "String"
+        },
+        {
+          "data": [
+            1,
+            4,
+            1,
+            1,
+            3,
+            8,
+            25,
+            25,
+            36,
+            31,
+            9,
+            3,
+            6,
+            19,
+            14,
+            2,
+            30,
+            25,
+            4,
+            10,
+            6,
+            20,
+            15,
+            3,
+            20,
+            15,
+            1,
+            20,
+            15,
+            8,
+            1,
+            3,
+            4,
+            12,
+            50,
+            43,
+            2,
+            1,
+            6,
+            2,
+            1,
+            2,
+            9,
+            6,
+            15,
+            6,
+            63,
+            62,
+            22,
+            17,
+            2
+          ],
+          "name": "total_rejects",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            null,
+            null,
+            "\nA3520333162",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "\nA3520329251 , \nA3520329260",
+            "\nA3520328779",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "name": "Battery_Serial_No",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Unscanned",
+            null,
+            "Scanned",
+            "Unscanned",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Unscanned",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Unscanned",
+            null,
+            null,
+            "Unscanned",
+            null,
+            null,
+            null,
+            "Unscanned",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Unscanned",
+            null,
+            "Scanned",
+            "Scanned",
+            "Unscanned",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "name": "Status",
+          "type": "String"
+        },
+        {
+          "data": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "name": "Comments",
+          "type": "String"
+        }
+      ],
+      "total_reject_count": 1.6666666,
+      "type_change_count": null,
+      "variant_change_count": null
+    }
+  },
+  "propConfig": {
+    "custom.ActualValue": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_production"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.COSCycleTime": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_cos_cycle_time"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.CurrentMold": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_currentmold"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.LineName": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_name"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.LineNumber": {
+      "binding": {
+        "config": {
+          "expression": "toInt(right({view.params.LineCode},1))+1"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.MoldChangeTime": {
+      "persistent": true
+    },
+    "custom.MoldCycleTime": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_std_cycletime"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.NextMold": {
+      "persistent": true
+    },
+    "custom.PlateInvBfrCOS": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_plate_inv_before_cos"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.TagPath": {
+      "binding": {
+        "config": {
+          "expression": "\"[default]Edge Nodes/AREML/ABD2/P02/SEC02/\"+ {view.params.LineCode}"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.TargetValue": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_trgproduction"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.best_cycletime": {
+      "binding": {
+        "config": {
+          "expression": "if(isNull({view.params.LinePath.kpi_line_best_cycletime}),{view.custom.COSCycleTime},{view.params.LinePath.kpi_line_best_cycletime})"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "formatType": "numeric",
+            "formatValue": "##.##",
+            "type": "format"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.dwn_time_prod_loss": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_production_lost"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.grt10_count": {
+      "persistent": true
+    },
+    "custom.item_code": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "line_number": "{view.custom.LineNumber}",
+            "shiftStart": ""
+          },
+          "queryPath": "KPI/Get/GET_BATTERY_ID"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.micro_stoppage_loss": {
+      "binding": {
+        "config": {
+          "path": "view.params.LinePath.kpi_line_micro_prod_lost"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.Line": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.LineCode": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "session.custom.lineCode"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.LinePath": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "TagPath": "{view.custom.TagPath}"
+          },
+          "tagPath": "{TagPath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px",
+                  "display": false,
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.LineName"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Header/Title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.LineCode"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "dropdownOptionStyle": {
+                    "backgroundColor": "#1A4257",
+                    "classes": "Components/KIOSK/label",
+                    "color": "#D5D5D5",
+                    "fontWeight": "bold"
+                  },
+                  "options": [
+                    {
+                      "label": "LINE 1",
+                      "value": "L00"
+                    },
+                    {
+                      "label": "LINE 2",
+                      "value": "L01"
+                    },
+                    {
+                      "label": "LINE 3",
+                      "value": "L02"
+                    },
+                    {
+                      "label": "LINE 4",
+                      "value": "L03"
+                    },
+                    {
+                      "label": "LINE 5",
+                      "value": "L04"
+                    },
+                    {
+                      "label": "LINE 6",
+                      "value": "L05"
+                    },
+                    {
+                      "label": "LINE 7",
+                      "value": "L06"
+                    },
+                    {
+                      "label": "LINE 8",
+                      "value": "L07"
+                    }
+                  ],
+                  "style": {
+                    "backgroundColor": "#1A4257",
+                    "borderBottomLeftRadius": "10PX",
+                    "borderBottomRightRadius": "10P",
+                    "borderTopLeftRadius": "10PX",
+                    "borderTopRightRadius": "10PX",
+                    "classes": "Components/KIOSK/label",
+                    "color": "#D5D5D5",
+                    "fontWeight": "bold",
+                    "marginLeft": "10px"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Time"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "direct",
+                            "tagPath": "[System]Gateway/CurrentDateTime"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "formatType": "datetime",
+                              "formatValue": {
+                                "date": "medium",
+                                "time": "short"
+                              },
+                              "type": "format"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "marginRight": "10px"
+                      },
+                      "textStyle": {
+                        "classes": "Components/KIOSK/label"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "concat(\u0027Shift: \u0027,{[default]Shift/ShiftDetails}[\u0027ShiftName\u0027])"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/KIOSK/label"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "CurentMold"
+                    },
+                    "position": {
+                      "basis": "153px"
+                    },
+                    "props": {
+                      "text": "Current Mold:",
+                      "textStyle": {
+                        "classes": "Header/sub_title2"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value1"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.CurrentMold} + \" |\""
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Header/sub_title2_Value"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "NextMold"
+                    },
+                    "position": {
+                      "basis": "198px"
+                    },
+                    "props": {
+                      "text": "Next change over:",
+                      "textStyle": {
+                        "classes": "Header/sub_title2"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value2"
+                    },
+                    "position": {
+                      "basis": "66px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.NextMold} + \"|\" + {view.custom.MoldChangeTime}"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Header/sub_title2_Value",
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "169px"
+                    },
+                    "props": {
+                      "text": "Mold Cycle Time"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.MoldCycleTime} + \" sec\""
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "color": "#00FF00"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "299px"
+                },
+                "props": {
+                  "justify": "space-around",
+                  "style": {
+                    "backgroundColor": "#1A4257",
+                    "borderBottomLeftRadius": 500,
+                    "borderBottomRightRadius": 500,
+                    "borderStyle": "hidden",
+                    "borderTopLeftRadius": 500,
+                    "borderTopRightRadius": 500
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Details"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "justify": "space-around",
+              "style": {
+                "fontSize": 22,
+                "marginLeft": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "120px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ProductionPanel"
+            },
+            "position": {
+              "basis": "60%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.ActualValue": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.ActualValue"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.Btw5to10_Prod": {
+                "binding": {
+                  "config": {
+                    "path": ".../CosCycleChart.props.params.limit_counts.Normal_Count"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.Grt10_Prod": {
+                "binding": {
+                  "config": {
+                    "path": ".../CosCycleChart.props.params.limit_counts.High_count"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.TargetValue": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.TargetValue"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.dwn_time_production_lost": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.dwn_time_prod_loss"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.dwn_time_production_lost_time": {
+                "binding": {
+                  "config": {
+                    "expression": "round({view.params.LinePath.kpi_recorded_downtime})"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.params.micro_stoppage_lost": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.micro_stoppage_loss"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.micro_stoppage_lost_time": {
+                "binding": {
+                  "config": {
+                    "expression": "round({view.params.LinePath.kpi_recorded_microstoppage})"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "Title": "Production",
+                "Unit": "(NUMBER OF BATTERIES)"
+              },
+              "path": "Template/ProductionPanel_COS_Type2",
+              "style": {
+                "classes": "Components/Panel"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "MTD_performance"
+            },
+            "position": {
+              "basis": "40%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.Battery_Part_ID": {
+                "binding": {
+                  "config": {
+                    "parameters": {
+                      "line_number": "{view.custom.LineNumber}",
+                      "shiftStart": "{[default]Edge Nodes/AREML/Shift[0,2]}"
+                    },
+                    "queryPath": "KPI/Get/GET_BATTERY_ID"
+                  },
+                  "overlayOptOut": true,
+                  "type": "query"
+                }
+              },
+              "props.params.best_cycle_time": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.MoldCycleTime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.linId": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.LineCode"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "Title": "MTD Best Performance",
+                "Unit": "(For the Current Mold)",
+                "User": "Employee Name...",
+                "current_cycle_time": 20
+              },
+              "path": "Template/BestCycleTime",
+              "style": {
+                "classes": "Components/Panel"
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "40%",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "CosCycleChart"
+        },
+        "position": {
+          "basis": "60%",
+          "display": false,
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.entityKey": {
+            "binding": {
+              "config": {
+                "expression": "\u0027ABD2_L\u0027+{view.custom.LineNumber}+\u0027_COS\u0027"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.line": {
+            "binding": {
+              "config": {
+                "path": "view.custom.LineNumber"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "Title": "COS CYCLE TIME",
+            "Unit": "(SEC)",
+            "limit_counts": {
+              "High_count": 41,
+              "Normal_Count": 16
+            }
+          },
+          "path": "Template/CosCycleChart_DAQ_Test",
+          "style": {
+            "classes": "Components/Panel"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "CosCycleChart_0"
+        },
+        "position": {
+          "basis": "60%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.entityKey": {
+            "binding": {
+              "config": {
+                "expression": "\u0027ABD2_L\u0027+{view.custom.LineNumber}+\u0027_COS\u0027"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.line": {
+            "binding": {
+              "config": {
+                "path": "view.custom.LineNumber"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "Title": "COS CYCLE TIME",
+            "Unit": "(SEC)",
+            "limit_counts": {
+              "High_count": 850,
+              "Normal_Count": 0
+            }
+          },
+          "path": "Template/CosCycleChart_DAQ",
+          "style": {
+            "classes": "Components/Panel"
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0E1B29",
+        "color": "#FFFFFF"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "custom": {},
+  "params": {
+    "StatusColor": "value",
+    "notification": "value",
+    "statusName": 0
+  },
+  "propConfig": {
+    "params.StatusColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.notification": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.statusName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 65,
+      "width": 152
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF1818",
+                "borderBottomLeftRadius": "40px",
+                "borderBottomRightRadius": "40px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "40px",
+                "borderTopRightRadius": "40px"
+              },
+              "text": 1,
+              "textStyle": {
+                "color": "#fff",
+                "fontSize": 12,
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "20px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.notification"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tif value \u003d\u003d 0:\n\t\treturn False\n\telse:\n\t\treturn True",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "marginBottom": "20px",
+            "marginRight": "-10px",
+            "marginTop": "25px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "122px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.StatusColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.statusName"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.textStyle.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.statusName"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": "Charging Completed – To be unloaded",
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": "Priority order to unload",
+                          "output": "#FFFFFF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "10px",
+                "borderBottomRightRadius": "10px",
+                "borderTopLeftRadius": "10px",
+                "borderTopRightRadius": "10px",
+                "fontWeight": "200",
+                "marginBottom": "5px",
+                "marginTop": "5px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "20px",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "marginLeft": "10px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-around",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "b489b06f376cf01da7ffada03ae6ca44f58a6327ad7aeb7b31b36ff30c48dcab",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:19Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "description",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Category",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MoldName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "item_code",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Subclass",
+        "sqlType": 7
+      }
+    ]
+  }
+}

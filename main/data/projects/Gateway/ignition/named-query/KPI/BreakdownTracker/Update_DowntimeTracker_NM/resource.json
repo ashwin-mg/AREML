@@ -1,0 +1,95 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "c6469f790b3330d0c893d8550bc409cc88442e629395562f77847bb48355c1b6",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:19Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeID",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FaultCode",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Comments",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "UpdatedBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "UpdatedTimestamp",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ScheduledEndTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubStation",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ImmediateAction",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RootCause",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LossType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Equipment",
+        "sqlType": 7
+      }
+    ]
+  }
+}

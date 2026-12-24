@@ -1,0 +1,5483 @@
+{
+  "custom": {
+    "Categories": [
+      {
+        "label": "Cover",
+        "value": 1
+      },
+      {
+        "label": "Container",
+        "value": 2
+      },
+      {
+        "label": "SmallPart",
+        "value": 3
+      }
+    ],
+    "Comments": "",
+    "DefectcodeSelected": null,
+    "Defectcodes": [],
+    "FaultcodeSelected": null,
+    "Line": [],
+    "LineSelected": null,
+    "Linekey": null,
+    "Lines": [
+      {
+        "label": "LINE A",
+        "value": "A"
+      },
+      {
+        "label": "LINE B",
+        "value": "B"
+      },
+      {
+        "label": "LINE C",
+        "value": "C"
+      },
+      {
+        "label": "LINE D",
+        "value": "D"
+      },
+      {
+        "label": "LINE E",
+        "value": "E"
+      },
+      {
+        "label": "LINE F",
+        "value": "F"
+      },
+      {
+        "label": "LINE G",
+        "value": "G"
+      },
+      {
+        "label": "LINE H",
+        "value": "H"
+      },
+      {
+        "label": "LINE I",
+        "value": "I"
+      },
+      {
+        "label": "LINE J",
+        "value": "J"
+      }
+    ],
+    "MachineSelected": "",
+    "Machinekey": null,
+    "Plant": [
+      {
+        "label": "CD2",
+        "value": 1
+      }
+    ],
+    "PlantSelected": 1,
+    "Process": {
+      "$": [
+        "ds",
+        192,
+        1793275679928
+      ],
+      "$columns": [
+        {
+          "data": [],
+          "name": "value",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "label",
+          "type": "String"
+        }
+      ]
+    },
+    "ProcessSelected": "",
+    "Reciepes": [],
+    "RecipeSelected": null,
+    "RejectType": "Group",
+    "RejectionCount": 0,
+    "RejectiontypeSelected": "",
+    "StationSelected": "COS",
+    "categorykey": null,
+    "categoryselected": null,
+    "date": "2026-10-29",
+    "itemcode_selected": "",
+    "itemcodes": [
+      {
+        "label": "127-016-10001A - F1 FRNV0 DGGREY CONTAINER",
+        "value": "127-016-10001A"
+      },
+      {
+        "label": "127-103-00026A - 26 NV0 FRPPCP DGREY CONTAINER",
+        "value": "127-103-00026A"
+      },
+      {
+        "label": "127-103-00042A - 42 NV0 FRPPCP DGREY CONTAINER",
+        "value": "127-103-00042A"
+      },
+      {
+        "label": "127-103-00065A - 65 NV0 FRPPCP DGREY CONTAINER",
+        "value": "127-103-00065A"
+      },
+      {
+        "label": "127-103-00120A - Q6 NV0 FRPPCP DGREY CONTAINER",
+        "value": "127-103-00120A"
+      },
+      {
+        "label": "127-103-00150A - 150 (Q7) NV0FRPPCP DGREY CONTAINER",
+        "value": "127-103-00150A"
+      },
+      {
+        "label": "127-103-00201A - New 200AHQ8 FRPPCP NV0 DGREY CONTAINER",
+        "value": "127-103-00201A"
+      },
+      {
+        "label": "127-103-10101A - Q3-1 NV0 FRPPCP DGREY CONTAINER",
+        "value": "127-103-10101A"
+      },
+      {
+        "label": "127-106-10065A - 65 FRV2 SCR PRT Ind Slvr CTR (RLY70 Ah)",
+        "value": "127-106-10065A"
+      },
+      {
+        "label": "127-109-00026A - 26Ah PPCP Silver Container",
+        "value": "127-109-00026A"
+      },
+      {
+        "label": "127-109-00042A - 42Ah PPCP Silver Container",
+        "value": "127-109-00042A"
+      },
+      {
+        "label": "127-109-00065A - 65Ah PPCP Silver Container",
+        "value": "127-109-00065A"
+      },
+      {
+        "label": "127-109-00080A - 80Ah PPCP Silver Container",
+        "value": "127-109-00080A"
+      },
+      {
+        "label": "127-109-00101A - 100AH(Q3-1) PPCP SILVER CONTAINER",
+        "value": "127-109-00101A"
+      },
+      {
+        "label": "127-109-00150A - 150AH(Q7) PPCP SILVER CONTAINER",
+        "value": "127-109-00150A"
+      },
+      {
+        "label": "127-109-00200A - Quanta 200Ah PPCP Silver Container",
+        "value": "127-109-00200A"
+      },
+      {
+        "label": "127-109-00201A - New 200AH(Q8) PPCP Silver Container",
+        "value": "127-109-00201A"
+      },
+      {
+        "label": "127-109-10026A - 26 PPCP SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10026A"
+      },
+      {
+        "label": "127-109-10042A - 42 PPCP SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10042A"
+      },
+      {
+        "label": "127-109-10065A - 65 PPCP SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10065A"
+      },
+      {
+        "label": "127-109-10084A - 84 PPCP SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10084A"
+      },
+      {
+        "label": "127-109-10101A - 100(Q3-1)SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10101A"
+      },
+      {
+        "label": "127-109-10120A - 120(Q6)SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10120A"
+      },
+      {
+        "label": "127-109-10130A - 130 PPCP SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10130A"
+      },
+      {
+        "label": "127-109-10150A - 150(Q7)SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10150A"
+      },
+      {
+        "label": "127-109-10160A - 160 PPCP SCREEN PRINT SILVER CONTAINER",
+        "value": "127-109-10160A"
+      },
+      {
+        "label": "127-117-00005A - F5 FRPPCP NV0 D.GREY CONTAINER",
+        "value": "127-117-00005A"
+      },
+      {
+        "label": "127-201-01206A - 6V-120Ah FRPPCPV2 Container",
+        "value": "127-201-01206A"
+      },
+      {
+        "label": "127-451-00001A - DT1 120 PPCP WHITE CONTAINER",
+        "value": "127-451-00001A"
+      },
+      {
+        "label": "127-451-00002A - DT2 150 PPCP WHITE CONTAINER",
+        "value": "127-451-00002A"
+      },
+      {
+        "label": "127-451-00003A - DT1 180 PPCP WHITE CONTAINER",
+        "value": "127-451-00003A"
+      },
+      {
+        "label": "127-451-00008A - DT2 150N PPCP WHITE CONTAINER",
+        "value": "127-451-00008A"
+      },
+      {
+        "label": "127-451-00012A - DN250 PPCP WHITE CONTAINER",
+        "value": "127-451-00012A"
+      },
+      {
+        "label": "127-451-00013A - DN225 PPCP WHITE CONTAINER",
+        "value": "127-451-00013A"
+      },
+      {
+        "label": "127-451-00014A - DN200 PPCP WHITE CONTAINER",
+        "value": "127-451-00014A"
+      },
+      {
+        "label": "127-501-00087A - B20 Container-PG-No TY-BR One Side EMB",
+        "value": "127-501-00087A"
+      },
+      {
+        "label": "127-501-00088A - B24 Container-PG-No TY-BR One Side EMB",
+        "value": "127-501-00088A"
+      },
+      {
+        "label": "127-501-00089A - D26 Container-PG-No TY-BR One Side EMB",
+        "value": "127-501-00089A"
+      },
+      {
+        "label": "127-501-00090A - D31 Container-PG-No TY-BR One Side EMB",
+        "value": "127-501-00090A"
+      },
+      {
+        "label": "127-501-00095A - D23 Container-PG-No TY-BR One Side EMB",
+        "value": "127-501-00095A"
+      },
+      {
+        "label": "127-501-00096A - B19 Container-PG-No TY-BR One Side EMB",
+        "value": "127-501-00096A"
+      },
+      {
+        "label": "127-501-00101A - D31 Cont-B-No BR\u0026NoAY-Shim Removal",
+        "value": "127-501-00101A"
+      },
+      {
+        "label": "127-501-00106A - B20 Bottom hold Cont-PG-Noty-BRand 1S EM",
+        "value": "127-501-00106A"
+      },
+      {
+        "label": "127-501-00111A - B20 BOTTOM HOLD CONT-BLACK-NOTY\u0026NO BR",
+        "value": "127-501-00111A"
+      },
+      {
+        "label": "127-501-00117A - D31 BH CONTAINER-BLACK-NOBR\u0026NOTY",
+        "value": "127-501-00117A"
+      },
+      {
+        "label": "127-501-00118A - D31 BH CONTAINER-PG-BR ONE SIDE-NOTY",
+        "value": "127-501-00118A"
+      },
+      {
+        "label": "127-501-00119A - D23 BH CONTAINER-PG-BR ONE SIDE-NOTY",
+        "value": "127-501-00119A"
+      },
+      {
+        "label": "127-501-00126A - B20 CONTAINER -ORANGE-NO TYPE-NO BRAND",
+        "value": "127-501-00126A"
+      },
+      {
+        "label": "127-501-00135A - D23 BH CONTAINER-BLACK-NO BR-NOTY",
+        "value": "127-501-00135A"
+      },
+      {
+        "label": "127-501-00138A - D31 CONT-WHITE-NEW BR 2S-NOTY-SR-TiO2-",
+        "value": "127-501-00138A"
+      },
+      {
+        "label": "127-501-00139A - D31 CONT-WHITE-NEW BR 2S-NOTY-TiO2-",
+        "value": "127-501-00139A"
+      },
+      {
+        "label": "127-501-00140A - D26 CONT-WHITE-NEW BR EMB 2S-NOTY-TiO2-",
+        "value": "127-501-00140A"
+      },
+      {
+        "label": "127-501-00141A - 55B24LMFCON-W-NewBr-TY-PB-RCBMI\u0026MXPRT-2S",
+        "value": "127-501-00141A"
+      },
+      {
+        "label": "127-501-00147A - H4 CONT-PG-NEW BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00147A"
+      },
+      {
+        "label": "127-501-00148A - B20 BOTTOM HOLD CONT-ORANGE-NO TY-NO BR",
+        "value": "127-501-00148A"
+      },
+      {
+        "label": "127-501-00149A - D26 BH Cont-PG-No TY-New BR One Side EMB",
+        "value": "127-501-00149A"
+      },
+      {
+        "label": "127-501-00153A - H4 CONT-Black-NOBR-NOTY-MIN MAX BS",
+        "value": "127-501-00153A"
+      },
+      {
+        "label": "127-501-00158A - H5 CON-B-NOBR-NOTY-MI\u0026MX BS-FORD",
+        "value": "127-501-00158A"
+      },
+      {
+        "label": "127-501-00159A - H4 CON-B-NOBR-NOTY-MI\u0026MX BS-FORD",
+        "value": "127-501-00159A"
+      },
+      {
+        "label": "127-501-00161A - H5 CONT-PG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00161A"
+      },
+      {
+        "label": "127-501-00162A - H6 CONT-PG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00162A"
+      },
+      {
+        "label": "127-501-00164A - H5 CONT-ORANGE-NO BRAND-MIN MAX BS",
+        "value": "127-501-00164A"
+      },
+      {
+        "label": "127-501-00165A - H5 CONT-B-plain on both sides-MIN MAX BS",
+        "value": "127-501-00165A"
+      },
+      {
+        "label": "127-501-00166A - H6 CON-B Ã¢ÂÂplain on both sides-MIN MAX BS",
+        "value": "127-501-00166A"
+      },
+      {
+        "label": "127-501-00174A - B24 CONTAINER-ORANGE-NO TY-NO BR",
+        "value": "127-501-00174A"
+      },
+      {
+        "label": "127-501-00175A - D23 BOTTOM HOLD CONT-ORANGE-NO TY-NO BR",
+        "value": "127-501-00175A"
+      },
+      {
+        "label": "127-501-00177A - H5 CONT-W-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00177A"
+      },
+      {
+        "label": "127-501-00184A - H6 CON-B-NOBR-NOTY-MI\u0026MX BS-FORD",
+        "value": "127-501-00184A"
+      },
+      {
+        "label": "127-501-00187A - H4 CONT-Orange-NOBR-NOTY-MIN MAX BS",
+        "value": "127-501-00187A"
+      },
+      {
+        "label": "127-501-00191A - H6 CON-W-AMRN BR-NO SIDE RIBS-MIN MAX BS",
+        "value": "127-501-00191A"
+      },
+      {
+        "label": "127-501-00193A - H6 Container-Orange-No BR-MIN MAX BS",
+        "value": "127-501-00193A"
+      },
+      {
+        "label": "127-501-00204A - D23 CONTAINER-ORANGE-NOAY-NO BR",
+        "value": "127-501-00204A"
+      },
+      {
+        "label": "127-501-00205A - D31 Con-ORANGE-NoAY\u0026 No BR",
+        "value": "127-501-00205A"
+      },
+      {
+        "label": "127-501-00217A - D31 CONT-BLACK-NEW BR 2S-NOTY-SR",
+        "value": "127-501-00217A"
+      },
+      {
+        "label": "127-501-00219A - D31 BOTTOM HOLD CONT-ORANGE-NO TY-NO BR",
+        "value": "127-501-00219A"
+      },
+      {
+        "label": "127-501-00244A - H4AGM-Con-BL-1side BR-AGM DESIGN-EHH",
+        "value": "127-501-00244A"
+      },
+      {
+        "label": "127-501-00245A - H6 Con-Jadegreen-1sideBR-AGM SD-EHH",
+        "value": "127-501-00245A"
+      },
+      {
+        "label": "127-501-00248A - B20 BOTTOM HOLD CONT-BLUE-NOTY\u0026NO BR",
+        "value": "127-501-00248A"
+      },
+      {
+        "label": "127-501-00249A - B20 Con-LG-NoTY-BR 1Side-EMB Duraframe",
+        "value": "127-501-00249A"
+      },
+      {
+        "label": "127-501-00250A - D26 Con-LG-NoTY-BR 1Side EMB- Duraframe",
+        "value": "127-501-00250A"
+      },
+      {
+        "label": "127-501-00251A - D31 Con-LG-NoTY-BR 1Side EMB- Duraframe",
+        "value": "127-501-00251A"
+      },
+      {
+        "label": "127-501-00253A - B24 Con-LG-NoTy-Br 1 side EMB-Duraframe",
+        "value": "127-501-00253A"
+      },
+      {
+        "label": "127-501-00255A - H4 CONT-LG-NEW BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00255A"
+      },
+      {
+        "label": "127-501-00256A - H5 CONT-LG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00256A"
+      },
+      {
+        "label": "127-501-00257A - D23 Container-LG-No TY-BR One Side EMB",
+        "value": "127-501-00257A"
+      },
+      {
+        "label": "127-501-00261A - H6 CONT-LG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00261A"
+      },
+      {
+        "label": "127-501-00262A - T6 CONT-LG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00262A"
+      },
+      {
+        "label": "127-501-00263A - T4 CONT-LG-ONESIDE BR-NOTY-MIN MAX BS",
+        "value": "127-501-00263A"
+      },
+      {
+        "label": "127-501-00265A - RECYP D31CONT-B-No BR\u0026No TY-Shim Removal",
+        "value": "127-501-00265A"
+      },
+      {
+        "label": "127-501-00265A - RECYP D31CONT-B-No BR\u0026NoTY-Shim Removal",
+        "value": "127-501-00265A"
+      },
+      {
+        "label": "127-501-00269A - H4 AGMCON-JG-ELH-BR-AGM SIDE DESIGN-EHH",
+        "value": "127-501-00269A"
+      },
+      {
+        "label": "127-501-00270A - H5 AGMCON-JG-ELH-BR-AGM SIDE DESIGN-EHH",
+        "value": "127-501-00270A"
+      },
+      {
+        "label": "127-501-00272A - H7 AGMCON-JG-ELH-BR-AGM SIDE DESIGN-EHH",
+        "value": "127-501-00272A"
+      },
+      {
+        "label": "127-501-00273A - H8 AGMCON-JG-ELH-BR-AGM SIDE DESIGN-EHH",
+        "value": "127-501-00273A"
+      },
+      {
+        "label": "127-501-00280A - B24 Container-LG-No TY-BR One Side EMB",
+        "value": "127-501-00280A"
+      },
+      {
+        "label": "127-501-00281A - D23 BH CONTAINER-LG-BR ONE SIDE-NOTY",
+        "value": "127-501-00281A"
+      },
+      {
+        "label": "127-501-00282A - D31 Container-LG-No TY-BR One Side EMB",
+        "value": "127-501-00282A"
+      },
+      {
+        "label": "127-501-00283A - D31 BH CONTAINER-LG-BR ONE SIDE-NOTY",
+        "value": "127-501-00283A"
+      },
+      {
+        "label": "127-501-00284A - B20 BH CONTAINER-LG-NOTY-Brand 1S EMB",
+        "value": "127-501-00284A"
+      },
+      {
+        "label": "127-501-00287A - D26 BH Cont-LG-No TY- BR One Side EMB-LH",
+        "value": "127-501-00287A"
+      },
+      {
+        "label": "127-501-00290A - H4 AGMCON-BLK-ELH-NO BR-PLAIN DESIGN-EHH",
+        "value": "127-501-00290A"
+      },
+      {
+        "label": "127-501-00291A - H5 AGMCON-BLK-ELH-NO BR-PLAIN DESIGN-EHH",
+        "value": "127-501-00291A"
+      },
+      {
+        "label": "127-501-00292A - H6 AGMCON-BLK-ELH-NO BR-PLAIN DESIGN-EHH",
+        "value": "127-501-00292A"
+      },
+      {
+        "label": "127-501-00293A - H7 AGMCON-BLK-ELH-NO BR-PLAIN DESIGN-EHH",
+        "value": "127-501-00293A"
+      },
+      {
+        "label": "127-501-00294A - H8 AGMCON-BLK-ELH-NO BR-PLAIN DESIGN-EHH",
+        "value": "127-501-00294A"
+      },
+      {
+        "label": "127-501-00295A - D26 Container-LG-No TY-BR One Side EMB",
+        "value": "127-501-00295A"
+      },
+      {
+        "label": "127-501-00297A - D26 BH Cont-LG-No TY-New BR One Side EMB",
+        "value": "127-501-00297A"
+      },
+      {
+        "label": "127-501-00298A - T6 CONT-ELITO RED-NO BR-NOTY-MIN MAX BS",
+        "value": "127-501-00298A"
+      },
+      {
+        "label": "127-501-00299A - H4 CONT-ELITO RED-NO BR-NOTY-MIN MAX BS",
+        "value": "127-501-00299A"
+      },
+      {
+        "label": "127-501-00300A - T4 CONT-ELITO RED-NO BR-NOTY-MIN MAX BS",
+        "value": "127-501-00300A"
+      },
+      {
+        "label": "127-501-00301A - D23BH Contain-ELITO RED-No BR\u0026 NO TY Emb",
+        "value": "127-501-00301A"
+      },
+      {
+        "label": "127-501-00302A - B20BH Contain-ELITO RED-No BR\u0026 NO TY Emb",
+        "value": "127-501-00302A"
+      },
+      {
+        "label": "127-501-00303A - B20 Container-ELITO RED-No BR\u0026 NO TY Emb",
+        "value": "127-501-00303A"
+      },
+      {
+        "label": "127-501-00304A - H5 AGMCON-BLK-ELH-BR-PLAIN DSN-EHH",
+        "value": "127-501-00304A"
+      },
+      {
+        "label": "127-501-00314A - B24-CON-WHIT-BR-NEW-PB-RCB-MI\u0026MX-PR 2S",
+        "value": "127-501-00314A"
+      },
+      {
+        "label": "127-501-00315A - D31 Container-LG-NOTY-BR One Side EMB LH",
+        "value": "127-501-00315A"
+      },
+      {
+        "label": "127-501-00316A - B24 Container-ELITO RED-No BR\u0026 NO TY Emb",
+        "value": "127-501-00316A"
+      },
+      {
+        "label": "127-501-00318A - H5 AGMCON-GREY-ELH-NOBR-PLAIN DESIGN-EHH",
+        "value": "127-501-00318A"
+      },
+      {
+        "label": "127-501-00319A - H6 AGMCON-GREY-ELH-NOBR-PLAIN DESIGN-EHH",
+        "value": "127-501-00319A"
+      },
+      {
+        "label": "127-501-00320A - H7 AGMCON-GREY-ELH-NOBR-PLAIN DESIGN-EHH",
+        "value": "127-501-00320A"
+      },
+      {
+        "label": "127-501-00321A - H8 AGMCON-GREY-ELH-NOBR-PLAIN DESIGN-EHH",
+        "value": "127-501-00321A"
+      },
+      {
+        "label": "127-501-00322A - T5 CONT-LG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-501-00322A"
+      },
+      {
+        "label": "127-501-00323A - D23 BH CONTAINER-LG-BR ONE SIDE-NOTY-LH",
+        "value": "127-501-00323A"
+      },
+      {
+        "label": "127-501-00324A - B20 AGM Con-LG-NOTY-BR 1Side-side Plain",
+        "value": "127-501-00324A"
+      },
+      {
+        "label": "127-501-00325A - B24 ASG Con-LG-NoTY-BR 1Side-side Plain",
+        "value": "127-501-00325A"
+      },
+      {
+        "label": "127-501-00326A - D23 AGM Con-LG-BR 1side -Plain-R Hole-LH",
+        "value": "127-501-00326A"
+      },
+      {
+        "label": "127-501-00327A - D26 AGM Con-LG-BR 1side -Plain-R Hole-LH",
+        "value": "127-501-00327A"
+      },
+      {
+        "label": "127-501-00329A - D26 Cont-LG-No TY- BR One Side EMB-LH",
+        "value": "127-501-00329A"
+      },
+      {
+        "label": "127-501-00330A - D23 Cont-LG-No TY-BR One Side EMB-LH",
+        "value": "127-501-00330A"
+      },
+      {
+        "label": "127-501-00342A - D23 BH CONT-ORANGE-NO TY-NO BR-LH",
+        "value": "127-501-00342A"
+      },
+      {
+        "label": "127-501-00343A - D26 BH CONT-ORANGE-NO TY-NO BR-LH",
+        "value": "127-501-00343A"
+      },
+      {
+        "label": "127-501-00344A - D31 BH CONT-ORANGE-NO TY-NO BR-LH",
+        "value": "127-501-00344A"
+      },
+      {
+        "label": "127-501-00345A - D31 AGM Con-LG-BR 1side -Plain-R Hole-LH",
+        "value": "127-501-00345A"
+      },
+      {
+        "label": "127-501-00347A - D26 Contain-ELITO RED-No BR\u0026 NO TY Emb",
+        "value": "127-501-00347A"
+      },
+      {
+        "label": "127-501-00348A - D31 Contain-ELITO RED-No BR\u0026 NO TY Emb",
+        "value": "127-501-00348A"
+      },
+      {
+        "label": "127-501-00352A - H6 CONT-ELITO RED-NO BR-NOTY-MIN MAX BS",
+        "value": "127-501-00352A"
+      },
+      {
+        "label": "127-501-00353A - H5 CONT-ELITO RED-NO BR-NOTY-MIN MAX BS",
+        "value": "127-501-00353A"
+      },
+      {
+        "label": "127-501-00355A - BH D26 CONTAINER-ELITO RED-No BR\u0026 NO TY",
+        "value": "127-501-00355A"
+      },
+      {
+        "label": "127-501-00356A - BH D31 CONTAINER-ELITO RED-No BR\u0026 NO TY",
+        "value": "127-501-00356A"
+      },
+      {
+        "label": "127-501-00362A - RECYP D23 BH CONTAINER-BLACK-NO BR-NOTY",
+        "value": "127-501-00362A"
+      },
+      {
+        "label": "127-501-00370A - H5 AGMCON-WM SILVER-ELH-NOBR-PLAIN -EHH",
+        "value": "127-501-00370A"
+      },
+      {
+        "label": "127-501-00371A - H6 AGMCON-WM SILVER-ELH-NOBR-PLAIN -EHH",
+        "value": "127-501-00371A"
+      },
+      {
+        "label": "127-501-00372A - H7 AGMCON-WM SILVER-ELH-NOBR-PLAIN -EHH",
+        "value": "127-501-00372A"
+      },
+      {
+        "label": "127-501-00373A - H8 AGMCON-WM SILVER-ELH-NOBR-PLAIN -EHH",
+        "value": "127-501-00373A"
+      },
+      {
+        "label": "127-501-00378A - H4 AGMCON-B-ELH-1S BR-SIDE PLAIN-HMIL",
+        "value": "127-501-00378A"
+      },
+      {
+        "label": "127-501-00410A - D26 CON-B-NoTY-oneside(BR Emb+SP(PB+ERP)",
+        "value": "127-501-00410A"
+      },
+      {
+        "label": "127-501-00411A - D26CON-W-2S(EMB(BR\u0026MIN line)+SP(PB+EPR))",
+        "value": "127-501-00411A"
+      },
+      {
+        "label": "127-502-51003A - T6 CONT-PG-AMARON BR ONESIDE-MIN MAX BS",
+        "value": "127-502-51003A"
+      },
+      {
+        "label": "127-502-51007A - T6 CONT-Black-NOBR-NOTY-MIN MAX BS",
+        "value": "127-502-51007A"
+      },
+      {
+        "label": "127-502-51008A - T4 CONT-Black-NOBR-NOTY-MIN MAX BS",
+        "value": "127-502-51008A"
+      },
+      {
+        "label": "127-502-51013A - B24 CON-W (NEW BR EMB-MI\u0026MX PRT)2S-No TY",
+        "value": "127-502-51013A"
+      },
+      {
+        "label": "127-502-51018A - T4 CONT-Orange-NOBR-NOTY-MIN MAX BS",
+        "value": "127-502-51018A"
+      },
+      {
+        "label": "127-502-51020A - T6 CONT-Orange-NOBR-NOTY-MIN MAX BS",
+        "value": "127-502-51020A"
+      },
+      {
+        "label": "127-502-51023A - T4 CONT-PG-ONESIDE BR-NOTY-MIN MAX BS",
+        "value": "127-502-51023A"
+      },
+      {
+        "label": "127-502-51026A - T6-CONT-B-NOBR-NOTY-FORD",
+        "value": "127-502-51026A"
+      },
+      {
+        "label": "127-502-51031A - B20 Container-BLUE-NOBR \u0026 NOTYP",
+        "value": "127-502-51031A"
+      },
+      {
+        "label": "127-502-54008A - B19 Container-B-No Type Insert",
+        "value": "127-502-54008A"
+      },
+      {
+        "label": "127-502-54009A - D23 Container-B-No BR\u0026TY Insert",
+        "value": "127-502-54009A"
+      },
+      {
+        "label": "127-502-54010A - B24 Container-B-No Type Insert",
+        "value": "127-502-54010A"
+      },
+      {
+        "label": "127-502-54011A - D26 Con-B-No TY\u0026 No BR",
+        "value": "127-502-54011A"
+      },
+      {
+        "label": "127-502-54027A - BH D26 Con-B-No TY\u0026 No BR",
+        "value": "127-502-54027A"
+      },
+      {
+        "label": "127-502-54029A - D26 Con-ORANGE -No TY\u0026 No BR",
+        "value": "127-502-54029A"
+      },
+      {
+        "label": "127-502-54033A - D26 BOTTOM HOLD CONT-ORANGE-NO TY-NO BR",
+        "value": "127-502-54033A"
+      },
+      {
+        "label": "127-502-54034A - B24 Container-BLUE-NOBR \u0026 NOTYP",
+        "value": "127-502-54034A"
+      },
+      {
+        "label": "127-502-54035A - D23 Container-BLUE-NOBR \u0026 NOTYP",
+        "value": "127-502-54035A"
+      },
+      {
+        "label": "127-502-54040A - B20 Container-LG-No TY-BR One Side EMB",
+        "value": "127-502-54040A"
+      },
+      {
+        "label": "127-502-54042A - RECYP D26 CONT-B-NoAY\u0026 No BR",
+        "value": "127-502-54042A"
+      },
+      {
+        "label": "127-502-55005A - H29 CONT-W-WITH HANDL-NEW BR EMB 2S-NOTY",
+        "value": "127-502-55005A"
+      },
+      {
+        "label": "127-502-55006A - B19 CONTAINER-ORANGE-NOAYPE-NO BRAND",
+        "value": "127-502-55006A"
+      },
+      {
+        "label": "127-502-55007A - RECYP B19 Container-B-NoType Insert",
+        "value": "127-502-55007A"
+      },
+      {
+        "label": "127-502-55008A - B20 AGM CON BLK- BR\u0026SIDE AGM DSN-EH",
+        "value": "127-502-55008A"
+      },
+      {
+        "label": "127-502-55011A - RECYP B24 CONT-B-NO TYPE INSERT",
+        "value": "127-502-55011A"
+      },
+      {
+        "label": "127-502-55012A - RECYP BH D26 Con-B-NO TY\u0026 NO BR",
+        "value": "127-502-55012A"
+      },
+      {
+        "label": "127-503-00006A - Gr. 29H Container-B-Handles Black Insert",
+        "value": "127-503-00006A"
+      },
+      {
+        "label": "127-503-00042A - N100 CONT-B-NO TY-BR ONE SIDE EMB",
+        "value": "127-503-00042A"
+      },
+      {
+        "label": "127-503-00044A - N100 CON-W-NEW BR-MIN-2S-NOTY-With Hand",
+        "value": "127-503-00044A"
+      },
+      {
+        "label": "127-503-00045A - N100 CONT-B-NOAY-NO BRÃÂ  EMB",
+        "value": "127-503-00045A"
+      },
+      {
+        "label": "127-503-00065A - RECYP N100 CONT-B-NOAY-BR ONE SIDE EMB",
+        "value": "127-503-00065A"
+      },
+      {
+        "label": "127-503-00066A - RECYP Gr29H CONT-B-Handle Black Insert",
+        "value": "127-503-00066A"
+      },
+      {
+        "label": "127-503-00069A - RECYP N100 CONT-B-NOTY-NO BRÃÂ  EMB",
+        "value": "127-503-00069A"
+      },
+      {
+        "label": "127-506-00001A - D31 Container-B-No BR\u0026 NoAY",
+        "value": "127-506-00001A"
+      },
+      {
+        "label": "127-506-00003A - RECYP D31 Container-B-No BR\u0026 NoTY",
+        "value": "127-506-00003A"
+      },
+      {
+        "label": "127-507-00001A - B20 Container-B-No BR\u0026TY Emb",
+        "value": "127-507-00001A"
+      },
+      {
+        "label": "127-507-00002A - B20 CON-W-NewBr-MI\u0026MXPRT-2S-NoTY\u0026NoRCB",
+        "value": "127-507-00002A"
+      },
+      {
+        "label": "127-507-00003A - RECYP B20 Container-B-No BR\u0026TY Emb",
+        "value": "127-507-00003A"
+      },
+      {
+        "label": "127-509-00004A - GR65-Container-LG-GM-Brand\u0026SIDE DURAFRAM",
+        "value": "127-509-00004A"
+      },
+      {
+        "label": "127-509-00006A - D31 BH Cont-LG-No TY- BR One Side EMB-LH",
+        "value": "127-509-00006A"
+      },
+      {
+        "label": "127-509-00007A - GR65-Container-BL-GM-NO BRAND-SIDE PLAIN",
+        "value": "127-509-00007A"
+      },
+      {
+        "label": "127-509-00011A - GR31-CONTAINER LH-BL-BRAND",
+        "value": "127-509-00011A"
+      },
+      {
+        "label": "127-509-00012A - GR31-CONT-LG- No TY- BR One Side EMB-LH",
+        "value": "127-509-00012A"
+      },
+      {
+        "label": "127-751-00002A - 5Ah Green Container with Rib",
+        "value": "127-751-00002A"
+      },
+      {
+        "label": "127-751-00008A - 5Ah Grey Container With Rib",
+        "value": "127-751-00008A"
+      },
+      {
+        "label": "127-751-00012A - MF4 Black Container with screen\u0026 Rib",
+        "value": "127-751-00012A"
+      },
+      {
+        "label": "127-751-00013A - 3Ah Black Container W.O Screen\u0026Rib",
+        "value": "127-751-00013A"
+      },
+      {
+        "label": "127-751-00014A - 4Ah Black Container With Screen\u0026W.O Rib",
+        "value": "127-751-00014A"
+      },
+      {
+        "label": "127-751-00017A - 3Ah Green Container W.O Ribs",
+        "value": "127-751-00017A"
+      },
+      {
+        "label": "127-751-00018A - 4Ah Green Container W.O Rib",
+        "value": "127-751-00018A"
+      },
+      {
+        "label": "127-751-00024A - 5Ah Silver  Container With Rib",
+        "value": "127-751-00024A"
+      },
+      {
+        "label": "127-751-00026A - 3Ah Orng Container Without Rib",
+        "value": "127-751-00026A"
+      },
+      {
+        "label": "127-751-00027A - 4Ah Orng  Container Without Rib",
+        "value": "127-751-00027A"
+      },
+      {
+        "label": "127-751-00029A - 5Ah Orng Container Without Rib",
+        "value": "127-751-00029A"
+      },
+      {
+        "label": "127-751-00032A - 3Ah Grey Container Without Rib",
+        "value": "127-751-00032A"
+      },
+      {
+        "label": "127-751-00033A - 4Ah Black Container W.O Screen\u0026Rib",
+        "value": "127-751-00033A"
+      },
+      {
+        "label": "127-751-00035A - 7Ah Green Container with Rib",
+        "value": "127-751-00035A"
+      },
+      {
+        "label": "127-751-00036A - 4Ah Grey  Container Without Rib",
+        "value": "127-751-00036A"
+      },
+      {
+        "label": "127-751-00037A - 7Ah Orange Container with Ribs",
+        "value": "127-751-00037A"
+      },
+      {
+        "label": "127-751-00038A - MF4 Black Container W.O Screen\u0026with Rib",
+        "value": "127-751-00038A"
+      },
+      {
+        "label": "127-751-00043A - 5Ah Balck Container W.O Screen\u0026With Rib",
+        "value": "127-751-00043A"
+      },
+      {
+        "label": "127-751-00051A - 3Ah Silver Container Without Rib",
+        "value": "127-751-00051A"
+      },
+      {
+        "label": "127-751-00052A - 12V-7Ah Container(Grey color)",
+        "value": "127-751-00052A"
+      },
+      {
+        "label": "127-751-00055A - 12V-7Ah Container(Silver Color)-With Rib",
+        "value": "127-751-00055A"
+      },
+      {
+        "label": "127-751-00056A - 4Ah Container(Silver Color)-W.O Rib",
+        "value": "127-751-00056A"
+      },
+      {
+        "label": "127-751-00057A - 12V-7Ah Blck Container W.O Scrn\u0026with Rib",
+        "value": "127-751-00057A"
+      },
+      {
+        "label": "127-751-00062A - MF4 Black Container with screen\u0026WO Rib",
+        "value": "127-751-00062A"
+      },
+      {
+        "label": "127-751-00069A - 4Ah Black Contnr With Scrn\u0026WO Rib-Hero",
+        "value": "127-751-00069A"
+      },
+      {
+        "label": "128-016-10001A - FD FRPPCPNV0 P.GREEN TOP COVER",
+        "value": "128-016-10001A"
+      },
+      {
+        "label": "128-016-10002A - FD FRPPCPNV0 P.GREEN COVER",
+        "value": "128-016-10002A"
+      },
+      {
+        "label": "128-103-00026A - 26Ah FRPPCP NEWV0 WITH ARMOQUELL-ROHS-",
+        "value": "128-103-00026A"
+      },
+      {
+        "label": "128-103-00042A - 42Ah FRPPCP NEW v0 WITH ARMOQUELL-ROHS-",
+        "value": "128-103-00042A"
+      },
+      {
+        "label": "128-103-00065A - 65AH FRPPCP NEW Vo WITH ARMOQUELL-ROHS-",
+        "value": "128-103-00065A"
+      },
+      {
+        "label": "128-103-00120A - Q3-1/Q6 NV0 FRPPCP DGREY COVER",
+        "value": "128-103-00120A"
+      },
+      {
+        "label": "128-103-00151A - 150Ah(Q7)FRPPCP NEWV0 WITH ARMOQUEL ROHS",
+        "value": "128-103-00151A"
+      },
+      {
+        "label": "128-103-00201A - New 200AHQ8 NV0FRPPCP DGREY COVER",
+        "value": "128-103-00201A"
+      },
+      {
+        "label": "128-103-10026A - 26 NV0 FRPPCP DGREY TOP COVER",
+        "value": "128-103-10026A"
+      },
+      {
+        "label": "128-103-10042A - 42 NV0 FRPPCP DGREY TOP COVER",
+        "value": "128-103-10042A"
+      },
+      {
+        "label": "128-103-10065A - 65 NV0 FRPPCP DGREY TOP COVER",
+        "value": "128-103-10065A"
+      },
+      {
+        "label": "128-103-10100A - 100 (OLD) NV0FRPPCP DGREY TOP COVER",
+        "value": "128-103-10100A"
+      },
+      {
+        "label": "128-103-10150A - 150 NV0FRPPCP DGREY TOP COVER",
+        "value": "128-103-10150A"
+      },
+      {
+        "label": "128-103-10200A - 200 NV0FRPPCP DGREY TOP COVER",
+        "value": "128-103-10200A"
+      },
+      {
+        "label": "128-106-00065A - RLY 70EMBOSS FRPPCPV2 Ind Silver Cover",
+        "value": "128-106-00065A"
+      },
+      {
+        "label": "128-106-10065A - RLY 70 FRPPCPV2 Ind Silver Top Cover",
+        "value": "128-106-10065A"
+      },
+      {
+        "label": "128-109-00065A - 65Ah PPCP Silver Cover",
+        "value": "128-109-00065A"
+      },
+      {
+        "label": "128-109-00100A - 100Ah PPCP SILVER COVER",
+        "value": "128-109-00100A"
+      },
+      {
+        "label": "128-109-00120A - 100AH \u0026 120AH PPCP SILVER COVER",
+        "value": "128-109-00120A"
+      },
+      {
+        "label": "128-109-00150A - 150AH PPCP SILVER COVER",
+        "value": "128-109-00150A"
+      },
+      {
+        "label": "128-109-00200A - QUANTA 200AH PPCP SILVER COVER",
+        "value": "128-109-00200A"
+      },
+      {
+        "label": "128-109-00201A - New 200AHQ8 PPCP Silver Cover",
+        "value": "128-109-00201A"
+      },
+      {
+        "label": "128-109-10065A - 65Ah PPCP Silver Top Cover",
+        "value": "128-109-10065A"
+      },
+      {
+        "label": "128-109-10100A - 100Ah PPCP SILVER TOP COVER",
+        "value": "128-109-10100A"
+      },
+      {
+        "label": "128-109-10200A - FD/200Ah PPCP SILVER TOP COVER",
+        "value": "128-109-10200A"
+      },
+      {
+        "label": "128-109-20026A - 26Ah PPCP Silver Cover-New",
+        "value": "128-109-20026A"
+      },
+      {
+        "label": "128-109-20042A - 42Ah PPCP Silver Cover-New",
+        "value": "128-109-20042A"
+      },
+      {
+        "label": "128-109-30026A - 26Ah PPCP Silver Top Cover-New",
+        "value": "128-109-30026A"
+      },
+      {
+        "label": "128-109-30042A - 42Ah PPCP Silver Top Cover-New",
+        "value": "128-109-30042A"
+      },
+      {
+        "label": "128-110-00120A - 100\u0026120AH PPCP SLVR COVER-PLAIN INSERT",
+        "value": "128-110-00120A"
+      },
+      {
+        "label": "128-110-00150A - 150AH PPCP SLVR COVER-PLAIN INSERT",
+        "value": "128-110-00150A"
+      },
+      {
+        "label": "128-110-00201A - N200AH(Q8) PPCP SLVR COVER-PLAIN INSERT",
+        "value": "128-110-00201A"
+      },
+      {
+        "label": "128-110-11065A - 65AH PPCP SILVER COVER - PLAIN INSERT",
+        "value": "128-110-11065A"
+      },
+      {
+        "label": "128-117-00005A - F5 FRPPCP NV0 P.GREEN COVER",
+        "value": "128-117-00005A"
+      },
+      {
+        "label": "128-201-01206A - 6V-120Ah FRPPCPV2 Cover",
+        "value": "128-201-01206A"
+      },
+      {
+        "label": "128-451-00009A - TT1 COVER-PG-SIX FLOATS-",
+        "value": "128-451-00009A"
+      },
+      {
+        "label": "128-451-00010A - TT1 cover-orange-six Floats-",
+        "value": "128-451-00010A"
+      },
+      {
+        "label": "128-451-00012A - TT1 COVER-BLACK-SIX FLOATS-",
+        "value": "128-451-00012A"
+      },
+      {
+        "label": "128-501-00038A - D26R Cover-B-No BR\u0026No Ty\u0026No C.E",
+        "value": "128-501-00038A"
+      },
+      {
+        "label": "128-501-00069A - B20R Cover-PG- NEW BR EMB\u0026CE-No TY",
+        "value": "128-501-00069A"
+      },
+      {
+        "label": "128-501-00070A - B19R Cover-B- NEW BR EMB-No CE\u0026No TY",
+        "value": "128-501-00070A"
+      },
+      {
+        "label": "128-501-00071A - B20L Cover-PG-NEW BR EMB\u0026CE-No TY",
+        "value": "128-501-00071A"
+      },
+      {
+        "label": "128-501-00094A - B20R Cover-B- NEW BR EMB-No CE\u0026No TY",
+        "value": "128-501-00094A"
+      },
+      {
+        "label": "128-501-00100A - D26L Cover-B-NEW BR EMB-No CE\u0026NoAY",
+        "value": "128-501-00100A"
+      },
+      {
+        "label": "128-501-00134A - D26R COV-B-NEW AMARON BR EMB-NOCE\u0026NOTY",
+        "value": "128-501-00134A"
+      },
+      {
+        "label": "128-501-00135A - D31R COV-B-NEW AMARON BR EMB-NOCE\u0026NOTY",
+        "value": "128-501-00135A"
+      },
+      {
+        "label": "128-501-00136A - D31L COV-B-NEW AMARON BR EMB-NOCE\u0026NOTY",
+        "value": "128-501-00136A"
+      },
+      {
+        "label": "128-501-00149A - B19R-PZBE-BLACK-NOCE COVER-P",
+        "value": "128-501-00149A"
+      },
+      {
+        "label": "128-501-00168A - D26L Cover-B-NO BR-NOTY-NOCE",
+        "value": "128-501-00168A"
+      },
+      {
+        "label": "128-501-00170A - B24LS COVER-B-NEW BR EMB-NO CE\u0026NO TY",
+        "value": "128-501-00170A"
+      },
+      {
+        "label": "128-501-00174A - D31R Cover-B-New BR Emb \u0026 C/E. No Type",
+        "value": "128-501-00174A"
+      },
+      {
+        "label": "128-501-00192A - B20L COV-B-NEW BR EMB-NO TY\u0026 NOCE-P",
+        "value": "128-501-00192A"
+      },
+      {
+        "label": "128-501-00225A - H4L COV-Black-CE PP EMB NTSOPEN ASS",
+        "value": "128-501-00225A"
+      },
+      {
+        "label": "128-501-00227A - B24RS COVER-B-NEW BR EMB-NO CE\u0026NO TY",
+        "value": "128-501-00227A"
+      },
+      {
+        "label": "128-501-00241A - H5R-COVER-black-AMARON BR\u0026CE-NTSOPEN-ASS",
+        "value": "128-501-00241A"
+      },
+      {
+        "label": "128-501-00242A - H5L-COVER-B-AMARON BR\u0026CE-NTSOPEN-ASS",
+        "value": "128-501-00242A"
+      },
+      {
+        "label": "128-501-00243A - B20L Cover-PG-NEW BR EMB\u0026CE-No TY-HMB",
+        "value": "128-501-00243A"
+      },
+      {
+        "label": "128-501-00244A - B24R Cover-PG-NEW BR EMB\u0026CE-NoAY-S.T-H",
+        "value": "128-501-00244A"
+      },
+      {
+        "label": "128-501-00245A - B24L Cover-PG-NEW BR EMB\u0026CE-No TY(S.T)-H",
+        "value": "128-501-00245A"
+      },
+      {
+        "label": "128-501-00246A - B24Ls Cover-PG-NEW BR.EMB\u0026CE-NoTY(B.T)-H",
+        "value": "128-501-00246A"
+      },
+      {
+        "label": "128-501-00247A - B24Rs Cover-PG-NEW BR.EMB\u0026CE-NoTY(B.T)-H",
+        "value": "128-501-00247A"
+      },
+      {
+        "label": "128-501-00248A - D26R Cover-PG-NEW BR EMB \u0026CE-NoAY-HMB",
+        "value": "128-501-00248A"
+      },
+      {
+        "label": "128-501-00249A - D26L Cover-PG-NEW BR EMB \u0026CE-No TY-HMB",
+        "value": "128-501-00249A"
+      },
+      {
+        "label": "128-501-00250A - D31R Cover-PG-NEW BR EMB \u0026CE-No TY-HMB",
+        "value": "128-501-00250A"
+      },
+      {
+        "label": "128-501-00251A - D31L Cover-PG-NEW BR EMB \u0026CE-NoAY-HMB",
+        "value": "128-501-00251A"
+      },
+      {
+        "label": "128-501-00252A - D23L Cover-PG-NEW BR. EMB \u0026 CE No TY-HMB",
+        "value": "128-501-00252A"
+      },
+      {
+        "label": "128-501-00256A - D23R Cover-PG-NEW BR. EMB \u0026 CE NoAY-HMB",
+        "value": "128-501-00256A"
+      },
+      {
+        "label": "128-501-00271A - B19R COVER-PG-NEW BR EMB\u0026CE-No TY-HMB",
+        "value": "128-501-00271A"
+      },
+      {
+        "label": "128-501-00272A - B19L COVER-PG-NEW BR EMB\u0026CE-No TY-HMB",
+        "value": "128-501-00272A"
+      },
+      {
+        "label": "128-501-00273A - B20R Cover-PG-NEW BR EMB\u0026CE-NoAY-HMB",
+        "value": "128-501-00273A"
+      },
+      {
+        "label": "128-501-00281A - D26RCOVER-BLACK-NOAY-NO BR Ã¢ÂÂWITHCE-SBV",
+        "value": "128-501-00281A"
+      },
+      {
+        "label": "128-501-00282A - D26LCOVER-BLACK-NOAY-NO BR Ã¢ÂÂWITHCE-SBV",
+        "value": "128-501-00282A"
+      },
+      {
+        "label": "128-501-00285A - H4L COV-ORANGE-BR\u0026CE PP EMB NTSOPEN ASS",
+        "value": "128-501-00285A"
+      },
+      {
+        "label": "128-501-00287A - D31L COV-B-NEW AMRN BR EMB-NOCE\u0026NOTY-HMB",
+        "value": "128-501-00287A"
+      },
+      {
+        "label": "128-501-00288A - D31R COV-B-NEW AMRN BR EMB-NOCE\u0026NOTY-HMB",
+        "value": "128-501-00288A"
+      },
+      {
+        "label": "128-501-00322A - H5R COV-Orange-CE-NOBR-PP EMB-PTSOPEN AS",
+        "value": "128-501-00322A"
+      },
+      {
+        "label": "128-501-00339A - B19LCover-Black-NOAY-No BR-CE-SBV-HMB",
+        "value": "128-501-00339A"
+      },
+      {
+        "label": "128-501-00342A - B24LSCover-Black-NO TY-No BR-CE-SBV-HMB",
+        "value": "128-501-00342A"
+      },
+      {
+        "label": "128-501-00345A - D23RCover-Black-NoAy-No BR-CE-SBV-HMB",
+        "value": "128-501-00345A"
+      },
+      {
+        "label": "128-501-00346A - D23LCover-Black-NoTy-No BR-CE-SBV-HMB",
+        "value": "128-501-00346A"
+      },
+      {
+        "label": "128-501-00347A - D26RCover-Black-NOTY-NoBR-CE-SBV-HMB",
+        "value": "128-501-00347A"
+      },
+      {
+        "label": "128-501-00348A - D26LCover-Black-NOTY-NoBR-CE-SBV-HMB",
+        "value": "128-501-00348A"
+      },
+      {
+        "label": "128-501-00349A - D31RCover-Black-NOTY-NoBR-CE-SBV-HMB",
+        "value": "128-501-00349A"
+      },
+      {
+        "label": "128-501-00350A - D31LCover-Black-NOTY-NoBR-CE-SBV-HMB",
+        "value": "128-501-00350A"
+      },
+      {
+        "label": "128-501-00352A - B24LS-Black-CE-COVER-SINGLE BIC",
+        "value": "128-501-00352A"
+      },
+      {
+        "label": "128-501-00370A - D23L-RED COVER-EMTRAC BR EMB-CE-NOTY-HMB",
+        "value": "128-501-00370A"
+      },
+      {
+        "label": "128-501-00437A - D23R-RED COVER-EMTRAC BR EMB-CE-NOTY-HMB",
+        "value": "128-501-00437A"
+      },
+      {
+        "label": "128-501-00446A - H4L COV-PG-BR\u0026CE PP EMB NTSOPEN ASS-HMB",
+        "value": "128-501-00446A"
+      },
+      {
+        "label": "128-501-00452A - D31L Cover-B-No Brand, NoAY\u0026 No CE-HMB",
+        "value": "128-501-00452A"
+      },
+      {
+        "label": "128-501-00457A - B20R Cover-Black-NOTY-NOBR-WithCE-SBV",
+        "value": "128-501-00457A"
+      },
+      {
+        "label": "128-501-00458A - B20L Cover-Black-NOTY-NOBR-WithCE-SBV",
+        "value": "128-501-00458A"
+      },
+      {
+        "label": "128-501-00463A - D23L-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00463A"
+      },
+      {
+        "label": "128-501-00464A - H4L AGMCOV-BLK- BR EMB-NOTY-HMB",
+        "value": "128-501-00464A"
+      },
+      {
+        "label": "128-501-00469A - H4L COV-Black-CE PP EMB NTSOPEN ASS-HMB",
+        "value": "128-501-00469A"
+      },
+      {
+        "label": "128-501-00470A - H5L COV-B-CE-NOBR-PP EMB-NTSOPEN ASS-HMB",
+        "value": "128-501-00470A"
+      },
+      {
+        "label": "128-501-00471A - H5R-COVER-PG-AMARONBR\u0026CE-PTSOPEN-ASS-HMB",
+        "value": "128-501-00471A"
+      },
+      {
+        "label": "128-501-00472A - H5L-COVER-PG-AMARONBR\u0026CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00472A"
+      },
+      {
+        "label": "128-501-00477A - H5L-COVER-ORANGE-CE\u0026NOBR-NTSOPEN-ASS-HMB",
+        "value": "128-501-00477A"
+      },
+      {
+        "label": "128-501-00479A - H5R-COVER-B-NO BR-WITHCE-PTSOPEN-ASS-HMB",
+        "value": "128-501-00479A"
+      },
+      {
+        "label": "128-501-00485A - B20R-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00485A"
+      },
+      {
+        "label": "128-501-00486A - B20L-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00486A"
+      },
+      {
+        "label": "128-501-00487A - B24R-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00487A"
+      },
+      {
+        "label": "128-501-00488A - D23R-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00488A"
+      },
+      {
+        "label": "128-501-00489A - D26R-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00489A"
+      },
+      {
+        "label": "128-501-00490A - D26L-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00490A"
+      },
+      {
+        "label": "128-501-00491A - D31R-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00491A"
+      },
+      {
+        "label": "128-501-00492A - D31L-COVER-ELTO BLUE-NOTY-CE-SBV-HMB",
+        "value": "128-501-00492A"
+      },
+      {
+        "label": "128-501-00503A - B24L-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00503A"
+      },
+      {
+        "label": "128-501-00507A - B20LÃ¢ÂÂRED-CE-NO BE-COVER-SBV-HMB",
+        "value": "128-501-00507A"
+      },
+      {
+        "label": "128-501-00508A - B24LÃ¢ÂÂRED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00508A"
+      },
+      {
+        "label": "128-501-00509A - B24LSÃ¢ÂÂRED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00509A"
+      },
+      {
+        "label": "128-501-00510A - D23RÃ¢ÂÂRED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00510A"
+      },
+      {
+        "label": "128-501-00511A - D23LÃ¢ÂÂRED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00511A"
+      },
+      {
+        "label": "128-501-00512A - D26L-RED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00512A"
+      },
+      {
+        "label": "128-501-00513A - D26R-RED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00513A"
+      },
+      {
+        "label": "128-501-00514A - D31R-RED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00514A"
+      },
+      {
+        "label": "128-501-00515A - D31L-RED-CE-NOBE-COVER-SBV-HMB",
+        "value": "128-501-00515A"
+      },
+      {
+        "label": "128-501-00516A - H5-L 2PCOV-BLACK-NOBR-NOCE-NTSOPEN-ASS",
+        "value": "128-501-00516A"
+      },
+      {
+        "label": "128-501-00520A - B20L Cover-Black-No TY-No BR-With CE-HMB",
+        "value": "128-501-00520A"
+      },
+      {
+        "label": "128-501-00521A - B24R COVER-BLACK-NOAY-NO BR-WITHCE-HMB",
+        "value": "128-501-00521A"
+      },
+      {
+        "label": "128-501-00522A - B24L COVER-BLACK-NOAY-NO BR-WITHCE-HMB",
+        "value": "128-501-00522A"
+      },
+      {
+        "label": "128-501-00523A - D23R Cover-Black-NoAY-No BR-With CE-HMB",
+        "value": "128-501-00523A"
+      },
+      {
+        "label": "128-501-00524A - D23L Cover-Black-NoAY-No BR-With CE-HMB",
+        "value": "128-501-00524A"
+      },
+      {
+        "label": "128-501-00525A - D26L Cover-Black-NoAY-No BR-With CE-HMB",
+        "value": "128-501-00525A"
+      },
+      {
+        "label": "128-501-00526A - D26R COVER-BLACK-NOAY-NO BR-WITHCE-HMB",
+        "value": "128-501-00526A"
+      },
+      {
+        "label": "128-501-00527A - D31R COVER-BLACK-NOAY-NO BR-WITHCE-HMB",
+        "value": "128-501-00527A"
+      },
+      {
+        "label": "128-501-00528A - D31L Cover-Black-NoAY-No BR-With CE-HMB",
+        "value": "128-501-00528A"
+      },
+      {
+        "label": "128-501-00529A - B24RS-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00529A"
+      },
+      {
+        "label": "128-501-00530A - B24LS-COVER-ELTO BE-BLUE-CE-SBV-HMB",
+        "value": "128-501-00530A"
+      },
+      {
+        "label": "128-501-00531A - B24LS Cover-Black-NoAY-No BR-WithCE-HMB",
+        "value": "128-501-00531A"
+      },
+      {
+        "label": "128-501-00533A - H5R-COV-ORAN-CE-NOBR-PPEMB-PTSOPN-AS-HMB",
+        "value": "128-501-00533A"
+      },
+      {
+        "label": "128-501-00534A - T6 COV-ORAN-NOBR-NOTY-CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00534A"
+      },
+      {
+        "label": "128-501-00535A - B19L COVER-ORAN-PZ BREM \u0026 NOCE-NoTY-HMB",
+        "value": "128-501-00535A"
+      },
+      {
+        "label": "128-501-00536A - B19R COVER-ORAN-PZ BREM \u0026 NOCE-NoTY-HMB",
+        "value": "128-501-00536A"
+      },
+      {
+        "label": "128-501-00537A - B20R COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00537A"
+      },
+      {
+        "label": "128-501-00538A - B20L COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00538A"
+      },
+      {
+        "label": "128-501-00539A - B24R COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00539A"
+      },
+      {
+        "label": "128-501-00540A - B24L COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00540A"
+      },
+      {
+        "label": "128-501-00541A - B24RS COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00541A"
+      },
+      {
+        "label": "128-501-00542A - B24LS COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00542A"
+      },
+      {
+        "label": "128-501-00543A - D23R COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00543A"
+      },
+      {
+        "label": "128-501-00544A - D23L COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00544A"
+      },
+      {
+        "label": "128-501-00545A - D26R COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00545A"
+      },
+      {
+        "label": "128-501-00546A - D26L COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00546A"
+      },
+      {
+        "label": "128-501-00547A - D31R COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00547A"
+      },
+      {
+        "label": "128-501-00548A - D31L COVER-ORAN-NOBR \u0026 WithCE-NoTY-HMB",
+        "value": "128-501-00548A"
+      },
+      {
+        "label": "128-501-00549A - H4L COV-ORAN-BR\u0026CE PP EMB-NTSOPN ASS-HMB",
+        "value": "128-501-00549A"
+      },
+      {
+        "label": "128-501-00552A - H6L AGM Cover - Jade Green - New Brand",
+        "value": "128-501-00552A"
+      },
+      {
+        "label": "128-501-00559A - B20LCov-LG-NEW BR EMB\u0026CE-NoTy-Duraframe",
+        "value": "128-501-00559A"
+      },
+      {
+        "label": "128-501-00560A - B20RCov-LG-NEW BR EMB\u0026CE-NoTy-Duraframe",
+        "value": "128-501-00560A"
+      },
+      {
+        "label": "128-501-00562A - D26RCov-LG-NEW BR EMB\u0026CE-NoTy- Duraframe",
+        "value": "128-501-00562A"
+      },
+      {
+        "label": "128-501-00564A - D31RCov-LG-NEW BR EMB\u0026CE-NoTy- Duraframe",
+        "value": "128-501-00564A"
+      },
+      {
+        "label": "128-501-00565A - D23LCov-LG-NEW BR EMB\u0026CE-NoTy- Duraframe",
+        "value": "128-501-00565A"
+      },
+      {
+        "label": "128-501-00566A - B24Ls Cov-LG-NW BR.EMB\u0026CE-Noty-Duraframe",
+        "value": "128-501-00566A"
+      },
+      {
+        "label": "128-501-00573A - B20L Cover-LG-NEW BR EMB\u0026CE-No TY",
+        "value": "128-501-00573A"
+      },
+      {
+        "label": "128-501-00573A - B20R Cover-LG-NEW BR EMB\u0026CE-NoAY",
+        "value": "128-501-00573A"
+      },
+      {
+        "label": "128-501-00575A - D26LCov-LG-NEW BR EMB\u0026CE-NoTy- Duraframe",
+        "value": "128-501-00575A"
+      },
+      {
+        "label": "128-501-00576A - D31LCov-LG-NEW BR EMB\u0026CE-NoTy- Duraframe",
+        "value": "128-501-00576A"
+      },
+      {
+        "label": "128-501-00577A - B24L Cov-LG-NEWBR\u0026CE-NoTY(ST)DURAFRAME",
+        "value": "128-501-00577A"
+      },
+      {
+        "label": "128-501-00578A - H4L COV-LG-BR\u0026CE PP EMB NTSOPEN ASS",
+        "value": "128-501-00578A"
+      },
+      {
+        "label": "128-501-00579A - H4R-COVER-LG-AMARON BR\u0026CE-PTSOPEN-ASS",
+        "value": "128-501-00579A"
+      },
+      {
+        "label": "128-501-00585A - D23L Cover-LG-NEW BR.EMB \u0026 CE NoAY",
+        "value": "128-501-00585A"
+      },
+      {
+        "label": "128-501-00588A - D23R Cover-LG-NEW BR.EMB \u0026 CE No TY",
+        "value": "128-501-00588A"
+      },
+      {
+        "label": "128-501-00589A - RECYP D31L COV-B-AMARON BR EMB-NOCE\u0026NOTY",
+        "value": "128-501-00589A"
+      },
+      {
+        "label": "128-501-00590A - RECYP D26L COV-B-BR EMB-NO CE\u0026NO TY",
+        "value": "128-501-00590A"
+      },
+      {
+        "label": "128-501-00591A - RECYP B20L COV-B-NEW BR EMB-NOTY\u0026NOCE-P",
+        "value": "128-501-00591A"
+      },
+      {
+        "label": "128-501-00598A - H4L AGMCOV-JG-BR EMB-SR-HMB",
+        "value": "128-501-00598A"
+      },
+      {
+        "label": "128-501-00599A - H5L AGMCOV-JG-BR EMB-SR-HMB",
+        "value": "128-501-00599A"
+      },
+      {
+        "label": "128-501-00601A - H7L AGMCOV-JG-BR EMB-SR-HMB",
+        "value": "128-501-00601A"
+      },
+      {
+        "label": "128-501-00602A - H8L AGMCOV-JG-BR EMB-SR-HMB",
+        "value": "128-501-00602A"
+      },
+      {
+        "label": "128-501-00605A - RECYP B19 R COV-B-NEW-BRÃÂ  EMB-No CE\u0026NOTY",
+        "value": "128-501-00605A"
+      },
+      {
+        "label": "128-501-00607A - RECYP-D26R COV-B-AMARON BR EMB-NOTY\u0026NOCE",
+        "value": "128-501-00607A"
+      },
+      {
+        "label": "128-501-00608A - RECYP-B20R COV-B-NEW BR EMB-NO CE\u0026NOAY",
+        "value": "128-501-00608A"
+      },
+      {
+        "label": "128-501-00614A - B20L cover -O-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00614A"
+      },
+      {
+        "label": "128-501-00615A - B20R cover -O-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00615A"
+      },
+      {
+        "label": "128-501-00622A - D23L cover-O-NO PZ BREB\u0026WITH CE-NoAY",
+        "value": "128-501-00622A"
+      },
+      {
+        "label": "128-501-00623A - B24LS cover -ORAN-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00623A"
+      },
+      {
+        "label": "128-501-00624A - D26L cover-O-PZ BREB\u0026WITH CE-NoAY",
+        "value": "128-501-00624A"
+      },
+      {
+        "label": "128-501-00625A - D26R cover-O-PZ BREB\u0026WITH CE-NoAY",
+        "value": "128-501-00625A"
+      },
+      {
+        "label": "128-501-00626A - D31R cover-O-PZ BREB\u0026WITH CE-NoAY",
+        "value": "128-501-00626A"
+      },
+      {
+        "label": "128-501-00627A - D31L cover -O-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00627A"
+      },
+      {
+        "label": "128-501-00628A - D26R cover-B-PZ BREB\u0026WITH CE-NoAY",
+        "value": "128-501-00628A"
+      },
+      {
+        "label": "128-501-00629A - D26L cover -B-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00629A"
+      },
+      {
+        "label": "128-501-00630A - D31R cover -B-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00630A"
+      },
+      {
+        "label": "128-501-00633A - B20R-ORAN COVER-PZ BR EMB-NOCE-NOTY-HMB",
+        "value": "128-501-00633A"
+      },
+      {
+        "label": "128-501-00634A - B20L-ORAN COVER-PZ BR EMB-NOCE-NOTY-HMB",
+        "value": "128-501-00634A"
+      },
+      {
+        "label": "128-501-00635A - B24R-ORAN COVER-PZ BR-NOCE-NOTY-HMB",
+        "value": "128-501-00635A"
+      },
+      {
+        "label": "128-501-00636A - B24L-ORAN COVER-PZ BR-NOCE-NOTY-HMB",
+        "value": "128-501-00636A"
+      },
+      {
+        "label": "128-501-00637A - B24RS-ORAN COVR-PZ BR-NOCE-NOTY-HMB",
+        "value": "128-501-00637A"
+      },
+      {
+        "label": "128-501-00638A - B24LS-ORAN COVR-PZ BR-NOCE-NOTY-HMB",
+        "value": "128-501-00638A"
+      },
+      {
+        "label": "128-501-00639A - D23R-ORAN COVER-NO BR-NOCE-NOTY-HMB",
+        "value": "128-501-00639A"
+      },
+      {
+        "label": "128-501-00640A - D23L-ORAN COVER-NO BR-NOCE-NOTY-HMB",
+        "value": "128-501-00640A"
+      },
+      {
+        "label": "128-501-00641A - D26R-ORAN COVER-PZ BR EMB-NOCE-NOTY-HMB",
+        "value": "128-501-00641A"
+      },
+      {
+        "label": "128-501-00642A - D26L-ORAN COVER-PZ BR EMB-NOCE-NOTY-HMB",
+        "value": "128-501-00642A"
+      },
+      {
+        "label": "128-501-00643A - D31R-ORAN COVER-PZ BR EMB-NOCE-NOTY-HMB",
+        "value": "128-501-00643A"
+      },
+      {
+        "label": "128-501-00644A - D31L-ORAN COVER-PZ BR EMB-NOCE-NOTY-HMB",
+        "value": "128-501-00644A"
+      },
+      {
+        "label": "128-501-00651A - H4L-COVR-ORAN-PZBE-NOCE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00651A"
+      },
+      {
+        "label": "128-501-00652A - H5L-COVR-ORAN-NOBR-NOCE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00652A"
+      },
+      {
+        "label": "128-501-00653A - T6LCOV-ORAN-PZBE-NOTY-NOCE-NTSOPNASS-HMB",
+        "value": "128-501-00653A"
+      },
+      {
+        "label": "128-501-00655A - B24Ls Cover-LG-NEW BR.EMB\u0026CE-NoTY-B.T-H",
+        "value": "128-501-00655A"
+      },
+      {
+        "label": "128-501-00656A - B24Rs Cover-LG-NEW BR.EMB\u0026CE-NoTY-B.T-H",
+        "value": "128-501-00656A"
+      },
+      {
+        "label": "128-501-00657A - B24R Cover-LG-NEW BR EMB\u0026CE-No TY-S.T-H",
+        "value": "128-501-00657A"
+      },
+      {
+        "label": "128-501-00658A - B24L Cover-LG-NEW BR EMB\u0026CE-No TY-S.T-H",
+        "value": "128-501-00658A"
+      },
+      {
+        "label": "128-501-00659A - D23L Cover-LG-NEW BR. EMB \u0026 CE NoAY-HMB",
+        "value": "128-501-00659A"
+      },
+      {
+        "label": "128-501-00660A - D23R Cover-LG-NEW BR. EMB \u0026 CE NoAY-HMB",
+        "value": "128-501-00660A"
+      },
+      {
+        "label": "128-501-00661A - B20L Cover-LG-NEW BR EMB\u0026CE-No TY-HMB",
+        "value": "128-501-00661A"
+      },
+      {
+        "label": "128-501-00662A - B20R Cover-LG-NEW BR EMB\u0026CE-No TY-HMB",
+        "value": "128-501-00662A"
+      },
+      {
+        "label": "128-501-00665A - D31R Cover-LG-NEW BR EMB \u0026CE-No TY-HMB",
+        "value": "128-501-00665A"
+      },
+      {
+        "label": "128-501-00666A - D31L Cover-LG-NEW BR EMB \u0026CE-NoTY-HMB",
+        "value": "128-501-00666A"
+      },
+      {
+        "label": "128-501-00667A - H4L AGMCOV-BLK-NO BR EMB-NOTY-HMB",
+        "value": "128-501-00667A"
+      },
+      {
+        "label": "128-501-00668A - H5L AGMCOV-BLK-NO BR EMB-NOTY-HMB",
+        "value": "128-501-00668A"
+      },
+      {
+        "label": "128-501-00669A - H6L AGMCOV-BLK-NO BR EMB-NOTY-HMB",
+        "value": "128-501-00669A"
+      },
+      {
+        "label": "128-501-00670A - H7L AGMCOV-BLK-NO BR EMB-NOTY-HMB",
+        "value": "128-501-00670A"
+      },
+      {
+        "label": "128-501-00671A - H8L AGMCOV-BLK-NO BR EMB-NOTY-HMB",
+        "value": "128-501-00671A"
+      },
+      {
+        "label": "128-501-00672A - D26L Cover-LG-NEW BR EMB \u0026CE-NoTY-HMB",
+        "value": "128-501-00672A"
+      },
+      {
+        "label": "128-501-00673A - D26R Cover-LG-NEW BR EMB \u0026CE-NoAY-HMB",
+        "value": "128-501-00673A"
+      },
+      {
+        "label": "128-501-00674A - B20R COV-B-NO BR EMB \u0026 NO CE-No TY",
+        "value": "128-501-00674A"
+      },
+      {
+        "label": "128-501-00675A - B20L COV-B-NO BR EMB \u0026NO CE-No TY",
+        "value": "128-501-00675A"
+      },
+      {
+        "label": "128-501-00676A - D31R COV-ELITO RED-NO CE-NO BR EMB",
+        "value": "128-501-00676A"
+      },
+      {
+        "label": "128-501-00677A - D31L COV-ELITO RED-NO CE-NO BR EMB",
+        "value": "128-501-00677A"
+      },
+      {
+        "label": "128-501-00678A - D23L COV-ELITO RED-NO CE-NO BR EMB",
+        "value": "128-501-00678A"
+      },
+      {
+        "label": "128-501-00679A - D26L COV-ELITO RED-NO CE-NO BR EMB",
+        "value": "128-501-00679A"
+      },
+      {
+        "label": "128-501-00680A - D26R COV-ELITO RED-NO CE-NO BR EMB",
+        "value": "128-501-00680A"
+      },
+      {
+        "label": "128-501-00681A - B24Ls COV-ELIT RED-NO CE-NOBR.EMB\u0026(B.T",
+        "value": "128-501-00681A"
+      },
+      {
+        "label": "128-501-00682A - T6LCOV-ELT RED- NO CE-NOBR\u0026 PPEMB NTSOPN",
+        "value": "128-501-00682A"
+      },
+      {
+        "label": "128-501-00683A - H4RCOV-ELT RED-NO CE-NOBRE PPEMB NTSOPN",
+        "value": "128-501-00683A"
+      },
+      {
+        "label": "128-501-00684A - H4LCOV-ELT RED- NO CE-NOBR\u0026PPEMB NTSOPNA",
+        "value": "128-501-00684A"
+      },
+      {
+        "label": "128-501-00685A - B20L COV-ELIT RED- NO CE-NO BR \u0026 -NoT",
+        "value": "128-501-00685A"
+      },
+      {
+        "label": "128-501-00686A - B20R COV-ELITO RED- NO CE-NO BR \u0026 -NoT",
+        "value": "128-501-00686A"
+      },
+      {
+        "label": "128-501-00687A - D26L COVER-LG-NEW BR EMB\u0026NO CE-NOAY-HMB",
+        "value": "128-501-00687A"
+      },
+      {
+        "label": "128-501-00688A - D26R COVER-LG-NEW BR EMB\u0026NO CE-NOAY-HMB",
+        "value": "128-501-00688A"
+      },
+      {
+        "label": "128-501-00689A - B24RS COV-LG-NEW BR EMB\u0026NO CE NOTY-B.T-H",
+        "value": "128-501-00689A"
+      },
+      {
+        "label": "128-501-00690A - B24LS COV-LG-NEW BR EMB\u0026NO CE NOTY-B.T-H",
+        "value": "128-501-00690A"
+      },
+      {
+        "label": "128-501-00691A - B20L COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00691A"
+      },
+      {
+        "label": "128-501-00692A - B20R COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00692A"
+      },
+      {
+        "label": "128-501-00695A - D31L COVER-LG-NEW BR EMB\u0026NO CE NOAY-HMB",
+        "value": "128-501-00695A"
+      },
+      {
+        "label": "128-501-00696A - D31R COVER-LG-NEW BR EMB\u0026NO CE NOAY-HMB",
+        "value": "128-501-00696A"
+      },
+      {
+        "label": "128-501-00697A - B24R COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00697A"
+      },
+      {
+        "label": "128-501-00698A - B24L COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00698A"
+      },
+      {
+        "label": "128-501-00699A - D23R COVER-LG-NEW BR EMB\u0026NO CE NOAY-HMB",
+        "value": "128-501-00699A"
+      },
+      {
+        "label": "128-501-00700A - D23L COVER-LG-NEW BR EMB\u0026NO CE NOAY-HMB",
+        "value": "128-501-00700A"
+      },
+      {
+        "label": "128-501-00701A - H5L AGMCOV-BLK-BR EMB-NOTY-HMB",
+        "value": "128-501-00701A"
+      },
+      {
+        "label": "128-501-00702A - H5R-COVER-LG-AMARONBR\u0026CE-PTSOPEN-ASS-HMB",
+        "value": "128-501-00702A"
+      },
+      {
+        "label": "128-501-00703A - H5L-COVER-LG-AMARONBR\u0026CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00703A"
+      },
+      {
+        "label": "128-501-00704A - T6L COV-LG-AMARON BR\u0026CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00704A"
+      },
+      {
+        "label": "128-501-00707 - T6RCOV-ORAN-PZBE-NOTY-NOCE-NTSOPNASS-HMB",
+        "value": "128-501-00707"
+      },
+      {
+        "label": "128-501-00725A - H4L COV-LG-BR\u0026CE PP EMB NTSOPEN ASS-HMB",
+        "value": "128-501-00725A"
+      },
+      {
+        "label": "128-501-00726A - H4L COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00726A"
+      },
+      {
+        "label": "128-501-00727A - H5L COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00727A"
+      },
+      {
+        "label": "128-501-00728A - T6L COVER-LG-NEW BR EMB\u0026NO CE NO TY-HMB",
+        "value": "128-501-00728A"
+      },
+      {
+        "label": "128-501-00730A - B20L Cov-LG-NEW BR EMB\u0026CE-NOTY- DURA-HMB",
+        "value": "128-501-00730A"
+      },
+      {
+        "label": "128-501-00731A - B24R Cov-LG-NEW BR EMB\u0026CE-NOTY- DURA-HMB",
+        "value": "128-501-00731A"
+      },
+      {
+        "label": "128-501-00732A - D23L Cov-LG-NEW BR EMB\u0026CE-NOTY- DURA-HMB",
+        "value": "128-501-00732A"
+      },
+      {
+        "label": "128-501-00733A - D26L Cov-LG-NEW BR EMB\u0026CE-NOTY- DURA-HMB",
+        "value": "128-501-00733A"
+      },
+      {
+        "label": "128-501-00734A - D31L Cov-LG-NEW BR EMB\u0026CE-NOTY-DURA-HMB",
+        "value": "128-501-00734A"
+      },
+      {
+        "label": "128-501-00735A - B19L-AMARON-PZBE-BLACK-NOCE COVER-P",
+        "value": "128-501-00735A"
+      },
+      {
+        "label": "128-501-00737A - B20R Cov-LG-NEW BR EMB\u0026CE-NOTY-DURA-HMB",
+        "value": "128-501-00737A"
+      },
+      {
+        "label": "128-501-00741A - D23R Cov-LG-NEW BR EMB\u0026CE-NOTY- DURA-HMB",
+        "value": "128-501-00741A"
+      },
+      {
+        "label": "128-501-00742A - H4R Cov-LG-AMARON BR\u0026CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00742A"
+      },
+      {
+        "label": "128-501-00749A - B24L Cov-LG-NEW BR EMB\u0026CE-NOTY- DURA-HMB",
+        "value": "128-501-00749A"
+      },
+      {
+        "label": "128-501-00750A - B24Ls Cov-LG-BR.EM\u0026CE-NoTY(B.T)-DURA-HMB",
+        "value": "128-501-00750A"
+      },
+      {
+        "label": "128-501-00760A - B20L COV-ELIT RED-WITHCE-NO BR \u0026NoT-HMB",
+        "value": "128-501-00760A"
+      },
+      {
+        "label": "128-501-00761A - B20R COV-ELIT RED- WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00761A"
+      },
+      {
+        "label": "128-501-00762A - D26L COV-ELITO RED-WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00762A"
+      },
+      {
+        "label": "128-501-00763A - D26R COV-ELITO RED-WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00763A"
+      },
+      {
+        "label": "128-501-00764A - D31L COV-ELITO RED-WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00764A"
+      },
+      {
+        "label": "128-501-00765A - D31R COV-ELITO RED-WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00765A"
+      },
+      {
+        "label": "128-501-00766A - B24L COV-ELITRED-WITHCE-NOBREMB-HMB",
+        "value": "128-501-00766A"
+      },
+      {
+        "label": "128-501-00772A - H5L-COV-ELITO RED-NOBR-CE-NTSOPEN-AS-HMB",
+        "value": "128-501-00772A"
+      },
+      {
+        "label": "128-501-00773A - T6L-COV-ELTO-RED-NOBR-CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00773A"
+      },
+      {
+        "label": "128-501-00775A - B24R-COV-ELITO RED-NOBR-CE-NOTY-HMB",
+        "value": "128-501-00775A"
+      },
+      {
+        "label": "128-501-00776A - RECYP D26L cover-B-PZ BREB\u0026WITH CE-No TY",
+        "value": "128-501-00776A"
+      },
+      {
+        "label": "128-501-00777A - RECYP D26R cover-B-PZ BREB\u0026WITH CE-NoTY",
+        "value": "128-501-00777A"
+      },
+      {
+        "label": "128-501-00778A - RECYP B19R-PZBE-BLACK-NOCE COVER-P",
+        "value": "128-501-00778A"
+      },
+      {
+        "label": "128-501-00779A - RECYP B19L-PZBE-BLACK-NOCE COVER-P",
+        "value": "128-501-00779A"
+      },
+      {
+        "label": "128-501-00780A - B19L COV-PG-HANDLE-NEWBREM \u0026 CE-NOTY-HMB",
+        "value": "128-501-00780A"
+      },
+      {
+        "label": "128-501-00781A - B19R COV-PG-HANDLE-NEWBREM \u0026 CE-NOTY-HMB",
+        "value": "128-501-00781A"
+      },
+      {
+        "label": "128-501-00784A - D26L-NEW SBV COV BLACK-NOTY-NO BRÃ¢ÂÂWITHCE",
+        "value": "128-501-00784A"
+      },
+      {
+        "label": "128-501-00785A - D26L-NEW SBV COV RED-CE-NO BR-HMB",
+        "value": "128-501-00785A"
+      },
+      {
+        "label": "128-501-00786A - D26R-NEW SBV COV RED-CE-NO BR-HMB",
+        "value": "128-501-00786A"
+      },
+      {
+        "label": "128-501-00787A - D26R-NEW SBV COV BLUE-ELTO BR-CE-HMB",
+        "value": "128-501-00787A"
+      },
+      {
+        "label": "128-501-00788A - D26L-NEW SBV COV BLUE-ELTO BR-CE-HMB",
+        "value": "128-501-00788A"
+      },
+      {
+        "label": "128-501-00789A - D26R-NEW SBV COV BLACK-NOTY-CE-NO BR-HMB",
+        "value": "128-501-00789A"
+      },
+      {
+        "label": "128-501-00790A - D26L-NEW SBV COV BLACK-NOTY-CE-NO BR-HMB",
+        "value": "128-501-00790A"
+      },
+      {
+        "label": "128-501-00795A - D31R-NEW SBV COV-BLUE-ELTO BR-CE-HMB",
+        "value": "128-501-00795A"
+      },
+      {
+        "label": "128-501-00796A - D31L-NEW SBV COV-BLUE-ELTO BR-CE-HMB",
+        "value": "128-501-00796A"
+      },
+      {
+        "label": "128-501-00797A - D31R-NEW SBV COV-BLACK-NOTY-NO BR-CE-HMB",
+        "value": "128-501-00797A"
+      },
+      {
+        "label": "128-501-00798A - D31L-NEW SBV COV-BLACK-NOTY-NO BR-CE-HMB",
+        "value": "128-501-00798A"
+      },
+      {
+        "label": "128-501-00800A - D26R-NEW SBV COV BLACK-NOTY-NO BRÃ¢ÂÂWITHCE",
+        "value": "128-501-00800A"
+      },
+      {
+        "label": "128-501-00801A - B24LS COV-ELITO RED-WITHCE-NOBREMB-HMB",
+        "value": "128-501-00801A"
+      },
+      {
+        "label": "128-501-00802A - B24RS COV-ELITO RED-WITHCE-NOBREMB-HMB",
+        "value": "128-501-00802A"
+      },
+      {
+        "label": "128-501-00803A - D23R COV-ELITO RED- WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00803A"
+      },
+      {
+        "label": "128-501-00804A - D23L COV-ELITO RED- WITHCE-NO BR EMB-HMB",
+        "value": "128-501-00804A"
+      },
+      {
+        "label": "128-501-00819A - H4L-COV-ELTO-RED-NOBR-CE-NTSOPEN-ASS-HMB",
+        "value": "128-501-00819A"
+      },
+      {
+        "label": "128-501-00820A - B20R-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00820A"
+      },
+      {
+        "label": "128-501-00821A - B20L-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00821A"
+      },
+      {
+        "label": "128-501-00822A - B24R-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00822A"
+      },
+      {
+        "label": "128-501-00823A - B24L-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00823A"
+      },
+      {
+        "label": "128-501-00824A - D23L-ORAN COVER-NOBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00824A"
+      },
+      {
+        "label": "128-501-00825A - B19L-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00825A"
+      },
+      {
+        "label": "128-501-00826A - B19R-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00826A"
+      },
+      {
+        "label": "128-501-00829A - D26L-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00829A"
+      },
+      {
+        "label": "128-501-00830A - D26R-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00830A"
+      },
+      {
+        "label": "128-501-00831A - D31L-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00831A"
+      },
+      {
+        "label": "128-501-00832A - D31R-ORAN COVER-PZBR EM\u0026 WithCE-NOTY-HMB",
+        "value": "128-501-00832A"
+      },
+      {
+        "label": "128-501-00834A - T6L-ORAN COVR-PZBE-CE-NOTY-NTSOPNASS-HMB",
+        "value": "128-501-00834A"
+      },
+      {
+        "label": "128-501-00835A - T6R-ORAN COVR-PZBE-CE-NOTY-NTSOPNASS-HMB",
+        "value": "128-501-00835A"
+      },
+      {
+        "label": "128-501-00857A - B24RS COVER-BLACK-NO TY-NO BR-WITHCE-HMB",
+        "value": "128-501-00857A"
+      },
+      {
+        "label": "128-501-00858A - D26R Cover-B-No(BR\u0026CE\u0026TY)-SBV-HMB",
+        "value": "128-501-00858A"
+      },
+      {
+        "label": "128-502-51007A - T6L COV-B-NOBR-NOTY\u0026NOCE-FORD",
+        "value": "128-502-51007A"
+      },
+      {
+        "label": "128-502-55019A - B19R Cover-B-No BR\u0026NoTY\u0026NoCE",
+        "value": "128-502-55019A"
+      },
+      {
+        "label": "128-502-55020A - B19L Cover-B-No BR\u0026NoTY\u0026NoCE",
+        "value": "128-502-55020A"
+      },
+      {
+        "label": "128-504-00081A - T6 Cover-B-NOBR-NOTY-WithCE-NTSOPEN-ASS",
+        "value": "128-504-00081A"
+      },
+      {
+        "label": "128-504-00088A - GR29H 1-Piece Cov Lter-B-NoCE\u0026TY-C2-INV-",
+        "value": "128-504-00088A"
+      },
+      {
+        "label": "128-504-00103A - T6 COVER-ORANGE-PZBR-NOTY-CE-NTSOPEN-ASS",
+        "value": "128-504-00103A"
+      },
+      {
+        "label": "128-504-00123A - Gr.29H LAWO PIECE COV-B-NO CE\u0026TY-C1-IMD",
+        "value": "128-504-00123A"
+      },
+      {
+        "label": "128-504-00128A - N100R COVER-B-NTD-CE-NO TY-HCV",
+        "value": "128-504-00128A"
+      },
+      {
+        "label": "128-504-00130A - N100 L COVER-B-NTD-CE-NO TY-HCV",
+        "value": "128-504-00130A"
+      },
+      {
+        "label": "128-504-00134A - N100 COVER-NTD-ORANGE-CE-NO TY-HCV",
+        "value": "128-504-00134A"
+      },
+      {
+        "label": "128-504-00141A - N100 COVER-B-NTD-NO CE-NO TY-HCV",
+        "value": "128-504-00141A"
+      },
+      {
+        "label": "128-504-00153A - N100 L COVER-NTD-ORANGE-CE-NOAY-HCV",
+        "value": "128-504-00153A"
+      },
+      {
+        "label": "128-504-00163A - H6L COV-B-CE-PP EMB-NTS OPEN ASS-FORD",
+        "value": "128-504-00163A"
+      },
+      {
+        "label": "128-504-00166A - T6R-COVER-PG-AMARON BR\u0026CE PTS OPEN ASSY",
+        "value": "128-504-00166A"
+      },
+      {
+        "label": "128-504-00168A - H6L-2PCOV-B-BR-NOCE-PPEMB",
+        "value": "128-504-00168A"
+      },
+      {
+        "label": "128-504-00172A - T6L COV-PG-AMARON BR\u0026CE-NTSOPEN-ASS-HMB",
+        "value": "128-504-00172A"
+      },
+      {
+        "label": "128-504-00174A - T6COV-B-NOBR-NOTY-WITHCE-NTSOPEN-ASS-HMB",
+        "value": "128-504-00174A"
+      },
+      {
+        "label": "128-504-00177A - T6R-COV-PG-AMARON BR\u0026CE-PTS OPEN-ASS-HMB",
+        "value": "128-504-00177A"
+      },
+      {
+        "label": "128-504-00181A - GR29H-L 1PC-B-NTD-CE-NOTY-C1-HCV-NEW",
+        "value": "128-504-00181A"
+      },
+      {
+        "label": "128-504-00182A - GR29H-R 1PC-B-NTD-CE-NOTY-C1-HCV-NEW",
+        "value": "128-504-00182A"
+      },
+      {
+        "label": "128-504-00185A - GR29H-R 1PC-ORAN-NTD-CE-NOTY-C1-HCV-NEW",
+        "value": "128-504-00185A"
+      },
+      {
+        "label": "128-504-00186A - GR29H-L 1PC-ORAN-NTD-CE-NOTY-C1-HCV-NEW",
+        "value": "128-504-00186A"
+      },
+      {
+        "label": "128-504-00193A - N100R Cov-B-R Ter-CE-NO TY-HCV",
+        "value": "128-504-00193A"
+      },
+      {
+        "label": "128-504-00196A - N100R Cov-B-R Ter-NoCE-NO TY-HCV",
+        "value": "128-504-00196A"
+      },
+      {
+        "label": "128-504-00199A - RECYP N100 L COVER-B-NTD-CE-NO TY-HCV",
+        "value": "128-504-00199A"
+      },
+      {
+        "label": "128-504-00200A - RECYP GR29H-L 1P COV-B-NTD-CE-NOTY-C1HCV",
+        "value": "128-504-00200A"
+      },
+      {
+        "label": "128-504-00207A - RECYP-GR29H-R 1PC-B-NTD-CE-NOTY-C1-HCV",
+        "value": "128-504-00207A"
+      },
+      {
+        "label": "128-504-00208A - RECYP-N100R-COVER-B-NTD-CE-NOAY-HCV",
+        "value": "128-504-00208A"
+      },
+      {
+        "label": "128-504-00209A - T6 COVER-ORNGE-PZBR\u0026CE PPEMB NTSOPEN ASS",
+        "value": "128-504-00209A"
+      },
+      {
+        "label": "128-506-00001A - D31R Cover-B-No Brand,No TY\u0026 No CE",
+        "value": "128-506-00001A"
+      },
+      {
+        "label": "128-506-00007A - D31L Cover-B-No Brand, No TY\u0026 No CE",
+        "value": "128-506-00007A"
+      },
+      {
+        "label": "128-506-00019A - D31R Cover-Black-NoTY-NoBRÃ¢ÂÂwith CE-SBV",
+        "value": "128-506-00019A"
+      },
+      {
+        "label": "128-506-00020A - D31L Cover-Black-NoTY-NoBRÃ¢ÂÂwith CE-SBV",
+        "value": "128-506-00020A"
+      },
+      {
+        "label": "128-506-00027A - RECYP-D31R COV-B-No Brand-NOAY\u0026 NO CE",
+        "value": "128-506-00027A"
+      },
+      {
+        "label": "128-506-00028A - RECYP-D31L COV-B-No Brand-NOAY\u0026 NO CE",
+        "value": "128-506-00028A"
+      },
+      {
+        "label": "128-506-00029A - RECYP D31R COV-B-AMARON BR EMB-NOCE\u0026NOTY",
+        "value": "128-506-00029A"
+      },
+      {
+        "label": "128-508-00008A - B20R Cover-Black-No TY-No BR-With CE",
+        "value": "128-508-00008A"
+      },
+      {
+        "label": "128-508-00009A - B20L Cover-Black-No TY-No BR-With CE",
+        "value": "128-508-00009A"
+      },
+      {
+        "label": "128-508-00012A - D26R Cover-Black-No TY-No BR-With CE",
+        "value": "128-508-00012A"
+      },
+      {
+        "label": "128-508-00013A - D26L Cover-Black-No TY-No BR-With CE",
+        "value": "128-508-00013A"
+      },
+      {
+        "label": "128-509-00005A - GR65R-Cover-LG-GM-Brand-HMB",
+        "value": "128-509-00005A"
+      },
+      {
+        "label": "128-509-00009A - M24R-COVER-LG-GM-BRAND \u0026 CE-MT-ASG-P",
+        "value": "128-509-00009A"
+      },
+      {
+        "label": "128-509-00013A - M27R-COVER-LG-GM-BRAND \u0026 CE-MT-ASG-P",
+        "value": "128-509-00013A"
+      },
+      {
+        "label": "128-509-00014A - M27L-COVER-LG-GM-BRAND \u0026 CE-MT-ASG-P",
+        "value": "128-509-00014A"
+      },
+      {
+        "label": "128-509-00017A - U1R COVER-LG-GM-BRAND \u0026 No CE-LT-P",
+        "value": "128-509-00017A"
+      },
+      {
+        "label": "128-509-00018A - GR65R-Cover-OR-GM-NO BRAND-NO CE-HMB",
+        "value": "128-509-00018A"
+      },
+      {
+        "label": "128-509-00020A - GR31R-2PCOVER+HANDLE-BL-BRAND\u0026CE-EXT RND",
+        "value": "128-509-00020A"
+      },
+      {
+        "label": "128-509-00021A - GR31R-2PCOVER+HANDLE-BL-BRAND\u0026CE-EXT STD",
+        "value": "128-509-00021A"
+      },
+      {
+        "label": "128-509-00022A - M31R-2PCOVER+HANDLE-LG-BRAND \u0026 CE-MT-P",
+        "value": "128-509-00022A"
+      },
+      {
+        "label": "128-509-00023A - M31L-2PCOVER+HANDLE-LG-BRAND \u0026 CE-MT-P",
+        "value": "128-509-00023A"
+      },
+      {
+        "label": "128-751-00002A - 12V5Ah Cover Assy",
+        "value": "128-751-00002A"
+      },
+      {
+        "label": "128-751-00008A - 12V5Ah Grey Cover Assy",
+        "value": "128-751-00008A"
+      },
+      {
+        "label": "128-751-00014A - 12V-5Ah Power Zone Cover Assy",
+        "value": "128-751-00014A"
+      },
+      {
+        "label": "128-751-00017A - MF3/4/5 Cover Assy - Black color",
+        "value": "128-751-00017A"
+      },
+      {
+        "label": "128-751-00019A - 3/4/6Ah Cover Assy - Geen color",
+        "value": "128-751-00019A"
+      },
+      {
+        "label": "128-751-00020A - 3/4/6Ah Cover Assy - Orange color",
+        "value": "128-751-00020A"
+      },
+      {
+        "label": "128-751-00023A - 12V-5Ah Cover Assy Ã¢ÂÂ Silver Color",
+        "value": "128-751-00023A"
+      },
+      {
+        "label": "128-751-00025A - 3/4/6Ah Cover Assy - Grey color",
+        "value": "128-751-00025A"
+      },
+      {
+        "label": "128-751-00026A - 7Ah Cover Assy - Green color",
+        "value": "128-751-00026A"
+      },
+      {
+        "label": "128-751-00028A - 7Ah Cover Assy - Orange Color",
+        "value": "128-751-00028A"
+      },
+      {
+        "label": "128-751-00033A - 5Ah Cover Assembly - Yellow Color",
+        "value": "128-751-00033A"
+      },
+      {
+        "label": "128-751-00035A - 3Ah,4Ah\u00266Ah Cover Assembly - Yellow Clr",
+        "value": "128-751-00035A"
+      },
+      {
+        "label": "128-751-00046A - 3,4,6Ah Cover AssyPlain insrt-Silver Clr",
+        "value": "128-751-00046A"
+      },
+      {
+        "label": "128-751-00047A - 7Ah Cover Assy (Plain insrt)-Grey Clr",
+        "value": "128-751-00047A"
+      },
+      {
+        "label": "128-751-00048A - 7Ah Cover Assy (Plain insrt)-Silver Clr",
+        "value": "128-751-00048A"
+      },
+      {
+        "label": "128-751-00049A - 7Ah Cover Assy (Plain insrt)-Yellow Clr",
+        "value": "128-751-00049A"
+      },
+      {
+        "label": "133-000-00006A - 65AH/100AH/GR.29H HANDLE",
+        "value": "133-000-00006A"
+      },
+      {
+        "label": "133-000-00009A - GRP29H Handle-White-For Lucas",
+        "value": "133-000-00009A"
+      },
+      {
+        "label": "133-000-00010A - 65Ah/100Ah/Gr.29H Handle-Silver",
+        "value": "133-000-00010A"
+      },
+      {
+        "label": "133-000-00015A - 65Ah/100Ah-FRPPCP V0 D.GREY HANDLE",
+        "value": "133-000-00015A"
+      },
+      {
+        "label": "133-000-00018A - NEW 130Ah/160Ah/200Ah HANDLE-SILVER",
+        "value": "133-000-00018A"
+      },
+      {
+        "label": "133-000-00023A - NV0FRPPCP 130AH/160AH/200AH HANDLE",
+        "value": "133-000-00023A"
+      },
+      {
+        "label": "133-000-00025A - N100/N120 HANDLE-BLACK-P",
+        "value": "133-000-00025A"
+      },
+      {
+        "label": "133-000-00026A - N100/N120 HANDLE-White",
+        "value": "133-000-00026A"
+      },
+      {
+        "label": "133-000-00027A - N100/N120 HANDLE-Orange",
+        "value": "133-000-00027A"
+      },
+      {
+        "label": "133-000-10015A - RLY 70 FRPPCPV2 Ind Silver Handle",
+        "value": "133-000-10015A"
+      },
+      {
+        "label": "133-016-00001A - FAT FRPPCPNV0 DGREY HANDLE",
+        "value": "133-016-00001A"
+      },
+      {
+        "label": "133-201-00001A - 6V120Ah FRPPCPV2 Handle",
+        "value": "133-201-00001A"
+      },
+      {
+        "label": "133-501-00007A - HANDLE-2PG-PPCP",
+        "value": "133-501-00007A"
+      },
+      {
+        "label": "133-501-00010A - Handle-1 PG-PPCP",
+        "value": "133-501-00010A"
+      },
+      {
+        "label": "133-501-00018A - HANDLE1-B-PPCP GLOSSY FINISH-MSIL",
+        "value": "133-501-00018A"
+      },
+      {
+        "label": "133-501-00019A - HANDLE1-R-PPCP GLOSSY FINISH-MSIL",
+        "value": "133-501-00019A"
+      },
+      {
+        "label": "133-501-00020A - HANDLE-2-PPCP-ORANGE",
+        "value": "133-501-00020A"
+      },
+      {
+        "label": "133-501-00024A - Handle-2 RED PPCP",
+        "value": "133-501-00024A"
+      },
+      {
+        "label": "133-501-00025A - HANDLE-2 PPCP BLACK GLOSSY FINSHING",
+        "value": "133-501-00025A"
+      },
+      {
+        "label": "133-501-00030A - T6 HANDLE-PG-P",
+        "value": "133-501-00030A"
+      },
+      {
+        "label": "133-501-00032A - T6 HANDLE-BLACK-P",
+        "value": "133-501-00032A"
+      },
+      {
+        "label": "133-501-00033A - T6 HANDLE-ORANGE-P",
+        "value": "133-501-00033A"
+      },
+      {
+        "label": "133-501-00034A - HANDLE 1-ORANGE-PPCP",
+        "value": "133-501-00034A"
+      },
+      {
+        "label": "133-501-00037A - H4 Handle-BLACK",
+        "value": "133-501-00037A"
+      },
+      {
+        "label": "133-501-00038A - Handle D23/D26/D31-Seal/unsealed-Orange",
+        "value": "133-501-00038A"
+      },
+      {
+        "label": "133-501-00040A - Handle B19/B20/B24-Seal/unsealed-Orange",
+        "value": "133-501-00040A"
+      },
+      {
+        "label": "133-501-00041A - Handle B19/B20/B24-Seal/unsealed-Black",
+        "value": "133-501-00041A"
+      },
+      {
+        "label": "133-501-00042A - Handle D23/D26/D31-Seal/unsealed-RED",
+        "value": "133-501-00042A"
+      },
+      {
+        "label": "133-501-00043A - Handle B19/B20/B24-Seal/unsealed-RED",
+        "value": "133-501-00043A"
+      },
+      {
+        "label": "133-501-00044A - H6 HANDLE-BLACK-FORD",
+        "value": "133-501-00044A"
+      },
+      {
+        "label": "133-501-00045A - Handle D23/D26/D31-Seal/unsealed-Black",
+        "value": "133-501-00045A"
+      },
+      {
+        "label": "133-501-00050A - Handle B19/B20/B24-Seal/unsealed-Blue",
+        "value": "133-501-00050A"
+      },
+      {
+        "label": "133-501-00051A - Handle D23/D26/D31-Seal/unsealed-Blue",
+        "value": "133-501-00051A"
+      },
+      {
+        "label": "133-501-00052A - B20 AGM Handle Black colour",
+        "value": "133-501-00052A"
+      },
+      {
+        "label": "133-501-51010A - T6 HANDLE-FORD-BLACK",
+        "value": "133-501-51010A"
+      },
+      {
+        "label": "133-501-53012A - Handle-1 LG-PPCP",
+        "value": "133-501-53012A"
+      },
+      {
+        "label": "133-501-53013A - HANDLE-2-LG-PPCP",
+        "value": "133-501-53013A"
+      },
+      {
+        "label": "133-501-53014A - T6 HANDLE-LG-P",
+        "value": "133-501-53014A"
+      },
+      {
+        "label": "133-501-53015A - Handle-1 ELITO RED-PPCP",
+        "value": "133-501-53015A"
+      },
+      {
+        "label": "133-501-53016A - Handle-2 ELITO RED-PPCP",
+        "value": "133-501-53016A"
+      },
+      {
+        "label": "133-501-53017A - T6 HANDLE-ELITO RED-P",
+        "value": "133-501-53017A"
+      },
+      {
+        "label": "133-501-53018A - T6 HANDLE-JADEGREEN-MI3530 TiO2-P",
+        "value": "133-501-53018A"
+      },
+      {
+        "label": "133-501-53019A - T6 AGM HANDLE BLACK MI3530 TiO2",
+        "value": "133-501-53019A"
+      },
+      {
+        "label": "133-502-00001A - Tear Cap Positive-Small-Red-",
+        "value": "133-502-00001A"
+      },
+      {
+        "label": "133-502-00002A - Tear Cap Negative Small-Black-",
+        "value": "133-502-00002A"
+      },
+      {
+        "label": "133-502-00003A - Tear Cap Pos (R) -Big",
+        "value": "133-502-00003A"
+      },
+      {
+        "label": "133-502-00004A - Tear Cap Neg (B) - Big",
+        "value": "133-502-00004A"
+      },
+      {
+        "label": "133-502-00005A - AutoZone TERMINAL Cap -RED (Pos)",
+        "value": "133-502-00005A"
+      },
+      {
+        "label": "133-502-00006A - Marine Terminal Tear Cap Positive-Red",
+        "value": "133-502-00006A"
+      },
+      {
+        "label": "133-502-00007A - Marine Terminal Tear Cap Negative-Black",
+        "value": "133-502-00007A"
+      },
+      {
+        "label": "133-509-00002A - GR65-Handle-LG-GM",
+        "value": "133-509-00002A"
+      },
+      {
+        "label": "133-509-00003A - GR65-Handle-OR-GM",
+        "value": "133-509-00003A"
+      },
+      {
+        "label": "133-509-00005A - GR31-HANDLE-BL",
+        "value": "133-509-00005A"
+      },
+      {
+        "label": "134-103-00026A - 26 NV0 FRPPCP POS TERMINAL FLOP",
+        "value": "134-103-00026A"
+      },
+      {
+        "label": "134-103-00042A - 42 NV0 FRPPCP POS TERMINAL FLOP",
+        "value": "134-103-00042A"
+      },
+      {
+        "label": "134-103-00065A - 65AH FRPPCP V0 DGREY POS TERMINAL FLOP",
+        "value": "134-103-00065A"
+      },
+      {
+        "label": "134-103-00100A - 100 (OLD) NV0FRPPCP POS TERMINAL FLOP",
+        "value": "134-103-00100A"
+      },
+      {
+        "label": "134-103-00150A - 150 NV0FRPPCP POS TERMINAL FLOP",
+        "value": "134-103-00150A"
+      },
+      {
+        "label": "134-103-00201A - N200 NV0FRPPCP POS TERMINAL FLOP",
+        "value": "134-103-00201A"
+      },
+      {
+        "label": "134-103-10026A - 26 NV0 FRPPCP NEG TERMINAL FLOP",
+        "value": "134-103-10026A"
+      },
+      {
+        "label": "134-103-10042A - 42 NV0 FRPPCP NEG TERMINAL FLOP",
+        "value": "134-103-10042A"
+      },
+      {
+        "label": "134-103-10065A - 65AH FRPPCP V0 DGREY NEG TERMINAL FLOP",
+        "value": "134-103-10065A"
+      },
+      {
+        "label": "134-103-10100A - 100 (OLD) NV0FRPPCP NEG TERMINAL FLOP",
+        "value": "134-103-10100A"
+      },
+      {
+        "label": "134-103-10150A - 150 NV0FRPPCP NEG TERMINAL FLOP",
+        "value": "134-103-10150A"
+      },
+      {
+        "label": "134-103-10201A - N200 NV0FRPPCP NEG TERMINAL FLOP",
+        "value": "134-103-10201A"
+      },
+      {
+        "label": "134-106-00065A - RLY 70 FRPPCPV2 Ind Silver POS Flop",
+        "value": "134-106-00065A"
+      },
+      {
+        "label": "134-106-10065A - RLY 70 FRPPCPV2 Ind Silver NEG Flop",
+        "value": "134-106-10065A"
+      },
+      {
+        "label": "134-109-00026A - 26Ah POSITIVE FLAP-SILVER COLOUR",
+        "value": "134-109-00026A"
+      },
+      {
+        "label": "134-109-00042A - 42Ah POSITIVE FLAP-SILVER COLOUR",
+        "value": "134-109-00042A"
+      },
+      {
+        "label": "134-109-00065A - 65Ah POSITIVE FLAP-SILVER COLOUR",
+        "value": "134-109-00065A"
+      },
+      {
+        "label": "134-109-00100A - 100Ah POSITIVE FLAP-SILVER COLOUR",
+        "value": "134-109-00100A"
+      },
+      {
+        "label": "134-109-00120A - 120AH POSITIVE FLAP SILVER (Q3-1,Q6\u0026Q7)",
+        "value": "134-109-00120A"
+      },
+      {
+        "label": "134-109-10026A - 26Ah NEGATIVE FLAP-SILVER COLOUR",
+        "value": "134-109-10026A"
+      },
+      {
+        "label": "134-109-10042A - 42Ah NEGATIVE FLAP-SILVER COLOUR",
+        "value": "134-109-10042A"
+      },
+      {
+        "label": "134-109-10065A - 65Ah NEGATIVE FLAP-SILVER COLOUR",
+        "value": "134-109-10065A"
+      },
+      {
+        "label": "134-109-10100A - 100Ah NEGATIVE FLAP-SILVER COLOUR",
+        "value": "134-109-10100A"
+      },
+      {
+        "label": "134-109-10120A - 120AH NEGATIVE FLAP SILVER (Q3-1,Q6\u0026Q7)",
+        "value": "134-109-10120A"
+      },
+      {
+        "label": "134-109-20200A - 200Ah POSITIVE FLAP-SILVER COLOUR",
+        "value": "134-109-20200A"
+      },
+      {
+        "label": "134-109-20201A - New 200Ah Positive Flop - Silver Color",
+        "value": "134-109-20201A"
+      },
+      {
+        "label": "134-109-30200A - 200Ah NEGATIVE FLAP-SILVER COLOUR",
+        "value": "134-109-30200A"
+      },
+      {
+        "label": "134-109-30201A - New 200Ah Negative Flop - Silver Color",
+        "value": "134-109-30201A"
+      },
+      {
+        "label": "134-117-00005A - F5 P. GREEN NV0FRPPCP POS TERMINAL FLOP",
+        "value": "134-117-00005A"
+      },
+      {
+        "label": "134-117-10005A - F5 P. GREEN NV0FRPPCP NEG TERMINAL FLOP",
+        "value": "134-117-10005A"
+      },
+      {
+        "label": "135-451-00028A - TF VENT PLUG BLACK",
+        "value": "135-451-00028A"
+      },
+      {
+        "label": "135-451-00032A - TF VENT PLUG-PG-With Gasket-",
+        "value": "135-451-00032A"
+      },
+      {
+        "label": "135-451-00033A - TF VENT PLUG ORANGE-With Gasket-",
+        "value": "135-451-00033A"
+      },
+      {
+        "label": "135-451-10015 - TF Top Lids P.G",
+        "value": "135-451-10015"
+      },
+      {
+        "label": "135-451-10021 - TF TOP LID orange",
+        "value": "135-451-10021"
+      },
+      {
+        "label": "135-451-10028 - TF TOP LID black",
+        "value": "135-451-10028"
+      },
+      {
+        "label": "135-501-00007A - Bic Vent-2-Recycle",
+        "value": "135-501-00007A"
+      },
+      {
+        "label": "135-501-00009A - Bic Vent-2-Danger/Caution",
+        "value": "135-501-00009A"
+      },
+      {
+        "label": "135-501-00010A - Bic Vent-3-Danger/Caution",
+        "value": "135-501-00010A"
+      },
+      {
+        "label": "135-501-00013A - Bic Vent-3-Recycle",
+        "value": "135-501-00013A"
+      },
+      {
+        "label": "135-501-00049A - Bic Vent-1-PG-Recycle",
+        "value": "135-501-00049A"
+      },
+      {
+        "label": "135-501-00050A - Bic Vent-2-PG-Recycle",
+        "value": "135-501-00050A"
+      },
+      {
+        "label": "135-501-00051A - Bic Vent-3-PG-Recycle",
+        "value": "135-501-00051A"
+      },
+      {
+        "label": "135-501-00052A - Bic Vent-1-PG-Danger/Caution",
+        "value": "135-501-00052A"
+      },
+      {
+        "label": "135-501-00053A - Bic Vent-2-PG-Danger/Caution",
+        "value": "135-501-00053A"
+      },
+      {
+        "label": "135-501-00054A - Bic Vent-3-PG-Danger/Caution",
+        "value": "135-501-00054A"
+      },
+      {
+        "label": "135-501-00080A - Bic Vent-2-Red-Recycle-D26\u0026D31-WSP",
+        "value": "135-501-00080A"
+      },
+      {
+        "label": "135-501-00081A - Bic Vent-3-Red-Recycle-B19\u0026B20-WSP",
+        "value": "135-501-00081A"
+      },
+      {
+        "label": "135-501-00083A - BIC VENT-2-RED-DANGER-D26\u0026D31-WSP",
+        "value": "135-501-00083A"
+      },
+      {
+        "label": "135-501-00084A - Bic Vent-3-Red-Danger-B19\u0026B20-WSP",
+        "value": "135-501-00084A"
+      },
+      {
+        "label": "135-501-00164A - BIC VENT CAP-3 BLANK, BLACK COLOUR-MSIL",
+        "value": "135-501-00164A"
+      },
+      {
+        "label": "135-501-00177A - BIC VENT-3-DANGER/CAUTION-ORANGE",
+        "value": "135-501-00177A"
+      },
+      {
+        "label": "135-501-00178A - BIC VENT-3-RECYCLE-ORANGE",
+        "value": "135-501-00178A"
+      },
+      {
+        "label": "135-501-00179A - BIC VENT-2-DANGER/CAUTION-ORANGE",
+        "value": "135-501-00179A"
+      },
+      {
+        "label": "135-501-00180A - BIC VENT-2-RECYCLE-ORANGE",
+        "value": "135-501-00180A"
+      },
+      {
+        "label": "135-501-00191A - BIC VENT-1-RECYCLE-P",
+        "value": "135-501-00191A"
+      },
+      {
+        "label": "135-501-00192A - BIC VENT-1-DANGER/CAUTION-P",
+        "value": "135-501-00192A"
+      },
+      {
+        "label": "135-501-00221A - T6 Vent-Cap-BLACK-MSIL-P",
+        "value": "135-501-00221A"
+      },
+      {
+        "label": "135-501-00222A - T6 VENT-CAP-ORANGE-P",
+        "value": "135-501-00222A"
+      },
+      {
+        "label": "135-501-00229A - BIC VENT-4-N100-B-DANGER/CAUTION-ASS",
+        "value": "135-501-00229A"
+      },
+      {
+        "label": "135-501-00230A - BIC VENT-4-N100-B-RECYCLE-ASS",
+        "value": "135-501-00230A"
+      },
+      {
+        "label": "135-501-00242A - BIC VENT-4-N100-Orange-RECYCLE-ASS",
+        "value": "135-501-00242A"
+      },
+      {
+        "label": "135-501-00243A - BIC VENT-4-N100-Orange-DANGER/CAUTION-AS",
+        "value": "135-501-00243A"
+      },
+      {
+        "label": "135-501-00260A - BIC 10 Ass-Orange-Unsealed option-D31",
+        "value": "135-501-00260A"
+      },
+      {
+        "label": "135-501-00261A - BIC 9 Ass-Orange-Unsealed option-D26",
+        "value": "135-501-00261A"
+      },
+      {
+        "label": "135-501-00262A - BIC 8 Ass-Orange-Unsealed option-B20",
+        "value": "135-501-00262A"
+      },
+      {
+        "label": "135-501-00263A - BIC 7 Ass-Black-Unsealed option-B19",
+        "value": "135-501-00263A"
+      },
+      {
+        "label": "135-501-00264A - BIC 11 Ass -Orange-Unsealed option-B24",
+        "value": "135-501-00264A"
+      },
+      {
+        "label": "135-501-00265A - BIC 12 Ass -Orange-Unsealed option-D23",
+        "value": "135-501-00265A"
+      },
+      {
+        "label": "135-501-00266A - BIC 10 Ass -RED-Unsealed option-D31",
+        "value": "135-501-00266A"
+      },
+      {
+        "label": "135-501-00267A - BIC 9 Ass -RED-Unsealed option-D26",
+        "value": "135-501-00267A"
+      },
+      {
+        "label": "135-501-00268A - BIC 8 Ass -RED-Unsealed option-B20",
+        "value": "135-501-00268A"
+      },
+      {
+        "label": "135-501-00272A - H6 VENT CAPS-BLACK-FORD",
+        "value": "135-501-00272A"
+      },
+      {
+        "label": "135-501-00276A - BIC 9 Ass-Black-Unsealed option-D26",
+        "value": "135-501-00276A"
+      },
+      {
+        "label": "135-501-00278A - BIC 11 ASS-RED-UNSEALED OPTION-B24",
+        "value": "135-501-00278A"
+      },
+      {
+        "label": "135-501-00279A - BIC 12 ASS-RED-UNSEALED OPTION-D23",
+        "value": "135-501-00279A"
+      },
+      {
+        "label": "135-501-00280A - BIC 7 Ass-Orange-Unsealed option-B19",
+        "value": "135-501-00280A"
+      },
+      {
+        "label": "135-501-00281A - BIC 10 Ass-Black-Unsealed option-D31",
+        "value": "135-501-00281A"
+      },
+      {
+        "label": "135-501-00285A - BIC 11 ASS-BLACK-UNSEALED OPTION-B24",
+        "value": "135-501-00285A"
+      },
+      {
+        "label": "135-501-00286A - BIC 12 ASS-BLACK-UNSEALED OPTION-D23",
+        "value": "135-501-00286A"
+      },
+      {
+        "label": "135-501-00287A - BIC 8 ASS-BLACK-UNSEALED OPTION-B20",
+        "value": "135-501-00287A"
+      },
+      {
+        "label": "135-501-00291A - Bic Vent-1-Orange-Danger/Caution",
+        "value": "135-501-00291A"
+      },
+      {
+        "label": "135-501-00292A - Bic Vent-1-Orange-Recycle",
+        "value": "135-501-00292A"
+      },
+      {
+        "label": "135-501-00302A - BIC 11 Ass-Blue-Unsealed option-B24",
+        "value": "135-501-00302A"
+      },
+      {
+        "label": "135-501-00303A - Bic-12 Ass-Blue-Unsealed option-D23",
+        "value": "135-501-00303A"
+      },
+      {
+        "label": "135-501-00305A - BIC 8 Ass-BLUE-Unsealed option-B20",
+        "value": "135-501-00305A"
+      },
+      {
+        "label": "135-501-00306A - BIC 9 Ass-BLUE-Unsealed option-D26",
+        "value": "135-501-00306A"
+      },
+      {
+        "label": "135-501-00307A - BIC 10 Ass-BLUE-Unsealed option-D31",
+        "value": "135-501-00307A"
+      },
+      {
+        "label": "135-501-00308A - B20 ASG Bic Vent-LG-Danger/Caution-Dura",
+        "value": "135-501-00308A"
+      },
+      {
+        "label": "135-501-00309A - B20 ASG Bic Vent-LG-Recycle-Dura frame",
+        "value": "135-501-00309A"
+      },
+      {
+        "label": "135-501-00310A - B24 \u0026 D23 ASG Bic Vent-LG-Danger/Caution",
+        "value": "135-501-00310A"
+      },
+      {
+        "label": "135-501-00311A - B24 \u0026 D23 ASG Bic Vent-LG-Recycle-Dura f",
+        "value": "135-501-00311A"
+      },
+      {
+        "label": "135-501-00312A - D31 ASG Bic Vent-LG-Danger/Caution-Dura",
+        "value": "135-501-00312A"
+      },
+      {
+        "label": "135-501-00313A - D31 ASG Bic Vent-LG-Recycle-Dura frame",
+        "value": "135-501-00313A"
+      },
+      {
+        "label": "135-501-00314A - D26 ASG Bic Vent-LG-Danger/Caution-Dura",
+        "value": "135-501-00314A"
+      },
+      {
+        "label": "135-501-00315A - D26 ASG Bic Vent-LG-Recycle-Dura frame",
+        "value": "135-501-00315A"
+      },
+      {
+        "label": "135-501-00316A - Bic Vent-1-LG-Recycle",
+        "value": "135-501-00316A"
+      },
+      {
+        "label": "135-501-00317A - Bic Vent-1-LG-Danger/Caution",
+        "value": "135-501-00317A"
+      },
+      {
+        "label": "135-501-00318A - Bic Vent-2-LG-Recycle",
+        "value": "135-501-00318A"
+      },
+      {
+        "label": "135-501-00319A - Bic Vent-2-LG-Danger/Caution",
+        "value": "135-501-00319A"
+      },
+      {
+        "label": "135-501-00320A - Bic Vent-3-LG-Recycle",
+        "value": "135-501-00320A"
+      },
+      {
+        "label": "135-501-00321A - Bic Vent-3-LG-Danger/Caution",
+        "value": "135-501-00321A"
+      },
+      {
+        "label": "135-501-00322A - Bic Vent-3-ELITO RED-Recycle",
+        "value": "135-501-00322A"
+      },
+      {
+        "label": "135-501-00323A - Bic Vent-3-ELITO RED-Danger/Caution",
+        "value": "135-501-00323A"
+      },
+      {
+        "label": "135-501-00324A - Bic Vent-2-ELITO RED-Recycle",
+        "value": "135-501-00324A"
+      },
+      {
+        "label": "135-501-00325A - Bic Vent-2-ELITO RED-Danger/Caution",
+        "value": "135-501-00325A"
+      },
+      {
+        "label": "135-501-00326A - Bic Vent-1-ELITO RED-Recycle",
+        "value": "135-501-00326A"
+      },
+      {
+        "label": "135-501-00327A - Bic Vent-1-ELITO RED-Danger/Caution",
+        "value": "135-501-00327A"
+      },
+      {
+        "label": "135-501-00328A - SINGLE BIC-Dang/Caut-Recycle RED-B24/D23",
+        "value": "135-501-00328A"
+      },
+      {
+        "label": "135-501-00329A - SINGLE BIC-Dang/Caut-Recycle BLK-B24/D23",
+        "value": "135-501-00329A"
+      },
+      {
+        "label": "135-501-00330A - SINGLE BIC-Dang/Caut-Recycle BLU-B24/D23",
+        "value": "135-501-00330A"
+      },
+      {
+        "label": "135-501-00331 - SINGLE BIC-Dang/Caut-Recycle ORA-B24/D23",
+        "value": "135-501-00331"
+      },
+      {
+        "label": "135-501-00332A - BIC ASS - NEW RED-Unsealed option-D26",
+        "value": "135-501-00332A"
+      },
+      {
+        "label": "135-501-00333A - BIC ASS - NEW ORANGE-Unsealed option-D26",
+        "value": "135-501-00333A"
+      },
+      {
+        "label": "135-501-00334A - BIC ASS - NEW BLACK-Unsealed option-D26",
+        "value": "135-501-00334A"
+      },
+      {
+        "label": "135-501-00335A - BIC ASS - NEW BLUE-Unsealed option-D26",
+        "value": "135-501-00335A"
+      },
+      {
+        "label": "135-501-00336A - BIC ASS - NEW RED-Unsealed option-D31",
+        "value": "135-501-00336A"
+      },
+      {
+        "label": "135-501-00337A - BIC ASS - NEW ORANGE-Unsealed option-D31",
+        "value": "135-501-00337A"
+      },
+      {
+        "label": "135-501-00338A - BIC ASS - NEW BLACK-Unsealed option-D31",
+        "value": "135-501-00338A"
+      },
+      {
+        "label": "135-501-00339A - BIC ASS - NEW BLUE-Unsealed option-D31",
+        "value": "135-501-00339A"
+      },
+      {
+        "label": "135-502-51003A - Vent Cap-Gr 29H/N150-Black",
+        "value": "135-502-51003A"
+      },
+      {
+        "label": "135-502-51010A - Vent Cap-Gr 29H/N150/M31-LG",
+        "value": "135-502-51010A"
+      },
+      {
+        "label": "135-502-51020A - T6 1 PIECE COVER VENT CAP-PG-P",
+        "value": "135-502-51020A"
+      },
+      {
+        "label": "135-502-51023A - T6 VENT PLUG-FORD-BLACK",
+        "value": "135-502-51023A"
+      },
+      {
+        "label": "135-502-51025A - T6 1 piece cover vent cap-LG-P",
+        "value": "135-502-51025A"
+      },
+      {
+        "label": "135-502-51026A - T6 1 PIECE COVER VENT CAP-ELITO RED-P",
+        "value": "135-502-51026A"
+      },
+      {
+        "label": "135-503-51018A - T6 CHAMBER WITH FILTER-FORD-BLACK",
+        "value": "135-503-51018A"
+      },
+      {
+        "label": "135-503-51019A - T6 CHAMBER WITHOUT FILTER-FORD-BLACK",
+        "value": "135-503-51019A"
+      },
+      {
+        "label": "135-751-00002A - 5.0A Rubber Acid Cap",
+        "value": "135-751-00002A"
+      },
+      {
+        "label": "135-751-00012A - 5.0Ah Grey Rubber Acid Cap",
+        "value": "135-751-00012A"
+      },
+      {
+        "label": "135-751-00014A - MF3/4/5Acid Cap(withDo NotOpen)Bl colour",
+        "value": "135-751-00014A"
+      },
+      {
+        "label": "135-751-00016A - 12V 5Ah Power Zone Rubber Acid cap",
+        "value": "135-751-00016A"
+      },
+      {
+        "label": "135-751-00032A - 3Ah, 4Ah\u00266Ah ACID CAP(Plain) Green Color",
+        "value": "135-751-00032A"
+      },
+      {
+        "label": "135-751-00034A - 3,4\u00266Ah Acid Cap (Plain)-Orange Color",
+        "value": "135-751-00034A"
+      },
+      {
+        "label": "135-751-00035A - 3Ah,4Ah \u00266Ah ACID CAP(Plain)-Black Color",
+        "value": "135-751-00035A"
+      },
+      {
+        "label": "135-751-00036A - 7Ah/8Ah Acid Cap (plain) - Green color",
+        "value": "135-751-00036A"
+      },
+      {
+        "label": "135-751-00038A - 12V5Ah Rubber Acid cap-Silver color",
+        "value": "135-751-00038A"
+      },
+      {
+        "label": "135-751-00047A - 3Ah,4Ah\u00266Ah ACID CAP(Plain) Grey Color",
+        "value": "135-751-00047A"
+      },
+      {
+        "label": "135-751-00057A - 7Ah/8Ah Acid Cap (plain) - Orange Color",
+        "value": "135-751-00057A"
+      },
+      {
+        "label": "135-751-00062A - 5Ah Acid Cap(Plain insert)-Yellow color",
+        "value": "135-751-00062A"
+      },
+      {
+        "label": "135-751-00063A - 3,4\u00266Ah Acid Cap(Plain insert)Yellow clr",
+        "value": "135-751-00063A"
+      },
+      {
+        "label": "135-751-00076A - 3,4,6Ah Rubber Acid Cap(Plain insert)-Si",
+        "value": "135-751-00076A"
+      },
+      {
+        "label": "135-751-00079A - 7/8Ah Acid Cap(Plain )-Grey Color",
+        "value": "135-751-00079A"
+      },
+      {
+        "label": "135-751-00084A - 7/8Ah Acid Cap(Plain )-Silver Color",
+        "value": "135-751-00084A"
+      },
+      {
+        "label": "135-751-00086A - 7/8Ah Acid Cap(Plain )-Yellow Color",
+        "value": "135-751-00086A"
+      },
+      {
+        "label": "225-001-00170 - BOTTOM BAR -SFG",
+        "value": "225-001-00170"
+      },
+      {
+        "label": "228-752-00002 - 12V5AHTOPCOVER",
+        "value": "228-752-00002"
+      },
+      {
+        "label": "228-752-00008 - 12V5AH GREY TOP COVER",
+        "value": "228-752-00008"
+      },
+      {
+        "label": "228-752-00012 - 3,4\u00266AHTOPCOV(AMARONINSERT)GREENCOLOR",
+        "value": "228-752-00012"
+      },
+      {
+        "label": "228-752-00017 - MF3/4/5 COVER - BLACK COLOR-TOP",
+        "value": "228-752-00017"
+      },
+      {
+        "label": "228-752-00019 - 3/4/6AH COVER - GREEN COLOR-TOP",
+        "value": "228-752-00019"
+      },
+      {
+        "label": "228-752-00020 - 3/4/6AH COVER  - ORANGE COLOR-TOP",
+        "value": "228-752-00020"
+      },
+      {
+        "label": "228-752-00023 - 12V-5AH COVER  Ã¢ÂÂ SILVER COLOR-TOP",
+        "value": "228-752-00023"
+      },
+      {
+        "label": "228-752-00025 - 3/4/6AH COVER  - GREY COLOR-TOP",
+        "value": "228-752-00025"
+      },
+      {
+        "label": "228-752-00026 - 7AH COVER  - GREEN COLOR-TOP",
+        "value": "228-752-00026"
+      },
+      {
+        "label": "228-752-00027 - 3/4/6AH COVER GRAVITY BUSHORNG CLR-TOP",
+        "value": "228-752-00027"
+      },
+      {
+        "label": "228-752-00028 - 7AH COVER  - ORANGE COLOR-TOP",
+        "value": "228-752-00028"
+      },
+      {
+        "label": "228-752-00035 - 3AH,4AH\u00266AH COVER - YELLOW CLR-TOP",
+        "value": "228-752-00035"
+      },
+      {
+        "label": "228-752-00046 - 3,4,6AH COVER PLAIN INSRT-SILVER CLR-TOP",
+        "value": "228-752-00046"
+      },
+      {
+        "label": "228-752-00047 - 7AH COVER  (PLAIN INSRT)-GREY CLR-TOP",
+        "value": "228-752-00047"
+      },
+      {
+        "label": "228-752-00048 - 7AH COVER (PLAIN INSRT)-SILVER CLR-TOP",
+        "value": "228-752-00048"
+      },
+      {
+        "label": "228-752-00049 - 7AH COVER (PLAIN INSRT)-YELLOW CLR-TOP",
+        "value": "228-752-00049"
+      },
+      {
+        "label": "228-752-00061 - MF3/4/5 COVER TOP(BLACK CLR)-RP",
+        "value": "228-752-00061"
+      }
+    ],
+    "machines": [],
+    "plantKey": 2,
+    "shiftSelected": null,
+    "shiftenddate": "2026-10-29 22:10:00.000",
+    "shifts": [
+      {
+        "label": "A",
+        "value": "A"
+      },
+      {
+        "label": "B",
+        "value": "B"
+      },
+      {
+        "label": "C",
+        "value": "C"
+      }
+    ],
+    "shiftstartdate": "2026-10-29 06:10:00.000"
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\t# Clear \u0026 Reset the data\n\tself.view.custom.LineSelected \u003d None\n\tself.custom.DefectcodeSelected \u003d None\n\tself.view.custom.RejectionCount \u003d 0\n\tself.custom.shiftSelected \u003d None\n\tself.custom.itemcode_selected \u003d None\n\tself.custom.RejectiontypeSelected \u003d None\n\tself.custom.ProcessSelected \u003d None\n\tself.custom.RecipeSelected \u003d None\n\tself.getChild(\"root\").getChild(\"fc_Date\").getChild(\"DateTimeInput\").props.value \u003d system.date.now()\n\t"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "permissions": {
+    "securityLevels": [],
+    "type": "AllOf"
+  },
+  "propConfig": {
+    "custom.Categories": {
+      "binding": {
+        "config": {
+          "queryPath": "CD2/KPI/DowntimeTracker/Get_Category",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Comments": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_comments/TextArea.props.text"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.DefectcodeSelected": {
+      "persistent": true
+    },
+    "custom.Defectcodes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Process": "{view.custom.ProcessSelected}",
+            "RejectionType": "{view.custom.RejectiontypeSelected}"
+          },
+          "queryPath": "CD2/KPI/Rejection/Get_Defect_codes",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Line": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "SectionKey": "{view.custom.SectionSelected}",
+            "SubSectionKey": "{view.custom.SubSectionSelected}"
+          },
+          "queryPath": "KPI/BreakdownTracker/Get_Lines",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.LineSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_line/line_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Linekey": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "LineName": "{view.custom.LineSelected}"
+          },
+          "queryPath": "CD2/KPI/DowntimeTracker/Get_Linekey"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Lines": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "{view.custom.plantKey}"
+          },
+          "queryPath": "CD2/KPI/DowntimeTracker/Get_Lines",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Machinekey": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "Linekey": "{view.custom.Linekey}",
+            "Machinename": "{view.custom.MachineSelected}"
+          },
+          "queryPath": "CD2/KPI/DowntimeTracker/Get_Machinekey"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Plant": {
+      "persistent": true
+    },
+    "custom.PlantSelected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_plant/plant_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Process": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "RejectionType": "{view.custom.RejectiontypeSelected}"
+          },
+          "queryPath": "CD2/KPI/Rejection/Get_RejectionProcess"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.Reciepes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "MachineId": "{view.custom.Machinekey}",
+            "linekey": "{view.custom.Linekey}"
+          },
+          "queryPath": "CD2/KPI/Get/Get_Mold_Name",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.RecipeSelected": {
+      "persistent": true
+    },
+    "custom.RejectionCount": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_rejectionCount/FlexContainer/NumericEntryField.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.RejectionTypes": {
+      "binding": {
+        "config": {
+          "queryPath": "CD2/KPI/Get/Get_RejectionTypes"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      }
+    },
+    "custom.RejectiontypeSelected": {
+      "persistent": true
+    },
+    "custom.categorykey": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_Category/section_dropdown_0.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.categoryselected": {
+      "binding": {
+        "config": {
+          "path": "view.custom.categorykey"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\tparams \u003d {\u0027categoryKey\u0027:value}\n\t\tdt \u003d system.db.execQuery(\u0027CD2/KPI/Get/Get_CategoryfromKey\u0027,params)\n\t\treturn dt[0][0]\n\telse:\n\t\treturn ",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.itemcode_selected": {
+      "persistent": true
+    },
+    "custom.itemcodes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "MoldName": "{view.custom.RecipeSelected}"
+          },
+          "queryPath": "CD2/KPI/Rejection/Get_ItemCode",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.machines": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "LineKey": "{view.custom.Linekey}"
+          },
+          "queryPath": "CD2/KPI/DowntimeTracker/Get_Machine",
+          "returnFormat": "json"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.plantKey": {
+      "persistent": true
+    },
+    "custom.shiftSelected": {
+      "persistent": true
+    },
+    "custom.shiftenddate": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftEndDate"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is not None:\n\t\tparsedDate \u003d system.date.parse(value, \"MMM dd, yyyy, hh:mm:ss a\")\n\t\tformattedDate \u003d system.date.format(parsedDate, \"yyyy-MM-dd HH:mm:ss.SSS\")\n\t\treturn formattedDate\n\telse:\n\t\treturn \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.shifts": {
+      "persistent": true
+    },
+    "custom.shiftstartdate": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftStartDate"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is not None:\n\t\tparsedDate \u003d system.date.parse(value, \"MMM dd, yyyy, hh:mm:ss a\")\n\t\tadjustedDate \u003d system.date.addHours(parsedDate, -8)\n\t\tformattedDate \u003d system.date.format(adjustedDate, \"yyyy-MM-dd HH:mm:ss.SSS\")\n\t\treturn formattedDate\n\telse:\n\t\treturn \"\"",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 710,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Plant"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color:white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "plant_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Plant"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "enabled": false,
+              "placeholder": {
+                "text": "Section ..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": 1
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_plant"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 2,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Line"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "line_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.Lines"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Line..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              },
+              "value": null
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_line",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 3,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Defect Code"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "faultcode_dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "if ({view.custom.RejectType} \u003d \"Plates\",False,True)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Defectcodes"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.DefectcodeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.view.custom.RejectionCount \u003d 0"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "FaultCode..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_DefectCodes"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 11,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 11,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 11,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Rejection Count"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tif self.getSibling(\"NumericEntryField\").props.value \u003e 0:\n\t    self.getSibling(\"NumericEntryField\").props.value -\u003d 1"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_0"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/horizontal_rule"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "align": "center",
+                  "format": "0,0",
+                  "inputBounds": {
+                    "minimum": 0
+                  },
+                  "spinner": {
+                    "enabled": false
+                  },
+                  "style": {
+                    "classes": "Components/NumericEntry",
+                    "fontSize": 25,
+                    "marginLeft": "20px",
+                    "marginRight": "20px"
+                  },
+                  "value": 0
+                },
+                "type": "ia.input.numeric-entry-field"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tself.getSibling(\"NumericEntryField\").props.value+\u003d1\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "color": "#FFFFFF",
+                  "path": "material/add"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_rejectionCount"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 12,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 12,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 12,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 80
+        },
+        "props": {
+          "alignItems": "flex-start",
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Clear \u0026 reset the selected data\n\tself.view.custom.LineSelected \u003d None\n   \tself.view.custom.StationSelected \u003d \u0027COS\u0027\n   \tself.view.custom.RejectType \u003d \u0027Group\u0027\n\tself.view.custom.DefectcodeSelected \u003d None\n\tself.view.custom.RejectionCount \u003d 0\n\tself.view.custom.Comments \u003d \u0027\u0027\n\tself.view.custom.itemcode_selected \u003d None\n\tself.view.custom.shiftSelected \u003d None\n\tself.view.custom.date \u003d None\n\tself.parent.getChild(\"fc_Date\").getChild(\"DateTimeInput\").props.value \u003d None\n#\tself.view.custom.categorykey \u003d None\n\tself.view.custom.ProcessSelected \u003d None\n\tself.view.custom.RejectiontypeSelected \u003d None"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "clearButton"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 7,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 7,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 7,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 2,
+              "span": 3
+            }
+          ],
+          "height": 50
+        },
+        "props": {
+          "style": {
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "classes": "Components/save_clear_button",
+            "margin": "2px",
+            "outlineStyle": "none"
+          },
+          "text": "CLEAR"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "binding": "\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003eMachine\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e"
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "514px"
+            },
+            "props": {
+              "source": "\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003eMachine\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e",
+              "style": {
+                "classes": "Header/sub_title",
+                "marginLeft": 15
+              },
+              "text": "Rejection Logger",
+              "textStyle": {
+                "classes": "Header/sub_title",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header"
+        },
+        "position": {
+          "basis": "45px",
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 1,
+              "rowIndex": 0,
+              "span": 12
+            }
+          ],
+          "height": 40,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1A4257",
+            "border": "1px solid #0E2337",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderRadius": "8px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "marginBottom": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Comments"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\" \r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "TextArea"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "placeholder": "Comments...",
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.text-area"
+          }
+        ],
+        "meta": {
+          "name": "fc_comments"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 2.5,
+              "rowIndex": 3,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 4,
+              "rowIndex": 3,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": -0.5,
+              "rowIndex": 1,
+              "span": 12
+            }
+          ],
+          "height": 152
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginLeft": 0,
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "machines"
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "514px"
+            },
+            "props": {
+              "text": "Quality \u003e Rejection Logger",
+              "textStyle": {
+                "classes": "Header/BreadCrumbs"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_breadcrumbs"
+        },
+        "position": {
+          "basis": "30px",
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 0,
+              "span": 12
+            }
+          ],
+          "height": 30
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 2,
+              "rowIndex": 2,
+              "span": 1
+            },
+            {
+              "colIndex": 11,
+              "name": "md",
+              "order": 1,
+              "rowIndex": 2,
+              "span": 1
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 1,
+              "span": 1
+            }
+          ],
+          "height": 37
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Get Input from user\n\tDefectcode \u003d self.view.custom.DefectcodeSelected\n\tline  \u003d self.view.custom.LineSelected\n\tplant \u003d self.view.custom.PlantSelected\n\trejection_count \u003d self.view.custom.RejectionCount\n\tcomments \u003d self.view.custom.Comments\n\treciepe \u003d self.view.custom.RecipeSelected\n\tmachine \u003d self.view.custom.MachineSelected\n\tdate \u003d self.view.custom.date\n\tshift \u003d self.view.custom.shiftSelected\n\titemcode \u003d self.view.custom.itemcode_selected\n\tprocess \u003d self.view.custom.ProcessSelected\n\trejecttype \u003d self.view.custom.RejectiontypeSelected\n#\tcategorykey \u003d self.view.custom.categorykey\n\t\n\tif  line!\u003d None and plant !\u003d None and rejection_count !\u003d 0 and reciepe !\u003d None  and machine !\u003d None and Defectcode !\u003d None and date !\u003d None and shift !\u003d None and itemcode !\u003d None  and itemcode !\u003d \u0027\u0027 and process !\u003d None and rejecttype !\u003d None :\n\t\tif Defectcode \u003d\u003d \"Others\" and (comments \u003d\u003d None or comments \u003d\u003d \u0027\u0027):\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tparams \u003d {\"Message\" : \"A comment is required when the fault code is set to \u0027Others\u0027.\"},\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)\n\t\telse:\n\t\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_Confirmation\",\n\t\t\ttitle \u003d \"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue)\n\t\t\n\telse:\n\t\tsystem.perspective.openPopup(\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\ttitle\u003d \"Warning\",\n\t\t\tparams \u003d {\"Message\" : \"Please complete all required fields before submitting\"},\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "saveButton"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 2,
+              "name": "sm",
+              "order": 0.5,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 2,
+              "name": "md",
+              "order": 0,
+              "rowIndex": 4,
+              "span": 3
+            },
+            {
+              "colIndex": 2,
+              "name": "lg",
+              "order": 0,
+              "rowIndex": 2,
+              "span": 3
+            }
+          ],
+          "height": 50
+        },
+        "props": {
+          "style": {
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "classes": "Components/save_clear_button",
+            "margin": "2px",
+            "outlineStyle": "none"
+          },
+          "text": "SAVE"
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "Save",
+              "pageScope": true,
+              "script": "\tlogger \u003d system.util.getLogger(\"CD2 Reject\")\n\tDefectcode \u003d self.view.custom.DefectcodeSelected\n#\tDefectcode \u003d \",\".join(defectList) if defectList else \"\"\n\tline  \u003d self.view.custom.Linekey\n\tplant \u003d self.view.custom.plantKey\n\trejection_count \u003d self.view.custom.RejectionCount\n\tcomments \u003d self.view.custom.Comments\n\trecipe \u003d self.view.custom.RecipeSelected\n\tmachine \u003d self.view.custom.Machinekey\n\tcreated_by \u003d self.session.props.auth.user.userName\n\tentry_timestamp \u003d system.date.now()\n\tdate \u003d self.view.custom.date\n\tshift \u003d self.view.custom.shiftSelected\n\titemcode \u003d self.view.custom.itemcode_selected\n\tprocess \u003d self.view.custom.ProcessSelected\n\trejecttype \u003d self.view.custom.RejectiontypeSelected\n#\tcategorykey \u003d self.view.custom.categorykey\n\t\n\timport sys \n\t# Validate required fields before inserting\n\tif all(v is not None for v in [Defectcode, line, machine, plant, rejection_count, machine,date,shift,process,rejecttype]):\n\t\ttry:\n\t\t\t# Run named query to insert data into the rejection tracker table\n#\t\t    :SectionKey,\n#\t\t    :ClassKey,\n#\t\t    :SubClassKey,\n#\t\t    :CategoryKey,\n\n\t\t\tsystem.db.execUpdate(\"CD2/KPI/Rejection/Insert_rejection\", {\n\t\t\t\t\"PlantKey\": plant,\n\t\t\t\t\"LineKey\": line,\n\t\t\t\t\"MachineKey\": machine,\n\t\t\t\t\"Recipe\": recipe,\n\t\t\t\t\"DefectCode\": Defectcode,\n\t\t\t\t\"RejectionCount\": rejection_count,\n\t\t\t\t\"Comments\": comments,\n\t\t\t\t\"CreatedBy\": created_by,\n\t\t\t\t\"Date\": date,\n\t\t\t\t\"Shift\":shift,\n\t\t\t\t\"ItemCode\":itemcode,\n\t\t\t\t\"Process\":process,\n\t\t\t\t\"RejectionType\":rejecttype,\n\t\t\t\t\"SectionKey\":None,\n\t\t\t\t\"ClassKey\":None,\n\t\t\t\t\"SubClassKey\":None,\n\t\t\t\t\"CategoryKey\":None\n\t\t\t\t# EntryTimestamp will auto-populate via SQL default (GETDATE())\n\t\t\t})\n\t\t\t# Reset fields after successful insert\n\t\t\t\n#\t\t\tself.view.custom.LineSelected \u003d \u0027 \u0027\n#\t\t\tself.view.custom.MachineSelected \u003d \u0027 \u0027\n\t\t\tself.view.custom.DefectcodeSelected \u003d \u0027\u0027\n\t\t\tself.view.custom.RejectionCount \u003d 0\n\t\t\tself.view.custom.Comments \u003d \u0027\u0027\n#\t\t\tself.view.custom.date \u003d None\n#\t\t\tself.parent.getChild(\"fc_Date\").getChild(\"DateTimeInput\").props.value \u003d None\n#\t\t\tself.view.custom.shiftSelected \u003d None \n#\t\t\tself.view.custom.itemcode_selected \u003d None\n#\t\t\tself.view.custom.ProcessSelected \u003d None\n#\t\t\tself.view.custom.RejectiontypeSelected \u003d None\n#\t\t\tself.view.custom.categorykey \u003d None\n\t\t\t\n\t\t\t# Close popup confirmation\n\t\t\tsystem.perspective.closePopup(\u0027\u0027)\n\t\texcept Exception as e:\n\t\t\tlogger.error(\"Cd2 not inserted\")\n\t\t\tlogger.error(str(sys.exc_info()))\n\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\u0027error\u0027,\n\t\t\t\t\"Popup/DTTracker_error\",\n\t\t\t\tshowCloseIcon\u003dTrue,\n\t\t\t\tmodal\u003dTrue,\n\t\t\t\tparams\u003d{\"message\": \"Error inserting rejection data: \" + str(e)}\n\t\t\t)\n\telse:\n\t\t# Missing required data — show warning popup\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"Popup/DTTracker_warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Recipe"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Reciepes"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d None"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.RecipeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Reciepe..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Recipe"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 7,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Machine"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.machines"
+                  },
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d \u0027\u0027"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.MachineSelected"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Machines..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Machine_0"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 4,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Date"
+            },
+            "meta": {
+              "name": "Markdown_1"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e\u0026nbsp;*\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.formattedValue": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.date"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "format": "yyyy-MM-DD",
+              "inputProps": {
+                "style": {
+                  "classes": "",
+                  "fontSize": "18px",
+                  "fontWeight": "bold"
+                }
+              },
+              "pickerType": "date",
+              "style": {
+                "fontSize": "18px",
+                "padding": "5px"
+              },
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1793275679674
+                ],
+                "$ts": 1793275679673
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "fc_Date"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 5,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Shift"
+            },
+            "meta": {
+              "name": "Markdown_0"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e\u0026nbsp;*\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "line_dropdown",
+              "tooltip": {
+                "enabled": true
+              }
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.shifts"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.shiftSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "placeholder": {
+                "text": "Shift..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_shift",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 4,
+              "name": "sm",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "md",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 4,
+              "name": "lg",
+              "order": 6,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "ItemCode"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "itemcode_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.itemcodes"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d \u0027\u0027"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.itemcode_selected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "overflow": "value",
+              "placeholder": {
+                "text": "PartNumber..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style",
+                "overflow": "auto"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_ItemCode"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 8
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 8
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 8,
+              "rowIndex": 0,
+              "span": 8
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px",
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Rejection Type"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.RejectionTypes"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d \u0027\u0027"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.RejectiontypeSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Rejection Types..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_RejectionType"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 8,
+              "name": "sm",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "md",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 8,
+              "name": "lg",
+              "order": 9,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "text": "Process"
+            },
+            "meta": {
+              "name": "Recipe"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "custom.binding": {
+                "binding": {
+                  "config": {
+                    "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003c/html\u003e\"\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.binding"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "markdown": {
+                "escapeHtml": false
+              },
+              "style": {
+                "classes": "Header/label"
+              }
+            },
+            "type": "ia.display.markdown"
+          },
+          {
+            "meta": {
+              "name": "section_dropdown_0"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Process"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.props.value \u003d \u0027\u0027"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.ProcessSelected"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "placeholder": {
+                "text": "Process..."
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "Components/Dropdown_Style"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Process"
+        },
+        "position": {
+          "breakpoints": [
+            {
+              "colIndex": 0,
+              "name": "sm",
+              "order": 10.5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "md",
+              "order": 10.5,
+              "rowIndex": 0,
+              "span": 4
+            },
+            {
+              "colIndex": 0,
+              "name": "lg",
+              "order": 10.5,
+              "rowIndex": 0,
+              "span": 4
+            }
+          ],
+          "height": 85
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "marginTop": "5px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "breakpoints": [
+        {
+          "minWidth": 200,
+          "name": "sm"
+        },
+        {
+          "minWidth": 400,
+          "name": "md"
+        },
+        {
+          "minWidth": 1000,
+          "name": "lg"
+        }
+      ],
+      "currentBreakpoint": "lg",
+      "gutters": {
+        "horizontal": 4
+      },
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.column"
+  }
+}

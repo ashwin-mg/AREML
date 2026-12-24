@@ -1,0 +1,429 @@
+{
+  "custom": {},
+  "params": {
+    "Actual": 300,
+    "Target": 200
+  },
+  "propConfig": {
+    "params.Actual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Target": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 461,
+      "width": 527
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lblheader"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "text": "PRODUCTION (NUMBER OF BATTERIES)",
+          "textStyle": {
+            "color": "white"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblTargetValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Target"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "4rem",
+                    "fontWeight": 500
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblTarget"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "text": "Target",
+                  "textStyle": {
+                    "color": "#ffffff"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcTarget"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblActualValue"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Actual"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Actual"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\tTarget \u003d self.view.params.Target\n\tif value \u003e Target:\n\t\treturn \"#FF4444\"\n\telse:\n\t\treturn \"#ffffff\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontSize": "4rem",
+                    "fontWeight": 500
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblActual"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "propConfig": {
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Target"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\tActual \u003d self.view.params.Actual\n\tif value \u003e Actual:\n\t\treturn \"#FF4444\"\n\telse:\n\t\treturn \"#ffffff\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "text": "Actual"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcActual"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcTargetActual"
+        },
+        "position": {
+          "basis": "200px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbltext"
+                    },
+                    "props": {
+                      "text": "\u003e 10% Cycle Time Deviation"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lblvalue"
+                    },
+                    "props": {
+                      "text": 230
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "justify": "space-between",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "100%",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#FF4444",
+                        "borderBottomLeftRadius": "2px",
+                        "borderBottomRightRadius": "2px",
+                        "borderStyle": "none",
+                        "borderTopLeftRadius": "2px",
+                        "borderTopRightRadius": "2px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "25px"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc\u003e10deviation"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbltext"
+                    },
+                    "props": {
+                      "text": "5-10% Cycle Time"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lblvalue"
+                    },
+                    "props": {
+                      "text": 230,
+                      "textStyle": {
+                        "color": "#FFFF00"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "justify": "space-between",
+                  "style": {
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "100%",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#FFFF00",
+                        "borderBottomLeftRadius": "2px",
+                        "borderBottomRightRadius": "2px",
+                        "borderStyle": "none",
+                        "borderTopLeftRadius": "2px",
+                        "borderTopRightRadius": "2px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "25px"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc5to10deviation"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcdeviation"
+        },
+        "position": {
+          "basis": "200px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#002142",
+        "borderBottomLeftRadius": "8px",
+        "borderBottomRightRadius": "8px",
+        "borderTopLeftRadius": "8px",
+        "borderTopRightRadius": "8px",
+        "color": "#ffffff",
+        "padding": "16px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

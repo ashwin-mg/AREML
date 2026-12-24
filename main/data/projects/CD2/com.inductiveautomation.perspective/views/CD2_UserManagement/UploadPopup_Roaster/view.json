@@ -1,0 +1,369 @@
+{
+  "custom": {
+    "fileData": ""
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.fileData \u003d\u0027\u0027\n\tday \u003d system.date.parse(system.date.format(system.date.midnight(system.date.now()), \"yyyy-MM-dd HH:mm:ss\"))\n\tself.getChild(\"root\").getChild(\"fc_Select\").getChild(\"DateTimeInput\").props.value \u003d day"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.fileData": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 708
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Upload Files"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.maxDate": {
+                "binding": {
+                  "config": {
+                    "expression": "addDays(now(),1)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.minDate": {
+                "binding": {
+                  "config": {
+                    "expression": "now(0)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "format": "ll",
+              "formattedValue": "Mar 11, 2026",
+              "inputProps": {
+                "style": {
+                  "backgroundColor": "#001428",
+                  "borderBottomLeftRadius": "8px",
+                  "borderBottomRightRadius": "8px",
+                  "borderStyle": "solid",
+                  "borderTopLeftRadius": "8px",
+                  "borderTopRightRadius": "8px",
+                  "color": "#FFFFFF",
+                  "fontSize": "20px"
+                }
+              },
+              "modalStyle": {
+                "style": {
+                  "backgroundColor": "#001428",
+                  "color": "#FFFFFF"
+                }
+              },
+              "pickerType": "date",
+              "style": {
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              },
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1773206107265
+                ],
+                "$ts": 1773167400000
+              }
+            },
+            "type": "ia.input.date-time-input"
+          },
+          {
+            "meta": {
+              "name": "dd_Line"
+            },
+            "position": {
+              "basis": "30%",
+              "display": false,
+              "grow": 1
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "options": [
+                {
+                  "label": "LINE 1",
+                  "value": "L00"
+                },
+                {
+                  "label": "LINE 2",
+                  "value": "L01"
+                },
+                {
+                  "label": "LINE 3",
+                  "value": "L02"
+                },
+                {
+                  "label": "LINE 4",
+                  "value": "L03"
+                },
+                {
+                  "label": "LINE 5",
+                  "value": "L04"
+                },
+                {
+                  "label": "LINE 6",
+                  "value": "L05"
+                },
+                {
+                  "label": "LINE 7",
+                  "value": "L06"
+                },
+                {
+                  "label": "LINE 8",
+                  "value": "L07"
+                }
+              ],
+              "placeholder": {
+                "text": "Select Line"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "dd_Shift"
+            },
+            "position": {
+              "basis": "30%",
+              "display": false,
+              "grow": 1
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "options": [
+                {
+                  "label": "Shift A",
+                  "value": "Shift A"
+                },
+                {
+                  "label": "Shift B",
+                  "value": "Shift B"
+                },
+                {
+                  "label": "Shift C",
+                  "value": "Shift C"
+                }
+              ],
+              "placeholder": {
+                "text": "Select Shift"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Select"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\tlogger \u003d system.util.getLogger(\"Roaster File Upload\")\n\tfile_data \u003d event.file.getBytes()\n\tself.view.custom.fileData \u003d file_data\n\tlogger.info(\"File Uploaded\")\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#001428",
+            "classes": "",
+            "marginLeft": "15px",
+            "marginRight": "15px"
+          }
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "    import sys\n    import system\n\n    logger \u003d system.util.getLogger(\"RoasterPlan Upload\")\n\n    file_data \u003d self.view.custom.fileData\n    actionDate \u003d self.parent.parent.getChild(\"fc_Select\").getChild(\"DateTimeInput\").props.value\n    userName \u003d self.session.props.auth.user.userName\n\n    try:\n        # Call project library script\n        errors \u003d CD2.FileUpload.cd2_upload_month_shedule(file_data, actionDate, userName)\n\n        # Refresh table / binding\n#        system.perspective.sendMessage(\u0027dtschedule_refresh\u0027)\n        logger.info(errors)\n        system.perspective.closePopup(\u0027uploadpopup\u0027)\n\n        # If there were row-level issues, show them in a popup\n        if errors:\n            html \u003d [\n                \"\u003cp\u003e\u003cstrong\u003eUpload completed with some errors:\u003c/strong\u003e\u003c/p\u003e\",\n                \"\u003cul\u003e\"\n            ]\n            for e in errors:\n                html.append(\"\u003cli\u003eRow {}: {}\u003c/li\u003e\".format(e.get(\"row\"), e.get(\"error\")))\n            html.append(\"\u003c/ul\u003e\")\n\n            message \u003d \"\".join(html)\n            system.perspective.openPopup(\n                \u0027error\u0027,\n                \u0027Popup/Error_Popup\u0027,\n                params\u003d{\u0027Message\u0027: message}\n            )\n        else:\n            # Optional: success popup (if you have one)\n            # system.perspective.openPopup(\u0027success\u0027, \u0027Popup/Success\u0027, params\u003d{\u0027Message\u0027: \u0027Shift schedule uploaded successfully.\u0027})\n            pass\n\n    except Exception as e:\n        logger.error(\"Upload failed: \" + str(sys.exc_info()))\n\n        # Close upload popup\n        system.perspective.closePopup(\u0027uploadpopup\u0027)\n\n        message \u003d (\n            \u0027\u003cp\u003e\u003cstrong\u003eError:\u003c/strong\u003e An issue occurred while uploading the shift schedule.\u003c/p\u003e\u0027\n            \u0027\u003cp\u003ePlease check:\u003c/p\u003e\u0027\n            \u0027\u003col\u003e\u0027\n            \u0027\u003cli\u003eThe Excel format matches the expected columns.\u003c/li\u003e\u0027\n            \u0027\u003cli\u003eEmp.Code and Emp.Name are filled for each row.\u003c/li\u003e\u0027\n            \u0027\u003c/ol\u003e\u0027\n        )\n        system.perspective.openPopup(\n            \u0027error\u0027,\n            \u0027Popup/Error_Popup\u0027,\n            params\u003d{\u0027Message\u0027: message}\n        )"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Upload",
+              "tooltip": {
+                "text": "Select Date to Upload"
+              }
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "!{this.props.enabled}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../fc_Select/DateTimeInput.props.value}!\u003dNone"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "Upload"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "draggable": true,
+                    "id": "uploadpopup",
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "close",
+                    "viewPath": "DowntimeSchedule/UploadPopup_Desktop",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

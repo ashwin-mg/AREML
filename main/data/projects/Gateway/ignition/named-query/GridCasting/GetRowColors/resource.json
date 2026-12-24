@@ -1,0 +1,111 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 5,
+    "database": "localhost",
+    "cacheEnabled": false,
+    "fallbackEnabled": false,
+    "lastModificationSignature": "28a2e38ec54a330218a3a6b62e5b3712a994387f5aa05aab69f498628ba9d307",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Sai",
+      "timestamp": "2026-11-26T12:39:19Z"
+    },
+    "syntaxProvider": "class com.adbs.ast.SQLServerSyntaxProvider",
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "oee",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plannedMin",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "unplannedMin",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "microStops",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "weight",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "thickness",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "reject",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ladleTemp",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "feedTemp",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "stdCasts",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actualCasts",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "production",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "target",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "achievement",
+        "sqlType": 3
+      }
+    ]
+  }
+}

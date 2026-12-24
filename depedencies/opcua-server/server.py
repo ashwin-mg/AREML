@@ -315,13 +315,9 @@ class TagManager:
         self.server.set_security_policy([ua.SecurityPolicyType.NoSecurity])
 
         self.idx = await self.server.register_namespace(NAMESPACE_URI)
-        sim_folder = await self.server.nodes.objects.add_folder(
-            ua.NodeId("Simulation", self.idx), "Simulation"
-        )
+        sim_folder = await self.server.nodes.objects.add_folder(self.idx, "Simulation")
         for category in CATEGORIES:
-            self.folders[category] = await sim_folder.add_folder(
-                ua.NodeId(category, self.idx), category
-            )
+            self.folders[category] = await sim_folder.add_folder(self.idx, category)
 
         loaded = self._load_config()
         for spec in loaded:
@@ -437,7 +433,7 @@ class TagManager:
             raise ValueError(f"Tag '{tag_id}' already exists.")
 
         node = await self.folders[spec["category"]].add_variable(
-            ua.NodeId(tag_id, self.idx),
+            self.idx,
             spec["name"],
             spec["value"],
             DATA_TYPES[spec["data_type"]],
@@ -483,7 +479,7 @@ class TagManager:
                 self.last_tick_at.pop(tag_id, None)
 
                 new_node = await self.folders[updated["category"]].add_variable(
-                    ua.NodeId(new_id, self.idx),
+                    self.idx,
                     updated["name"],
                     updated["value"],
                     DATA_TYPES[updated["data_type"]],

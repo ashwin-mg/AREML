@@ -1,0 +1,1 @@
+SELECT KPIDefinitionKey FROM KPI_Definition WHERE UPPER(KPIDefinitionName) = UPPER(:KPI)

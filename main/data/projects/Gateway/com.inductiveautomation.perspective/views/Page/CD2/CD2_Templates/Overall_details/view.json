@@ -1,0 +1,452 @@
+{
+  "custom": {
+    "bgColor": "#052C40",
+    "design": "\u003cdiv style\u003d\"height: 100%; width: 100%;\"\u003e\u003cdiv style\u003d\"background:#052C40; border: 2px solid #FFFFF; border-radius: 4px; width: 100%; height: 100%; display: flex; justify-content: space-between; align-items: stretch; font-family: Arial, sans-serif; box-sizing: border-box;color:#FFFFFF\"\u003e\u003cdiv style\u003d\"flex:1; text-align:left; padding:18px; height:100%;\"\u003e\u003cspan style\u003d\"font-size: 1em;\"\u003eTotal Downtime: \u003c/span\u003e\u003cbr\u003e\u003cspan style\u003d\"font-size: 2em; font-weight:bold;\"\u003eNone mins\u003c/span\u003e\u003c/div\u003e\u003cdiv style\u003d\"flex:1; text-align:right; padding:18px; height:100%;\"\u003e\u003cspan style\u003d\"font-size: 1em;\"\u003eProduction Gap: \u003c/span\u003e\u003cbr\u003e\u003cspan style\u003d\"font-size: 2em; font-weight:bold;\"\u003e0 Batteries\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e",
+    "textColor": "#FFFFFF"
+  },
+  "params": {
+    "CT_deviationLoss": 0,
+    "lineNumber": 2,
+    "plannedDowntime": 0,
+    "production": 0,
+    "productionGap": 0,
+    "shift": "A",
+    "trgProduction": 0,
+    "unPlannedDowntime": 0
+  },
+  "propConfig": {
+    "custom.bgColor": {
+      "persistent": true
+    },
+    "custom.design": {
+      "binding": {
+        "config": {
+          "struct": {
+            "bgColor": "{view.custom.bgColor}",
+            "lineNumber": "{view.params.lineNumber}",
+            "productionGap": "{view.params.productionGap}",
+            "shift": "{view.params.shift}",
+            "textColor": "{view.custom.textColor}",
+            "totalDowntime": "{view.params.totalDowntime}"
+          },
+          "waitOnAll": true
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tlineNumber \u003d value.get(\u0027lineNumber\u0027)\n\tshift \u003d value.get(\u0027shift\u0027) \n\ttotalDT \u003d value.get(\u0027totalDowntime\u0027)\n\tgap \u003d value.get(\u0027productionGap\u0027)\n\tbgColor \u003d value.get(\u0027bgColor\u0027)\n\ttextColor \u003d value.get(\u0027textColor\u0027)\n\thtml  \u003d \u0027\u003cdiv style\u003d\"height: 100%; width: 100%;\"\u003e\u0027\n\t\n\thtml +\u003d \u0027\u003cdiv style\u003d\"background:{bgColor}; border: 2px solid #FFFFF; border-radius: 4px; width: 100%; height: 100%; display: flex; justify-content: space-between; align-items: stretch; font-family: Arial, sans-serif; box-sizing: border-box;color:{textColor}\"\u003e\u0027.format(bgColor \u003d bgColor, textColor \u003d textColor)\n#\thtml +\u003d \u0027\u003cdiv style\u003d\"flex:1; text-align:left; padding:5px; height:100%;\"\u003e\u0027\n#\thtml +\u003d \u0027\u003cspan style\u003d\"font-size: 2em; font-weight: bold;\"\u003eLine {lineNumber}\u003c/span\u003e\u003cbr\u003e\u0027.format(lineNumber \u003d lineNumber)\n#\thtml +\u003d \u0027\u003cspan style\u003d\"font-size: 2em; font-weight: bold;\"\u003eShift {shift}\u003c/span\u003e\u0027.format(shift \u003d shift)\n#\thtml +\u003d \u0027\u003c/div\u003e\u0027\n\thtml +\u003d \u0027\u003cdiv style\u003d\"flex:1; text-align:left; padding:18px; height:100%;\"\u003e\u0027\n\thtml +\u003d \u0027\u003cspan style\u003d\"font-size: 1em;\"\u003eTotal Downtime: \u003c/span\u003e\u003cbr\u003e\u0027\n\thtml +\u003d \u0027\u003cspan style\u003d\"font-size: 2em; font-weight:bold;\"\u003e{totalDT} mins\u003c/span\u003e\u0027.format(totalDT \u003d totalDT)\n\thtml +\u003d \u0027\u003c/div\u003e\u0027\n\thtml +\u003d \u0027\u003cdiv style\u003d\"flex:1; text-align:right; padding:18px; height:100%;\"\u003e\u0027\n\thtml +\u003d \u0027\u003cspan style\u003d\"font-size: 1em;\"\u003eProduction Gap: \u003c/span\u003e\u003cbr\u003e\u0027\n\thtml +\u003d \u0027\u003cspan style\u003d\"font-size: 2em; font-weight:bold;\"\u003e{gap} Batteries\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u0027.format(gap \u003d gap)\n\t\n\treturn html \n",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.textColor": {
+      "persistent": true
+    },
+    "params.CT_deviationLoss": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lineNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.plannedDowntime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.production": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.productionGap": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.shift": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.trgProduction": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unPlannedDowntime": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "L_label"
+            },
+            "props": {
+              "text": "Production Gap:",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "L_productionGap"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.productionGap"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Components/Andon/Value",
+                "color": "#FFFFFF"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FC_productionGap"
+        },
+        "position": {
+          "display": false,
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "L_label"
+            },
+            "props": {
+              "text": "Target Production",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "L_trgProduction"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.trgProduction"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Components/Andon/Value",
+                "color": "#FFFFFF"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FC_trgProduction"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Markdown"
+        },
+        "position": {
+          "display": false,
+          "grow": 1
+        },
+        "propConfig": {
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "view.custom.design"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "markdown": {
+            "escapeHtml": false
+          },
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.markdown"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "L_label"
+            },
+            "props": {
+              "text": "Total Production:",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "L_Production"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.production"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Components/Andon/Value",
+                "color": "#FFFFFF"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FC_Production"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "L_label"
+            },
+            "props": {
+              "text": "Planned Downtime:",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "L_plannedDowntime"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.plannedDowntime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Components/Andon/Value",
+                "color": "#FFFFFF"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FC_plannedDowntime"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "L_label"
+            },
+            "props": {
+              "text": "Un Planned Downtime:",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "L_unPlannedDowntime"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.unPlannedDowntime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Components/Andon/Value",
+                "color": "#FFFFFF"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FC_unPlannedDowntime"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "L_label"
+            },
+            "props": {
+              "text": "CT Deviation Loss:",
+              "textStyle": {
+                "classes": "Components/Andon/CD2/label"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "L_CT_deviationLoss"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.CT_deviationLoss"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Components/Andon/Value",
+                "color": "#FFFFFF"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FC_CT_deviationLoss"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "center",
+      "alignItems": "center",
+      "style": {
+        "classes": "Components/Panel",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

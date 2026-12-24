@@ -1,0 +1,3539 @@
+{
+  "custom": {
+    "datetime": "",
+    "defectcode": null,
+    "enddatetime": {
+      "$": [
+        "ts",
+        192,
+        1789098999925
+      ],
+      "$ts": 1789098999925
+    },
+    "faultcode": "",
+    "line_options": [
+      {
+        "label": "All Lines",
+        "value": -1
+      },
+      {
+        "label": "Line A",
+        "value": 1
+      },
+      {
+        "label": "Line B",
+        "value": 2
+      },
+      {
+        "label": "Line C",
+        "value": 3
+      },
+      {
+        "label": "Line D",
+        "value": 4
+      },
+      {
+        "label": "Line E",
+        "value": 5
+      },
+      {
+        "label": "Line F",
+        "value": 6
+      },
+      {
+        "label": "Line G",
+        "value": 7
+      },
+      {
+        "label": "Line H",
+        "value": 8
+      },
+      {
+        "label": "Line I",
+        "value": 9
+      },
+      {
+        "label": "Line J",
+        "value": 10
+      }
+    ],
+    "line_selected": null,
+    "machine_selected": " ",
+    "shift": "B  ",
+    "startdatetime": {
+      "$": [
+        "ts",
+        192,
+        1789098999925
+      ],
+      "$ts": 1788321399925
+    },
+    "table_details": {
+      "$": [
+        "ds",
+        192,
+        1789099000212
+      ],
+      "$columns": [
+        {
+          "data": [
+            "DUMMY",
+            "BUSH CRUSHING",
+            "Other",
+            "BLACK MARKS",
+            "STRESS MARKS",
+            "DAMAGE",
+            "COLOUR DIFFERENCE",
+            "HALF SHORTS",
+            "BUSH AREA FLASH",
+            "BUSH CRACKS",
+            "Dummay",
+            "SAME BUSH",
+            "FLASHES",
+            "BLACK BUSH",
+            "AIR BUBBLES",
+            "BUSH BEND",
+            "BUSH BLOW HOLE",
+            "BUSH DAMAGE",
+            "SILVER STREAKS"
+          ],
+          "name": "DefectCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            576,
+            186,
+            104,
+            80,
+            71,
+            50,
+            48,
+            44,
+            32,
+            30,
+            30,
+            26,
+            10,
+            9,
+            8,
+            7,
+            4,
+            4,
+            3
+          ],
+          "name": "RejectionCount",
+          "type": "Integer"
+        }
+      ]
+    },
+    "table_shift": {
+      "$": [
+        "ds",
+        192,
+        1789099000203
+      ],
+      "$columns": [
+        {
+          "data": [
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788978600000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788892200000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788805800000,
+            1788719400000,
+            1788719400000,
+            1788719400000,
+            1788719400000,
+            1788719400000,
+            1788719400000,
+            1788719400000,
+            1788719400000,
+            1788633000000,
+            1788633000000,
+            1788633000000,
+            1788633000000,
+            1788633000000,
+            1788633000000,
+            1788633000000,
+            1788546600000,
+            1788546600000,
+            1788546600000,
+            1788546600000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788460200000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788373800000,
+            1788287400000,
+            1788287400000,
+            1788287400000,
+            1788287400000,
+            1788287400000,
+            1788287400000
+          ],
+          "name": "Date",
+          "type": "Date"
+        },
+        {
+          "data": [
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "C  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "B  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  ",
+            "A  "
+          ],
+          "name": "Shift",
+          "type": "String"
+        },
+        {
+          "data": [
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "I",
+            "I",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J",
+            "J",
+            "J",
+            "I",
+            "I",
+            "I",
+            "I",
+            "J",
+            "J"
+          ],
+          "name": "LineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            "460T-02",
+            "275T-06",
+            "350T-06",
+            "350T-07",
+            "300T-02",
+            "450T-17",
+            "450T-17",
+            "450T-15",
+            "275T-04",
+            "275T-04",
+            "450T-07",
+            "260T-03",
+            "260T-02",
+            "650T-16",
+            "450T-19",
+            "275T-06",
+            "300T-02",
+            "275T-05",
+            "275T-04",
+            "275T-06",
+            "275T-06",
+            "150T-03",
+            "300T-02",
+            "450T-16",
+            "450T-16",
+            "450T-16",
+            "450T-17",
+            "450T-17",
+            "450T-18",
+            "450T-15",
+            "350T-16",
+            "275T-04",
+            "450T-19",
+            "275T-06",
+            "350T-06",
+            "300T-02",
+            "275T-05",
+            "275T-04",
+            "275T-06",
+            "350T-07",
+            "300T-01",
+            "300T-02",
+            "300T-02",
+            "450T-18",
+            "275T-04",
+            "275T-04",
+            "450T-07",
+            "275T-05",
+            "350T-06",
+            "350T-07",
+            "350T-07",
+            "300T-02",
+            "275T-04",
+            "275T-04",
+            "450T-07",
+            "275T-05",
+            "350T-07",
+            "300T-01",
+            "300T-02",
+            "300T-02",
+            "300T-02",
+            "275T-04",
+            "275T-05",
+            "275T-06",
+            "350T-06",
+            "450T-15",
+            "350T-16",
+            "275T-06",
+            "275T-06",
+            "275T-06",
+            "350T-06",
+            "300T-01",
+            "300T-02",
+            "450T-16",
+            "450T-16",
+            "275T-05",
+            "450T-15",
+            "350T-16",
+            "275T-04",
+            "450T-07",
+            "275T-06",
+            "300T-02",
+            "450T-17",
+            "350T-16",
+            "275T-04",
+            "450T-07",
+            "275T-06",
+            "350T-07",
+            "350T-16",
+            "275T-04",
+            "275T-04",
+            "150T-08",
+            "150T-08",
+            "275T-06",
+            "300T-02",
+            "450T-17",
+            "275T-05",
+            "275T-04",
+            "350T-07",
+            "350T-07",
+            "300T-01",
+            "300T-02",
+            "450T-17",
+            "350T-16",
+            "275T-04",
+            "275T-04",
+            "275T-05",
+            "275T-06",
+            "350T-06",
+            "350T-06",
+            "300T-02",
+            "275T-04",
+            "275T-05"
+          ],
+          "name": "MachineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            "3Ah Top Cover (I1-I8)",
+            "3Ah Base Cover (E1-E8)",
+            "D26 Cover DBV (F1-F2)",
+            "B20 Cover DBV (E1-E4)",
+            "3Ah Base Cover (M9-M16)",
+            "TT1 Cover (A7-A8)",
+            "TT1 Cover (A7-A8)",
+            "3Ah Container (D17-D20)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3AH Container (E1-E4)",
+            "5Ah Top Cover (A1-A8)",
+            "BIC-02 Base (C1-C8)",
+            "B20 Container (CJ5-CJ8)",
+            "3Ah Container (D9-D12)",
+            "3Ah Base Cover (E1-E8)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (1-8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (E1-E8)",
+            "3Ah Base Cover (E1-E8)",
+            "BIC-3DANGE1-E8",
+            "3Ah Base Cover (M9-M16)",
+            "TT1 Cover (A3-A4)",
+            "TT1 Cover (A3-A4)",
+            "TT1 Cover (A3-A4)",
+            "TT1 Cover (A7-A8)",
+            "TT1 Cover (A7-A8)",
+            "N100 Handle  (M1-M8)",
+            "3Ah Container (D17-D20)",
+            "4AH Container (M1-M4)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Container (D9-D12)",
+            "3Ah Base Cover (E1-E8)",
+            "B24 Cover ASG (A1-A2)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (1-8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (E1-E8)",
+            "B20 Cover DBV (E1-E4)",
+            "5Ah Base Cover (B1-B8)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (M9-M16)",
+            "N100 Handle  (M1-M8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3AH Container (E1-E4)",
+            "3Ah Base Cover (1-8)",
+            "U1MF Cover (1-2)",
+            "B20 Cover DBV (E1-E4)",
+            "B20 Cover DBV (E1-E4)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3AH Container (E1-E4)",
+            "3Ah Base Cover (1-8)",
+            "B20 Cover DBV (E1-E4)",
+            "5Ah Base Cover (B1-B8)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (1-8)",
+            "3Ah Base Cover (E1-E8)",
+            "B24 Cover DBV (C1-C2)",
+            "3Ah Container (D17-D20)",
+            "4AH Container (M1-M4)",
+            "3Ah Base Cover (E1-E8)",
+            "3Ah Base Cover (E1-E8)",
+            "3Ah Base Cover (E1-E8)",
+            "B24 Cover DBV (C1-C2)",
+            "5Ah Base Cover (B1-B8)",
+            "3Ah Base Cover (M9-M16)",
+            "TT1 Cover (A3-A4)",
+            "TT1 Cover (A3-A4)",
+            "3Ah Base Cover (1-8)",
+            "3Ah Container (D17-D20)",
+            "4AH Container (M1-M4)",
+            "3Ah Base Cover (JH1-JH8)",
+            "5AH PZ Container (B1-B4)",
+            "3Ah Base Cover (E1-E8)",
+            "3Ah Base Cover (M9-M16)",
+            "TT1 Cover (A7-A8)",
+            "4AH Container (M1-M4)",
+            "3Ah Base Cover (JH1-JH8)",
+            "5AH PZ Container (B1-B4)",
+            "3Ah Base Cover (E1-E8)",
+            "B20 Cover DBV (E1-E4)",
+            "4AH Container (M1-M4)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "BIC-04 Top (1-4)",
+            "BIC-04 Top (1-4)",
+            "3Ah Base Cover (E1-E8)",
+            "3Ah Base Cover (M9-M16)",
+            "TT1 Cover (A7-A8)",
+            "3Ah Base Cover (1-8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "B20 Cover DBV (E1-E4)",
+            "B20 Cover DBV (E1-E4)",
+            "5Ah Base Cover (B1-B8)",
+            "3Ah Base Cover (M9-M16)",
+            "TT1 Cover (A7-A8)",
+            "4AH Container (M1-M4)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (1-8)",
+            "3Ah Base Cover (E1-E8)",
+            "B24 Cover ASG (A1-A2)",
+            "B24 Cover ASG (A1-A2)",
+            "3Ah Base Cover (M9-M16)",
+            "3Ah Base Cover (JH1-JH8)",
+            "3Ah Base Cover (1-8)"
+          ],
+          "name": "Recipe",
+          "type": "String"
+        },
+        {
+          "data": [
+            "228-752-00017",
+            "128-751-00020A",
+            "128-501-00776A",
+            "128-501-00573A",
+            "128-751-00019A",
+            "128-451-00009A",
+            "128-451-00009A",
+            "127-751-00017A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "127-751-00017A",
+            "228-752-00002",
+            "135-501-00009A",
+            "127-502-54040A",
+            "127-751-00017A",
+            "128-751-00020A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00020A",
+            "128-751-00020A",
+            "135-501-00177A",
+            "128-751-00019A",
+            "128-451-00010A",
+            "128-451-00010A",
+            "128-451-00009A",
+            "128-451-00009A",
+            "128-451-00009A",
+            "133-000-00027A",
+            "127-751-00017A",
+            "127-751-00018A",
+            "128-751-00019A",
+            "127-751-00017A",
+            "128-751-00019A",
+            "128-501-00749A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00020A",
+            "128-501-00573A",
+            "128-751-00002A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "133-000-00027A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "127-751-00017A",
+            "128-751-00019A",
+            "128-509-00017A",
+            "128-501-00573A",
+            "128-501-00573A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "127-751-00017A",
+            "128-751-00019A",
+            "128-501-00573A",
+            "128-751-00002A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00020A",
+            "128-501-00658A",
+            "127-751-00017A",
+            "127-751-00018A",
+            "128-751-00020A",
+            "128-751-00020A",
+            "128-751-00020A",
+            "128-501-00170A",
+            "128-751-00002A",
+            "128-751-00019A",
+            "128-451-00010A",
+            "128-451-00010A",
+            "128-751-00019A",
+            "127-751-00017A",
+            "127-751-00018A",
+            "128-751-00019A",
+            "127-751-00029A",
+            "128-751-00020A",
+            "128-751-00019A",
+            "128-451-00009A",
+            "127-751-00018A",
+            "128-751-00019A",
+            "127-751-00029A",
+            "128-751-00020A",
+            "128-501-00573A",
+            "127-751-00018A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "135-501-00229A",
+            "135-501-00230A",
+            "128-751-00020A",
+            "128-751-00019A",
+            "128-451-00009A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-501-00573A",
+            "128-501-00573A",
+            "128-751-00002A",
+            "128-751-00019A",
+            "128-451-00009A",
+            "127-751-00018A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00020A",
+            "128-501-00577A",
+            "128-501-00577A",
+            "128-751-00019A",
+            "128-751-00019A",
+            "128-751-00019A"
+          ],
+          "name": "ItemCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "Startup",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "Startup",
+            "In Process",
+            "In Process",
+            "Startup",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "Quality Inspection",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process",
+            "In Process"
+          ],
+          "name": "RejectionType",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Other",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding",
+            "Injection molding"
+          ],
+          "name": "Process",
+          "type": "String"
+        },
+        {
+          "data": [
+            "DUMMY",
+            "BUSH CRUSHING",
+            "DUMMY",
+            "DUMMY",
+            "SAME BUSH",
+            "COLOUR DIFFERENCE",
+            "DUMMY",
+            "DUMMY",
+            "BUSH CRUSHING",
+            "Other",
+            "DUMMY",
+            "DUMMY",
+            "DUMMY",
+            "DUMMY",
+            "DAMAGE",
+            "BLACK MARKS",
+            "BUSH CRUSHING",
+            "BUSH AREA FLASH",
+            "BUSH CRUSHING",
+            "SAME BUSH",
+            "Other",
+            "DUMMY",
+            "SAME BUSH",
+            "DUMMY",
+            "SILVER STREAKS",
+            "DUMMY",
+            "STRESS MARKS",
+            "DUMMY",
+            "COLOUR DIFFERENCE",
+            "DUMMY",
+            "DAMAGE",
+            "Other",
+            "DUMMY",
+            "BLACK BUSH",
+            "BLACK MARKS",
+            "BUSH CRACKS",
+            "BLACK MARKS",
+            "BUSH CRACKS",
+            "SAME BUSH",
+            "STRESS MARKS",
+            "BUSH DAMAGE",
+            "BUSH CRUSHING",
+            "Other",
+            "DUMMY",
+            "BUSH CRUSHING",
+            "Other",
+            "HALF SHORTS",
+            "STRESS MARKS",
+            "DUMMY",
+            "FLASHES",
+            "DUMMY",
+            "HALF SHORTS",
+            "BUSH CRUSHING",
+            "Other",
+            "DUMMY",
+            "STRESS MARKS",
+            "AIR BUBBLES",
+            "DUMMY",
+            "HALF SHORTS",
+            "DUMMY",
+            "Other",
+            "BUSH CRUSHING",
+            "FLASHES",
+            "Other",
+            "Dummay",
+            "DAMAGE",
+            "DAMAGE",
+            "BUSH BEND",
+            "STRESS MARKS",
+            "Other",
+            "Dummay",
+            "BUSH BEND",
+            "STRESS MARKS",
+            "Dummay",
+            "BLACK MARKS",
+            "STRESS MARKS",
+            "DAMAGE",
+            "DAMAGE",
+            "SAME BUSH",
+            "DAMAGE",
+            "BUSH CRUSHING",
+            "BUSH AREA FLASH",
+            "BLACK MARKS",
+            "BLACK MARKS",
+            "BUSH AREA FLASH",
+            "BLACK MARKS",
+            "SAME BUSH",
+            "BLACK MARKS",
+            "DAMAGE",
+            "STRESS MARKS",
+            "Other",
+            "DUMMY",
+            "DUMMY",
+            "BUSH CRUSHING",
+            "BUSH BLOW HOLE",
+            "BLACK MARKS",
+            "BUSH CRUSHING",
+            "BUSH CRUSHING",
+            "BLACK MARKS",
+            "BLACK MARKS",
+            "STRESS MARKS",
+            "BUSH CRUSHING",
+            "DUMMY",
+            "DUMMY",
+            "BUSH CRUSHING",
+            "Other",
+            "STRESS MARKS",
+            "BUSH CRACKS",
+            "BLACK MARKS",
+            "BLACK MARKS",
+            "BUSH CRUSHING",
+            "BUSH CRUSHING",
+            "BUSH AREA FLASH"
+          ],
+          "name": "DefectCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            24,
+            8,
+            6,
+            4,
+            4,
+            8,
+            2,
+            8,
+            7,
+            8,
+            8,
+            16,
+            40,
+            72,
+            10,
+            8,
+            16,
+            8,
+            12,
+            8,
+            8,
+            40,
+            4,
+            6,
+            3,
+            30,
+            4,
+            12,
+            40,
+            40,
+            10,
+            8,
+            40,
+            9,
+            2,
+            12,
+            16,
+            12,
+            3,
+            4,
+            4,
+            16,
+            8,
+            40,
+            8,
+            8,
+            20,
+            5,
+            10,
+            3,
+            4,
+            8,
+            7,
+            8,
+            40,
+            16,
+            8,
+            40,
+            16,
+            32,
+            8,
+            16,
+            7,
+            8,
+            6,
+            7,
+            5,
+            5,
+            3,
+            8,
+            4,
+            2,
+            6,
+            20,
+            4,
+            6,
+            6,
+            5,
+            3,
+            3,
+            8,
+            4,
+            2,
+            8,
+            16,
+            20,
+            4,
+            2,
+            4,
+            16,
+            16,
+            20,
+            20,
+            16,
+            4,
+            2,
+            20,
+            4,
+            7,
+            7,
+            2,
+            8,
+            6,
+            16,
+            16,
+            16,
+            9,
+            6,
+            1,
+            1,
+            8,
+            16,
+            4
+          ],
+          "name": "RejectionCount",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "name": "Comments",
+          "type": "String"
+        }
+      ]
+    }
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tdate \u003d system.date.now()\n\tcurrent \u003d system.date.format(date,\u0027YYYY-MM-DD hh:mm:ss\u0027)\n\tprev \u003d system.date.addDays(date, -9)\n\tprev_midnight \u003d system.date.setTime(prev, 0, 0, 0)\n\tprev_formatted \u003d system.date.format(prev_midnight,\u0027YYYY-MM-DD hh:mm:ss\u0027)\n\tself.getChild(\"root\").getChild(\"fc_filter\").getChild(\"fc_from\").getChild(\"fc_datetime\").getChild(\"DateTimeInput\").props.value \u003d prev\n\tself.getChild(\"root\").getChild(\"fc_filter\").getChild(\"fc_to\").getChild(\"fc_datetime\").getChild(\"DateTimeInput\").props.value \u003d date\n\tself.getChild(\"root\").getChild(\"fc_filter\").getChild(\"fc_line\").getChild(\"Dropdown\").props.value \u003d None\n\tself.getChild(\"root\").getChild(\"fc_filter\").getChild(\"fc_machine\").getChild(\"Dropdown\").props.value \u003d None\n\tself.custom.defectcode \u003d None"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.datetime": {
+      "persistent": true
+    },
+    "custom.defectcode": {
+      "persistent": true
+    },
+    "custom.enddatetime": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_filter/fc_to/fc_datetime/DateTimeInput.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.line_options": {
+      "binding": {
+        "config": {
+          "queryPath": "CD2/KPI/Downtime/GetLine",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\tfor item in value:\n\t\tif item[\"value\"] !\u003d -1:\n\t\t\titem[\"label\"] \u003d \"Line \" +item[\"label\"]\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.line_selected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_filter/fc_line/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\tif value :\n\t\tif isinstance(value, (int, long, float)):\n\t\t\treturn str(value)\n\t\telse:\n\t\t\tresult \u003d \",\".join([str(v) for v in value])\n\t\t\treturn result\n\telse:\n\t\treturn None",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.machine_options": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "linekey": "{view.custom.line_selected}"
+          },
+          "queryPath": "CD2/Hierarchy/GetMachine",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    },
+    "custom.machine_selected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_filter/fc_machine/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\tif value :\n\t\tif isinstance(value, (int, long, float)):\n\t\t\treturn str(value)\n\t\telse:\n\t\t\tresult \u003d \",\".join([str(v) for v in value])\n\t\t\treturn result\n\telse:\n\t\treturn None",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.shift": {
+      "persistent": true
+    },
+    "custom.startdatetime": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_filter/fc_from/fc_datetime/DateTimeInput.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.table_details": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "endtime": "{view.custom.enddatetime}",
+            "linekey": "{view.custom.line_selected}",
+            "machinekey": "{view.custom.machine_selected}",
+            "starttime": "{view.custom.startdatetime}"
+          },
+          "queryPath": "CD2/KPI/Rejection/Get_OverallRejections"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.table_shift": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "defectcode": "{view.custom.defectcode}",
+            "endtime": "{view.custom.enddatetime}",
+            "linekey": "{view.custom.line_selected}",
+            "machinekey": "{view.custom.machine_selected}",
+            "starttime": "{view.custom.startdatetime}"
+          },
+          "queryPath": "CD2/KPI/Rejection/Get_DetailedRejection"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1551
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " QUALITY \u003e REJECTION TRACKER",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "props": {
+              "text": "REJECTION TRACKER",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\twidth \u003d self.page.props.dimensions.screen.width\n\tif width \u003c\u003d 450:\n\t\tsystem.perspective.openPopup(\n            id\u003d\"uploadpopup\",\n            view\u003d\"DowntimeSchedule/UploadPopup_Mobile\",\n            params\u003d{},\n            modal\u003dTrue,\n            showCloseIcon\u003dFalse,\n            Draggable \u003d False,\n            backgroundDismissible \u003d True)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t    \tid\u003d\"uploadpopup\", \n\t    \tview\u003d\"DowntimeSchedule/UploadPopup_Desktop\",\n\t    \tparams\u003d{},\n\t    \tmodal\u003dTrue,\n\t    \tshowCloseIcon\u003dFalse,\n\t    \tDraggable \u003d False,\n\t    \tbackgroundDismissible \u003d True)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_Upload"
+                },
+                "position": {
+                  "basis": "auro",
+                  "display": false
+                },
+                "props": {
+                  "path": "material/backup",
+                  "style": {
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Icon_Download"
+                },
+                "position": {
+                  "basis": "auro",
+                  "display": false
+                },
+                "props": {
+                  "path": "material/cloud_download",
+                  "style": {
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "fc_Upload_Download"
+            },
+            "props": {
+              "justify": "space-around"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_Header"
+        },
+        "position": {
+          "basis": "45px"
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1A4257",
+            "border": "1px solid #0E2337",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderRadius": "8px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "marginBottom": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_date"
+                },
+                "position": {
+                  "basis": "20%",
+                  "grow": 1
+                },
+                "props": {
+                  "text": "FROM",
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "DateTimeInput"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "format": "yyyy-MM-DD",
+                      "formattedValue": "2026-09-02",
+                      "formattedvalue": "2025-09-18",
+                      "inputProps": {
+                        "style": {
+                          "classes": "",
+                          "fontSize": "18px",
+                          "fontWeight": "bold"
+                        }
+                      },
+                      "pickerType": "date",
+                      "style": {
+                        "fontSize": "18px"
+                      },
+                      "value": {
+                        "$": [
+                          "ts",
+                          192,
+                          1789098999925
+                        ],
+                        "$ts": 1788321399925
+                      }
+                    },
+                    "type": "ia.input.date-time-input"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_datetime"
+                },
+                "position": {
+                  "basis": "80%",
+                  "grow": 1
+                },
+                "props": {
+                  "style": {
+                    "classes": "Components/DateTime_Style"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc_from"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_date"
+                },
+                "position": {
+                  "basis": "20%",
+                  "grow": 1
+                },
+                "props": {
+                  "text": "TO",
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "DateTimeInput"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "format": "yyyy-MM-DD",
+                      "formattedValue": "2026-09-11",
+                      "formattedvalue": "2025-09-18",
+                      "inputProps": {
+                        "style": {
+                          "classes": "",
+                          "fontSize": "18px",
+                          "fontWeight": "bold"
+                        }
+                      },
+                      "pickerType": "date",
+                      "style": {
+                        "fontSize": "18px"
+                      },
+                      "value": {
+                        "$": [
+                          "ts",
+                          192,
+                          1789098999925
+                        ],
+                        "$ts": 1789098999925
+                      }
+                    },
+                    "type": "ia.input.date-time-input"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_datetime"
+                },
+                "position": {
+                  "basis": "80%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "Components/DateTime_Style"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc_to"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_date"
+                },
+                "position": {
+                  "basis": "30%",
+                  "grow": 1
+                },
+                "props": {
+                  "text": "LINE",
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tif self.props.value \u003d\u003d None :\n\t\treturn\n\telif -1 in self.props.value:\n\t\tself.props.value \u003d [1,2,3,4,5,6,7,8,9,10]"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "60%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.line_options"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.parent.parent.getChild(\"fc_machine\").getChild(\"Dropdown\").props.value \u003d \u0027 \u0027\n\tself.view.custom.faultcode \u003d \u0027\u0027"
+                    }
+                  }
+                },
+                "props": {
+                  "multiSelect": true,
+                  "placeholder": {
+                    "text": "All"
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "backgroundColor": "#FFFFFF",
+                    "classes": "Components/Dropdown_Style",
+                    "color": "#555555"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_line"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lbl_machine"
+                },
+                "position": {
+                  "basis": "30%",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "MACHINE",
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "60%",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.machine_options"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.faultcode \u003d \u0027\u0027"
+                    }
+                  }
+                },
+                "props": {
+                  "multiSelect": true,
+                  "placeholder": {
+                    "text": "All"
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "backgroundColor": "#FFFFFF",
+                    "classes": "Components/Dropdown_Style",
+                    "color": "#555555"
+                  },
+                  "value": " ",
+                  "wrapMultiSelectValues": false
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_machine"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_filter"
+        },
+        "position": {
+          "basis": "45px"
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#1A4257",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "borderWidth": 1,
+            "fontWeight": "bold",
+            "margin": "1px",
+            "marginBottom": "10px",
+            "paddingLeft": "10px",
+            "paddingRight": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "Over All ",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onRowClick": {
+                      "config": {
+                        "script": "    self.view.custom.defectcode \u003d self.props.selection.data[0][\u0027DefectCode\u0027]\n    \n "
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Overall"
+                },
+                "position": {
+                  "basis": "100%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.data": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.table_details"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.datetime \u003d \u0027\u0027"
+                    }
+                  }
+                },
+                "props": {
+                  "bodyStyle": {
+                    "backgroundColor": "moldConfiguration",
+                    "borderStyle": "none",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": "5px",
+                    "textOverflow": "clip"
+                  },
+                  "cells": {
+                    "style": {
+                      "overflowWrap": "normal",
+                      "paddingRight": "5px"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "DefectCode",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "DefectCode"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "RejectionCount",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "RejectionCount"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    }
+                  ],
+                  "dragOrderable": false,
+                  "emptyMessage": {
+                    "noData": {
+                      "text": "No Rejection recorded for the selected Time Range..."
+                    }
+                  },
+                  "headerStyle": {
+                    "backgroundColor": "#1A4257",
+                    "borderStyle": "none",
+                    "color": "#FFF",
+                    "fontSize": "16px",
+                    "lineHeight": "30px",
+                    "outlineStyle": "none",
+                    "overflowX": "hidden",
+                    "textAlign": "center"
+                  },
+                  "pager": {
+                    "bottom": false,
+                    "style": {
+                      "overflowX": "hidden"
+                    }
+                  },
+                  "rows": {
+                    "style": {
+                      "overflowWrap": "break-word",
+                      "overflowX": "hidden",
+                      "textOverflow": "clip"
+                    }
+                  },
+                  "style": {
+                    "borderStyle": "none",
+                    "boxShadow": "2px 2px #D3D3D3",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "textOverflow": "clip"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "Table1"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "text": "Detailed",
+                      "textStyle": {
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\tdata \u003d self.view.custom.table_shift\n\tcsv \u003d system.dataset.toCSV(data)\n\texcel \u003d system.dataset.toExcel( True,[data])\n\tfilePath \u003d \"C:\\\\Users\\\\sid1\\\\Downloads\\\\results.csv\"\n#\tsystem.file.writeFile(filePath, csv)\n\tsystem.perspective.download(\"Reject record.xlsx\", excel)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Button"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/arrow_downward"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "borderBottomLeftRadius": "5px",
+                        "borderBottomRightRadius": "5px",
+                        "borderStyle": "none",
+                        "borderTopLeftRadius": "5px",
+                        "borderTopRightRadius": "5px",
+                        "outlineStyle": "none",
+                        "padding": "5px"
+                      },
+                      "text": "Download"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Shift"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.data": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.table_shift"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "bodyStyle": {
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": "5px",
+                    "textOverflow": "clip"
+                  },
+                  "cells": {
+                    "style": {
+                      "overflowWrap": "normal",
+                      "paddingRight": "5px"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "Date",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Datetime"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "none",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": "auto"
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "Shift",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Shift"
+                      },
+                      "justify": "left",
+                      "key": "value",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": "auto"
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "LineName",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "LineName"
+                      },
+                      "justify": "auto",
+                      "key": "value",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "MachineName",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "equals",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "MachineName"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "Recipe",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": "",
+                          "overflowWrap": "normal"
+                        },
+                        "title": "Recipe"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "ItemCode",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": "",
+                          "overflowWrap": "normal"
+                        },
+                        "title": "ItemCode"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "RejectionType",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "RejectionType"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": 200
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "Process",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Process"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": 200
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "DefectCode",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "always"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "DefectCode"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": 200
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "RejectionCount",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Rejection Count"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": 70
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "Comments",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Comments"
+                      },
+                      "justify": "left",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": 200
+                    }
+                  ],
+                  "dragOrderable": false,
+                  "emptyMessage": {
+                    "noData": {
+                      "text": "Please select the Rejection from Overall to see the shift level split up..."
+                    }
+                  },
+                  "headerGroups": [
+                    []
+                  ],
+                  "headerStyle": {
+                    "backgroundColor": "#1A4257",
+                    "borderStyle": "none",
+                    "color": "#FFF",
+                    "fontSize": "16px",
+                    "lineHeight": "30px",
+                    "outlineStyle": "none",
+                    "overflowX": "hidden",
+                    "textAlign": "center"
+                  },
+                  "pager": {
+                    "bottom": false,
+                    "style": {
+                      "overflowX": "hidden"
+                    }
+                  },
+                  "rows": {
+                    "style": {
+                      "overflowWrap": "break-word",
+                      "overflowX": "hidden",
+                      "textOverflow": "clip"
+                    }
+                  },
+                  "style": {
+                    "borderStyle": "none",
+                    "boxShadow": "2px 2px #D3D3D3",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "textOverflow": "clip"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "70%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": 5
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "100px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

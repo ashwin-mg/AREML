@@ -1,0 +1,707 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 963,
+      "width": 1800
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "nav_header"
+        },
+        "position": {
+          "display": false
+        },
+        "props": {
+          "params": {
+            "activeTab": "L4 - Database"
+          },
+          "path": "FOF_Monitor/Nav_Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "card_unavailable"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "parameters": {
+                      "ActionDate": "{.../row_downtime/unavailable_downtime.props.params.Date}"
+                    },
+                    "queryPath": "ABD2/FOF_Monitoring/PlannedvsScheduled_total"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "toInt({value}[0,0]) + \" vs \" + toInt({value}[0,1])",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "query"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "Planned vs Available (Min\u0027s)",
+                "subLabel": "Within Plan",
+                "valueColor": "#34D399"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "stat_row"
+        },
+        "position": {
+          "basis": "130px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "unavailable_downtime"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.Date": {
+                "binding": {
+                  "config": {
+                    "expression": "dateFormat(addDays(now(), -1), \"yyyy-MM-dd\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.data.data": {
+                "binding": {
+                  "config": {
+                    "parameters": {
+                      "ActionDate": "{this.props.params.Date}"
+                    },
+                    "queryPath": "ABD2/FOF_Monitoring/PlannedvsScheduled"
+                  },
+                  "transforms": [
+                    {
+                      "code": "    headers \u003d list(value.getColumnNames())\n    data \u003d []\n\n    for row in range(value.getRowCount()):\n        newRow \u003d []\n        for col in range(value.getColumnCount()):\n            cell \u003d value.getValueAt(row, col)\n\n            if col \u003d\u003d 1:\n                cell \u003d system.date.format(cell, \"dd/MM/yyyy\")\n\n            newRow.append(cell)\n\n        data.append(newRow)\n\n    return system.dataset.toDataSet(headers, data)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "query"
+                }
+              },
+              "props.params.title": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Unavailable Data Vs Planned Downtime\" + \"              Date -\" + {this.props.params.Date}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(52,211,153,0.15)",
+                "badgeColor": "#34D399",
+                "badgeText": "Running",
+                "columns": [
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Line",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Line"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "ActionDate",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Action Date"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "ScheduleLossType",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Schedule LossType"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "FOF_Monitor/Status_Badge_Render",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "ScheduledDowntimeMinutes",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Scheduled Downtime (Min\u0027s)"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "ActualDowntimeMinutes",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Actual Downtime (Min\u0027s)"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "VarianceMinutes",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Variance (Min\u0027s)"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  }
+                ],
+                "data": {
+                  "columns": [
+                    "col1",
+                    "col2",
+                    "col3"
+                  ]
+                }
+              },
+              "path": "FOF_Monitor/Status_Table_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_downtime"
+        },
+        "position": {
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

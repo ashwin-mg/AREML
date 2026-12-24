@@ -1,0 +1,392 @@
+{
+  "custom": {
+    "actual_value": 7000,
+    "change_over_time": "value",
+    "current_mold": "B19",
+    "line_cycle_time": 22,
+    "line_name": "Line 1",
+    "mold_change_time": "16:00",
+    "mold_cycle_time": 20,
+    "next_mold": "B20",
+    "target_value": 8000
+  },
+  "params": {
+    "LineCode": "L00",
+    "LinePath": {}
+  },
+  "propConfig": {
+    "custom.actual_value": {
+      "persistent": true
+    },
+    "custom.change_over_time": {
+      "persistent": true
+    },
+    "custom.current_mold": {
+      "persistent": true
+    },
+    "custom.line_cycle_time": {
+      "persistent": true
+    },
+    "custom.line_name": {
+      "persistent": true
+    },
+    "custom.mold_change_time": {
+      "persistent": true
+    },
+    "custom.mold_cycle_time": {
+      "persistent": true
+    },
+    "custom.next_mold": {
+      "persistent": true
+    },
+    "custom.target_value": {
+      "persistent": true
+    },
+    "params.LineCode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.LinePath": {
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 960
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.line_name"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Header/Title"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "CurentMold"
+                    },
+                    "position": {
+                      "basis": ""
+                    },
+                    "props": {
+                      "text": "Current Mold:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value1"
+                    },
+                    "position": {
+                      "basis": ""
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.current_mold"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "NextMold"
+                    },
+                    "position": {
+                      "basis": ""
+                    },
+                    "props": {
+                      "text": "Next change over:"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value2"
+                    },
+                    "position": {
+                      "basis": ""
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.next_mold"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "expression": "{value} + \"|\" + {view.custom.mold_change_time}",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "fontWeight": "bold"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "169px"
+                    },
+                    "props": {
+                      "text": "Mold Cycle Time"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "65px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.mold_cycle_time"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "expression": "{value} + \" sec\"",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "color": "#00FF00"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "299px"
+                },
+                "props": {
+                  "justify": "space-around",
+                  "style": {
+                    "classes": "Header/DetailsCard"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Details"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "justify": "space-around",
+              "style": {
+                "classes": "Header/Details"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "ProductionPanel"
+        },
+        "position": {
+          "basis": "300px"
+        },
+        "propConfig": {
+          "props.params.ActualValue": {
+            "binding": {
+              "config": {
+                "path": "view.custom.actual_value"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.TargetValue": {
+            "binding": {
+              "config": {
+                "path": "view.custom.target_value"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "loading": {
+            "order": "with-parent"
+          },
+          "params": {
+            "Title": "Production",
+            "Unit": "(NUMBER OF BATTERIES)"
+          },
+          "path": "Template/panel_view"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "LineCycleTime"
+        },
+        "position": {
+          "basis": "330px"
+        },
+        "propConfig": {
+          "props.params.Value": {
+            "binding": {
+              "config": {
+                "path": "view.custom.line_cycle_time"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "loading": {
+            "order": "with-parent"
+          },
+          "params": {
+            "Title": "LINE CYCLE TIME",
+            "Unit": "(SEC)"
+          },
+          "path": "Template/chart_view"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "ChangeOverTime"
+        },
+        "position": {
+          "basis": "330px"
+        },
+        "propConfig": {
+          "props.params.Value": {
+            "binding": {
+              "config": {
+                "path": "view.custom.change_over_time"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "loading": {
+            "order": "with-parent"
+          },
+          "params": {
+            "Title": "Change over time",
+            "Unit": "(MINS)"
+          },
+          "path": "Template/chart_view"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

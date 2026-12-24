@@ -1,0 +1,1 @@
+select type as 'Type', id from CD2_plannedScheduleType where enabled =1 

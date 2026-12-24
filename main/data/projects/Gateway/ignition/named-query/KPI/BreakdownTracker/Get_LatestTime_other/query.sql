@@ -1,0 +1,1 @@
+select top 1 datetime, shift from {tableName} order by datetime desc

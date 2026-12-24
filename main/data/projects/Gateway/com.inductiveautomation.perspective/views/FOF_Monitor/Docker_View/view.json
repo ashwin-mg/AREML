@@ -1,0 +1,1221 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1000,
+      "width": 1400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "nav_header"
+        },
+        "position": {
+          "display": false
+        },
+        "props": {
+          "params": {
+            "activeTab": "L3 - Docker"
+          },
+          "path": "FOF_Monitor/Nav_Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "card_0"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\ttotal \u003d 0\n\t\n\trunning \u003d 0\n\t \n\tfor row in pyData:\n\t\n\t    total +\u003d 1\n\t \n\t    if str(row[\"status\"]).strip().lower() \u003d\u003d \"running\":\n\t\n\t        running +\u003d 1\n\t \n\t# Determine subLabel\n\t\n\tif running \u003d\u003d total:\n\t\n\t    subLabel \u003d \"All running\"\n\t\n\telse:\n\t\n\t    subLabel \u003d \"{} running\".format(running)\n\t \n\t# Determine value color\n\t\n\t# Green if all are running, otherwise Red\n\t\n\tvalueColor \u003d \"#34D399\" if running \u003e\u003d 5 else \"#EF4444\"\n\t \n\treturn {\n\t\n\t    \"label\": \"Container Status\",\n\t\n\t    \"subLabel\": subLabel,\n\t\n\t    \"value\": \"{}/{}\".format(running, total),\n\t\n\t    \"valueColor\": valueColor\n\t\n\t}\n\t ",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tsystem.perspective.sendMessage(\n\t    \"UpdateTab\",\n\t    {\n\t        \"tabLabel\": \"L3-Docker\",\n\t        \"color\": currentValue.value\n\t    }\n\t)"
+                }
+              }
+            },
+            "props": {
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_1"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\ttotalCPU \u003d 0.0\n\tcount \u003d 0\n\t \n\tfor row in pyData:\n\t    cpu \u003d row[\"CPU\"]\n\t    if cpu is not None:\n\t        totalCPU +\u003d float(cpu)\n\t        count +\u003d 1\n\t \n\tavgCPU \u003d round(totalCPU / count, 1) if count \u003e 0 else 0\n\t \n\t# Determine value color\n\tif avgCPU \u003c 70:\n\t    valueColor \u003d \"#34D399\"      # Green\n\telif avgCPU \u003c\u003d 90:\n\t    valueColor \u003d \"#FBBF24\"      # Yellow\n\telse:\n\t    valueColor \u003d \"#EF4444\"      # Red\n\t \n\treturn {\n\t    \"label\": \"Average CPU\",\n\t    \"subLabel\": \"Across Containers\",\n\t    \"unit\": \"%\",\n\t    \"value\": avgCPU,\n\t    \"valueColor\": valueColor\n\t}",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003c 70:\n\t\treturn \u0027#34D399\u0027\n\telif value \u003e 70 and value \u003c 90:\n\t\treturn \u0027#FE9A00\u0027\n\telse:\n\t\treturn \u0027#FB2C36\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tstatusColor \u003d self.getSibling(\"card_0\").props.params.valueColor\n\tif statusColor \u003d\u003d \u0027#34D399\u0027:\n\t\t\tsystem.perspective.sendMessage(\n\t\t\t    \"UpdateTab\",\n\t\t\t    {\n\t\t\t        \"tabLabel\": \"L3-Docker\",\n\t\t\t        \"color\": currentValue.value\n\t\t\t    }\n\t\t\t)"
+                }
+              }
+            },
+            "props": {
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_2"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\ttotalMemory \u003d 0.0\n\tcount \u003d 0\n\t \n\tfor row in pyData:\n\t    memory \u003d row[\"memory\"]\n\t    if memory is not None:\n\t        totalMemory +\u003d float(memory)\n\t        count +\u003d 1\n\t \n\t# Average memory in MB\n\tavgMemoryMB \u003d totalMemory / count if count \u003e 0 else 0\n\t \n\t# Convert to percentage of 4096 MB\n\tavgMemoryPercent \u003d round((avgMemoryMB / 4096.0) * 100, 1)\n\t \n\t# Determine value color\n\tif avgMemoryPercent \u003c 70:\n\t    valueColor \u003d \"#34D399\"      # Green\n\telif avgMemoryPercent \u003c\u003d 90:\n\t    valueColor \u003d \"#FBBF24\"      # Yellow\n\telse:\n\t    valueColor \u003d \"#EF4444\"      # Red\n\t \n\treturn {\n\t    \"label\": \"Avg Memory\",\n\t    \"subLabel\": \"Across Containers\",\n\t    \"unit\": \"%\",\n\t    \"value\": avgMemoryPercent,\n\t    \"valueColor\": valueColor\n\t}",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003c 70:\n\t\treturn \u0027#34D399\u0027\n\telif value \u003e 70 and value \u003c 90:\n\t\treturn \u0027#FE9A00\u0027\n\telse:\n\t\treturn \u0027#FB2C36\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tstatusColor \u003d self.getSibling(\"card_0\").props.params.valueColor\n\tif statusColor \u003d\u003d \u0027#34D399\u0027:\n\t\t\tsystem.perspective.sendMessage(\n\t\t\t    \"UpdateTab\",\n\t\t\t    {\n\t\t\t        \"tabLabel\": \"L3-Docker\",\n\t\t\t        \"color\": currentValue.value\n\t\t\t    }\n\t\t\t)"
+                }
+              }
+            },
+            "props": {
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_3"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\ttotalRestarts \u003d 0\n\t \n\tfor row in pyData:\n\t    restarts \u003d row[\"restarts\"]\n\t    if restarts is not None:\n\t        totalRestarts +\u003d int(restarts)\n\t \n\treturn {\n\t    \"label\": \"Restart Count\",\n\t    \"subLabel\": \"From Last Docker Restart\",\n\t    \"value\": str(totalRestarts),\n\t    \"valueColor\": \"#FFFFFF\"\n\t}",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "stat_row"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "container_status_panel"
+        },
+        "position": {
+          "basis": "330px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.badgeText": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.data.data"
+              },
+              "transforms": [
+                {
+                  "code": "\tvalue \u003d value or []\n\t \n\ttotal \u003d len(value)\n\trunning \u003d 0\n\t \n\tfor connector in value:\n\t    if str(connector.get(\"status\", \"\")).lower() \u003d\u003d \"running\":\n\t        running +\u003d 1\n\t \n\tif running \u003d\u003d total:\n\t    return \"All Running\"\n\t \n\telif running \u003d\u003d 0:\n\t    return \"All Stopped\"\n\t \n\telse:\n\t    return \"{} Running\".format(running)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.params.data.data": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+              },
+              "transforms": [
+                {
+                  "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\tresult \u003d []\n\t \n\tfor row in pyData:\n\t    status \u003d row[\"status\"]\n\t    status \u003d str(status).title() if status is not None else \"\"\n\t \n\t    result.append({\n\t        \"container\": row[\"container\"],\n\t        \"status\": status,\n\t        \"CPU\": row[\"CPU\"],\n\t        \"memory\": row[\"memory\"],\n\t        \"restarts\": row[\"restarts\"],\n\t        \"port_status\": row[\"port_status\"]\n\t    })\n\t \n\treturn result",
+                  "type": "script"
+                },
+                {
+                  "code": "\treturn value if value else []",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "badgeBg": "rgba(52,211,153,0.15)",
+            "badgeColor": "#34D399",
+            "badgeVisible": true,
+            "columns": [
+              {
+                "align": "center",
+                "boolean": "checkbox",
+                "dateFormat": "MM/DD/YYYY",
+                "editable": false,
+                "field": "container",
+                "filter": {
+                  "boolean": {
+                    "condition": ""
+                  },
+                  "date": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "enabled": false,
+                  "number": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "string": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "visible": "on-hover"
+                },
+                "footer": {
+                  "align": "center",
+                  "justify": "left",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": ""
+                },
+                "header": {
+                  "align": "center",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": "Container"
+                },
+                "justify": "center",
+                "nullFormat": {
+                  "includeNullStrings": false,
+                  "nullFormatValue": "",
+                  "strict": false
+                },
+                "number": "value",
+                "numberFormat": "0,0.##",
+                "progressBar": {
+                  "bar": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "max": 100,
+                  "min": 0,
+                  "track": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "value": {
+                    "enabled": true,
+                    "format": "0,0.##",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                "render": "auto",
+                "resizable": true,
+                "sort": "none",
+                "sortable": false,
+                "strictWidth": false,
+                "style": {
+                  "classes": ""
+                },
+                "toggleSwitch": {
+                  "color": {
+                    "selected": "",
+                    "unselected": ""
+                  }
+                },
+                "viewParams": {},
+                "viewPath": "",
+                "visible": true,
+                "width": ""
+              },
+              {
+                "align": "center",
+                "boolean": "checkbox",
+                "dateFormat": "MM/DD/YYYY",
+                "editable": false,
+                "field": "status",
+                "filter": {
+                  "boolean": {
+                    "condition": ""
+                  },
+                  "date": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "enabled": false,
+                  "number": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "string": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "visible": "on-hover"
+                },
+                "footer": {
+                  "align": "center",
+                  "justify": "left",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": ""
+                },
+                "header": {
+                  "align": "center",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": "Status"
+                },
+                "justify": "center",
+                "nullFormat": {
+                  "includeNullStrings": false,
+                  "nullFormatValue": "",
+                  "strict": false
+                },
+                "number": "value",
+                "numberFormat": "0,0.##",
+                "progressBar": {
+                  "bar": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "max": 100,
+                  "min": 0,
+                  "track": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "value": {
+                    "enabled": true,
+                    "format": "0,0.##",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                "render": "view",
+                "resizable": true,
+                "sort": "none",
+                "sortable": false,
+                "strictWidth": false,
+                "style": {
+                  "classes": ""
+                },
+                "toggleSwitch": {
+                  "color": {
+                    "selected": "",
+                    "unselected": ""
+                  }
+                },
+                "viewParams": {},
+                "viewPath": "FOF_Monitor/StatusRender",
+                "visible": true,
+                "width": ""
+              },
+              {
+                "align": "center",
+                "boolean": "checkbox",
+                "dateFormat": "MM/DD/YYYY",
+                "editable": false,
+                "field": "cpu",
+                "filter": {
+                  "boolean": {
+                    "condition": ""
+                  },
+                  "date": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "enabled": false,
+                  "number": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "string": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "visible": "on-hover"
+                },
+                "footer": {
+                  "align": "center",
+                  "justify": "left",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": ""
+                },
+                "header": {
+                  "align": "center",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": "CPU %"
+                },
+                "justify": "center",
+                "nullFormat": {
+                  "includeNullStrings": false,
+                  "nullFormatValue": "",
+                  "strict": false
+                },
+                "number": "value",
+                "numberFormat": "0,0.##",
+                "progressBar": {
+                  "bar": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "max": 100,
+                  "min": 0,
+                  "track": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "value": {
+                    "enabled": true,
+                    "format": "0,0.##",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                "render": "auto",
+                "resizable": true,
+                "sort": "none",
+                "sortable": false,
+                "strictWidth": false,
+                "style": {
+                  "classes": ""
+                },
+                "toggleSwitch": {
+                  "color": {
+                    "selected": "",
+                    "unselected": ""
+                  }
+                },
+                "viewParams": {},
+                "viewPath": "",
+                "visible": false,
+                "width": ""
+              },
+              {
+                "align": "center",
+                "boolean": "checkbox",
+                "dateFormat": "MM/DD/YYYY",
+                "editable": false,
+                "field": "memory",
+                "filter": {
+                  "boolean": {
+                    "condition": ""
+                  },
+                  "date": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "enabled": false,
+                  "number": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "string": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "visible": "on-hover"
+                },
+                "footer": {
+                  "align": "center",
+                  "justify": "left",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": ""
+                },
+                "header": {
+                  "align": "center",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": "Memory"
+                },
+                "justify": "center",
+                "nullFormat": {
+                  "includeNullStrings": false,
+                  "nullFormatValue": "",
+                  "strict": false
+                },
+                "number": "value",
+                "numberFormat": "0,0.##",
+                "progressBar": {
+                  "bar": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "max": 100,
+                  "min": 0,
+                  "track": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "value": {
+                    "enabled": true,
+                    "format": "0,0.##",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                "render": "auto",
+                "resizable": true,
+                "sort": "none",
+                "sortable": false,
+                "strictWidth": false,
+                "style": {
+                  "classes": ""
+                },
+                "toggleSwitch": {
+                  "color": {
+                    "selected": "",
+                    "unselected": ""
+                  }
+                },
+                "viewParams": {},
+                "viewPath": "",
+                "visible": false,
+                "width": ""
+              },
+              {
+                "align": "center",
+                "boolean": "checkbox",
+                "dateFormat": "MM/DD/YYYY",
+                "editable": false,
+                "field": "restarts",
+                "filter": {
+                  "boolean": {
+                    "condition": ""
+                  },
+                  "date": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "enabled": false,
+                  "number": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "string": {
+                    "condition": "",
+                    "value": ""
+                  },
+                  "visible": "on-hover"
+                },
+                "footer": {
+                  "align": "center",
+                  "justify": "left",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": ""
+                },
+                "header": {
+                  "align": "center",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  },
+                  "title": "Restart Count"
+                },
+                "justify": "center",
+                "nullFormat": {
+                  "includeNullStrings": false,
+                  "nullFormatValue": "",
+                  "strict": false
+                },
+                "number": "value",
+                "numberFormat": "0,0.##",
+                "progressBar": {
+                  "bar": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "max": 100,
+                  "min": 0,
+                  "track": {
+                    "color": "",
+                    "style": {
+                      "classes": ""
+                    }
+                  },
+                  "value": {
+                    "enabled": true,
+                    "format": "0,0.##",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    }
+                  }
+                },
+                "render": "auto",
+                "resizable": true,
+                "sort": "none",
+                "sortable": false,
+                "strictWidth": false,
+                "style": {
+                  "classes": ""
+                },
+                "toggleSwitch": {
+                  "color": {
+                    "selected": "",
+                    "unselected": ""
+                  }
+                },
+                "viewParams": {},
+                "viewPath": "",
+                "visible": true,
+                "width": ""
+              }
+            ],
+            "data": {
+              "columns": [
+                "container",
+                "status",
+                "cpu",
+                "memory",
+                "restarts"
+              ]
+            },
+            "title": "Container Status"
+          },
+          "path": "FOF_Monitor/Status_Table_Panel"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "cpu_panel"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.data.data": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\tresult \u003d []\n\t \n\tfor row in pyData:\n\t    result.append({\n\t        \"label\": row[\"container\"],\n\t        \"value\": float(row[\"CPU\"]) if row[\"CPU\"] is not None else 0\n\t    })\n\t \n\treturn result",
+                      "type": "script"
+                    },
+                    {
+                      "code": "\treturn value if value else []",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(52,211,153,0.15)",
+                "badgeColor": "#34D399",
+                "badgeText": "Normal",
+                "barColor": "#22D3EE",
+                "columnTitle": "Container Name",
+                "data": {
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "label",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Container Name"
+                      },
+                      "justify": "center",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "value",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "CPU %"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "progress",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "#00D3F3"
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "#0A1B2B00",
+                          "style": {
+                            "borderBottomLeftRadius": "3px",
+                            "borderBottomRightRadius": "3px",
+                            "borderStyle": "none",
+                            "borderTopLeftRadius": "3px",
+                            "borderTopRightRadius": "3px",
+                            "classes": "",
+                            "outlineStyle": "none"
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.0",
+                          "justify": "center",
+                          "style": {
+                            "classes": "",
+                            "color": "#FFFFFF"
+                          }
+                        }
+                      },
+                      "render": "number",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    }
+                  ]
+                },
+                "maxValue": 100,
+                "title": "CPU% by Container",
+                "trackColor": "#0A1B2B",
+                "valueFormat": "0.0"
+              },
+              "path": "FOF_Monitor/Bar_List_Panel"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "memory_panel"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.data.data": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Software_Health_Monitoring]L3-Docker_Monitoring/Docker_Monitoring"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# value \u003d Dataset returned by the query\n\t \n\tpyData \u003d system.dataset.toPyDataSet(value)\n\t \n\tresult \u003d []\n\t \n\tfor row in pyData:\n\t    result.append({\n\t        \"label\": row[\"container\"],\n\t        \"value\": float(row[\"memory\"]) if row[\"memory\"] is not None else 0\n\t    })\n\t \n\treturn result",
+                      "type": "script"
+                    },
+                    {
+                      "code": "\treturn value if value else []",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(52,211,153,0.15)",
+                "badgeColor": "#34D399",
+                "badgeText": "Normal",
+                "barColor": "#22D3EE",
+                "columnTitle": "Topic Name",
+                "data": {
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "label",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Container Name"
+                      },
+                      "justify": "center",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "value",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Memory(MB)"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "progress",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "#22D3EE"
+                        },
+                        "max": 4096,
+                        "min": 0,
+                        "track": {
+                          "color": "#0A1B2B00",
+                          "style": {
+                            "borderBottomLeftRadius": "3px",
+                            "borderBottomRightRadius": "3px",
+                            "borderStyle": "none",
+                            "borderTopLeftRadius": "3px",
+                            "borderTopRightRadius": "3px",
+                            "classes": "",
+                            "outlineStyle": "none"
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.0",
+                          "justify": "center",
+                          "style": {
+                            "classes": "",
+                            "color": "#FFFFFF"
+                          }
+                        }
+                      },
+                      "render": "number",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    }
+                  ]
+                },
+                "maxValue": 1700,
+                "title": "Memory (MB) by Container",
+                "trackColor": "#0A1B2B",
+                "valueFormat": "0,0"
+              },
+              "path": "FOF_Monitor/Bar_List_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_cpu_memory"
+        },
+        "position": {
+          "basis": "300px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

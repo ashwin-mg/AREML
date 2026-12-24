@@ -1,0 +1,1 @@
+UPDATE PNTRACKING set endtime = :endTime, cycleTime = :cycleTime where id = :pnId

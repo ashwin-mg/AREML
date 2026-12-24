@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "94e23e5e760fc3251b014a5323112bbb7efabedc90c9634be0adaf626f8f906d",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:19Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "lineID",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "mold",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ID",
+        "sqlType": 3
+      }
+    ]
+  }
+}

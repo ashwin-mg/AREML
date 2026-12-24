@@ -1,0 +1,173 @@
+{
+  "custom": {},
+  "params": {
+    "DisplayName": "value",
+    "categoryName": "value",
+    "child": [],
+    "iconPath": "value"
+  },
+  "propConfig": {
+    "params.DisplayName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.categoryName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.child": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.iconPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": "auto",
+      "width": "auto"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.iconPath"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "color": "#003E69",
+              "style": {
+                "marginLeft": "20px"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.DisplayName"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "1em",
+                "fontWeight": "600",
+                "marginLeft": "5px",
+                "overflow": "hidden",
+                "paddingBottom": "20px",
+                "paddingLeft": "15px",
+                "paddingTop": "20px"
+              },
+              "textStyle": {
+                "color": "#003E69",
+                "overflow": "hidden",
+                "overflowWrap": "normal",
+                "textOverflow": "clip",
+                "whiteSpace": "nowrap"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "80px",
+          "grow": 1,
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.child"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "elementStyle": {
+                "marginLeft": "70px"
+              },
+              "path": "Docks/MenuBar/Category_Menu_Template_Child"
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "fc_subSection"
+        },
+        "position": {
+          "display": false
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tif self.view.params.categoryName \u003d\u003d \u0027Plate_Prep\u0027:\n\t\tself.getChild(\"fc_subSection\").position.display \u003d not self.getChild(\"fc_subSection\").position.display\n\telif self.view.params.categoryName \u003d\u003d \u0027self.view.params.categoryName\u0027:\n\t\tsystem.perspective.navigate(\u0027/\u0027)\n\telse:\n\t\tsystem.perspective.sendMessage(\"UpdateSelection\", payload\u003d{\u0027selectedCategory\u0027:self.view.params.categoryName})"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/MenuHover",
+        "cursor": "pointer"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

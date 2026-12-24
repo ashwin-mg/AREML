@@ -1,0 +1,36 @@
+{
+  "connectURL": "jdbc:sqlserver://mssql:1433",
+  "connectionProps": "databaseName\u003dareml;encrypt\u003dtrue;trustServerCertificate\u003dtrue",
+  "connectionResetParams": "",
+  "defaultTransactionLevel": "DEFAULT",
+  "driver": "Microsoft SQLServer",
+  "evictionRate": -1,
+  "evictionTests": 3,
+  "evictionTime": 1800000,
+  "failoverMode": "STANDARD",
+  "failoverProfile": "localhost_failover",
+  "includeSchemaInTableName": false,
+  "password": {
+    "data": {
+      "ciphertext": "libGohQSEM2mvGqI6xQme6Jn4gjn",
+      "encrypted_key": "EVYiAGe2H8ko7alxPMfe3u3R3Zm8FxgVvJzEphQE70MaJuLbXJ1how",
+      "iv": "Q_vER6hEDF4TJaIL",
+      "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3NTY4OTU0LCJ6aXAiOiJERUYifQ",
+      "tag": "8Bj3N2w85G1U2BNTO4oGkA"
+    },
+    "type": "Embedded"
+  },
+  "poolInitSize": 0,
+  "poolMaxActive": -1,
+  "poolMaxIdle": -1,
+  "poolMaxWait": 60000,
+  "poolMinIdle": 0,
+  "slowQueryLogThreshold": 60000,
+  "testOnBorrow": true,
+  "testOnReturn": false,
+  "testWhileIdle": false,
+  "translator": "MSSQL",
+  "username": "sa",
+  "validationQuery": "SELECT 1",
+  "validationSleepTime": 10000
+}

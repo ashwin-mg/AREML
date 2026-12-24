@@ -1,0 +1,113 @@
+{
+  "custom": {},
+  "params": {
+    "value": 0,
+    "label": "",
+    "color": "#FFFFFF"
+  },
+  "propConfig": {
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.color": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 64,
+      "height": 52
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "position": {},
+    "props": {
+      "direction": "column",
+      "style": {
+        "alignItems": "flex-start",
+        "height": "100%",
+        "overflow": "hidden",
+        "padding": "0px"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "value"
+        },
+        "position": {},
+        "props": {
+          "style": {
+            "fontFamily": "'Barlow Condensed','Arial Narrow',Arial,sans-serif",
+            "color": "#FFFFFF",
+            "fontSize": "36px",
+            "fontWeight": "700",
+            "lineHeight": "1.1",
+            "textAlign": "left",
+            "whiteSpace": "nowrap"
+          }
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "toStr(coalesce({view.params.value},0))"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.color"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "label"
+        },
+        "position": {},
+        "props": {
+          "style": {
+            "fontFamily": "'Barlow Condensed','Arial Narrow',Arial,sans-serif",
+            "color": "#6b7a99",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1px",
+            "textTransform": "uppercase",
+            "textAlign": "left"
+          }
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.label"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

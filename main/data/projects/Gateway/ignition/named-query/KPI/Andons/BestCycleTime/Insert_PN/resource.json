@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost_downtime",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "cec8e7674fa91205a67253eccec51ee75e4699a139fdb77185e4feb6d0ded268",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Rohan",
+      "timestamp": "2026-12-04T06:30:25Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "partnumber",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "lineId",
+        "sqlType": 7
+      }
+    ]
+  }
+}

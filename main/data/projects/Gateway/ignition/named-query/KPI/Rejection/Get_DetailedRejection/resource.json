@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "465a175a4ea56cb6ad29de6d54bdb1f86cf437efec887cfb44332775fe5e77ea",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Rohan",
+      "timestamp": "2026-11-26T13:18:42Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "datetime",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "linekey",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "toDate",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "fromDate",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "section",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "subsection",
+        "sqlType": 7
+      }
+    ]
+  }
+}

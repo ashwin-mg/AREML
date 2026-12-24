@@ -1,0 +1,1068 @@
+{
+  "custom": {
+    "line1_ID": 1,
+    "line1_code": "L00",
+    "line2_ID": 2,
+    "line2_code": "L01",
+    "menubar_visible": false
+  },
+  "params": {
+    "data": "L00L01"
+  },
+  "propConfig": {
+    "custom.line1_ID": {
+      "binding": {
+        "config": {
+          "expression": "toInteger(right({view.custom.line1_code},1))+1"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.line1_code": {
+      "binding": {
+        "config": {
+          "expression": "left({view.params.data},3)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.line2_ID": {
+      "binding": {
+        "config": {
+          "expression": "toInteger(right({view.custom.line2_code},1))+1"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.line2_code": {
+      "binding": {
+        "config": {
+          "expression": "right({view.params.data},3)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.menubar_visible": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "page.props.appBarVisible"
+        },
+        "enabled": false,
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.data": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Time"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/CurrentDateTime"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "datetime",
+                          "formatValue": {
+                            "date": "medium",
+                            "time": "short"
+                          },
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": "10px"
+                  },
+                  "textStyle": {
+                    "classes": "Components/Andon/label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "concat(\u0027Shift: \u0027,{[default]Shift/ShiftDetails}[\u0027ShiftName\u0027])"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/label Components/Andon/Text"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "marginRight": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Line1"
+            },
+            "position": {
+              "basis": "160px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.LineCode": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.line1_code"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.LineNumber": {
+                "binding": {
+                  "config": {
+                    "expression": "toInteger(right({this.props.params.LineCode},1))+1\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.entityKey": {
+                "binding": {
+                  "config": {
+                    "expression": "\u0027ABD2_BW\u0027+{this.props.params.LineNumber}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "LinePath": {
+                  "Source_Ref": {
+                    "tableName": "ABD2_BW1"
+                  },
+                  "downtime_data": [
+                    {
+                      "data": [],
+                      "name": "DowntimeID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "StartTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "EndTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Equipment",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "DowntimeType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "losstype",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "downtimeseconds",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "PlateType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "rootcause",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "immediateaction",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "comments",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    }
+                  ],
+                  "kpi_line_actualppm": 431,
+                  "kpi_line_aftr_paste_plt_wt": 0,
+                  "kpi_line_availability": 0.6551,
+                  "kpi_line_availabletime": 18834.4,
+                  "kpi_line_bfr_paste_grid_wt": 0,
+                  "kpi_line_currentmold": "G16HA",
+                  "kpi_line_downtime": 0,
+                  "kpi_line_itemcode": null,
+                  "kpi_line_machine_status": "0",
+                  "kpi_line_name": "Line 01",
+                  "kpi_line_oee": 0.64101535,
+                  "kpi_line_pasteweight": 0,
+                  "kpi_line_performance": 0.9785,
+                  "kpi_line_ppmcount": 418,
+                  "kpi_line_production": 135065,
+                  "kpi_line_quality": 1,
+                  "kpi_line_rejectioncount": 0,
+                  "kpi_line_runtime": 28750,
+                  "kpi_line_status": "Down",
+                  "kpi_line_stdppm": 440,
+                  "kpi_line_trgproduction": 138038,
+                  "kpi_line_uptime": 0.6551,
+                  "kpi_planned_downtime": 0,
+                  "kpi_plate_per_minute": 440,
+                  "kpi_recorded_microstoppage": "0.0",
+                  "kpi_scheduled_downtime": 0,
+                  "kpi_unplanned_downtime": 0,
+                  "rejection_data": [
+                    {
+                      "data": [],
+                      "name": "RejectionID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "EntryTimestamp",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "RejectType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Station",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "date",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Batery_PartNumber",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "total_rejects",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "Battery_Serial_No",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Status",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Comments",
+                      "type": "String"
+                    }
+                  ]
+                },
+                "planned_downtime": 0,
+                "unplanned_downtime": 0
+              },
+              "path": "Page/LineView_pasting",
+              "style": {
+                "classes": "Components/Right_Border",
+                "paddingBottom": 2.5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Line2"
+            },
+            "position": {
+              "basis": "160px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.LineCode": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.line2_code"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.LineNumber": {
+                "binding": {
+                  "config": {
+                    "expression": "toInteger(right({this.props.params.LineCode},1))+1\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.entityKey": {
+                "binding": {
+                  "config": {
+                    "expression": "\u0027ABD2_BW\u0027+{this.props.params.LineNumber}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "LinePath": {
+                  "Source_Ref": {
+                    "tableName": "ABD2_BW2"
+                  },
+                  "downtime_data": [
+                    {
+                      "data": [],
+                      "name": "DowntimeID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "StartTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "EndTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Equipment",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "DowntimeType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "losstype",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "downtimeseconds",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "PlateType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "rootcause",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "immediateaction",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "comments",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    }
+                  ],
+                  "kpi_line_actualppm": 225,
+                  "kpi_line_aftr_paste_plt_wt": 0,
+                  "kpi_line_availability": 0.8191,
+                  "kpi_line_availabletime": 23548.6,
+                  "kpi_line_bfr_paste_grid_wt": 0,
+                  "kpi_line_currentmold": "GN1 -VE",
+                  "kpi_line_downtime": 21.35,
+                  "kpi_line_itemcode": null,
+                  "kpi_line_machine_status": "0",
+                  "kpi_line_name": "Line 02",
+                  "kpi_line_oee": 0.3071625,
+                  "kpi_line_pasteweight": 0,
+                  "kpi_line_performance": 0.375,
+                  "kpi_line_ppmcount": 183,
+                  "kpi_line_production": 88277,
+                  "kpi_line_quality": 1,
+                  "kpi_line_rejectioncount": 0,
+                  "kpi_line_runtime": 28750,
+                  "kpi_line_status": "Running",
+                  "kpi_line_stdppm": 600,
+                  "kpi_line_trgproduction": 235386,
+                  "kpi_line_uptime": 0.8191,
+                  "kpi_planned_downtime": 0,
+                  "kpi_plate_per_minute": 670,
+                  "kpi_recorded_microstoppage": "1.82",
+                  "kpi_scheduled_downtime": 0,
+                  "kpi_unplanned_downtime": 19.53,
+                  "rejection_data": [
+                    {
+                      "data": [],
+                      "name": "RejectionID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "EntryTimestamp",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "RejectType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Station",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "date",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Batery_PartNumber",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "total_rejects",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "Battery_Serial_No",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Status",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Comments",
+                      "type": "String"
+                    }
+                  ]
+                },
+                "TagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L01",
+                "planned_downtime": 0,
+                "unplanned_downtime": 0
+              },
+              "path": "Page/LineView_pasting",
+              "style": {
+                "paddingBottom": 2.5,
+                "paddingLeft": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Lines"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Line3"
+            },
+            "position": {
+              "basis": "160px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.LineNumber": {
+                "binding": {
+                  "config": {
+                    "expression": "toInteger(right({this.props.params.LineCode},1))+1\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.entityKey": {
+                "binding": {
+                  "config": {
+                    "expression": "\u0027ABD2_BW\u0027+{this.props.params.LineNumber}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "LineCode": "L02",
+                "LinePath": {
+                  "Source_Ref": {
+                    "tableName": "ABD2_BW3"
+                  },
+                  "downtime_data": [
+                    {
+                      "data": [],
+                      "name": "DowntimeID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "StartTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "EndTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Equipment",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "DowntimeType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "losstype",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "downtimeseconds",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "PlateType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "rootcause",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "immediateaction",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "comments",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    }
+                  ],
+                  "kpi_line_actualppm": 392,
+                  "kpi_line_aftr_paste_plt_wt": 0,
+                  "kpi_line_availability": 0.2242,
+                  "kpi_line_availabletime": 6445.6,
+                  "kpi_line_bfr_paste_grid_wt": 0,
+                  "kpi_line_currentmold": "C14TSP",
+                  "kpi_line_downtime": 4.55,
+                  "kpi_line_itemcode": null,
+                  "kpi_line_machine_status": "0",
+                  "kpi_line_name": "Line 03",
+                  "kpi_line_oee": 0.19104081,
+                  "kpi_line_pasteweight": 0,
+                  "kpi_line_performance": 0.8521,
+                  "kpi_line_ppmcount": 126,
+                  "kpi_line_production": 42033,
+                  "kpi_line_quality": 1,
+                  "kpi_line_rejectioncount": 0,
+                  "kpi_line_runtime": 28750,
+                  "kpi_line_status": "Down",
+                  "kpi_line_stdppm": 460,
+                  "kpi_line_trgproduction": 49330,
+                  "kpi_line_uptime": 0.2242,
+                  "kpi_planned_downtime": 0,
+                  "kpi_plate_per_minute": 460,
+                  "kpi_recorded_microstoppage": "1.4",
+                  "kpi_scheduled_downtime": 0,
+                  "kpi_unplanned_downtime": 3.15,
+                  "rejection_data": [
+                    {
+                      "data": [
+                        71311,
+                        71310
+                      ],
+                      "name": "RejectionID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [
+                        1793084562024,
+                        1793078132737
+                      ],
+                      "name": "EntryTimestamp",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [
+                        "Mesh",
+                        "Grids"
+                      ],
+                      "name": "RejectType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "Feeder",
+                        "Divider"
+                      ],
+                      "name": "Station",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        1793039400000,
+                        1793039400000
+                      ],
+                      "name": "date",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [
+                        "A  ",
+                        "A  "
+                      ],
+                      "name": "Shift",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "Mesh damage",
+                        "Side frame width variation"
+                      ],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "L13TSP",
+                        "L13TSP"
+                      ],
+                      "name": "Batery_PartNumber",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        2,
+                        2
+                      ],
+                      "name": "total_rejects",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [
+                        null,
+                        null
+                      ],
+                      "name": "Battery_Serial_No",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        null,
+                        null
+                      ],
+                      "name": "Status",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "Test",
+                        "Test"
+                      ],
+                      "name": "Comments",
+                      "type": "String"
+                    }
+                  ]
+                },
+                "planned_downtime": 0,
+                "unplanned_downtime": 0
+              },
+              "path": "Page/LineView_pasting",
+              "style": {
+                "classes": "Components/Right_Border",
+                "paddingBottom": 5,
+                "paddingRight": 5,
+                "paddingTop": 2.5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Line4"
+            },
+            "position": {
+              "basis": "160px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.LineNumber": {
+                "binding": {
+                  "config": {
+                    "expression": "toInteger(right({this.props.params.LineCode},1))+1\r\n"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.entityKey": {
+                "binding": {
+                  "config": {
+                    "expression": "\u0027ABD2_BW\u0027+{this.props.params.LineNumber}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "LineCode": "L03",
+                "LinePath": {
+                  "Source_Ref": {
+                    "tableName": "ABD2_BW4"
+                  },
+                  "downtime_data": [
+                    {
+                      "data": [],
+                      "name": "DowntimeID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "StartTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "EndTime",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Equipment",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "DowntimeType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "losstype",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "downtimeseconds",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "PlateType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "rootcause",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "immediateaction",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "comments",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    }
+                  ],
+                  "kpi_line_actualppm": 2,
+                  "kpi_line_aftr_paste_plt_wt": 0,
+                  "kpi_line_availability": 0.698,
+                  "kpi_line_availabletime": 20066.2,
+                  "kpi_line_bfr_paste_grid_wt": 0,
+                  "kpi_line_currentmold": "G21TSP",
+                  "kpi_line_downtime": 5.45,
+                  "kpi_line_itemcode": null,
+                  "kpi_line_machine_status": "0",
+                  "kpi_line_name": "Line 04",
+                  "kpi_line_oee": 0.00245175,
+                  "kpi_line_pasteweight": 0,
+                  "kpi_line_performance": 0.0035,
+                  "kpi_line_ppmcount": 357,
+                  "kpi_line_production": 725,
+                  "kpi_line_quality": 1,
+                  "kpi_line_rejectioncount": 0,
+                  "kpi_line_runtime": 28750,
+                  "kpi_line_status": "Running",
+                  "kpi_line_stdppm": 623,
+                  "kpi_line_trgproduction": 208308,
+                  "kpi_line_uptime": 0.698,
+                  "kpi_planned_downtime": 0,
+                  "kpi_plate_per_minute": 650,
+                  "kpi_recorded_microstoppage": "1.3",
+                  "kpi_scheduled_downtime": 0,
+                  "kpi_unplanned_downtime": 4.15,
+                  "rejection_data": [
+                    {
+                      "data": [],
+                      "name": "RejectionID",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "EntryTimestamp",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "RejectType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Station",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "date",
+                      "type": "Date"
+                    },
+                    {
+                      "data": [],
+                      "name": "Shift",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "FaultCode",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Batery_PartNumber",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "total_rejects",
+                      "type": "Integer"
+                    },
+                    {
+                      "data": [],
+                      "name": "Battery_Serial_No",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Status",
+                      "type": "String"
+                    },
+                    {
+                      "data": [],
+                      "name": "Comments",
+                      "type": "String"
+                    }
+                  ]
+                },
+                "TagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L01",
+                "planned_downtime": 0,
+                "unplanned_downtime": 0
+              },
+              "path": "Page/LineView_pasting",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingTop": 2.5
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Lines_0"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-around",
+      "style": {
+        "classes": "Page/Page"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

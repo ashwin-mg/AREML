@@ -1,0 +1,90 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "505915844a709c83dd89b6d7ded5c1014675de27be05b2d9ca35ed1c5d9c50d1",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-09-29T04:52:23Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "part_number",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plate_type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "pasting_pos_neg",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "section",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "part_description",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "uom",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "mean_value",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "max_value",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "pasting_machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "line_number",
+        "sqlType": 3
+      }
+    ]
+  }
+}

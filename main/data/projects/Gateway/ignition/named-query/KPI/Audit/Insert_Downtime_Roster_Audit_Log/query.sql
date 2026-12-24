@@ -1,0 +1,28 @@
+INSERT INTO dbo.DOWNTIME_ROSTER_AUDIT_LOG
+(
+    Schedule_Type,
+    Plant_Key,
+    Section_Key,
+    Sub_Section_Key,
+    File_Name,
+    Performed_By,
+    Upload_Status,
+    Email_Status,
+    Message,
+    Details,
+    Recipients
+)
+VALUES
+(
+    :Schedule_Type,
+    :Plant_Key,
+    :Section_Key,
+    :Sub_Section_Key,
+    :File_Name,
+    :Performed_By,
+    :Upload_Status,
+    :Email_Status,
+    :Message,
+    :Details,
+    :Recipients
+)

@@ -1,0 +1,425 @@
+{
+  "custom": {},
+  "params": {
+    "ActualValue": 592,
+    "TargetValue": 648,
+    "Title": "Production",
+    "operator1_name": "value",
+    "operator1_path": "value",
+    "operator2_name": "value",
+    "operator2_path": "value",
+    "operator3_name": "value",
+    "operator3_path": "value",
+    "operator4_name": "value",
+    "operator4_path": "value"
+  },
+  "propConfig": {
+    "params.ActualValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.TargetValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator1_name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator1_path": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator2_name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator2_path": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator3_name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator3_path": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator4_name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.operator4_path": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 950
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "path": "material/restore"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": ""
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Title"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Header/Andon/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "55px"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Operator_1"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params.name": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator1_name"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator1_path"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Page/Leader_Board/Operator",
+              "style": {
+                "marginLeft": "10px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Operator_2"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params.name": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator2_name"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator2_path"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Page/Leader_Board/Operator",
+              "style": {
+                "marginLeft": "10px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Operator_3"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params.name": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator3_name"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator3_path"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Page/Leader_Board/Operator",
+              "style": {
+                "marginLeft": "10px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Operator_4"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params.name": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator4_name"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.operator4_path"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Page/Leader_Board/Operator",
+              "style": {
+                "marginLeft": "10px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "target_Label"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "Target",
+                      "textStyle": {
+                        "fontFamily": "inherit",
+                        "fontSize": 20,
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "target_Value"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.TargetValue"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "fontSize": 30,
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_target"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "actual_Label"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "Actual",
+                      "textStyle": {
+                        "fontFamily": "inherit",
+                        "fontSize": 20,
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "actual_Value"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.ActualValue"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "fontSize": 30,
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_actual"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Production"
+            },
+            "position": {
+              "basis": "320px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderColor": "#D5D5D5",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "borderWidth": 1,
+                "classes": "Components/Andon/Value_bgd_Highlight",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "direction": "column",
+      "justify": "space-evenly",
+      "style": {
+        "backgroundColor": "#052C40"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

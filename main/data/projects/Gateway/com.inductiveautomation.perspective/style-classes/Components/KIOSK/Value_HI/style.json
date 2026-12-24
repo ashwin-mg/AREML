@@ -1,0 +1,23 @@
+{
+  "base": {
+    "style": {
+      "fontFamily": "Helvetica",
+      "fontSize": "80px",
+      "fontWeight": "bold",
+      "paddingLeft": "10px",
+      "paddingRight": "10px",
+      "textAlign": "center"
+    }
+  },
+  "variants": [
+    {
+      "media": {
+        "feature": "maxWidth",
+        "value": "1500px"
+      },
+      "style": {
+        "fontSize": "45px"
+      }
+    }
+  ]
+}

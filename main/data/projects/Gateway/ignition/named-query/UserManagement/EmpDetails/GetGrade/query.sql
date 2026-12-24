@@ -1,0 +1,1 @@
+select distinct(grade) from empmaster_abd2

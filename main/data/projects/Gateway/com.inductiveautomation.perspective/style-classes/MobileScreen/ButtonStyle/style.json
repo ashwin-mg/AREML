@@ -1,0 +1,23 @@
+{
+  "base": {
+    "style": {}
+  },
+  "variants": [
+    {
+      "pseudo": "enabled",
+      "style": {
+        "backgroundImage": "linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%)",
+        "borderStyle": "none",
+        "outlineStyle": "none"
+      }
+    },
+    {
+      "pseudo": "disabled",
+      "style": {
+        "backgroundColor": "#D5D5D5",
+        "borderStyle": "none",
+        "outlineStyle": "none"
+      }
+    }
+  ]
+}

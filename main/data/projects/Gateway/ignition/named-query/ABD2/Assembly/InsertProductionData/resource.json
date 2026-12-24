@@ -1,0 +1,95 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost_Dev",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "b3ec2fb9544ea0fb752b9faa51b581f2c7893c31874c973a5aaa3cefdaedae7c",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:17Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Date",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Line",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Sum_Act_CT",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Runtime",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "St_CT",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Production",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Avg_Act_CT",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Normal_Count",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "High_Count",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Cycle_Count",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Planned_Downtime",
+        "sqlType": 3
+      }
+    ]
+  }
+}

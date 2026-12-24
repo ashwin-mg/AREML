@@ -1,0 +1,120 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "df6abb7cdbc2715fc88411612c36a95f689a080dbccdd8a7c16f8c8e8955baa1",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:18Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SectionKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "CategoryKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MachineKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Recipe",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DefectCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RejectionCount",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Comments",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "CreatedBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubClassKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ClassKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Date",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ItemCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RejectionType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Process",
+        "sqlType": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "custom": {},
+  "params": {
+    "gauge1": {
+      "arcBackgroundColor": "#003f5c",
+      "arcColorGradient1": "#ffa600",
+      "arcColorGradient2": "#d45087",
+      "label": "Humidity",
+      "maxValue": 100,
+      "unit": "%",
+      "value": 80
+    }
+  },
+  "propConfig": {
+    "params.gauge1": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 260,
+      "width": 260
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "../simpleGauge.custom.properties.label"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "simpleGauge"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.properties": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.gauge1"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.elements[0].elements[0].elements[0].style.stopColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.properties.arcColorGradient1"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.elements[0].elements[0].elements[1].style.stopColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.properties.arcColorGradient2"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.elements[1].elements[0].stroke.paint": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.properties.arcBackgroundColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.elements[1].elements[1].style.stroke-dashoffset": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.properties.value"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "134-(({this.custom.properties.value}/{this.custom.properties.maxValue})*134)",
+                      "type": "expression"
+                    },
+                    {
+                      "code": "\tif value \u003c 0:\n\t\treturn 0\n\telif value \u003e 134:\n\t\treturn 134\n\telse:\n\t\treturn value",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[1].elements[2].elements[0].text": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.properties.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn round(value,2)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[1].elements[3].elements[0].text": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.properties.unit"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "id": "stop859",
+                          "name": "stop859",
+                          "offset": "0",
+                          "stopColor": "",
+                          "stopOpacity": 0,
+                          "style": {
+                            "stopOpacity": 1
+                          },
+                          "type": "stop"
+                        },
+                        {
+                          "id": "stop861",
+                          "name": "stop861",
+                          "offset": 1,
+                          "stopColor": "",
+                          "stopOpacity": 0,
+                          "style": {
+                            "stopOpacity": "1"
+                          },
+                          "type": "stop"
+                        }
+                      ],
+                      "id": "linearGradient863",
+                      "name": "linearGradient863",
+                      "type": "linearGradient"
+                    },
+                    {
+                      "gradientTransform": "translate(-61.93965,4.5430594)",
+                      "gradientUnits": "userSpaceOnUse",
+                      "href": "#linearGradient863",
+                      "id": "linearGradient865",
+                      "name": "linearGradient865",
+                      "type": "linearGradient",
+                      "x1": "42.068748",
+                      "x2": "15.081249",
+                      "y1": "71.702087",
+                      "y2": "111.91875"
+                    }
+                  ],
+                  "id": "defs2",
+                  "name": "defs2",
+                  "type": "defs"
+                },
+                {
+                  "elements": [
+                    {
+                      "cx": "-32.041725",
+                      "cy": "95.824318",
+                      "fill": {
+                        "paint": "transparent",
+                        "rule": "evenodd"
+                      },
+                      "id": "path837",
+                      "name": "path837",
+                      "r": "21.43125",
+                      "stroke": {
+                        "dasharray": "none",
+                        "linecap": "round",
+                        "linejoin": "round",
+                        "miterlimit": "4",
+                        "opacity": 1,
+                        "width": "5.29167"
+                      },
+                      "type": "circle"
+                    },
+                    {
+                      "d": "m -32.046923,74.393077 a 21.43125,21.43125 0 0 1 21.436386,21.381625 21.43125,21.43125 0 0 1 -21.33714,21.480668 21.43125,21.43125 0 0 1 -21.524854,-21.292564 21.43125,21.43125 0 0 1 21.247893,-21.56895",
+                      "fill": {
+                        "paint": "transparent",
+                        "rule": "evenodd"
+                      },
+                      "id": "circle849",
+                      "name": "circle849",
+                      "stroke": {
+                        "dasharray": "none",
+                        "linecap": "round",
+                        "linejoin": "round",
+                        "miterlimit": "4",
+                        "opacity": "1",
+                        "url": "url(#linearGradient865)",
+                        "width": "5.29167"
+                      },
+                      "style": {
+                        "opacity": 1,
+                        "stroke-dasharray": 134,
+                        "transition": "linear 0.5s"
+                      },
+                      "type": "path"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#cccccc"
+                          },
+                          "id": "tspan880",
+                          "name": "tspan880",
+                          "stroke": {
+                            "width": "0.384469"
+                          },
+                          "style": {
+                            "fontSize": "12px",
+                            "textAlign": "center",
+                            "textAnchor": "middle"
+                          },
+                          "type": "tspan",
+                          "x": "-32.203171",
+                          "y": 99.4036
+                        }
+                      ],
+                      "fill": {
+                        "opacity": 1,
+                        "paint": "#FFFFFF"
+                      },
+                      "id": "text882",
+                      "name": "text882",
+                      "stroke": {
+                        "paint": "transparent",
+                        "width": "0.384469"
+                      },
+                      "style": {
+                        "fontFamily": "sans-serif",
+                        "fontSize": "15.3787px",
+                        "fontStyle": "normal",
+                        "fontWeight": "normal",
+                        "lineHeight": "1.25",
+                        "opacity": "0.991",
+                        "textAlign": "center",
+                        "textAnchor": "middle"
+                      },
+                      "text": "",
+                      "type": "text",
+                      "x": "-32.203171",
+                      "y": 99.4036
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#cccccc"
+                          },
+                          "id": "tspan880-9",
+                          "name": "tspan880-9",
+                          "stroke": {
+                            "width": "0.13695"
+                          },
+                          "style": {
+                            "textAlign": "center",
+                            "textAnchor": "middle"
+                          },
+                          "type": "tspan",
+                          "x": "-32.041725",
+                          "y": "110.43338"
+                        }
+                      ],
+                      "fill": {
+                        "opacity": "1",
+                        "paint": "#cccccc"
+                      },
+                      "id": "text882-0",
+                      "name": "text882-0",
+                      "stroke": {
+                        "paint": "transparent",
+                        "width": "0.13695"
+                      },
+                      "style": {
+                        "fontFamily": "sans-serif",
+                        "fontSize": "5.47799px",
+                        "fontStyle": "normal",
+                        "fontWeight": "normal",
+                        "lineHeight": "1.25",
+                        "opacity": "0.991",
+                        "textAlign": "center",
+                        "textAnchor": "middle"
+                      },
+                      "text": "",
+                      "type": "text",
+                      "x": "-32.041725",
+                      "y": "110.43338"
+                    }
+                  ],
+                  "id": "layer1",
+                  "name": "layer1",
+                  "transform": "translate(56.11881,-71.747233)",
+                  "type": "group"
+                }
+              ],
+              "viewBox": "0 0 48.154884 48.155201"
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "meta": {
+          "name": "Gauge1FlexContainer"
+        },
+        "position": {
+          "basis": "200px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-around"
+    },
+    "type": "ia.container.flex"
+  }
+}

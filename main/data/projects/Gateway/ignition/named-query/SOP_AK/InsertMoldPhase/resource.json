@@ -1,0 +1,60 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "3c495755daec4cdb01946b0f16a4b3d615d066f76f57dd903e3e2b2ceb13ea65",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "ChangeOver_Type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Phase",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Standard_Time_Mins",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Std_Cycle_Per_Phase",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Step_Order",
+        "sqlType": 2
+      }
+    ]
+  }
+}

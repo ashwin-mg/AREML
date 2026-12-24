@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "86160c859797a82b42ca39841a680b6779a3b352180d3a642ad6a39a40952745",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "lineKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "empNo",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "empName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "empRole",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "userName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "effectiveFrom",
+        "sqlType": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "custom": {},
+  "params": {
+    "activeTab": "L2 - Kafka",
+    "live": true,
+    "tabs": [
+      {
+        "dotColor": "#F5A623",
+        "label": "L0 - Infrastructure",
+        "path": "/fof-monitor/infrastructure"
+      },
+      {
+        "dotColor": "#E5484D",
+        "label": "L1 - Ignition",
+        "path": "/fof-monitor/ignition"
+      },
+      {
+        "dotColor": "#34D399",
+        "label": "L2 - Kafka",
+        "path": "/fof-monitor/kafka"
+      },
+      {
+        "dotColor": "#2E8CFF",
+        "label": "L3 - Docker",
+        "path": "/fof-monitor/docker"
+      },
+      {
+        "dotColor": "#F5A623",
+        "label": "L4 - Database",
+        "path": "/fof-monitor/database"
+      },
+      {
+        "dotColor": "#34D399",
+        "label": "L5 - Application",
+        "path": "/fof-monitor/application"
+      },
+      {
+        "dotColor": "#34D399",
+        "label": "L6 - Business",
+        "path": "/fof-monitor/business"
+      },
+      {
+        "dotColor": "#E5484D",
+        "label": "Miscellaneous",
+        "path": "/fof-monitor/misc"
+      }
+    ],
+    "title": "FOF Monitor"
+  },
+  "propConfig": {
+    "params.activeTab": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.live": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tabs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 852,
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_Header"
+            },
+            "props": {
+              "text": "FOF Monitor",
+              "textStyle": {
+                "color": "#F1F5F9",
+                "fontSize": "24px",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "rgba(52,211,153,0.15)",
+                "classes": "FOF_Monitor/Badge",
+                "color": "#34D399",
+                "marginBottom": "10px",
+                "marginLeft": "15px",
+                "marginTop": "10px"
+              },
+              "text": "Live"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "headerContainer"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Infrastructure"
+            },
+            "props": {
+              "path": "FOF_Monitor/Infrastructure_View"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Ignition"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "props": {
+              "path": "FOF_Monitor/Ignition_View"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Kafka"
+            },
+            "position": {
+              "tabIndex": 2
+            },
+            "props": {
+              "path": "FOF_Monitor/Kafka_View",
+              "style": {
+                "borderStyle": "none",
+                "outlineStyle": "none"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Docker"
+            },
+            "position": {
+              "tabIndex": 3
+            },
+            "props": {
+              "path": "FOF_Monitor/Docker_View"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Database"
+            },
+            "position": {
+              "tabIndex": 4
+            },
+            "props": {
+              "path": "FOF_Monitor/Database_View"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Application"
+            },
+            "position": {
+              "tabIndex": 5
+            },
+            "props": {
+              "path": "FOF_Monitor/Application_View"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Business"
+            },
+            "position": {
+              "tabIndex": 6
+            },
+            "props": {
+              "path": "FOF_Monitor/Business_View"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Miscellaneous"
+            },
+            "position": {
+              "tabIndex": 7
+            },
+            "props": {
+              "path": "FOF_Monitor/Miscellaneous_View"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "currentTabIndex": 4,
+          "menuType": "modern",
+          "style": {
+            "borderStyle": "none",
+            "marginTop": "10px",
+            "outlineStyle": "none"
+          },
+          "tabSize": {
+            "height": 45,
+            "width": 200
+          },
+          "tabStyle": {
+            "active": {
+              "borderBottomColor": "#00D3F3",
+              "borderBottomStyle": "solid",
+              "borderBottomWidth": "4px",
+              "borderLeftStyle": "none",
+              "borderRightStyle": "none",
+              "borderTopStyle": "none"
+            },
+            "inactive": {
+              "borderBottomColor": "#1E2D41",
+              "borderBottomStyle": "solid",
+              "borderBottomWidth": "1px",
+              "borderLeftStyle": "none",
+              "borderRightStyle": "none",
+              "borderTopStyle": "none"
+            }
+          },
+          "tabs": [
+            {
+              "viewParams": {
+                "color": "#FB2C36",
+                "tabLabel": "L0-Infrastrcture"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#FB2C36",
+                "tabLabel": "L1-Ignition"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#00BC7D",
+                "tabLabel": "L2-Kafka"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#34D399",
+                "tabLabel": "L3-Docker"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#FE9A00",
+                "tabLabel": "L4-Database"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#00BC7D",
+                "tabLabel": "L5-Application"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#00BC7D",
+                "tabLabel": "L6-Business"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            },
+            {
+              "viewParams": {
+                "color": "#FB2C36",
+                "tabLabel": "L7-Gateway Logs"
+              },
+              "viewPath": "FOF_Monitor/Nav_Card"
+            }
+          ]
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "UpdateTab",
+              "pageScope": true,
+              "script": "\t\n\ttabs \u003d self.props.tabs\n\ttabLabel \u003d payload.get(\"tabLabel\")\n\tcolor \u003d payload.get(\"color\")\n\t# Find matching tab and update its color\n\tnewTabs \u003d []\n \n\tfor tab in self.props.tabs:\n\t \n\t    vp \u003d dict(tab[\"viewParams\"])\n\t \n\t    if vp[\"tabLabel\"] \u003d\u003d tabLabel:\n\t        vp[\"color\"] \u003d color\n\t \n\t    newTabs.append({\n\t        \"viewPath\": tab[\"viewPath\"],\n\t        \"viewParams\": vp\n\t    })\n\t \n\tself.props.tabs \u003d newTabs",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.container.tab"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

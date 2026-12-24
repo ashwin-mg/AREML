@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "df55a2930e1906dde750fcbcf86a30b8893a05fe3f71370046e8a72d64e45a96",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-09-21T12:58:54Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "DtType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LossType",
+        "sqlType": 7
+      }
+    ]
+  }
+}

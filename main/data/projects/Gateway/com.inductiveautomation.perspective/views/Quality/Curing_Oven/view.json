@@ -1,0 +1,846 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "400px"
+        },
+        "props": {
+          "params": {
+            "instances": [
+              {
+                "key": "Oven Temperature",
+                "unit": "°C"
+              },
+              {
+                "key": "Oven Humidity",
+                "unit": "RH(%)"
+              },
+              {
+                "key": "Throughput",
+                "unit": "Plates/Batch"
+              },
+              {
+                "key": "Oven Downtime",
+                "unit": "Hrs/Shift"
+              },
+              {
+                "key": "Oven Waiting time between cycles",
+                "unit": "Hrs/shift"
+              },
+              {
+                "key": "Specific energy consumption per oven",
+                "unit": "Kwh/hr"
+              },
+              {
+                "key": "Cycle Time",
+                "unit": "Mins/Batch"
+              }
+            ],
+            "title": "Curing Oven"
+          },
+          "path": "Quality/Template/TableView",
+          "style": {
+            "borderBottomColor": "#AAAAAA",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": 1
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP1"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[0].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_temperature_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_temperature_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[0].max": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_temperature_max"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[0].min": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_temperature_min"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[0].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_humidity_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_humidity_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[1].max": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_humidity_max"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].min": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_humidity_min"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_humidity_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].key": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_cycletime_targ}/60,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven1/oven_cycle_time}/60.0,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Curing Oven 1",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "enableAnimation": true
+              },
+              {
+                "enableAnimation": true
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {}
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP2"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[0].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_temperature_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_temperature_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[0].max": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_temperature_max"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[0].min": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_temperature_min"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[0].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_humidity_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_humidity_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[1].max": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_humidity_max"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].min": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_humidity_min"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_humidity_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].key": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_cycletime_targ}/60,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven2/oven_cycle_time}/60.0,2)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Curing Oven 2",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {
+                "enableAnimation": true
+              },
+              {
+                "enableAnimation": true
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": 26.6
+              },
+              {}
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP3"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[0].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_temperature_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_temperature_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[0].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_humidity_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_humidity_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[1].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_humidity_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].key": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_cycletime_targ}/60,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven3/oven_cycle_time}/60.0,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Curing Oven 3",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {},
+              {},
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {}
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP4"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[0].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_temperature_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_temperature_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[0].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_humidity_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_humidity_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[1].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_humidity_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].key": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_cycletime_targ}/60,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven21/oven_cycle_time}/60.0,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Curing Oven 21",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {},
+              {},
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {}
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP5"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[0].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_temperature_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_temperature_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[0].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_humidity_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_humidity_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[1].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_humidity_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].key": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_cycletime_targ}/60,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven22/oven_cycle_time}/60.0,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Curing Oven 22",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {},
+              {},
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {}
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EV_OP6"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.value[0].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_temperature_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_temperature_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[0].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_temperature_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[1].key": {
+            "binding": {
+              "config": {
+                "expression": "concat({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_humidity_min},\r\n\u0027 - \u0027,{[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_humidity_max})"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[1].unit": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_humidity_act"
+              },
+              "overlayOptOut": true,
+              "type": "tag"
+            }
+          },
+          "props.params.value[6].key": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_cycletime_targ}/60,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          },
+          "props.params.value[6].unit": {
+            "binding": {
+              "config": {
+                "expression": "round({[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03/oven23/oven_cycle_time}/60.0,2)"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "header": "Curing Oven 23",
+            "headerKey": "Target",
+            "headerValue": "Current",
+            "value": [
+              {},
+              {},
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {
+                "key": "xx",
+                "unit": "xx"
+              },
+              {}
+            ]
+          },
+          "path": "Quality/Template/TargetVsActual",
+          "style": {
+            "borderBottomStyle": "none",
+            "borderLeftColor": "#AAAAAA",
+            "borderLeftStyle": "solid",
+            "borderLeftWidth": 1,
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "borderTopColor": "#AAAAAA",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderTopStyle": "solid",
+            "borderTopWidth": 1,
+            "marginlef": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "MobileScreen/background_color",
+        "padding": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

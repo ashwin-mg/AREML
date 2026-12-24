@@ -1,0 +1,373 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 398,
+      "width": 459
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lblheader"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "text": "REJECT STATUS (Group, DUF, Plate)"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblValue"
+                },
+                "props": {
+                  "text": "-",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "18pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText1"
+                },
+                "props": {
+                  "text": "Group Rejects",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText2"
+                },
+                "props": {
+                  "text": "Top 3 Reasons:",
+                  "textStyle": {
+                    "color": "#9CA3AF",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason1"
+                },
+                "props": {
+                  "text": "Reason 1",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason2"
+                },
+                "props": {
+                  "text": "Reason 2",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason3"
+                },
+                "props": {
+                  "text": "Reason 3",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcGroupRejects"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-around",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblValue"
+                },
+                "props": {
+                  "text": "-",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "18pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText1"
+                },
+                "props": {
+                  "text": "DUF Rejects",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText2"
+                },
+                "props": {
+                  "text": "Top 3 Reasons:",
+                  "textStyle": {
+                    "color": "#9CA3AF",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason1"
+                },
+                "props": {
+                  "text": "Reason 1",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason2"
+                },
+                "props": {
+                  "text": "Reason 2",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason3"
+                },
+                "props": {
+                  "text": "Reason 3",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcDUFRejects"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-around",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblValue"
+                },
+                "props": {
+                  "text": "-",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "18pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText1"
+                },
+                "props": {
+                  "text": "Plate Rejects",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText2"
+                },
+                "props": {
+                  "text": "Top 3 Reasons:",
+                  "textStyle": {
+                    "color": "#9CA3AF",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason1"
+                },
+                "props": {
+                  "text": "Reason 1",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason2"
+                },
+                "props": {
+                  "text": "Reason 2",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblReason3"
+                },
+                "props": {
+                  "text": "Reason 3",
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcPlateRejects"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-around",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcReasons"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "props": {
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#002142",
+        "borderBottomLeftRadius": "8px",
+        "borderBottomRightRadius": "8px",
+        "borderTopLeftRadius": "8px",
+        "borderTopRightRadius": "8px",
+        "color": "#ffffff",
+        "padding": "16px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

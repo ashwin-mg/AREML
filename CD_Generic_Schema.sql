@@ -351,6 +351,7 @@ CREATE TABLE dbo.DowntimeTracker (
     FaultCode         NVARCHAR(255)     NULL,
     ItemCode          NVARCHAR(255)     NULL,
     Parent            INT               NULL,
+    isSplit           BIT               NOT NULL CONSTRAINT DF_DowntimeTracker_isSplit DEFAULT (0),
     CONSTRAINT PK_DowntimeTracker PRIMARY KEY CLUSTERED (DowntimeID),
     CONSTRAINT FK_DowntimeTracker_Plant    FOREIGN KEY (PlantKey)    REFERENCES dbo.Plant (PlantKey),
     CONSTRAINT FK_DowntimeTracker_Line     FOREIGN KEY (LineKey)     REFERENCES dbo.Line (LineKey),

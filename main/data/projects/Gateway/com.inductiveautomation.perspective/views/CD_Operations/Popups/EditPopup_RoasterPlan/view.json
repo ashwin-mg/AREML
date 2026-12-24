@@ -1,0 +1,428 @@
+{
+  "custom": {},
+  "params": {
+    "rowData": "value"
+  },
+  "propConfig": {
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 708
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Edit Schedule"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "EmpCode:"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": "190px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.rowData}[\u0027emp_code\u0027]"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "basis": "104px"
+            },
+            "props": {
+              "text": "Name:"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.rowData}[\u0027emp_name\u0027]"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_empDetails"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "RadioGroup"
+            },
+            "position": {
+              "basis": "665px"
+            },
+            "propConfig": {
+              "props.value": {
+                "onChange": {
+                  "enabled": true,
+                  "script": "\tself.parent.parent.getChild(\"fc_Line\").getChild(\"TextField\").props.text \u003d \"\"\n\tself.parent.parent.getChild(\"fc_Roaster\").getChild(\"dd_days\").props.value \u003d None\n\tself.parent.parent.getChild(\"fc_Roaster\").getChild(\"dd_Shift\").props.value \u003d None"
+                }
+              }
+            },
+            "props": {
+              "radios": [
+                {
+                  "selected": true,
+                  "text": "Line",
+                  "value": "Line"
+                },
+                {
+                  "selected": false,
+                  "text": "Shift",
+                  "value": "Shift"
+                }
+              ],
+              "value": "Line"
+            },
+            "type": "ia.input.radio-group"
+          }
+        ],
+        "meta": {
+          "name": "fc_Radio"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "119px"
+            },
+            "props": {
+              "text": "Lines"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField"
+            },
+            "position": {
+              "basis": "64.1%"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../fc_Radio/RadioGroup.props.value}\u003d\u0027Line\u0027"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "fc_Line"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Day_lbl"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Day"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "dd_days"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../fc_Radio/RadioGroup.props.value}\u003d\u0027Shift\u0027"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "expression": "now()"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\timport calendar\n\tfrom java.util import Date\n\tfrom java.util import GregorianCalendar\n\t\n\tdef days_in_month(date_obj):\n\t    # Convert java.util.Date to Python year and month\n\t    calendar_obj \u003d GregorianCalendar()\n\t    calendar_obj.setTime(date_obj)\n\t    year \u003d calendar_obj.get(GregorianCalendar.YEAR)\n\t    month \u003d calendar_obj.get(GregorianCalendar.MONTH) + 1  # Java months are 0-based\n\t\n\t    # Get number of days in the month\n\t    days \u003d calendar.monthrange(year, month)[1]\n\t    return days\n\t\n\t# Example usage: pass system date or any java.util.Date object\n\tfrom java.util import Date\n\ttoday \u003d value\n\tdays_count \u003d days_in_month(today)\n\toptions \u003d []\n\tfor day in range(days_count):\n\t\toptions.append({\u0027value\u0027:day+1, \u0027label\u0027:day+1})\n\treturn options",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "multiSelect": true,
+              "placeholder": {
+                "text": "Select Days"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Shift"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "dd_Shift"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../fc_Radio/RadioGroup.props.value}\u003d\u0027Shift\u0027"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "options": [
+                {
+                  "label": "MS",
+                  "value": "MS"
+                },
+                {
+                  "label": "AS",
+                  "value": "AS"
+                },
+                {
+                  "label": "NS",
+                  "value": "NS"
+                },
+                {
+                  "label": "WW",
+                  "value": "WW"
+                }
+              ],
+              "placeholder": {
+                "text": "Select Shift"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Roaster"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\timport sys\n\tlogger \u003d system.util.getLogger(\"RoasterPlan Edit\")\n\trow_data \u003d self.view.params.rowData\n\tplantKey \u003d self.session.custom.cdPlant.PlantKey\n\tedit_type \u003d self.parent.parent.getChild(\"fc_Radio\").getChild(\"RadioGroup\").props.value\n\n\ttry:\n\t\temp_code \u003d row_data.get(\"emp_code\")\n\t\tif edit_type \u003d\u003d \"Line\":\n\t\t\tline_value \u003d self.parent.parent.getChild(\"fc_Line\").getChild(\"TextField\").props.text\n\t\t\tif not line_value:\n\t\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\t\"error\",\n\t\t\t\t\t\"Popup/Error_Popup\",\n\t\t\t\t\tparams\u003d{\"Message\": \"\u003cp\u003e\u003cstrong\u003eError:\u003c/strong\u003e Please enter a line value.\u003c/p\u003e\"}\n\t\t\t\t)\n\t\t\t\treturn\n\t\t\tsystem.db.execUpdate(\n\t\t\t\t\"CD_Operations/UserManagement/RoasterPlan/UpdateRoaster_Line\",\n\t\t\t\t{\"plant_id\": plantKey, \"line\": line_value, \"emp_code\": emp_code}\n\t\t\t)\n\t\telse:\n\t\t\tday \u003d self.parent.parent.getChild(\"fc_Roaster\").getChild(\"dd_days\").props.value\n\t\t\tshift \u003d self.parent.parent.getChild(\"fc_Roaster\").getChild(\"dd_Shift\").props.value\n\t\t\tif not day or not shift:\n\t\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\t\"error\",\n\t\t\t\t\t\"Popup/Error_Popup\",\n\t\t\t\t\tparams\u003d{\"Message\": \"\u003cp\u003e\u003cstrong\u003eError:\u003c/strong\u003e Please select day(s) and shift.\u003c/p\u003e\"}\n\t\t\t\t)\n\t\t\t\treturn\n\t\t\tfor num in day:\n\t\t\t\tsystem.db.execUpdate(\n\t\t\t\t\t\"CD_Operations/UserManagement/RoasterPlan/UpdateRoaster_Shift\",\n\t\t\t\t\t{\"plant_id\": plantKey, \"shift\": shift, \"day_column\": int(num), \"emp_code\": emp_code}\n\t\t\t\t)\n\n\t\tsystem.perspective.sendMessage(\"dtschedule_refresh\")\n\t\tsystem.perspective.closePopup(\"edit\")\n\texcept Exception:\n\t\tlogger.error(\"Roster edit failed: \" + str(sys.exc_info()))\n\t\tsystem.perspective.closePopup(\"edit\")\n\t\tsystem.perspective.openPopup(\n\t\t\t\"error\",\n\t\t\t\"Popup/Error_Popup\",\n\t\t\tparams\u003d{\"Message\": \"\u003cp\u003e\u003cstrong\u003eError:\u003c/strong\u003e An issue occurred while updating the roster schedule.\u003c/p\u003e\"}\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Save"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Save"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\"edit\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

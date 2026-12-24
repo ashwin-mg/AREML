@@ -1,0 +1,2218 @@
+{
+  "custom": {
+    "Compatibility": "NA",
+    "From_Mould_Selected": null,
+    "Phase": [],
+    "PhaseLogs": [],
+    "SOP_id": "",
+    "To_Mould": [
+      {
+        "label": "",
+        "value": ""
+      },
+      {
+        "label": "B19",
+        "value": "B19"
+      },
+      {
+        "label": "B20",
+        "value": "B20"
+      },
+      {
+        "label": "B24  REG-SB",
+        "value": "B24  REG-SB"
+      },
+      {
+        "label": "B24 BB",
+        "value": "B24 BB"
+      },
+      {
+        "label": "B24 SB",
+        "value": "B24 SB"
+      },
+      {
+        "label": "B24 SB-LH",
+        "value": "B24 SB-LH"
+      },
+      {
+        "label": "B24-BB",
+        "value": "B24-BB"
+      },
+      {
+        "label": "B24-BB LH",
+        "value": "B24-BB LH"
+      },
+      {
+        "label": "B24-LH",
+        "value": "B24-LH"
+      },
+      {
+        "label": "B24-SB",
+        "value": "B24-SB"
+      },
+      {
+        "label": "B24-SB LH",
+        "value": "B24-SB LH"
+      },
+      {
+        "label": "B24SB",
+        "value": "B24SB"
+      },
+      {
+        "label": "B24SB-LH",
+        "value": "B24SB-LH"
+      },
+      {
+        "label": "D23",
+        "value": "D23"
+      },
+      {
+        "label": "D23-LH",
+        "value": "D23-LH"
+      },
+      {
+        "label": "D26",
+        "value": "D26"
+      },
+      {
+        "label": "D26-LH",
+        "value": "D26-LH"
+      },
+      {
+        "label": "D31",
+        "value": "D31"
+      },
+      {
+        "label": "D31-LH",
+        "value": "D31-LH"
+      },
+      {
+        "label": "GR31",
+        "value": "GR31"
+      },
+      {
+        "label": "GR31-LH",
+        "value": "GR31-LH"
+      },
+      {
+        "label": "GR65",
+        "value": "GR65"
+      },
+      {
+        "label": "GRP29 NTD",
+        "value": "GRP29 NTD"
+      },
+      {
+        "label": "GRP29H-Bush",
+        "value": "GRP29H-Bush"
+      },
+      {
+        "label": "GRP29H-NTD",
+        "value": "GRP29H-NTD"
+      },
+      {
+        "label": "H4",
+        "value": "H4"
+      },
+      {
+        "label": "H5",
+        "value": "H5"
+      },
+      {
+        "label": "H5 L",
+        "value": "H5 L"
+      },
+      {
+        "label": "H5 Z",
+        "value": "H5 Z"
+      },
+      {
+        "label": "H6",
+        "value": "H6"
+      },
+      {
+        "label": "M31",
+        "value": "M31"
+      },
+      {
+        "label": "M31-LH",
+        "value": "M31-LH"
+      },
+      {
+        "label": "N100-Bush",
+        "value": "N100-Bush"
+      },
+      {
+        "label": "N100-NTD",
+        "value": "N100-NTD"
+      },
+      {
+        "label": "T4",
+        "value": "T4"
+      },
+      {
+        "label": "T6",
+        "value": "T6"
+      },
+      {
+        "label": "U1",
+        "value": "U1"
+      }
+    ],
+    "To_Mould_Selected": "",
+    "formId": 1,
+    "from_Mold": null,
+    "line": null,
+    "lines": [
+      {
+        "label": "Line 01",
+        "value": 5
+      },
+      {
+        "label": "Line 02",
+        "value": 6
+      },
+      {
+        "label": "Line 03",
+        "value": 7
+      },
+      {
+        "label": "Line 04",
+        "value": 8
+      },
+      {
+        "label": "Line 05",
+        "value": 9
+      },
+      {
+        "label": "Line 06",
+        "value": 10
+      },
+      {
+        "label": "Line 07",
+        "value": 11
+      },
+      {
+        "label": "Line 08",
+        "value": 12
+      }
+    ],
+    "maxDuration": 105,
+    "plant": 1009,
+    "plantId": 1,
+    "plants": [
+      {
+        "label": "abd2",
+        "value": 1009
+      },
+      {
+        "label": "cd2",
+        "value": 1008
+      }
+    ],
+    "section": 2,
+    "sections": [
+      {
+        "label": "Overall",
+        "value": 0
+      },
+      {
+        "label": "Plate Preparation",
+        "value": 1
+      },
+      {
+        "label": "Assembly",
+        "value": 2
+      },
+      {
+        "label": "Formation",
+        "value": 3
+      },
+      {
+        "label": "Finishing",
+        "value": 4
+      }
+    ],
+    "selectedSection": 2,
+    "start": true,
+    "start_Time": "",
+    "std_Time": "",
+    "stepLogs": [],
+    "subSectionKey": "",
+    "to_Mold": null,
+    "totalDuration": 0,
+    "variant": null,
+    "variants": []
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.SOP_id \u003d None"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Compatibility": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "fromMould": "{view.custom.From_Mould_Selected}",
+            "toMould": "{view.custom.To_Mould_Selected}"
+          },
+          "queryPath": "ABD2/Assembly/Get_Mould_ChangeOverType",
+          "returnFormat": "dataset"
+        },
+        "transforms": [
+          {
+            "code": "\tif value and value.getRowCount() \u003e 0:\n\t    return value.getValueAt(0, \"ChangeOver_Type\")\n\telse:\n\t    return \"NA\"",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.From_Mould_Selected": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_dropdown/fc_From_Mould/faultcode_dropdown.props.value"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Phase": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "sop_id": "{view.custom.SOP_id}"
+          },
+          "queryPath": "ABD2/Assembly/Get_Phase",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.PhaseLogs": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "sopID": "{view.custom.SOP_id}"
+          },
+          "queryPath": "SOP_AK/GetPhaseLogs",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.SOP_id": {
+      "persistent": true
+    },
+    "custom.To_Mould": {
+      "binding": {
+        "config": {
+          "queryPath": "ABD2/Assembly/Get_Distinct_Molds",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.To_Mould_Selected": {
+      "persistent": true
+    },
+    "custom.formId": {
+      "persistent": true
+    },
+    "custom.from_Mold": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "sopId": "{view.custom.SOP_id}"
+          },
+          "queryPath": "SOP_AK/GetFromToMold"
+        },
+        "transforms": [
+          {
+            "code": "\tcnt \u003d value.getRowCount()\n\tif cnt \u003e 0:\n\t\tfromMold \u003d value.getValueAt(0,\"from_variant\")\n\t\treturn fromMold",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.line": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_dropdown/fc_line/substation_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.lines": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "SectionKey": "{view.custom.selectedSection}",
+            "SubSectionKey": "0"
+          },
+          "queryPath": "KPI/BreakdownTracker/Get_Lines",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.maxDuration": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "formId": "{view.custom.formId}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_MaxDuration"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.plant": {
+      "persistent": true
+    },
+    "custom.plantId": {
+      "persistent": true
+    },
+    "custom.plants": {
+      "persistent": true
+    },
+    "custom.section": {
+      "persistent": true
+    },
+    "custom.sections": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "1"
+          },
+          "queryPath": "KPI/BreakdownTracker/Get_Sections",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.selectedSection": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_dropdown/fc_section/section_dropdown.props.value"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.start_Time": {
+      "persistent": true
+    },
+    "custom.std_Time": {
+      "persistent": true
+    },
+    "custom.stepLogs": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "sopId": "{view.custom.SOP_id}"
+          },
+          "queryPath": "SOP_AK/StepsLogs",
+          "returnFormat": "json"
+        },
+        "transforms": [
+          {
+            "code": "\tfrom collections import defaultdict\n\timport math\n\t\n\tdata \u003d value\n\t\n\tphases \u003d defaultdict(list)\n\tphase_order_map \u003d {}\n\t\n\t# STEP 1: Process data and group by phase\n\tfor item in data:\n\t\n\t    phase \u003d item.get(\"phase\")\n\t    step_order \u003d item.get(\"StepOrder\", 0)\n\t\n\t    # Clean stdTime (avoid NaN / Infinity)\n\t    stdTime \u003d item.get(\"standard_Time_Mins\", 0)\n\t    if isinstance(stdTime, float):\n\t        if math.isnan(stdTime) or math.isinf(stdTime):\n\t            stdTime \u003d 0\n\t\n\t    # Track minimum StepOrder per phase\n\t    if phase not in phase_order_map:\n\t        phase_order_map[phase] \u003d step_order\n\t    else:\n\t        phase_order_map[phase] \u003d min(phase_order_map[phase], step_order)\n\t\n\t    # Append step data\n\t    phases[phase].append({\n\t        \"sopID\": item.get(\"sopId\"),\n\t        \"phase\": phase,\n\t        \"operator\": item.get(\"operator\"),\n\t        \"phaseLogID\": item.get(\"phaseLogID\"),\n\t        \"stepDescription\": item.get(\"step\"),\n\t        \"stepID\": item.get(\"stepID\"),\n\t        \"stepOrder\": step_order,\n\t        \"stdTime\": stdTime,\n\t        \"startTime\": item.get(\"startDatetime\"),\n\t        \"stopTime\": item.get(\"endDatetime\"),\n\t        \"duration\": 0,\n\t        \"Deviation\": 0,\n\t        \"stepEnabled\":item.get(\"stepEnabled\")\n\t    })\n\t\n\t\n\t# STEP 2: Sort steps inside each phase\n\tfor phase in phases:\n\t    phases[phase].sort(key\u003dlambda x: x.get(\"stepOrder\", 0))\n\t\n\t\n\t# STEP 3: Build final result with phase order\n\tresult \u003d []\n\t\n\tfor phase, steps in phases.items():\n\t    result.append({\n\t        \"Phase\": phase,\n\t        \"instances\": steps,\n\t        \"_order\": phase_order_map.get(phase, 0)  # temp field for sorting\n\t    })\n\t\n\t\n\t# STEP 4: Sort phases\n\tresult.sort(key\u003dlambda x: x[\"_order\"])\n\t\n\t\n\t# STEP 5: Remove temporary field\n\tfor r in result:\n\t    del r[\"_order\"]\n\t\n\t\n\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.stepsInstances": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "sopId": "{view.custom.SOP_id}"
+          },
+          "queryPath": "SOP_AK/StepsLogs",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    },
+    "custom.subSectionKey": {
+      "persistent": true
+    },
+    "custom.to_Mold": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "sopId": "{view.custom.SOP_id}"
+          },
+          "queryPath": "SOP_AK/GetFromToMold"
+        },
+        "transforms": [
+          {
+            "code": "\tcnt \u003d value.getRowCount()\n\tif cnt \u003e 0:\n\t\tfromMold \u003d value.getValueAt(0,\"to_variant\")\n\t\treturn fromMold",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.totalDuration": {
+      "binding": {
+        "config": {
+          "designerUseLimit": false,
+          "parameters": {
+            "FormUId": "{session.custom.formUID}",
+            "LineId": "{view.custom.line}",
+            "PlantId": "{view.custom.plantId}",
+            "SectionId": "{view.custom.section}",
+            "VariantId": "{view.custom.variant}",
+            "formId": "{view.custom.formId}",
+            "sessionId": "{session.props.device.identifier}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_ActualDuration"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tif value is None:\n\t\treturn 0\n\telse:\n\t\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.variant": {
+      "persistent": true
+    },
+    "custom.variants": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "LineID": "{view.custom.line}",
+            "PlantID": "{view.custom.plantId}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_Variants",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 861,
+      "width": 1512
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Breadcrumb"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          },
+          "text": " CONFIGURATION \u003e Changeover SOP",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lbl_Header"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#12283f",
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "classes": "Header/Title",
+                "marginBottom": "5px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              },
+              "text": "CHANGE OVER SOP",
+              "textStyle": {
+                "fontSize": "20px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "page": "/changeover-tracker-uat"
+                  },
+                  "scope": "C",
+                  "type": "nav"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/history"
+                }
+              },
+              "style": {
+                "borderStyle": "none",
+                "marginBottom": 5,
+                "marginTop": 5,
+                "outlineStyle": "none"
+              },
+              "text": "History"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Plant"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: White;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "dttype_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.plants"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.plant"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "enabled": false,
+                  "placeholder": {
+                    "text": "Select Plant..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_plant"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Section"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "section_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.sections"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.section"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "enabled": false,
+                  "placeholder": {
+                    "text": "Select Section..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_section"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Line"
+                },
+                "meta": {
+                  "name": "Markdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "substation_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "custom.LineName": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.value"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tlineKey \u003d value\n\tlines \u003d self.props.options\n\tlineName \u003d None\n\n\tlineCode \u003d None\n\t\n\tfor line in lines:\n\t\n\t    if line[\"value\"] \u003d\u003d lineKey:\n\t\n\t        lineName \u003d line[\"label\"]\n\t\n\t        # Extract line number from \"Line 01\"\n\t\n\t        lineNumber \u003d int(lineName.replace(\"Line \", \"\"))\n\t\n\t        # Convert to L00, L01, L02...\n\t\n\t        lineCode \u003d \"L{:02d}\".format(lineNumber - 1)\n\t\n\t        break\n\t        \n\treturn lineCode\n ",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lines"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  },
+                  "props.value": {
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.UpdateSOP()\n\t"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Line..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "scripts": {
+                  "customMethods": [
+                    {
+                      "name": "UpdateSOP",
+                      "params": [],
+                      "script": "\tlogger \u003d system.util.getLogger(\"SOP_StepLogs\")\n\tlineId \u003d self.props.value\n\tuser \u003d self.session.props.auth.user.userName\n\t\n\ttry:\n\t    data \u003d system.db.execQuery(\"SOP_AK/IsLineHasPendingSOP\", {\"line\":lineId})\n\t    \n\t    if len(data) \u003e 0:\n\t        fromVarient \u003d data[0][\"from_variant\"]\n\t        toVarient \u003d data[0][\"to_variant\"]\n\t        sopId \u003d data[0][\"ID\"]\n\t        pendingUser \u003d data[0][\"changed_By\"]  # adjust column name to match whatever your named query returns for the user/operator\n\t        \n\t        if pendingUser \u003d\u003d user:\n\t            self.view.custom.From_Mould_Selected \u003d fromVarient\n\t            self.view.custom.To_Mould_Selected \u003d toVarient\n\t            self.view.custom.SOP_id \u003d sopId\n\t            self.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d False\n\t            self.parent.parent.getChild(\"Button\").props.enabled \u003d False\n\t        else:\n\t            system.perspective.openPopup(\"WARN\", view\u003d\u0027mouldconfigpopup/WarningPopup\u0027,\n\t                params\u003d{\u0027text\u0027:\u0027This line currently has an active SOP in progress, initiated by another user. Please choose a different line to proceed.\u0027},\n\t                modal\u003dTrue)\n\t            self.parent.parent.getChild(\"fc_From_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d False\n\t            self.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d False\n\t            self.parent.parent.getChild(\"Button\").props.enabled \u003d False\n\t    else:\n\t        self.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d True\n\t        self.view.custom.To_Mould_Selected \u003d \u0027\u0027\n\t        to_Variant \u003d self.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.value\n\t        if to_Variant:\n\t            self.parent.parent.getChild(\"Button\").props.enabled \u003d True\n\t        self.view.custom.SOP_id \u003d \u0027\u0027\n\texcept Exception as e:\n\t    logger.error(\"DB Error executing EndTime Named Query\", e)"
+                    },
+                    {
+                      "name": "UpdateSOP_bkp",
+                      "params": [],
+                      "script": "\tlogger \u003d system.util.getLogger(\"SOP_StepLogs\")\n\tlineId \u003d self.props.value\n\tuser \u003d self.session.props.auth.user.userName\n\t\n\ttry:\n\t\tdata \u003d system.db.execQuery(\"SOP_AK/IsLineHasPendingSOP\", {\"line\":lineId})\n\t\t\n\t\tif len(data) \u003e 0:\n\t\t\tfromVarient \u003d data[0][\"from_variant\"]\n\t\t\t\n\t\t\ttoVarient \u003d data[0][\"to_variant\"]\n\t\t\tsopId \u003d data[0][\"ID\"]\n\t\t\tself.view.custom.From_Mould_Selected \u003d fromVarient\n\t\t\tself.view.custom.To_Mould_Selected \u003d toVarient\n\t\t\t#self.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.value \u003d toVarient\n\t\t\tself.view.custom.SOP_id \u003d sopId\n\t\t\tself.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d False\n\t\t\tself.parent.parent.getChild(\"Button\").props.enabled \u003d False\n\t\telse:\n\t\t\tself.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d True\n\t\t\tself.view.custom.To_Mould_Selected \u003d \u0027\u0027\n\t\t\tto_Variant \u003d self.parent.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.value\n\t\t\tif to_Variant:\n\t\t\t\tself.parent.parent.getChild(\"Button\").props.enabled \u003d True\n\t\t\tself.view.custom.SOP_id \u003d \u0027\u0027\n\texcept Exception as e:\n\t\tlogger.error(\"DB Error executing EndTime Named Query\", e)\n\t"
+                    }
+                  ],
+                  "extensionFunctions": null,
+                  "messageHandlers": []
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_line"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "From Variant"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.From_Mould_Selected"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#D5D5D5",
+                    "cursor": "not-allowed"
+                  },
+                  "textStyle": {
+                    "backgroundColor": "#D5D5D5",
+                    "color": "#555555",
+                    "fontSize": "14px",
+                    "paddingLeft": "10px"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "custom.fromValueCurrent": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "LineName": "{.../fc_line/substation_dropdown.custom.LineName}"
+                        },
+                        "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/{LineName}/kpi_line_currentmold"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  },
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": ".../fc_To_Mould/faultcode_dropdown.props.enabled"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.To_Mould"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.from_Mold"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tcurrentMold \u003d self.custom.fromValueCurrent\n\tif value \u003d\u003d None or value \u003d\u003d \u0027\u0027:\n\t\treturn currentMold\n\telse:\n\t\treturn value\n\t",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": false,
+                      "script": "\tsystem.perspective.sendMessage(\u0027StepCompleted\u0027)"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "From Mould"
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_From_Mould"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "To Variant"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": ".../fc_From_Mould/faultcode_dropdown.props.value"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\tdata \u003d self.view.custom.To_Mould\n\treturn data",
+                          "type": "script"
+                        },
+                        {
+                          "code": "\tfrom_Mould \u003d self.parent.parent.getChild(\"fc_From_Mould\").getChild(\"faultcode_dropdown\").props.value\n \n\tdata \u003d value  # your dropdown data\n\t \n\tfilteredData \u003d [item for item in data if item[\"value\"] !\u003d from_Mould]\n\t\n\t \n\treturn filteredData",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": false,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.To_Mould_Selected"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\t#system.perspective.sendMessage(\u0027StepCompleted\u0027)\n\tsystem.perspective.print(\"changes are {} {} {} {}\".format(previousValue.value,currentValue.value,origin,missedEvents))"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "To Mould"
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_To_Mould"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": [
+                  {
+                    "config": {
+                      "script": "#\tGet dropdown selections\t\n\tplant \u003d self.view.custom.plant\n\tline  \u003d self.view.custom.line\n\tsection \u003d self.view.custom.section\n\tfromvariant \u003d self.view.custom.From_Mould_Selected\n\ttovariant \u003d self.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.value #self.view.custom.To_Mould_Selected\n\tchangedBy \u003d self.session.props.auth.user.userName\n\n# ---------------------------\n# 1️⃣ Insert into SOP Logs (Named Query)\n# ---------------------------    \n\tsystem.perspective.print(\"Values are {} {} {} \".format(line,fromvariant,tovariant))\n\tif line !\u003d \u0027\u0027and line and fromvariant !\u003d \u0027\u0027 and fromvariant and tovariant !\u003d \u0027\u0027 and tovariant:\n\t\t\n\t\tpath \u003d \u0027SOP_AK/IsFromToMoldPresent\u0027\n\t\tdata \u003d system.db.execQuery(path\u003d\u0027SOP_AK/IsFromToMoldPresent\u0027, parameters\u003d{\u0027from\u0027:fromvariant,\u0027to\u0027:tovariant})\n\t\t\n\t\tif data[0][\u0027IsExists\u0027]:\n\t\t\n\t\t\tinsertParams \u003d {\n\t\t\t\t\u0027plant\u0027: plant,\n\t\t\t\t\u0027line\u0027: line,\n\t\t\t\t\u0027section\u0027: section,\n\t\t\t\t\u0027from_variant\u0027: fromvariant,\n\t\t\t\t\u0027to_variant\u0027: tovariant,\n\t\t\t\t\u0027changed_By\u0027: changedBy, \n\t\t\t}\n\t\t\tsop_id \u003d system.db.execUpdate(path\u003d\"ABD2/Assembly/Insert_SOP_Logs\", parameters\u003dinsertParams, getKey \u003d True)\n\t\t\tself.props.enabled \u003d False\n\t\t\tself.parent.getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d False\n\t\t#\tsop_id \u003d result.getValueAt(0, \"ID\")\n\t\t\n\t\t\t# Store it for next inserts\n\t\t\tself.view.custom.SOP_id \u003d sop_id\n\t\t\t\n\t\t\tinsertPhaseParams \u003d {\n\t\t\t\t\u0027sopID\u0027 : sop_id,\n\t\t\t\t\u0027from\u0027 : fromvariant,\n\t\t\t\t\u0027to\u0027 :tovariant,\n\t\t\t\t}\n\t\t\t\n\t\t\tsystem.db.execUpdate(path\u003d\"SOP_AK/InsertPhaseLogs\", parameters\u003dinsertPhaseParams)\n\t\t\t\n\t\t\t\n\t\t\tself.view.refreshBinding(\"custom.Phase\")\n\t\t\tself.view.refreshBinding(\"custom.stepsInstances\")\n\t\t\tself.view.refreshBinding(\"custom.PhaseLogs\")\n\t\t\tself.view.refreshBinding(\"custom.stepLogs\")\n\t\t\t\n\t\t\tsystem.perspective.sendMessage(\n\t\t\t    messageType\u003d\"StepCompleted\"\n\t\t)\n\t\telse:\n\t\t\t\n\t\t\tsystem.perspective.openPopup(\"WARN\", view\u003d\u0027mouldconfigpopup/WarningPopup\u0027,params\u003d{\u0027text\u0027:\u0027The selected mold combination does not exist in the master data. Please verify your selection or select another mold.\u0027},modal\u003dTrue)\n"
+                    },
+                    "scope": "G",
+                    "type": "script"
+                  },
+                  {
+                    "config": {
+                      "draggable": true,
+                      "id": "RGzE_mN0",
+                      "modal": false,
+                      "overlayDismiss": false,
+                      "resizable": true,
+                      "showCloseIcon": true,
+                      "type": "open",
+                      "viewParams": {
+                        "IC_StdTime": "{view.custom.PhaseLogs[4].Standard_time_mins}",
+                        "Loading_StdTime": "{view.custom.PhaseLogs[1].Standard_time_mins}",
+                        "SPV_StdTime": "{view.custom.PhaseLogs[3].Standard_time_mins}",
+                        "Unloading_StdTime": "{view.custom.PhaseLogs[2].Standard_time_mins}"
+                      },
+                      "viewPath": "ChangeOverSOP_New/View",
+                      "viewportBound": false
+                    },
+                    "enabled": false,
+                    "scope": "C",
+                    "type": "popup"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{../fc_line/substation_dropdown.props.value} !\u003d \"\" \u0026\u0026\r\n{../fc_From_Mould/faultcode_dropdown.props.value} !\u003d \"\" \u0026\u0026\r\n{../fc_To_Mould/faultcode_dropdown.props.value} !\u003d \"\" \u0026\u0026\r\n{../fc_line/substation_dropdown.props.value}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value and self.view.custom.SOP_id:\n\t\treturn False\n\treturn value",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.enabled"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027MobileScreen/StartButtonStyle\u0027 if value else \u0027\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/play_arrow"
+                }
+              },
+              "style": {
+                "borderStyle": "none",
+                "fontSize": "20px",
+                "marginBottom": "0px",
+                "marginLeft": "1%",
+                "marginTop": "28px",
+                "outlineStyle": "none"
+              },
+              "text": "Start"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "basis": "100px",
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "style": {
+            "borderBottomColor": "#D5D5D5",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": "1px",
+            "overflow": "hidden",
+            "paddingBottom": "25px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "phase_fr"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.custom.PhaseLogs"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "elementStyle": {
+            "margin": "10px"
+          },
+          "path": "ChangeOverSOP_New_modified/fc_phaseLevelBar",
+          "style": {
+            "marginTop": 10,
+            "overflow": "hidden"
+          },
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "lbl_Select"
+        },
+        "position": {
+          "display": false,
+          "grow": 1
+        },
+        "props": {
+          "instances": [],
+          "text": "START....",
+          "textStyle": {
+            "classes": "Header/sub_title2",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "fc_form"
+        },
+        "position": {
+          "display": false,
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances[0].Std_Cycle_time": {
+            "binding": {
+              "config": {
+                "path": "view.custom.Phase[0].Standard_Time_Mins"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[0].instances[0].stdTime": {
+            "binding": {
+              "config": {
+                "expression": "{this.props.instances[0].Std_Cycle_time}/4"
+              },
+              "type": "expr"
+            }
+          },
+          "props.instances[1].Std_Cycle_time": {
+            "binding": {
+              "config": {
+                "path": "view.custom.Phase[1].Standard_Time_Mins"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[2].Std_Cycle_time": {
+            "binding": {
+              "config": {
+                "path": "view.custom.Phase[2].Standard_Time_Mins"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[3].Std_Cycle_time": {
+            "binding": {
+              "config": {
+                "path": "view.custom.Phase[3].Standard_Time_Mins"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[4].Std_Cycle_time": {
+            "binding": {
+              "config": {
+                "path": "view.custom.Phase[4].Standard_Time_Mins"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[5].Std_Cycle_time": {
+            "binding": {
+              "config": {
+                "parameters": {
+                  "changeType": "{view.custom.Compatibility}",
+                  "phaseName": "{this.props.instances[5].Step_Stage}"
+                },
+                "queryPath": "ABD2/Assembly/Get_Std_Cycle_Time"
+              },
+              "transforms": [
+                {
+                  "code": "\t# value \u003d dataset returned from named query\n\t\n\tif value and value.getRowCount() \u003e 0:\n\t    return value.getValueAt(0, \"Standard_Time_Mins\")\n\t\n\treturn 0",
+                  "type": "script"
+                }
+              ],
+              "type": "query"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "instances": [
+            {
+              "Deviation": "value",
+              "Duration": "value",
+              "Step_Stage": "Preparatory",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "instances": [
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 1,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": 20,
+                  "stepDescription": "",
+                  "stepNumber": 2,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": 20,
+                  "stepDescription": "",
+                  "stepNumber": 3,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "",
+                  "stdTime": 20,
+                  "stepDescription": "",
+                  "stepNumber": 4,
+                  "stopTime": "",
+                  "variantId": ""
+                }
+              ],
+              "isVisible": true
+            },
+            {
+              "Deviation": "value",
+              "Duration": "value",
+              "Step_Stage": "Unloading",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "instances": [
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 1,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 2,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 3,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 4,
+                  "stopTime": "",
+                  "variantId": ""
+                }
+              ],
+              "isVisible": true
+            },
+            {
+              "Deviation": "value",
+              "Duration": "value",
+              "Step_Stage": "Loading",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "instances": [
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 1,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 2,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 3,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 4,
+                  "stopTime": "",
+                  "variantId": ""
+                }
+              ],
+              "isVisible": false
+            },
+            {
+              "Deviation": "value",
+              "Duration": "value",
+              "Step_Stage": "Unloading",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "instances": [
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 1,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 2,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 3,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 4,
+                  "stopTime": "",
+                  "variantId": ""
+                }
+              ],
+              "isVisible": false
+            },
+            {
+              "Deviation": "value",
+              "Duration": "value",
+              "Step_Stage": "Operator Verification \u0026 Sample Production",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "instances": [
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 1,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 2,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 3,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 4,
+                  "stopTime": "",
+                  "variantId": ""
+                }
+              ],
+              "isVisible": false
+            },
+            {
+              "Deviation": "value",
+              "Duration": "value",
+              "Step_Stage": "Line Supervisor Check",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "instances": [
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 1,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 2,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 3,
+                  "stopTime": "",
+                  "variantId": ""
+                },
+                {
+                  "duration": 0.2,
+                  "formId": "",
+                  "lineId": "",
+                  "plantID": "",
+                  "sectionId": "",
+                  "sopId": "",
+                  "startTime": "4:25:33 PM",
+                  "stdTime": "",
+                  "stepDescription": "",
+                  "stepNumber": 4,
+                  "stopTime": "",
+                  "variantId": ""
+                }
+              ],
+              "isVisible": false
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              }
+            }
+          ],
+          "path": "ChangeOverSOP_New/Step_Stages",
+          "style": {
+            "marginTop": "5px",
+            "overflow": "visible"
+          },
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "steps_fr"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.custom.stepLogs"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "direction": "column",
+          "elementPosition": {
+            "basis": "auto"
+          },
+          "elementStyle": {
+            "margin": "10px"
+          },
+          "path": "ChangeOverSOP_New_modified/Step_Stages",
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "Change_Over_Sop_AK"
+        },
+        "position": {
+          "basis": "320px",
+          "display": false
+        },
+        "props": {
+          "instances": [],
+          "path": "ChangeOverSOP_New/Change_Over_Sop_AK"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "isStepCompleted": false
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsopId \u003d self.view.custom.SOP_id\n\tif sopId !\u003d \u0027\u0027 and sopId !\u003d None:\n\t\tsystem.db.execUpdate(\"SOP_AK/UpdateSopEndtime\", {\u0027sopId\u0027:sopId})\n\t\t\n\t\ttry:\n\t\t\tupdatePhaseParams \u003d {\u0027sopID\u0027:sopId}\n\t\t\tphases \u003d system.db.execQuery(\"SOP_AK/GetPhaseLogs\", updatePhaseParams)\n\t\t\tfeedbackPhaseInstances \u003d []\n\t\t\tfor row in phases:\n\t\t\t\tsystem.perspective.print(\"Row data is {} and std time {} adn duration {}\".format(row,row[\"Standard_time_mins\"],row[\"Duration\"]))\n\t\t\t\tif row[\"Standard_time_mins\"] \u003c row[\"Duration\"]:\n\t\t\t\t\tinst \u003d {\n\t\t\t\t\t  \"instanceStyle\": {\n\t\t\t\t\t    \"classes\": \"\"\n\t\t\t\t\t  },\n\t\t\t\t\t  \"instancePosition\": {},\n\t\t\t\t\t  \"Deviation\":row[\"Duration\"] - row[\"Standard_time_mins\"] ,\n\t\t\t\t\t  \"Phase\": row[\"Phase\"],\n\t\t\t\t\t  \"Std_Time\": row[\"Standard_time_mins\"],\n\t\t\t\t\t  \"SelectedReason\":\"\",\n\t\t\t\t\t  \"CorrectiveReason\":\"\",\n\t\t\t\t\t  \"sopID\":sopId,\n\t\t\t\t\t  \u0027otherReason\u0027:\"\"\n\t\t\t\t\t}\n\t\t\t\t\tfeedbackPhaseInstances.append(inst)\n\t\t\t\n\t\t\tsystem.perspective.print(\"feedback inst is {}\".format(feedbackPhaseInstances))\n\t\t\t\n\t\t\tif len(feedbackPhaseInstances) \u003e 0:\n\t\t\t\tpath \u003d \"ChangeOverSOP_New/View\"\n\t\t\t\tsystem.perspective.openPopup(\"FEEDBACK\", view\u003dpath,params\u003d{\"Instances\":feedbackPhaseInstances},modal\u003dTrue)\n\t\t\telse:\n\t\t\t\tsystem.perspective.sendMessage(\"ResetSOP\", payload\u003d{})\n\t\texcept Exception as e:\n\t\t\tlogger.error(\"DB Error executing EndTime Named Query\", e)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.isStepCompleted"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn  value",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.enabled"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027#00AC00\u0027 if value else \u0027\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 30,
+                "icon": {
+                  "path": "material/done"
+                },
+                "width": 30
+              },
+              "style": {
+                "borderStyle": "none",
+                "marginBottom": 5,
+                "marginTop": 5,
+                "outlineStyle": "none",
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "text": "Done"
+            },
+            "scripts": {
+              "customMethods": [
+                {
+                  "name": "IsLastStep",
+                  "params": [],
+                  "script": "\ttry:\n\t\tparams \u003d {\n\t\t\t\"sopId\":self.view.custom.SOP_id\n\t\t}\n\t\tdata \u003d system.db.execQuery(\"SOP_AK/IsLastStep\", params)\n\t\tif len(data) \u003e 0:\n\t\t\treturn False\n\t\telse:\n\t\t\treturn True\n\t\t\t\t\n\texcept Exception as e:\n\t\tlogger.error(\"DB Error executing EndTime Named Query\", e)\n\t\treturn False"
+                }
+              ],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "UpdateIsCompleted",
+                  "pageScope": true,
+                  "script": "\tsystem.perspective.print(\"Inside mesg hdlr {}\")\n\tself.custom.isStepCompleted \u003d self.IsLastStep()",
+                  "sessionScope": false,
+                  "viewScope": true
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsop_id \u003d self.view.custom.SOP_id\n\tif sop_id and sop_id !\u003d \u0027\u0027:\n\t\tparams \u003d {\n\t\t\u0027id\u0027:\u0027WARN_ABD2\u0027,\n\t\t\u0027message\u0027:\"If you press Cancel, Changeover details will not save in History. Please confirm.\",\n\t\t\u0027msgHandler\u0027:\u0027CompleteSOP_ABD2\u0027,\n\t\t\u0027params\u0027:{}\n\t\t}\n\t\tsystem.perspective.openPopup(id\u003d\u0027WARN_ABD2\u0027, view\u003d\u0027CD2_ChangeoverSOP/Confirmation_popup\u0027, params\u003dparams, showCloseIcon\u003dTrue, modal\u003dTrue)\n\n\n\n\n\n\n\n\n#\tsopId \u003d self.view.custom.SOP_id\n#\tif sopId !\u003d \u0027\u0027 and sopId !\u003d None:\n#\t\t#system.db.execUpdate(\"SOP_AK/DeleteSOP\", {\u0027sopId\u0027:sopId})\n#\t\t\n#\t\ttry:\n#\t\t\tsystem.db.execUpdate(\"SOP_AK/DeleteSOP\", {\u0027sopId\u0027:sopId})\n#\t\t\tsystem.perspective.sendMessage(\"ResetSOP\", payload\u003d{})\t\t\n#\t\t\t\t\n#\t\texcept Exception as e:\n#\t\t\tlogger.error(\"DB Error executing EndTime Named Query\", e)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button_0"
+            },
+            "position": {
+              "basis": "120px"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.stepLogs"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value if value !\u003d None else []",
+                      "type": "script"
+                    },
+                    {
+                      "code": "\treturn True if len(value) \u003e 0 else False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.enabled"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \u0027#AAAAAA\u0027 if value else \u0027\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 30,
+                "icon": {
+                  "color": "#2B2B2B",
+                  "path": "material/cancel"
+                },
+                "width": 30
+              },
+              "style": {
+                "borderStyle": "none",
+                "marginBottom": 5,
+                "marginLeft": 100,
+                "marginTop": 5,
+                "outlineStyle": "none",
+                "paddingLeft": 20,
+                "paddingRight": 20
+              },
+              "text": "Cancel",
+              "textStyle": {
+                "color": "#2B2B2B"
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "CompleteSOP_ABD2",
+                  "pageScope": true,
+                  "script": "\tsopId \u003d self.view.custom.SOP_id\n\tif sopId !\u003d \u0027\u0027 and sopId !\u003d None:\n\t\t#system.db.execUpdate(\"SOP_AK/DeleteSOP\", {\u0027sopId\u0027:sopId})\n\t\t\n\t\ttry:\n\t\t\tsystem.db.execUpdate(\"SOP_AK/DeleteSOP\", {\u0027sopId\u0027:sopId})\n\t\t\tsystem.perspective.sendMessage(\"ResetSOP\", payload\u003d{})\t\t\n\t\t\t\t\n\t\texcept Exception as e:\n\t\t\tlogger.error(\"DB Error executing EndTime Named Query\", e)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_submit"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "MobileScreen/background_color",
+        "paddingLeft": "10px",
+        "paddingRight": "10px"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "StepCompleted",
+          "pageScope": true,
+          "script": "\tself.view.refreshBinding(\u0027custom.stepsInstances\u0027)\n\tself.view.refreshBinding(\u0027custom.totalDuration\u0027)\n\tself.view.refreshBinding(\u0027custom.stepLogs\u0027)\n\t",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "ResetSOP",
+          "pageScope": true,
+          "script": "\tself.view.custom.SOP_id \u003d \u0027\u0027\n\tself.getChild(\"fc_dropdown\").getChild(\"fc_line\").getChild(\"substation_dropdown\").props.value \u003d \u0027\u0027\n\tself.getChild(\"fc_dropdown\").getChild(\"fc_To_Mould\").getChild(\"faultcode_dropdown\").props.enabled \u003d True\n\tself.getChild(\"fc_submit\").getChild(\"Button\").custom.isStepCompleted \u003d False\n\t\n\t#self.getChild(\"fc_dropdown\").getChild(\"Button\").props.enabled \u003d True",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "RefreshBinding",
+          "pageScope": true,
+          "script": "\tself.view.refreshBinding(\u0027custom.stepsInstances\u0027)\n\tself.view.refreshBinding(\u0027custom.totalDuration\u0027)\n\tself.view.refreshBinding(\u0027custom.stepLogs\u0027)\n\t",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

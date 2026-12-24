@@ -1,0 +1,1 @@
+select equipmentKey,sectionkey,subsectionKey from equipments where Equipment like '%'+:equipment

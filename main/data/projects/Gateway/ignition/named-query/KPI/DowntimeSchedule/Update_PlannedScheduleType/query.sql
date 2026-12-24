@@ -1,0 +1,1 @@
+update abd2_plannedscheduleType set enabled = 0,updatedBy = :userName, updateTimeStamp = getdate() where id = :id

@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "4af0d72dc83d1dc191ed8b5c62db638f49cfc9d46ce8045e6625ceca67573687",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:57:43Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FaultCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LossType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RootCause",
+        "sqlType": 7
+      }
+    ]
+  }
+}

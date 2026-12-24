@@ -1,0 +1,2 @@
+Insert into  CD2_Recipe_Details_Master (line, machine, class, sub_class, recipe,MoldName, category, cycletime, cavity, createdby,plant)
+values(trim(:line), :machine, :class, :sub_class, :recipe,:MoldName, :category, :cycletime,:cavity,:createdBy, :plant_id)

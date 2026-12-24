@@ -1,0 +1,20 @@
+INSERT INTO [dbo].[ItemCodeToLine]           
+	([item_code]           
+	,[mold_id]           
+	,[cycle_time]
+	,[cos_cycle_time]
+	,[plant_id]           
+	,[line_id]           
+	,[bottle_neck],
+	[description], 
+	[createdBy])     
+	VALUES            
+	(:item_code            
+	,:mold_id           
+	,:cycle_time
+	,:Cos_CycleTime
+	,:plant_id           
+	,:line_id           
+	,:bottle_neck,
+	:description,
+	:userName)

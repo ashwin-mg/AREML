@@ -1,0 +1,1004 @@
+{
+  "custom": {
+    "data": null,
+    "divisionfactor": 1,
+    "endtime": "value",
+    "starttime": "value",
+    "tablename": "M500T02_24_63"
+  },
+  "params": {
+    "Title": "value",
+    "Unit": "value",
+    "endtime": "value",
+    "linekey": 5,
+    "machinekey": 33,
+    "starttime": "value",
+    "stdcycletime": 72,
+    "tagpath": "[default]Edge Nodes/AREML/CD2/P05/L04/M2"
+  },
+  "propConfig": {
+    "custom.data": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027CD2.Trends.Trends.getCosGraphTs\u0027,60000,{view.custom.tablename},{view.custom.starttime},{view.custom.endtime},{view.custom.divisionfactor},{view.params.stdcycletime})"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.divisionfactor": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagpath": "{view.params.tagpath}"
+          },
+          "tagPath": "{tagpath}/Parameters.divisionFactor"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.endtime": {
+      "binding": {
+        "config": {
+          "path": "view.params.endtime"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.starttime": {
+      "binding": {
+        "config": {
+          "path": "view.params.starttime"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.tablename": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagpath": "{view.params.tagpath}"
+          },
+          "tagPath": "{tagpath}/Parameters.tableName"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.Title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Unit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.endtime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.linekey": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.machinekey": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.starttime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.stdcycletime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagpath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 450,
+      "width": 950
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/restore"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Title"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/CD2/KIOSK/label2"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"(\"+{view.params.Unit}+\")\""
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "paddingTop": 6
+                  },
+                  "textStyle": {
+                    "classes": "Components/CD2/KIOSK/label2"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label_1"
+                            },
+                            "position": {
+                              "basis": "AUTO"
+                            },
+                            "props": {
+                              "text": "\u003e 10% Cycle Time Deviation",
+                              "textStyle": {
+                                "classes": "Components/KIOSK/label",
+                                "textAlign": "center"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label_0"
+                            },
+                            "position": {
+                              "basis": "AUTO"
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.key[4]"
+                                  },
+                                  "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "textStyle": {
+                                "classes": "Components/KIOSK/label",
+                                "color": "#FF0000"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "_\u003e10deviation"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "justify": "center",
+                          "style": {
+                            "borderRightColor": "#D5D5D5",
+                            "borderRightStyle": "solid",
+                            "borderRightWidth": 1,
+                            "marginLeft": "10px",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label_1"
+                            },
+                            "position": {
+                              "basis": "AUTO"
+                            },
+                            "props": {
+                              "text": "5-10% Cycle Time Deviation",
+                              "textStyle": {
+                                "classes": "Components/KIOSK/label",
+                                "textAlign": "center"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label_0"
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "view.custom.key[5]"
+                                  },
+                                  "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "style": {
+                                "textAlign": "center"
+                              },
+                              "textStyle": {
+                                "classes": "Components/KIOSK/label",
+                                "color": "yellow"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "_5to10deviation"
+                        },
+                        "position": {
+                          "basis": "300PX",
+                          "grow": 1
+                        },
+                        "props": {
+                          "justify": "center",
+                          "style": {
+                            "marginLeft": "10px",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_deviation_sub"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label_0"
+                        },
+                        "props": {
+                          "text": "Selection[",
+                          "textStyle": {
+                            "classes": "Components/KIOSK/annotations",
+                            "textAlign": "right"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "if({....../Cos Graph/XYChart.props.selection.data[0].cycle_time},concat(\"CycleTime:\",round({....../Cos Graph/XYChart.props.selection.data[0].cycle_time},2)),\"\")"
+                              },
+                              "overlayOptOut": true,
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/KIOSK/annotations"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_2"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "....../Cos Graph/XYChart.props.selection.data[0].time_stamp"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\ttry:\n\t\tfrom datetime import datetime\n\t\ttimestamp_ms \u003d value\n\t\ttimestamp \u003d datetime.fromtimestamp(timestamp_ms / 1000)\n\t\toutput \u003d \"TimeStamp: \"+ str(timestamp)\n\t\treturn str(output)\n\texcept:\n\t\treturn \"\"",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/KIOSK/annotations"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_3"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "expression": "try(concat(\"PartNumber: \",{....../Cos Graph/XYChart.props.selection.data[0].Battery_Part_No}),\"\")"
+                              },
+                              "overlayOptOut": true,
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "textStyle": {
+                            "classes": "Components/KIOSK/annotations"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label_1"
+                        },
+                        "props": {
+                          "style": {
+                            "marginRight": "10px"
+                          },
+                          "text": "]",
+                          "textStyle": {
+                            "classes": "Components/KIOSK/annotations",
+                            "textAlign": "left"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_selection"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(isNull({...../Cos Graph/XYChart.props.selection.data[0]}),False,True)\r\n"
+                          },
+                          "overlayOptOut": true,
+                          "previewEnabled": false,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "alignContent": "flex-end",
+                      "alignItems": "flex-end",
+                      "justify": "flex-end",
+                      "style": {
+                        "classes": "Components/KIOSK/label",
+                        "marginTop": "1px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_devia_selec"
+                },
+                "position": {
+                  "basis": "300px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "fc_deviation"
+            },
+            "position": {
+              "basis": "600px",
+              "display": false,
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "TimeSeriesChart"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.plots[0].axes[0].max": {
+                "binding": {
+                  "config": {
+                    "expression": "if(isNull({view.params.stdcycletime}), 100, toFloat({view.params.stdcycletime}) + 10)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].trends[0].visible": {
+                "binding": {
+                  "config": {
+                    "expression": "if (len({this.props.series[1].data})\u003d 0,False,True)"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].trends[1].visible": {
+                "binding": {
+                  "config": {
+                    "expression": "if(len({this.props.series[2].data})\u003d0,False, True)"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].trends[2].visible": {
+                "binding": {
+                  "config": {
+                    "expression": "if(len({this.props.series[3].data})\u003d0,False, True)"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].trends[3].visible": {
+                "binding": {
+                  "config": {
+                    "expression": "if (len({this.props.series[0].data})\u003d0,False,True)"
+                  },
+                  "enabled": false,
+                  "type": "expr"
+                }
+              },
+              "props.series[0].data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data[0]"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.series[1].data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data[1]"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.series[2].data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data[2]"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.series[3].data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.data[3]"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "enablePanZoom": false,
+              "legend": {
+                "style": {
+                  "fontSize": "20px"
+                },
+                "visible": true
+              },
+              "plots": [
+                {
+                  "axes": [
+                    {
+                      "alignment": "left",
+                      "grid": {
+                        "color": "#808080",
+                        "dashArray": 0,
+                        "opacity": 0.9,
+                        "style": {
+                          "classes": ""
+                        },
+                        "visible": true
+                      },
+                      "label": {
+                        "font": {
+                          "color": "",
+                          "size": 20
+                        },
+                        "offset": 15,
+                        "style": {
+                          "classes": ""
+                        },
+                        "text": "Cycle Time",
+                        "visible": false
+                      },
+                      "min": 0,
+                      "name": "yaxis",
+                      "style": {
+                        "classes": ""
+                      },
+                      "tick": {
+                        "color": "",
+                        "count": "auto",
+                        "label": {
+                          "font": {
+                            "color": "#FFFFFF",
+                            "size": 16
+                          },
+                          "format": "Auto",
+                          "style": {
+                            "classes": "",
+                            "textAlign": "justify"
+                          }
+                        },
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "width": 0
+                    }
+                  ],
+                  "markers": [],
+                  "relativeWeight": 1,
+                  "trends": [
+                    {
+                      "axis": "yaxis",
+                      "baselines": [],
+                      "breakLine": true,
+                      "columns": [
+                        {
+                          "color": "#FF0400",
+                          "key": "cycletime\u003e10%",
+                          "styles": {
+                            "highlighted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "muted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "normal": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "selected": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "interpolation": "curveLinear",
+                      "radius": 2,
+                      "series": "Grt10",
+                      "stack": false,
+                      "type": "bar"
+                    },
+                    {
+                      "axis": "yaxis",
+                      "baselines": [],
+                      "breakLine": true,
+                      "columns": [
+                        {
+                          "color": "#FFFF00",
+                          "key": "cycletime\u003e5%",
+                          "styles": {
+                            "highlighted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "muted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "normal": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "selected": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "interpolation": "curveLinear",
+                      "radius": 2,
+                      "series": "Grt5",
+                      "stack": false,
+                      "type": "bar"
+                    },
+                    {
+                      "axis": "yaxis",
+                      "baselines": [],
+                      "breakLine": true,
+                      "columns": [
+                        {
+                          "color": "#00FF00",
+                          "key": "cycletime In Limit",
+                          "styles": {
+                            "highlighted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "muted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "normal": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "selected": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "interpolation": "curveLinear",
+                      "radius": 2,
+                      "series": "norminal",
+                      "stack": false,
+                      "type": "bar"
+                    },
+                    {
+                      "axis": "yaxis",
+                      "baselines": [],
+                      "breakLine": true,
+                      "columns": [
+                        {
+                          "color": "#00FF00",
+                          "key": "standard_cycle_time",
+                          "styles": {
+                            "highlighted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "muted": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "normal": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            },
+                            "selected": {
+                              "fill": {
+                                "color": "",
+                                "opacity": null
+                              },
+                              "stroke": {
+                                "color": "",
+                                "dashArray": null,
+                                "opacity": null,
+                                "width": null
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "interpolation": "curveLinear",
+                      "radius": 2,
+                      "series": "red",
+                      "stack": false,
+                      "type": "line",
+                      "visible": true
+                    }
+                  ]
+                }
+              ],
+              "series": [
+                {
+                  "name": "red"
+                },
+                {
+                  "name": "Grt10"
+                },
+                {
+                  "name": "Grt5"
+                },
+                {
+                  "name": "norminal"
+                }
+              ],
+              "style": {
+                "backgroundColor": "#052C40",
+                "overflow": "auto"
+              },
+              "timeAxis": {
+                "grid": {
+                  "color": "#808080",
+                  "opacity": 1,
+                  "visible": true
+                },
+                "height": 15,
+                "tick": {
+                  "label": {
+                    "font": {
+                      "color": "#FFFFFF",
+                      "size": 16
+                    },
+                    "format": "h:mm"
+                  }
+                }
+              },
+              "timeRange": {
+                "visible": false
+              },
+              "xTrace": {
+                "infoBox": {
+                  "font": {
+                    "color": "#808080",
+                    "size": 18
+                  },
+                  "stroke": {
+                    "width": 0.5
+                  }
+                }
+              }
+            },
+            "type": "ia.chart.timeseries"
+          }
+        ],
+        "meta": {
+          "name": "Cos Graph"
+        },
+        "position": {
+          "basis": "400px",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "flex-start",
+          "style": {
+            "paddingBottom": 5,
+            "paddingLeft": 5,
+            "paddingRight": 5
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "space-around",
+      "direction": "column",
+      "justify": "flex-end"
+    },
+    "type": "ia.container.flex"
+  }
+}

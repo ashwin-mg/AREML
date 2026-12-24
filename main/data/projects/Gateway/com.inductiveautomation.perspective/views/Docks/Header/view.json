@@ -1,0 +1,321 @@
+{
+  "custom": {},
+  "params": {
+    "plant": "ABD2 - 1009"
+  },
+  "propConfig": {
+    "params.plant": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 750
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "332.6px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "CONCAT(\u0027Performance Management System \u0027 , {view.params.plant})"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "color": "#000000",
+                    "fontSize": "120%",
+                    "fontWeight": "600",
+                    "marginLeft": "1%",
+                    "textAlign": "left"
+                  },
+                  "textStyle": {
+                    "overflowWrap": "break-word",
+                    "textOverflow": "ellipsis",
+                    "wordWrap": "break-word"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "wrap": "wrap"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "color": "#F84315",
+                  "path": "material/notifications_active",
+                  "style": {
+                    "cursor": "pointer"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/Alarming/Active and Unacked.value"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "color": "#F84315",
+                    "fontSize": 20,
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "draggable": true,
+                    "id": "JU1L_QHp",
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "open",
+                    "viewPath": "Page/Alarms",
+                    "viewportBound": true
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "fcAlarm",
+              "tooltip": {
+                "enabled": true,
+                "text": "Alarms"
+              }
+            },
+            "position": {
+              "display": false
+            },
+            "props": {
+              "justify": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "dateFormat(now(60000),\u0027HH:mm:ss dd-MM-yyyy\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "fontSize": "12px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Admin (1)"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "elements": [
+                    {
+                      "d": "M480-440q58 0 99-41t41-99q0-58-41-99t-99-41q-58 0-99 41t-41 99q0 58 41 99t99 41Zm0 276q59-19 104.5-59.5T664-315q-43-22-89.5-33.5T480-360q-48 0-94.5 11.5T296-315q34 51 79.5 91.5T480-164Zm0 80q-7 0-13-1t-12-3q-135-45-215-166.5T160-516v-189q0-25 14.5-45t37.5-29l240-90q14-5 28-5t28 5l240 90q23 9 37.5 29t14.5 45v189q0 140-80 261.5T505-88q-6 2-12 3t-13 1Z",
+                      "name": "path",
+                      "type": "path"
+                    }
+                  ],
+                  "fill": {
+                    "paint": "#808080"
+                  },
+                  "viewBox": "0 -960 960 960"
+                },
+                "type": "ia.shapes.svg"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "draggable": false,
+                        "id": "ZatSxDu_",
+                        "modal": true,
+                        "overlayDismiss": true,
+                        "position": {
+                          "relativeLocation": "bottom-left"
+                        },
+                        "positionType": "relative",
+                        "resizable": false,
+                        "showCloseIcon": false,
+                        "type": "toggle",
+                        "viewParams": {
+                          "UserName": "{session.custom.UserName}"
+                        },
+                        "viewPath": "Popup/SignOut",
+                        "viewportBound": false
+                      },
+                      "scope": "C",
+                      "type": "popup"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "lblUsername"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "{session.props.auth.user.userName}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "color": "#000000",
+                    "fontSize": "16px",
+                    "fontWeight": "500",
+                    "textAlign": "left",
+                    "textTransform": "capitalize"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcLogin"
+            },
+            "props": {
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Main"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "height": 50,
+      "width": 750
+    },
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "grow": 1,
+      "shrink": 1
+    },
+    "propConfig": {
+      "custom.defaultSize": {
+        "binding": {
+          "config": {
+            "path": "view.props.defaultSize"
+          },
+          "type": "property"
+        }
+      },
+      "props.style": {
+        "binding": {
+          "config": {
+            "struct": {
+              "defaultSize": "{this.custom.defaultSize}",
+              "height": "{this.custom.height}",
+              "primaryView": "{page.props.dimensions.viewport}",
+              "width": "{this.custom.width}"
+            },
+            "waitOnAll": true
+          },
+          "enabled": false,
+          "transforms": [
+            {
+              "code": "\ttry:\n\t\tif value.primaryView.height \u003e 0:\n\t\t\ttransform \u003d \u0027scale(%s)\u0027% min(1.0*value.primaryView.height/value.height, 1.0*value.primaryView.width/value.width)\n\t\telse:\n\t\t\ttransform \u003d \u0027scale(%s)\u0027% min(1.0*value.defaultSize.height/value.height, 1.0*value.defaultSize.width/value.width)\n\texcept:\n\t\ttransform \u003d \u0027scale(1)\u0027\n\treturn {\n\t\t\t\u0027height\u0027:value.height,\n\t\t\t\u0027width\u0027 : value.width,\n\t\t\t\u0027transform\u0027 : transform,\n\t\t\t\u0027classes\u0027:\u0027Header/Header\u0027,\n\t\t\t\u0027overflow\u0027:\u0027hidden\u0027\n\t\t\t\n\t\t\t}",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      }
+    },
+    "props": {
+      "justify": "space-between",
+      "style": {
+        "classes": "Header/Header"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

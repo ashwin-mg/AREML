@@ -1,0 +1,70 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "f40e043121de033d1b4b68486be8fa7479afbca8b4242febf985f31b2ecdfd8c",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:20Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Section",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubSection",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Equipment",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FaultCode",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Description",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubStation",
+        "sqlType": 7
+      }
+    ]
+  }
+}

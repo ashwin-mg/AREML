@@ -1,0 +1,1 @@
+SELECT Distinct item_code as value, item_code as label FROM CD2_ItemCodeData

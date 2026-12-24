@@ -1,0 +1,1 @@
+insert into pntracking(partnumber,lineid)values(:partnumber,:lineId)

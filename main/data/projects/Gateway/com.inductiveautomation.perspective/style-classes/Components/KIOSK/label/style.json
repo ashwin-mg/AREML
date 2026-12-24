@@ -1,0 +1,30 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#FFFFFF00",
+      "color": "#FFFFFF",
+      "fontFamily": "inherit",
+      "fontSize": "20px",
+      "fontWeight": "normal",
+      "paddingLeft": "10px",
+      "paddingRight": "10px",
+      "textAlign": "left"
+    }
+  },
+  "variants": [
+    {
+      "media": {
+        "feature": "maxWidth",
+        "value": "1500px"
+      },
+      "style": {
+        "backgroundColor": "#FFFFFF00",
+        "color": "#FFFFFF",
+        "fontSize": "15px",
+        "paddingLeft": "10px",
+        "paddingRight": "10px",
+        "textAlign": "left"
+      }
+    }
+  ]
+}

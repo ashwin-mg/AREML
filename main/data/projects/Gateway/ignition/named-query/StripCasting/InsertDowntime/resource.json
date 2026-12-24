@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost_downtime",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "85378279e4edb8985011117c6da679242f5a9f00cad22d5bad93aa337ce1ada4",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Rohan",
+      "timestamp": "2026-12-04T07:00:32Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "EquipmentKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LineKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SectionKey",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "StartTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "SubSectionKey",
+        "sqlType": 3
+      }
+    ]
+  }
+}

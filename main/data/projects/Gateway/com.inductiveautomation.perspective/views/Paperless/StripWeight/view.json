@@ -1,0 +1,3697 @@
+{
+  "custom": {
+    "ProdStripType": [],
+    "Strip": "",
+    "actual": "78",
+    "coilProduced": "",
+    "key": "value",
+    "operatingTime": "",
+    "spec": "562.0",
+    "stripProcess": [
+      {
+        "StripType": "C",
+        "StripWeightNominal": 620,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.68,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      },
+      {
+        "StripType": "G",
+        "StripWeightNominal": 660,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.68,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      },
+      {
+        "StripType": "L",
+        "StripWeightNominal": 562,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.7,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      },
+      {
+        "StripType": "Z",
+        "StripWeightNominal": 570,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.7,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      }
+    ],
+    "stripProd": [
+      {
+        "StripType": "C",
+        "StripWeightNominal": 620,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.68,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      },
+      {
+        "StripType": "G",
+        "StripWeightNominal": 660,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.68,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      },
+      {
+        "StripType": "L",
+        "StripWeightNominal": 562,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.7,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      },
+      {
+        "StripType": "Z",
+        "StripWeightNominal": 570,
+        "StripWeightTolerance": 20,
+        "ThicknessNominal": 0.7,
+        "ThicknessTolerance": 0.02,
+        "WeightUnit": "Grams"
+      }
+    ],
+    "stripProduction": {
+      "$": [
+        "ds",
+        192,
+        1796798978717
+      ],
+      "$columns": [
+        {
+          "data": [
+            "C",
+            "Z",
+            "Z",
+            "Z",
+            "C"
+          ],
+          "name": "StripType",
+          "type": "String"
+        },
+        {
+          "data": [
+            9,
+            6,
+            1,
+            2,
+            1
+          ],
+          "name": "CoilsProduced",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            1794544423000,
+            1794810632000,
+            1794821598000,
+            1794822169000,
+            1796115296000
+          ],
+          "name": "CreatedAt",
+          "type": "Date"
+        },
+        {
+          "data": [
+            -2208994577000,
+            -2208987038000,
+            -2209005403000,
+            -2209004832000,
+            -2209007705000
+          ],
+          "name": "OperatingTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            11,
+            8,
+            1,
+            1,
+            0
+          ],
+          "name": "TargetCoils",
+          "type": "Integer"
+        }
+      ]
+    },
+    "stripType": "L",
+    "stripWeight": {
+      "$": [
+        "ds",
+        192,
+        1796798978717
+      ],
+      "$columns": [
+        {
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "name": "SampleNo",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "C",
+            "Z",
+            "Z",
+            "Z",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "C"
+          ],
+          "name": "StripType",
+          "type": "String"
+        },
+        {
+          "data": [
+            620,
+            570,
+            570,
+            570,
+            570,
+            620,
+            620,
+            620,
+            620
+          ],
+          "name": "SpecWeightKg",
+          "type": "Double"
+        },
+        {
+          "data": [
+            670,
+            560,
+            568,
+            568,
+            580,
+            634,
+            624,
+            633,
+            625
+          ],
+          "name": "ActualWeightKg",
+          "type": "Double"
+        },
+        {
+          "data": [
+            1794573253000,
+            1794821598000,
+            1794822050000,
+            1794822169000,
+            1794822194000,
+            1795064120000,
+            1795064137000,
+            1795064193000,
+            1796115276000
+          ],
+          "name": "CreatedAt",
+          "type": "Date"
+        }
+      ]
+    },
+    "targetCoil": ""
+  },
+  "params": {},
+  "propConfig": {
+    "custom.ProdStripType": {
+      "persistent": true
+    },
+    "custom.Strip": {
+      "persistent": true
+    },
+    "custom.actual": {
+      "persistent": true
+    },
+    "custom.coilProduced": {
+      "persistent": true
+    },
+    "custom.key": {
+      "persistent": true
+    },
+    "custom.operatingTime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[default]Shift/ShiftStartDate"
+        },
+        "transforms": [
+          {
+            "code": "\t# Shift start time\n\tshiftStart \u003d value\n\t\n\tif isinstance(shiftStart, basestring):\n\t    shiftStart \u003d system.date.parse(\n\t        shiftStart,\n\t        \"MMM d, yyyy, h:mm:ss a\"\n\t    )\n\t\n\t# Current time\n\tcurrentTime \u003d system.date.now()\n\t\n\t# Calculate elapsed time in milliseconds\n\telapsedMillis \u003d currentTime.getTime() - shiftStart.getTime()\n\telapsedMillis \u003d max(0, elapsedMillis)\n\t\n\t# Convert elapsed time to minutes\n\telapsedMinutes \u003d elapsedMillis / 60000.0\n\t\n\t# Read downtime duration tag (milliseconds)\n\tdowntime \u003d system.tag.readBlocking([\n\t    \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/Downtime_Duration\"\n\t])[0].value\n\t\n\t# Convert downtime from milliseconds to minutes\n\tdowntimeMinutes \u003d float(downtime or 0) / 60000.0\n\t\n\t# Calculate net operating time\n\toperatingMinutes \u003d max(0, elapsedMinutes - downtimeMinutes)\n\t\n\t# Convert to HH:mm:ss\n\ttotalSeconds \u003d int(operatingMinutes * 60)\n\t\n\thours \u003d totalSeconds // 3600\n\tminutes \u003d (totalSeconds % 3600) // 60\n\tseconds \u003d totalSeconds % 60\n\t\n\treturn \"%02d:%02d:%02d\" % (hours, minutes, seconds)",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.spec": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_Dropdown/FlexContainer/fc_dropdown/fc_station/Label.props.text"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.stripProcess": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "queryPath": "Paperless/StripWeight/GetStripSpecification",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.stripProd": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "queryPath": "Paperless/StripWeight/GetStripSpecification",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.stripProduction": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "queryPath": "Paperless/StripProduction/GetProduction"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.stripType": {
+      "persistent": true
+    },
+    "custom.stripWeight": {
+      "binding": {
+        "config": {
+          "mode": "direct",
+          "parameters": {
+            "stripType": "{view.custom.Strip}"
+          },
+          "queryPath": "Paperless/StripWeight/GetStripWeight"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.targetCoil": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_Dropdown/FlexContainer_0/fc_dropdown_0/fc_fault_code_1/Label.props.text"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1078,
+      "width": 1769
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "20px"
+        },
+        "props": {
+          "text": "PAPERLESS \u003e STRIP WEIGHT \u0026 PRODUCTION",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "STRIP WEIGHT \u0026 PRODUCTION",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_0"
+        },
+        "position": {
+          "basis": "45PX",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "backgroundColor": "#1A4257",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px",
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#1A4257",
+                        "borderBottomLeftRadius": "5px",
+                        "borderBottomRightRadius": "5px",
+                        "borderStyle": "none",
+                        "borderTopLeftRadius": "5px",
+                        "borderTopRightRadius": "5px",
+                        "borderWidth": 1,
+                        "color": "#FFFFFF",
+                        "fontWeight": "bold",
+                        "margin": "1px",
+                        "marginBottom": "10px",
+                        "overflow": "auto"
+                      },
+                      "text": "1mt STRIP WEIGHT",
+                      "textStyle": {
+                        "classes": "Header/KIOSK/sub_title"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "key": [
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                          "editable": false,
+                          "field": "ID",
+                          "filter": {
+                            "enabled": false,
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "title": "ID"
+                          },
+                          "justify": "left",
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "render": "number",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": true,
+                          "style": {
+                            "classes": ""
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": 50
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "SectionName",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "title": "Section"
+                          },
+                          "justify": "center",
+                          "render": "number",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "visible": true,
+                          "width": "50%"
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "SubSectionName",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "title": "Sub Section"
+                          },
+                          "justify": "center",
+                          "render": "number",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": true,
+                          "style": {
+                            "classes": ""
+                          },
+                          "visible": true,
+                          "width": "50%"
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "Equipment",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "title": "Section ID"
+                          },
+                          "justify": "center",
+                          "render": "number",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": true,
+                          "style": {
+                            "classes": "",
+                            "overflowWrap": "break-word",
+                            "textOverflow": "clip"
+                          },
+                          "visible": true,
+                          "width": 120
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "SubStation",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "title": "Sub Section ID"
+                          },
+                          "justify": "left",
+                          "render": "string",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "visible": true,
+                          "width": "80%"
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "Equipment_ID",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "title": "Fault Code"
+                          },
+                          "justify": "left",
+                          "render": "string",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "visible": true,
+                          "width": 50
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "Downtime_Type",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "title": "DownTime Type"
+                          },
+                          "justify": "left",
+                          "render": "string",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "visible": true,
+                          "width": 80
+                        },
+                        {
+                          "align": "center",
+                          "editable": false,
+                          "field": "Description",
+                          "footer": {
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "title": "Description"
+                          },
+                          "justify": "left",
+                          "render": "string",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "visible": true,
+                          "width": "120%"
+                        }
+                      ]
+                    },
+                    "events": {
+                      "component": {
+                        "onRowClick": {
+                          "config": {
+                            "script": "\tvalue \u003d event.value\n\n\tself.view.custom.RejectionTypeSelected\u003d value[\u0027RejectionType\u0027]\n\tself.view.custom.StationSelected \u003d value[\u0027Station\u0027]\n\tself.view.custom.FaultCode \u003d value[\u0027FaultCode\u0027]\n\tself.view.custom.Description \u003d value[\u0027Description\u0027] if value[\u0027Description\u0027] else \u0027\u0027\n\tself.view.custom.FaultKey \u003d value[\u0027FaultKey\u0027]\n\tself.view.custom.pos_neg \u003d value[\u0027Pos_Neg\u0027]\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "faultcode_table"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.data": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.stripWeight"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "bodyStyle": {
+                        "borderStyle": "none",
+                        "outlineStyle": "none",
+                        "overflowWrap": "break-word",
+                        "overflowX": "hidden",
+                        "padding": "10px",
+                        "textOverflow": "clip"
+                      },
+                      "cells": {
+                        "style": {
+                          "overflowWrap": "normal",
+                          "paddingRight": "5px"
+                        }
+                      },
+                      "columns": [
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "SampleNo",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Sample No."
+                          },
+                          "justify": "auto",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "StripType",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Strip Type"
+                          },
+                          "justify": "auto",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": false,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "SpecWeightKg",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Spec"
+                          },
+                          "justify": "auto",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": false,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "ActualWeightKg",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": true,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Actual"
+                          },
+                          "justify": "auto",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": false,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "YYYY-MM-DD HH:mm:ss",
+                          "editable": false,
+                          "field": "CreatedAt",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Time Stamp"
+                          },
+                          "justify": "auto",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        }
+                      ],
+                      "emptyMessage": {
+                        "noData": {
+                          "text": "No Open Tickets"
+                        }
+                      },
+                      "headerStyle": {
+                        "backgroundColor": "#1A4257",
+                        "borderStyle": "none",
+                        "color": "#FFFF",
+                        "fontSize": "16px",
+                        "lineHeight": "2",
+                        "outlineStyle": "none",
+                        "overflowX": "hidden",
+                        "textAlign": "center"
+                      },
+                      "pager": {
+                        "bottom": false,
+                        "style": {
+                          "overflowX": "hidden"
+                        }
+                      },
+                      "rows": {
+                        "style": {
+                          "lineHeight": "2",
+                          "overflowWrap": "break-word",
+                          "overflowX": "hidden",
+                          "textOverflow": "clip"
+                        }
+                      },
+                      "style": {
+                        "borderStyle": "none",
+                        "marginLeft": "5px",
+                        "outlineStyle": "none",
+                        "overflowWrap": "break-word",
+                        "overflowX": "hidden",
+                        "textOverflow": "clip"
+                      }
+                    },
+                    "type": "ia.display.table"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "50PX",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "borderStyle": "none",
+                "marginRight": "5px",
+                "outlineStyle": "none",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "textOverflow": "clip"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#1A4257",
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "borderWidth": 1,
+                    "color": "#FFFFFF",
+                    "fontWeight": "bold",
+                    "margin": "1px",
+                    "marginBottom": "10px",
+                    "overflow": "auto"
+                  },
+                  "text": "PRODUCTION",
+                  "textStyle": {
+                    "classes": "Header/KIOSK/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "custom": {
+                  "key": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                      "editable": false,
+                      "field": "ID",
+                      "filter": {
+                        "enabled": false,
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "title": "ID"
+                      },
+                      "justify": "left",
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "render": "number",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": 50
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "SectionName",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "title": "Section"
+                      },
+                      "justify": "center",
+                      "render": "number",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "visible": true,
+                      "width": "50%"
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "SubSectionName",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "title": "Sub Section"
+                      },
+                      "justify": "center",
+                      "render": "number",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "visible": true,
+                      "width": "50%"
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "Equipment",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "center",
+                        "title": "Section ID"
+                      },
+                      "justify": "center",
+                      "render": "number",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": true,
+                      "style": {
+                        "classes": "",
+                        "overflowWrap": "break-word",
+                        "textOverflow": "clip"
+                      },
+                      "visible": true,
+                      "width": 120
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "SubStation",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "title": "Sub Section ID"
+                      },
+                      "justify": "left",
+                      "render": "string",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": true,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "visible": true,
+                      "width": "80%"
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "Equipment_ID",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "title": "Fault Code"
+                      },
+                      "justify": "left",
+                      "render": "string",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "visible": true,
+                      "width": 50
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "Downtime_Type",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "title": "DownTime Type"
+                      },
+                      "justify": "left",
+                      "render": "string",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "visible": true,
+                      "width": 80
+                    },
+                    {
+                      "align": "center",
+                      "editable": false,
+                      "field": "Description",
+                      "footer": {
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "title": "Description"
+                      },
+                      "justify": "left",
+                      "render": "string",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "visible": true,
+                      "width": "120%"
+                    }
+                  ]
+                },
+                "events": {
+                  "component": {
+                    "onRowClick": {
+                      "config": {
+                        "script": "\tvalue \u003d event.value\n\n\tself.view.custom.RejectionTypeSelected\u003d value[\u0027RejectionType\u0027]\n\tself.view.custom.StationSelected \u003d value[\u0027Station\u0027]\n\tself.view.custom.FaultCode \u003d value[\u0027FaultCode\u0027]\n\tself.view.custom.Description \u003d value[\u0027Description\u0027] if value[\u0027Description\u0027] else \u0027\u0027\n\tself.view.custom.FaultKey \u003d value[\u0027FaultKey\u0027]\n\tself.view.custom.pos_neg \u003d value[\u0027Pos_Neg\u0027]\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "faultcode_table_0"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.data": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.stripProduction"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "bodyStyle": {
+                    "borderStyle": "none",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "padding": "10px",
+                    "textOverflow": "clip"
+                  },
+                  "cells": {
+                    "style": {
+                      "overflowWrap": "normal",
+                      "paddingRight": "5px"
+                    }
+                  },
+                  "columns": [
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "StripType",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Strip Type"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "CoilsProduced",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "No. of Coils Produced"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": false,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "YYYY-MM-DD HH:mm:ss",
+                      "editable": false,
+                      "field": "CreatedAt",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Time Stamp"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": false,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "h:mm:ss",
+                      "editable": false,
+                      "field": "OperatingTime",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": true,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Operating Time"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    },
+                    {
+                      "align": "center",
+                      "boolean": "checkbox",
+                      "dateFormat": "MM/DD/YYYY",
+                      "editable": false,
+                      "field": "TargetCoils",
+                      "filter": {
+                        "boolean": {
+                          "condition": ""
+                        },
+                        "date": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "enabled": false,
+                        "number": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "string": {
+                          "condition": "",
+                          "value": ""
+                        },
+                        "visible": "on-hover"
+                      },
+                      "footer": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": ""
+                      },
+                      "header": {
+                        "align": "center",
+                        "justify": "left",
+                        "style": {
+                          "classes": ""
+                        },
+                        "title": "Target Coils"
+                      },
+                      "justify": "auto",
+                      "nullFormat": {
+                        "includeNullStrings": false,
+                        "nullFormatValue": "",
+                        "strict": false
+                      },
+                      "number": "value",
+                      "numberFormat": "0,0.##",
+                      "progressBar": {
+                        "bar": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "max": 100,
+                        "min": 0,
+                        "track": {
+                          "color": "",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "value": {
+                          "enabled": true,
+                          "format": "0,0.##",
+                          "justify": "center",
+                          "style": {
+                            "classes": ""
+                          }
+                        }
+                      },
+                      "render": "auto",
+                      "resizable": true,
+                      "sort": "none",
+                      "sortable": false,
+                      "strictWidth": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "toggleSwitch": {
+                        "color": {
+                          "selected": "",
+                          "unselected": ""
+                        }
+                      },
+                      "viewParams": {},
+                      "viewPath": "",
+                      "visible": true,
+                      "width": ""
+                    }
+                  ],
+                  "emptyMessage": {
+                    "noData": {
+                      "text": "No Open Tickets"
+                    }
+                  },
+                  "headerStyle": {
+                    "backgroundColor": "#1A4257",
+                    "borderStyle": "none",
+                    "color": "#FFF",
+                    "fontSize": "16px",
+                    "lineHeight": "2",
+                    "outlineStyle": "none",
+                    "overflowX": "hidden",
+                    "textAlign": "center"
+                  },
+                  "pager": {
+                    "bottom": false,
+                    "style": {
+                      "overflowX": "hidden"
+                    }
+                  },
+                  "rows": {
+                    "style": {
+                      "lineHeight": "2",
+                      "overflowWrap": "break-word",
+                      "overflowX": "hidden",
+                      "textOverflow": "clip"
+                    }
+                  },
+                  "style": {
+                    "borderStyle": "none",
+                    "marginLeft": "5px",
+                    "outlineStyle": "none",
+                    "overflowWrap": "break-word",
+                    "overflowX": "hidden",
+                    "textOverflow": "clip"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_Faultcode_table"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "margin": "1px",
+            "marginLeft": "0px",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "padding": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Section"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "section_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Sections"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Section"
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          },
+                          "value": null
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_section"
+                    },
+                    "position": {
+                      "basis": "250px",
+                      "display": false
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Sub Section ID"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "sub_section_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Sub_Sections"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "path": "../../..../fc_Faultcode_table/faultcode_table.props.selection.data[0].SubSection"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Sub Section ID..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_sub_section"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.SectionSelected} \u003d 1"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Strip Type"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "rejection_type_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.stripProcess"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "    options \u003d []\n\n    if value is None:\n        return options\n\n    for row in value:\n\n        stripType \u003d row[\"StripType\"]\n\n        options.append({\n            \"label\": str(stripType),\n            \"value\": str(stripType)\n        })\n\n    return options",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.stripType"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Rejection Type..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_rejection_type"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Spec (kg)"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "32px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": ".../fc_rejection_type/rejection_type_dropdown.props.value"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "    stripType \u003d value\n\n    # Get specification data from custom property\n    specData \u003d self.view.custom.stripProcess\n\n    # No selection or no data\n    if stripType is None or stripType \u003d\u003d \"\" or not specData:\n        return \"\"\n\n    # Find matching StripType\n    for row in specData:\n        if row.get(\"StripType\") \u003d\u003d stripType:\n            return str(row.get(\"StripWeightNominal\", \"\"))\n\n    return \"\"",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "backgroundColor": "#FFFFFF",
+                            "classes": "Components/Dropdown_Style",
+                            "color": "#000000"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_station"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.DowntimeTypeSelected"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "marginTop": "0px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Sub Station"
+                        },
+                        "meta": {
+                          "name": "Markdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "substation_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.SubStation"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            },
+                            "onChange": {
+                              "enabled": null,
+                              "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Sub Station"
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          },
+                          "value": null
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_sub_station"
+                    },
+                    "position": {
+                      "basis": "250px",
+                      "display": false
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.DowntimeTypeSelected"
+                          },
+                          "enabled": false,
+                          "transforms": [
+                            {
+                              "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Actual (kg)"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "faultcode_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "display": false,
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.FaultCodes"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Fault Code..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          },
+                          "value": null
+                        },
+                        "type": "ia.input.dropdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "32px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.actual"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter the Actual(kg)...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_fault_code"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "alignContent": "flex-start",
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "POS/NEG"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "station_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.pos_neg"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "options": [
+                            {
+                              "label": "POS",
+                              "value": "POS"
+                            },
+                            {
+                              "label": "NEG",
+                              "value": "NEG"
+                            }
+                          ],
+                          "placeholder": {
+                            "text": "Select Station..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_pos_neg"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.section"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif str(value) \u003d\u003d str(1):\n\t\treturn True\n\telse:\n\t\treturn False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "marginTop": "0px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_dropdown"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "alignContent": "flex-start",
+                  "alignItems": "flex-start",
+                  "style": {
+                    "margin": "1px",
+                    "padding": "1px"
+                  },
+                  "wrap": "wrap"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Section"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "section_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Sections"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Section"
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          },
+                          "value": null
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_section"
+                    },
+                    "position": {
+                      "basis": "250px",
+                      "display": false
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Sub Section ID"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Header/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "sub_section_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.Sub_Sections"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "path": "../..../fc_Faultcode_table/faultcode_table.props.selection.data[0].SubSection"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Sub Section ID..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_sub_section"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.SectionSelected} \u003d 1"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Strip Type"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "rejection_type_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.stripProd"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "    options \u003d []\n\n    if value is None:\n        return options\n\n    for row in value:\n\n        stripType \u003d row[\"StripType\"]\n\n        options.append({\n            \"label\": str(stripType),\n            \"value\": str(stripType)\n        })\n\n    return options",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.ProdStripType"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Rejection Type..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_rejection_type"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "No. of Coils Produced"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "32px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "view.custom.coilProduced"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": "Enter No. of Coils Produced...",
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_station"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.DowntimeTypeSelected"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "marginTop": "0px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Sub Station"
+                        },
+                        "meta": {
+                          "name": "Markdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "substation_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.SubStation"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            },
+                            "onChange": {
+                              "enabled": null,
+                              "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                            }
+                          }
+                        },
+                        "props": {
+                          "allowCustomOptions": true,
+                          "placeholder": {
+                            "text": "Select Sub Station"
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          },
+                          "value": null
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_sub_station"
+                    },
+                    "position": {
+                      "basis": "250px",
+                      "display": false
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.DowntimeTypeSelected"
+                          },
+                          "enabled": false,
+                          "transforms": [
+                            {
+                              "code": "\tif str(value).lower() \u003d\u003d \"planned\":\n\t\treturn False\n\telse:\n\t\treturn True",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "POS/NEG"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "station_dropdown"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.pos_neg"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "options": [
+                            {
+                              "label": "POS",
+                              "value": "POS"
+                            },
+                            {
+                              "label": "NEG",
+                              "value": "NEG"
+                            }
+                          ],
+                          "placeholder": {
+                            "text": "Select Station..."
+                          },
+                          "showClearIcon": true,
+                          "style": {
+                            "classes": "Components/Dropdown_Style"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_pos_neg"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.section"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif str(value) \u003d\u003d str(1):\n\t\treturn True\n\telse:\n\t\treturn False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "marginTop": "0px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "text": "Target Coils"
+                        },
+                        "meta": {
+                          "name": "Markdown_0"
+                        },
+                        "position": {
+                          "basis": "30px"
+                        },
+                        "propConfig": {
+                          "custom.binding": {
+                            "binding": {
+                              "config": {
+                                "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.source": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.binding"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "markdown": {
+                            "escapeHtml": false
+                          },
+                          "style": {
+                            "classes": "Components/KIOSK/label"
+                          }
+                        },
+                        "type": "ia.display.markdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "32px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[default]Shift/ShiftStartDate"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "    shiftStartResult \u003d system.tag.readBlocking(\n        [\"[default]Shift/ShiftStartDate\"]\n    )[0]\n\n    shiftStart \u003d shiftStartResult.value\n\n    if not shiftStartResult.quality.good or shiftStart is None:\n        return 0\n\n    # Convert Shift Start String to Date if required\n    if isinstance(shiftStart, basestring):\n        try:\n            shiftStart \u003d system.date.parse(\n                shiftStart,\n                \"MMM d, yyyy, h:mm:ss a\"\n            )\n        except:\n            return 0\n\n    # Get Current Time\n    currentTime \u003d system.date.now()\n\n    # Calculate Elapsed Time in Minutes\n    elapsedMinutes \u003d system.date.minutesBetween(\n        shiftStart,\n        currentTime\n    )\n\n    elapsedMinutes \u003d max(0, int(elapsedMinutes))\n\n    # Read Downtime Duration\n    downtimeResult \u003d system.tag.readBlocking(\n        [\n            \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/\"\n            \"SUBSEC01/SC/Downtime_Duration\"\n        ]\n    )[0]\n\n    downtime \u003d downtimeResult.value\n\n    if not downtimeResult.quality.good or downtime is None:\n        downtime \u003d 0\n\n    # Calculate Available Production Time\n    availableMinutes \u003d max(\n        0,\n        elapsedMinutes - float(downtime)\n    )\n\n    # Calculate Target Coils\n    targetCoils \u003d availableMinutes / 20.0\n\n    return max(0, int(targetCoils))",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "backgroundColor": "#FFFFFF",
+                            "classes": "Components/Dropdown_Style",
+                            "color": "#000000"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fc_fault_code_1"
+                    },
+                    "position": {
+                      "basis": "250px"
+                    },
+                    "props": {
+                      "alignContent": "flex-start",
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "1%",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fc_dropdown_0"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "alignContent": "flex-start",
+                  "alignItems": "flex-start",
+                  "style": {
+                    "margin": "1px",
+                    "padding": "1px"
+                  },
+                  "wrap": "wrap"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "margin": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_Dropdown"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tstripTypeRaw \u003d self.view.custom.stripType\n\tspecWeightKg \u003d self.view.custom.spec\n\tactualWeightKg \u003d self.view.custom.actual\n\t\n\tstripType \u003d None\n\t\n\tif stripTypeRaw:\n\t    try:\n\t        stripType \u003d stripTypeRaw[0].get(\"value\")\n\t    except:\n\t        try:\n\t            stripType \u003d stripTypeRaw.get(\"value\")\n\t        except:\n\t            stripType \u003d stripTypeRaw\n\t\n\tprodStripTypeRaw \u003d self.view.custom.ProdStripType\n\tcoilsProduced \u003d self.view.custom.coilProduced\n\t\n\tprodStripType \u003d None\n\t\n\tif prodStripTypeRaw:\n\t    try:\n\t        prodStripType \u003d prodStripTypeRaw[0].get(\"value\")\n\t    except:\n\t        try:\n\t            prodStripType \u003d prodStripTypeRaw.get(\"value\")\n\t        except:\n\t            prodStripType \u003d prodStripTypeRaw\n\t\n\tif specWeightKg is None:\n\t    specWeightKg \u003d \"\"\n\telse:\n\t    specWeightKg \u003d str(specWeightKg).strip()\n\t\n\tif actualWeightKg is None:\n\t    actualWeightKg \u003d \"\"\n\telse:\n\t    actualWeightKg \u003d str(actualWeightKg).strip()\n\t\n\tif coilsProduced is None:\n\t    coilsProduced \u003d \"\"\n\telse:\n\t    coilsProduced \u003d str(coilsProduced).strip()\n\t\n\tweightStarted \u003d any(\n\t    v not in [None, \"\"] for v in\n\t    [stripType, specWeightKg, actualWeightKg]\n\t)\n\t\n\tproductionStarted \u003d any(\n\t    v not in [None, \"\"] for v in\n\t    [prodStripType, coilsProduced]\n\t)\n\t\n\tweightComplete \u003d all(\n\t    v not in [None, \"\"] for v in\n\t    [stripType, specWeightKg, actualWeightKg]\n\t)\n\t\n\tproductionComplete \u003d all(\n\t    v not in [None, \"\"] for v in\n\t    [prodStripType, coilsProduced]\n\t)\n\t\n\tmissingFields \u003d []\n\t\n\tif weightStarted and not weightComplete:\n\t\n\t    if stripType in [None, \"\"]:\n\t        missingFields.append(\"Strip Weight - Strip Type\")\n\t\n\t    if specWeightKg \u003d\u003d \"\":\n\t        missingFields.append(\"Strip Weight - Spec Weight\")\n\t\n\t    if actualWeightKg \u003d\u003d \"\":\n\t        missingFields.append(\"Strip Weight - Actual Weight\")\n\t\n\tif productionStarted and not productionComplete:\n\t\n\t    if prodStripType in [None, \"\"]:\n\t        missingFields.append(\"Production - Strip Type\")\n\t\n\t    if coilsProduced \u003d\u003d \"\":\n\t        missingFields.append(\"Production - No. of Coils Produced\")\n\t\n\tif missingFields:\n\t\n\t    message \u003d \"Please enter: \" + \" | \".join(missingFields)\n\t\n\t    system.perspective.openPopup(\n\t        id\u003d\"warning\",\n\t        view\u003d\"Popup/DTTracker_warning\",\n\t        params\u003d{\"Message\": message},\n\t        title\u003d\"Warning\",\n\t        modal\u003dTrue\n\t    )\n\t\n\telif weightComplete or productionComplete:\n\t\n\t    system.perspective.openPopup(\n\t        id\u003d\"Save\",\n\t        view\u003d\"Popup/DTTracker_Confirmation\",\n\t        params\u003d{},\n\t        modal\u003dTrue\n\t    )\n\t\n\telse:\n\t\n\t    system.perspective.openPopup(\n\t        id\u003d\"warning\",\n\t        view\u003d\"Popup/DTTracker_warning\",\n\t        params\u003d{\n\t            \"Message\": \"Please enter Strip Weight or Production details.\"\n\t        },\n\t        title\u003d\"Warning\",\n\t        modal\u003dTrue\n\t    )"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save_button_0"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "Save",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "Save",
+                  "pageScope": true,
+                  "script": "\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# HELPER: EXTRACT DROPDOWN VALUE\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tdef getDropdownValue(rawValue):\n\t    if rawValue is None:\n\t        return None\n\t\n\t    try:\n\t        if len(rawValue) \u003e 0:\n\t            firstItem \u003d rawValue[0]\n\t\n\t            if isinstance(firstItem, dict):\n\t                return firstItem.get(\"value\")\n\t    except:\n\t        pass\n\t\n\t    try:\n\t        if isinstance(rawValue, dict):\n\t            return rawValue.get(\"value\")\n\t    except:\n\t        pass\n\t\n\t    return rawValue\n\t\n\t\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# GET STRIP WEIGHT DATA\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tstripType \u003d getDropdownValue(self.view.custom.stripType)\n\tspecWeightKg \u003d self.view.custom.spec\n\tactualWeightKg \u003d self.view.custom.actual\n\t\n\t\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# GET STRIP PRODUCTION DATA\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tprodStripType \u003d getDropdownValue(self.view.custom.ProdStripType)\n\tcoilsProduced \u003d self.view.custom.coilProduced\n\ttargetCoils \u003d self.view.custom.targetCoil\n\t\n\t\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# CHECK FORM COMPLETION\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tstripWeightComplete \u003d (\n\t    stripType not in [None, \"\"] and\n\t    specWeightKg not in [None, \"\"] and\n\t    actualWeightKg not in [None, \"\"]\n\t)\n\t\n\tstripProductionComplete \u003d (\n\t    prodStripType not in [None, \"\"] and\n\t    coilsProduced not in [None, \"\"] and\n\t    targetCoils not in [None, \"\"]\n\t)\n\t\n\tstripWeightSaved \u003d False\n\tstripProductionSaved \u003d False\n\t\n\t\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# INSERT STRIP WEIGHT\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tif stripWeightComplete:\n\t\n\t    params \u003d {\n\t        \"stripType\": stripType,\n\t        \"specWeightKg\": specWeightKg,\n\t        \"actualWeightKg\": actualWeightKg\n\t    }\n\t\n\t    system.db.runNamedQuery(\n\t        \"Paperless/StripWeight/InsertStripWeight\",\n\t        params\n\t    )\n\t\n\t    stripWeightSaved \u003d True\n\t\n\t    self.view.custom.stripType \u003d []\n\t    self.view.custom.spec \u003d \"\"\n\t    self.view.custom.actual \u003d \"\"\n\t\n\t    self.view.refreshBinding(\"custom.stripWeight\")\n\t\n\t\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# INSERT STRIP PRODUCTION\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tif stripProductionComplete:\n\t\n\t    shiftStart \u003d system.tag.readBlocking(\n\t        [\"[default]Shift/ShiftStartDate\"]\n\t    )[0].value\n\t\n\t    if shiftStart is None:\n\t        raise Exception(\"Shift Start tag value is None\")\n\t\n\t    if isinstance(shiftStart, basestring):\n\t        shiftStart \u003d system.date.parse(\n\t            shiftStart,\n\t            \"MMM d, yyyy, h:mm:ss a\"\n\t        )\n\t\n\t    currentTime \u003d system.date.now()\n\t\n\t    elapsedMillis \u003d max(\n\t        0,\n\t        currentTime.getTime() - shiftStart.getTime()\n\t    )\n\t\n\t    # Read downtime duration\n\t    downtime \u003d system.tag.readBlocking([\n\t        \"[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC01/SC/Downtime_Duration\"\n\t    ])[0].value\n\t\n\t    # Assuming downtime is stored in milliseconds\n\t    downtimeMillis \u003d int(downtime or 0)\n\t\n\t    # Calculate net operating time\n\t    operatingMillis \u003d max(\n\t        0,\n\t        elapsedMillis - downtimeMillis\n\t    )\n\t\n\t    totalSeconds \u003d int(operatingMillis / 1000)\n\t\n\t    hours \u003d totalSeconds // 3600\n\t    minutes \u003d (totalSeconds % 3600) // 60\n\t    seconds \u003d totalSeconds % 60\n\t\n\t    operatingTime \u003d \"%02d:%02d:%02d\" % (\n\t        hours,\n\t        minutes,\n\t        seconds\n\t    )\n\t\n\t    self.view.custom.operatingTime \u003d operatingTime\n\t\n\t    params \u003d {\n\t        \"stripType\": prodStripType,\n\t        \"coilsProduced\": coilsProduced,\n\t        \"targetCoils\": targetCoils,\n\t        \"operatingTime\": operatingTime\n\t    }\n\t\n\t    system.db.runNamedQuery(\n\t        \"Paperless/StripProduction/InsertProduction\",\n\t        params\n\t    )\n\t\n\t    stripProductionSaved \u003d True\n\t\n\t    self.view.custom.ProdStripType \u003d []\n\t    self.view.custom.coilProduced \u003d \"\"\n\t\n\t    self.view.refreshBinding(\"custom.stripProduction\")\n\t\n\t\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# CLOSE POPUP AFTER SUCCESSFUL INSERT\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\tif stripWeightSaved or stripProductionSaved:\n\t    system.perspective.closePopup(\"Save\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# CLEAR BUTTON - onActionPerformed\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t# ----------------------------------------------------------\n\t# CLEAR STRIP WEIGHT VALUES\n\t# ----------------------------------------------------------\n\t\n\tself.view.custom.stripType \u003d []\n\tself.view.custom.spec \u003d \"\"\n\tself.view.custom.actual \u003d \"\"\n\t\n\t\n\t# ----------------------------------------------------------\n\t# CLEAR STRIP PRODUCTION VALUES\n\t# ----------------------------------------------------------\n\t\n\tself.view.custom.ProdStripType \u003d []\n\tself.view.custom.coilProduced \u003d \"\"\n\tself.view.custom.targetCoil \u003d \"\"\n\t\n\t\n\t# ----------------------------------------------------------\n\t# CLEAR OPERATING TIME (IF PROPERTY STILL EXISTS)\n\t# ----------------------------------------------------------\n\t\n\tself.view.custom.operatingTime \u003d \"\""
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "clear_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "Clear",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t# CANCEL BUTTON - onActionPerformed\n\t# \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\t\n\t# ----------------------------------------------------------\n\t# CLEAR STRIP WEIGHT VALUES\n\t# ----------------------------------------------------------\n\t\n\tself.view.custom.stripType \u003d []\n\tself.view.custom.spec \u003d \"\"\n\tself.view.custom.actual \u003d \"\"\n\t\n\t\n\t# ----------------------------------------------------------\n\t# CLEAR STRIP PRODUCTION VALUES\n\t# ----------------------------------------------------------\n\t\n\tself.view.custom.ProdStripType \u003d []\n\tself.view.custom.coilProduced \u003d \"\"\n\tself.view.custom.targetCoil \u003d \"\"\n\t\n\t\n\t# ----------------------------------------------------------\n\t# CLOSE POPUP\n\t# ----------------------------------------------------------\n\t\n\tsystem.perspective.closePopup(\"Save\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "Cancel",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "80px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginTop": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

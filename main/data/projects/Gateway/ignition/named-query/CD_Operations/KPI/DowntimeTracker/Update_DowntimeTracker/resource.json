@@ -1,0 +1,84 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "autoBatchEnabled": false,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "cacheUnit": "SEC",
+    "database": "CD_PMS",
+    "enabled": true,
+    "fallbackEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "PlantKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeID",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "DowntimeType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "FaultCode",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Comments",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "UpdatedBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ScheduledEndTime",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Category",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "RootCause",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "LossType",
+        "sqlType": 7
+      }
+    ],
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "type": "UpdateQuery",
+    "useMaxReturnSize": false,
+    "lastModification": {
+      "actor": "ign",
+      "timestamp": "2026-12-23T07:13:33Z"
+    }
+  }
+}

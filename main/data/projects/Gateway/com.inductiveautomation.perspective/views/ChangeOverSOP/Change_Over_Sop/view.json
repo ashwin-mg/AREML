@@ -1,0 +1,858 @@
+{
+  "custom": {
+    "formId": 1,
+    "line": null,
+    "lines": [
+      {
+        "label": "Line 01",
+        "value": 5
+      },
+      {
+        "label": "Line 02",
+        "value": 6
+      },
+      {
+        "label": "Line 03",
+        "value": 7
+      },
+      {
+        "label": "Line 04",
+        "value": 8
+      },
+      {
+        "label": "Line 05",
+        "value": 9
+      },
+      {
+        "label": "Line 06",
+        "value": 10
+      },
+      {
+        "label": "Line 07",
+        "value": 11
+      },
+      {
+        "label": "Line 08",
+        "value": 12
+      }
+    ],
+    "maxDuration": 105,
+    "plant": "1009",
+    "plantId": 1,
+    "plants": [
+      {
+        "label": "Main battery plant2",
+        "value": "1009"
+      }
+    ],
+    "section": 2,
+    "sections": [
+      {
+        "label": "Overall",
+        "value": 0
+      },
+      {
+        "label": "Plate Preparation",
+        "value": 1
+      },
+      {
+        "label": "Assembly",
+        "value": 2
+      },
+      {
+        "label": "Formation",
+        "value": 3
+      },
+      {
+        "label": "Finishing",
+        "value": 4
+      }
+    ],
+    "start": true,
+    "start_Time": "",
+    "std_Time": "",
+    "subSectionKey": "",
+    "totalDuration": 0,
+    "variant": null,
+    "variants": []
+  },
+  "params": {},
+  "propConfig": {
+    "custom.formId": {
+      "persistent": true
+    },
+    "custom.line": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_dropdown/fc_line/substation_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\treturn value - 4",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.lines": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "SectionKey": "{view.custom.section}",
+            "SubSectionKey": "{view.custom.subSectionKey}"
+          },
+          "queryPath": "KPI/BreakdownTracker/Get_Lines",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.maxDuration": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "formId": "{view.custom.formId}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_MaxDuration"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.plant": {
+      "persistent": true
+    },
+    "custom.plantId": {
+      "persistent": true
+    },
+    "custom.plants": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "{view.custom.plantId}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_Plant",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.section": {
+      "persistent": true
+    },
+    "custom.sections": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "PlantKey": "{view.custom.plantId}"
+          },
+          "queryPath": "KPI/BreakdownTracker/Get_Sections",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.start_Time": {
+      "persistent": true
+    },
+    "custom.std_Time": {
+      "persistent": true
+    },
+    "custom.stepsInstances": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "FormId": "{view.custom.formId}",
+            "LineId": "{view.custom.line}",
+            "PlantId": "{view.custom.plantId}",
+            "SectionId": "{view.custom.section}",
+            "VariantId": "{view.custom.variant}",
+            "formUid": "{session.custom.formUID}",
+            "sessionId": "{session.props.device.identifier}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_SOP",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      }
+    },
+    "custom.subSectionKey": {
+      "persistent": true
+    },
+    "custom.totalDuration": {
+      "binding": {
+        "config": {
+          "designerUseLimit": false,
+          "parameters": {
+            "FormUId": "{session.custom.formUID}",
+            "LineId": "{view.custom.line}",
+            "PlantId": "{view.custom.plantId}",
+            "SectionId": "{view.custom.section}",
+            "VariantId": "{view.custom.variant}",
+            "formId": "{view.custom.formId}",
+            "sessionId": "{session.props.device.identifier}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_ActualDuration"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tif value is None:\n\t\treturn 0\n\telse:\n\t\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.variant": {
+      "persistent": true
+    },
+    "custom.variants": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "LineID": "{view.custom.line}",
+            "PlantID": "{view.custom.plantId}"
+          },
+          "queryPath": "KPI/ChangeOverSOP/Get_Variants",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1080
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "Header/Title",
+            "overflow": "visible"
+          },
+          "text": "CHANGE OVER SOP"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Plant"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: White;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "dttype_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.plants"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.plant"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Plant..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_plant"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Section"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "section_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.sections"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.section"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Section..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_section"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Line"
+                },
+                "meta": {
+                  "name": "Markdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "substation_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lines"
+                      },
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Line..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_line"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Variant"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \" \u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: black;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.variants"
+                      },
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tif currentValue.value !\u003d previousValue.value:\n\t\tself.props.value \u003d None"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.custom.variant"
+                      },
+                      "type": "property"
+                    },
+                    "onChange": {
+                      "enabled": false,
+                      "script": "\tsystem.perspective.sendMessage(\u0027StepCompleted\u0027)"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Variant..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_variant"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.view.custom.start \u003d True\n\tsession_id \u003d str(self.session.props.device.identifier)\n\t\n\t# generate Unique form Id \n\timport uuid\n\tunique_id \u003d str(uuid.uuid4())\n\tself.session.custom.formUID \u003d unique_id\n\t\n#\tGet dropdown selections\n\tformId \u003d self.view.custom.formId\t\n\tplantId \u003d self.view.custom.plantId\n\tlineId  \u003d self.view.custom.line\n\tsectionId \u003d self.view.custom.section\n\tvariantId \u003d self.view.custom.variant\n\tinsertedBy \u003d self.session.props.auth.user.userName\n\tstepNumber \u003d 1 #Intial case step number will be one\n\t\n\tself.parent.parent.getChild(\"fc_form\").position.display \u003d True\n\tself.parent.parent.getChild(\"lbl_Select\").position.display \u003d False\n\t\n\tStepKey \u003d system.db.execQuery(\"KPI/ChangeOverSOP/Get_StepId\",{\"FormId\": formId, \"StepNumber\":stepNumber})\n\tsystem.perspective.print(StepKey)\n# ---------------------------\n# 1️⃣ Insert into SOP (Named Query)\n# ---------------------------    \n\tinsertParams \u003d {\n\t\t\u0027StepKey\u0027: StepKey,\n\t\t\u0027PlantId\u0027: plantId,\n\t\t\u0027LineId\u0027: lineId,\n\t\t\u0027SectionId\u0027: sectionId,\n\t\t\u0027VariantId\u0027: variantId,\n\t\t\u0027FormId\u0027: formId,\n\t\t\u0027StepNumber\u0027:stepNumber,\n\t\t\u0027InsertedBy\u0027: insertedBy, \n\t\t\u0027sessionId\u0027: session_id, \n\t\t\u0027formUid\u0027:unique_id\n\t}\n\tsystem.db.execUpdate(\"KPI/ChangeOverSOP/Insert_SOP\", insertParams)\n\tsystem.perspective.sendMessage(\n\t    messageType\u003d\"StepCompleted\"\n\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "250px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.line} !\u003d \"\" \u0026\u0026\r\n{view.custom.plant} !\u003d \"\" \u0026\u0026\r\n{view.custom.section} !\u003d \"\" \u0026\u0026\r\n{view.custom.variant} !\u003d \"\"\r\n"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/play_arrow"
+                }
+              },
+              "style": {
+                "backgroundColor": "#137E39",
+                "classes": "Components/Button",
+                "fontSize": "20px",
+                "marginBottom": "5px",
+                "marginLeft": "1%",
+                "marginTop": "5px"
+              },
+              "text": "Start"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "basis": "100px",
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "style": {
+            "borderBottomColor": "#D5D5D5",
+            "borderBottomStyle": "solid",
+            "borderBottomWidth": "1px",
+            "overflow": "visible",
+            "paddingBottom": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.maxDuration} - {view.custom.totalDuration})+ \" of \" + {view.custom.maxDuration} + \" Mints Left\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "textAlign": "end"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Progress"
+            },
+            "position": {
+              "basis": "25px"
+            },
+            "propConfig": {
+              "props.max": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.maxDuration"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.totalDuration"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bar": {
+                "color": "#0097C5"
+              },
+              "track": {
+                "color": "#132A39"
+              }
+            },
+            "type": "ia.display.progress"
+          }
+        ],
+        "meta": {
+          "name": "fc_bar"
+        },
+        "position": {
+          "basis": "100px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "fc_form"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.custom.stepsInstances"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "path": "ChangeOverSOP/Steps",
+          "style": {
+            "marginTop": "5px"
+          },
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "lbl_Select"
+        },
+        "position": {
+          "display": false,
+          "grow": 1
+        },
+        "props": {
+          "text": "START....",
+          "textStyle": {
+            "classes": "Header/sub_title2",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "MobileScreen/background_color",
+        "paddingLeft": "10px",
+        "paddingRight": "10px"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "StepCompleted",
+          "pageScope": true,
+          "script": "\tself.view.refreshBinding(\u0027custom.stepsInstances\u0027)\n\tself.view.refreshBinding(\u0027custom.totalDuration\u0027)\n\t",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

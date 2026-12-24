@@ -1,0 +1,238 @@
+{
+  "custom": {},
+  "params": {
+    "Deviation": "value",
+    "Duration": "value",
+    "Phase": "value",
+    "Std_Cycle_time": "value",
+    "Step_Stage": "value",
+    "index": "value",
+    "instances": [
+      {
+        "Deviation": "value",
+        "duration": 0.2,
+        "formId": "",
+        "instancePosition": {},
+        "instanceStyle": {
+          "classes": ""
+        },
+        "lineId": "",
+        "plantID": "",
+        "sectionId": "",
+        "sopId": "",
+        "startTime": "4:25:33 PM",
+        "stdTime": 2,
+        "stepDescription": "",
+        "stepID": "value",
+        "stepNumber": 1,
+        "stopTime": "",
+        "variantId": ""
+      },
+      {
+        "Deviation": "value",
+        "duration": 0.2,
+        "formId": "",
+        "lineId": "",
+        "plantID": "",
+        "sectionId": "",
+        "sopId": "",
+        "startTime": "4:25:33 PM",
+        "stdTime": "",
+        "stepDescription": "",
+        "stepID": "value",
+        "stepNumber": 2,
+        "stopTime": "",
+        "variantId": ""
+      },
+      {
+        "duration": 0.2,
+        "formId": "",
+        "lineId": "",
+        "plantID": "",
+        "sectionId": "",
+        "sopId": "",
+        "startTime": "4:25:33 PM",
+        "stdTime": "",
+        "stepDescription": "",
+        "stepID": "value",
+        "stepNumber": 3,
+        "stopTime": "",
+        "variantId": ""
+      },
+      {
+        "duration": 0.2,
+        "formId": "",
+        "lineId": "",
+        "plantID": "",
+        "sectionId": "",
+        "sopId": "",
+        "startTime": "4:25:33 PM",
+        "stdTime": "",
+        "stepDescription": "",
+        "stepID": "value",
+        "stepNumber": 4,
+        "stopTime": "",
+        "variantId": ""
+      }
+    ],
+    "isVisible": true,
+    "key": "value",
+    "sopID": "value",
+    "steps": "value"
+  },
+  "propConfig": {
+    "params.Deviation": {
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.Duration": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Phase": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Std_Cycle_time": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Step_Stage": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.index": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.instances": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tsize \u003d len(currentValue.value)\n\tphase \u003d self.params.Phase\n\tsystem.perspective.sendMessage(\"UpdateProgressBarValues\", payload\u003d{\"Phase\":phase,\"Size\":size})"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isVisible": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.key": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sopID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.steps": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 478,
+      "width": 1103
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "custom": {
+              "Step_Stage": "value"
+            },
+            "meta": {
+              "name": "Phase"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Phase"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "lbl_StepHeader"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#243f4f",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "marginBottom": 10
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "path": "ChangeOverSOP_New_modified/Steps",
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "meta.visible": {
+        "binding": {
+          "config": {
+            "path": "view.params.isVisible"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

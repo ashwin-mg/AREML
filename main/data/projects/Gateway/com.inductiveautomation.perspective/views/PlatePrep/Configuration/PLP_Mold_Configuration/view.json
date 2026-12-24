@@ -1,0 +1,4698 @@
+{
+  "custom": {
+    "Columns": {
+      "PLP": [
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "Sr No",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Sr.No."
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": 50
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "part_number",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": true,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Part Number"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "part_description",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Description"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": 200
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "plate_type",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": true,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Plate Type"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "pasting_pos_neg",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "POS/NEG"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "uom",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "UOM"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "mean_value",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Mean"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "max_value",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Max"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "pasting_machine",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Machine"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "line_number",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": true,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "center",
+            "style": {
+              "classes": ""
+            },
+            "title": "Line"
+          },
+          "justify": "center",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": true,
+          "width": ""
+        },
+        {
+          "align": "center",
+          "boolean": "checkbox",
+          "dateFormat": "MM/DD/YYYY",
+          "editable": false,
+          "field": "id",
+          "filter": {
+            "boolean": {
+              "condition": ""
+            },
+            "date": {
+              "condition": "",
+              "value": ""
+            },
+            "enabled": false,
+            "number": {
+              "condition": "",
+              "value": ""
+            },
+            "string": {
+              "condition": "",
+              "value": ""
+            },
+            "visible": "on-hover"
+          },
+          "footer": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "header": {
+            "align": "center",
+            "justify": "left",
+            "style": {
+              "classes": ""
+            },
+            "title": ""
+          },
+          "justify": "auto",
+          "nullFormat": {
+            "includeNullStrings": false,
+            "nullFormatValue": "",
+            "strict": false
+          },
+          "number": "value",
+          "numberFormat": "0,0.##",
+          "progressBar": {
+            "bar": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "max": 100,
+            "min": 0,
+            "track": {
+              "color": "",
+              "style": {
+                "classes": ""
+              }
+            },
+            "value": {
+              "enabled": true,
+              "format": "0,0.##",
+              "justify": "center",
+              "style": {
+                "classes": ""
+              }
+            }
+          },
+          "render": "auto",
+          "resizable": true,
+          "sort": "none",
+          "sortable": false,
+          "strictWidth": false,
+          "style": {
+            "classes": ""
+          },
+          "toggleSwitch": {
+            "color": {
+              "selected": "",
+              "unselected": ""
+            }
+          },
+          "viewParams": {},
+          "viewPath": "",
+          "visible": false,
+          "width": ""
+        }
+      ]
+    },
+    "plant": 1009,
+    "section": "PLP",
+    "selected_data": {},
+    "table_data": {
+      "$": [
+        "ds",
+        192,
+        1794997033547
+      ],
+      "$columns": [
+        {
+          "data": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "name": "Sr No",
+          "type": "Long"
+        },
+        {
+          "data": [
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            382,
+            383,
+            384,
+            385,
+            386,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421,
+            422,
+            423,
+            424
+          ],
+          "name": "id",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "178-501-00113",
+            "178-502-00085",
+            "178-501-00140",
+            "178-501-00057",
+            "178-501-00012",
+            "178-501-00016",
+            "178-501-00018",
+            "178-501-00030",
+            "178-501-00131",
+            "178-502-00104",
+            "178-501-00015",
+            "178-501-00020",
+            "178-501-00025",
+            "178-501-00029",
+            "178-502-00086",
+            "178-501-00114",
+            "178-501-00134",
+            "178-501-00125",
+            "178-501-00043",
+            "178-502-00063",
+            "178-502-00069",
+            "178-502-00024",
+            "178-502-00018",
+            "178-502-00071",
+            "178-502-00090",
+            "178-502-00021",
+            "178-502-00017",
+            "178-502-00045",
+            "178-502-00087",
+            "178-502-00095",
+            "178-502-00053",
+            "178-502-00105",
+            "178-502-00043",
+            "178-502-00083",
+            "178-502-00044",
+            "178-502-00098",
+            "178-502-00089",
+            "178-501-00105",
+            "178-501-00115",
+            "178-501-00075",
+            "178-501-00097",
+            "178-501-00098",
+            "178-502-00112",
+            "178-501-00088",
+            "178-501-00117",
+            "178-501-00120",
+            "178-501-00076",
+            "178-501-00112",
+            "178-501-00094",
+            "178-501-00101",
+            "178-501-00102",
+            "178-501-00096",
+            "178-502-00091",
+            "178-502-00094",
+            "178-501-00123",
+            "178-501-00132",
+            "178-501-00091",
+            "178-501-00110",
+            "178-501-00085",
+            "178-501-00086",
+            "178-501-00116",
+            "178-501-00118",
+            "178-501-00083",
+            "178-501-00106",
+            "178-501-00119",
+            "178-501-00124",
+            "178-502-00093",
+            "178-501-00104",
+            "178-501-00104",
+            "178-501-00105",
+            "178-501-00115",
+            "178-501-00075",
+            "178-501-00097",
+            "178-501-00098",
+            "178-502-00112",
+            "178-501-00088",
+            "178-501-00117",
+            "178-501-00120",
+            "178-501-00076",
+            "178-501-00112",
+            "178-501-00094",
+            "178-501-00101",
+            "178-501-00102",
+            "178-501-00096",
+            "178-502-00091",
+            "178-502-00094",
+            "178-501-00123",
+            "178-501-00132",
+            "178-501-00091",
+            "178-501-00110",
+            "178-501-00085",
+            "178-501-00086",
+            "178-501-00116",
+            "178-501-00118",
+            "178-501-00083",
+            "178-501-00106",
+            "178-501-00119",
+            "178-501-00124",
+            "178-502-00093"
+          ],
+          "name": "part_number",
+          "type": "String"
+        },
+        {
+          "data": [
+            "AZ LH POS GRAVITY PLATE-AGM-1.5%SN",
+            "AZ LH NEG GRAVITY PLATE-AGM-0.4%SN",
+            "AZ1 LH POS GRAVITY PLATE-AGM-1.5%SN",
+            "C01TA POS PLATE-1.5%Sn alloy-EFB",
+            "C13HA Pos Plate With HTS Grid Alloy",
+            "C14WA Pos Plate With Hybrid Alloy",
+            "C15HA Pos Plate With HTS Grid Alloy",
+            "C16Wa Pos Plate With Hybrid Alloy",
+            "G POS GRAVITY PLATE-AGM 1.5%SN",
+            "G NEG GRAVITY PLATE-AGM 0.4%SN",
+            "G14HA Pos 1/2\" Lug Plate With HTS Alloy",
+            "G16HA Pos 1/2\" Lug Plate With HTS Alloy",
+            "G17WA Pos 1/2\" Lug Plate + Hybrid Alloy",
+            "L12HA Pos Plate -HTS",
+            "UN01TA Negative Plate-EFB",
+            "UP01TA Positive Plate-EFB",
+            "Z04TA POS PLATE-1.5%Sn aloy-15.24Lug-EFB",
+            "Z08TA EFB POS PLATE-GC-STEAM CURING",
+            "Z13HA POS PLATE-HTS-15.24 Lug",
+            "CEN1 NEG EXP PLATE-EFB",
+            "CEN3 NEG EXP PLATE - EFB",
+            "CN1 Neg Expanded Plate",
+            "CN2 Neg Expanded Plate",
+            "GEN2 Neg Expanded Plate Neg",
+            "GEN3 Neg Expanded Plate",
+            "GN1 Neg Expanded Plate",
+            "GN2 Neg Expanded Plate",
+            "GN3 NEG EXPANDED PLATE",
+            "GSN1-NEG EXP PLATE - ISS",
+            "GSN4-NEG EXP PLATE - MSIL",
+            "GZN1 NEG Expanded Plate",
+            "LEN1 NEG EXP PLATE - EFB",
+            "LN1 EXPANDED NEGATIVE PLATE",
+            "ZEN7 NEG EXP PLATE - EFB",
+            "ZN1 EXPANDED NEGATIVE PLATE",
+            "ZN3 LOW WEIGHT EXPANDER PLATE",
+            "ZSN1-NEG EXP PLATE - ISS",
+            "C02TSP-1.0-EFB POS PLATE-ASX",
+            "C03TSP-1.0-EFB POS PLATE-ASX",
+            "C14TSP-0.9-POS SLI PLATE-ASX",
+            "C22TSP-1.0-POS SLI PLATE-ASX",
+            "C24TSP-0.9-POS SLI PLATE-ASX",
+            "CSN2TSP-0.75-ASG NEG PLATE-SLI-ASX",
+            "G01TSP-1.0 EFB POS PLATE-ASX",
+            "G06TSP-0.9-ISS POS PLATE -ASX",
+            "G07TSP-1.0-EFB POS PLATE-MSIL-ASX",
+            "G16TSP-0.9-POS SLI PLATE-ASX",
+            "G19TSP-0.9-POS PLATE SEEDCRY-ASX",
+            "G20TSP-1.0-POS SLI PLATE-ASX",
+            "G21TSP-1.0-POS SLI PLATE-ASX",
+            "G23TSP-0.9-POS SLI PLATE-ASX",
+            "G24TSP-0.9-POS SLI PLATE-ASX",
+            "GSN2TSP-0.75-ASG NEG PLATE-ISS-ASX",
+            "GSN3TSP-0.75-ASG NEG PLATE-RNAIPL-ASX",
+            "GZ1TSP-1.0-POS SLI PLATE-ASX",
+            "L01TSP-1.0 EFB POS PLATE-ASX",
+            "L12TSP-0.9-POS SLI PLATE-ASX",
+            "L13TSP-1.0-POS SLI PLATE -ASX",
+            "Z01TSP-1.0-EFB POS PLATE-ASX",
+            "Z02TSP-1.0 EFB POS PLATE-ASX",
+            "Z06TSP-0.9-ISS POS PLATE -ASX",
+            "Z08TSP-1.0-STEAM EFB POS PLATE-ASX",
+            "Z13TSP-0.9-POS SLI PLATE-ASX",
+            "Z14TSP-1.0-POS SLI PLATE-ASX",
+            "Z16TSP-1.05-POS SLI PLATE-ASX",
+            "Z17TSP-0.75-POS SLI PLATE-LW-ASX",
+            "ZSN2TSP-0.75-ASG NEG PLATE-ISS-ASX",
+            "C01TSP-1.0-EFB POS PLATE-ASX",
+            "C01TSP-1.0-EFB POS PLATE-ASX",
+            "C02TSP-1.0-EFB POS PLATE-ASX",
+            "C03TSP-1.0-EFB POS PLATE-ASX",
+            "C14TSP-0.9-POS SLI PLATE-ASX",
+            "C22TSP-1.0-POS SLI PLATE-ASX",
+            "C24TSP-0.9-POS SLI PLATE-ASX",
+            "CSN2TSP-0.75-ASG NEG PLATE-SLI-ASX",
+            "G01TSP-1.0 EFB POS PLATE-ASX",
+            "G06TSP-0.9-ISS POS PLATE -ASX",
+            "G07TSP-1.0-EFB POS PLATE-MSIL-ASX",
+            "G16TSP-0.9-POS SLI PLATE-ASX",
+            "G19TSP-0.9-POS PLATE SEEDCRY-ASX",
+            "G20TSP-1.0-POS SLI PLATE-ASX",
+            "G21TSP-1.0-POS SLI PLATE-ASX",
+            "G23TSP-0.9-POS SLI PLATE-ASX",
+            "G24TSP-0.9-POS SLI PLATE-ASX",
+            "GSN2TSP-0.75-ASG NEG PLATE-ISS-ASX",
+            "GSN3TSP-0.75-ASG NEG PLATE-RNAIPL-ASX",
+            "GZ1TSP-1.0-POS SLI PLATE-ASX",
+            "L01TSP-1.0 EFB POS PLATE-ASX",
+            "L12TSP-0.9-POS SLI PLATE-ASX",
+            "L13TSP-1.0-POS SLI PLATE -ASX",
+            "Z01TSP-1.0-EFB POS PLATE-ASX",
+            "Z02TSP-1.0 EFB POS PLATE-ASX",
+            "Z06TSP-0.9-ISS POS PLATE -ASX",
+            "Z08TSP-1.0-STEAM EFB POS PLATE-ASX",
+            "Z13TSP-0.9-POS SLI PLATE-ASX",
+            "Z14TSP-1.0-POS SLI PLATE-ASX hjk",
+            "Z16TSP-1.05-POS SLI PLATE-ASX",
+            "Z17TSP-0.75-POS SLI PLATE-LW-ASX",
+            "ZSN2TSP-0.75-ASG NEG PLATE-ISS-ASX"
+          ],
+          "name": "part_description",
+          "type": "String"
+        },
+        {
+          "data": [
+            "AZ Pos",
+            "AZ Neg",
+            "AZ1 LH",
+            "C01TA",
+            "C13HA",
+            "C14WA",
+            "C15HA",
+            "C16Wa",
+            "G +VE",
+            "G -VE",
+            "G14HA",
+            "G16HA",
+            "G17WA",
+            "L12HA",
+            "UN01TA",
+            "UP01TA",
+            "Z04TA +VE",
+            "Z08TA EFB",
+            "Z13HA",
+            "CEN1 -VE",
+            "CEN3 -VE",
+            "CN1 -VE",
+            "CN2 -VE",
+            "GEN2 -VE",
+            "GEN3",
+            "GN1 -VE",
+            "GN2 -VE",
+            "GN3 -VE",
+            "GSN1",
+            "GSN4",
+            "GZN1",
+            "LEN1 -VE",
+            "LN1 -VE",
+            "ZEN7",
+            "ZN1 -VE",
+            "ZN3",
+            "ZSN1",
+            "C02TSP",
+            "C03TSP",
+            "C14TSP",
+            "C22TSP",
+            "C24TSP",
+            "CSN2TSP",
+            "G01TSP",
+            "G06TSP",
+            "G07TSP",
+            "G16TSP",
+            "G19TSP",
+            "G20TSP",
+            "G21TSP",
+            "G23TSP",
+            "G24TSP",
+            "GSN2-Ve",
+            "GSN3",
+            "GZ1TSP",
+            "L01TSP",
+            "L12TSP",
+            "L13TSP",
+            "Z01TSP",
+            "Z02TSP",
+            "Z06TSP",
+            "Z08TSP",
+            "Z13TSP",
+            "Z14TSP",
+            "Z16TSP",
+            "Z17TSP",
+            "ZSN2-Ve",
+            "C01TSP",
+            "C01TSP",
+            "C02TSP",
+            "C03TSP",
+            "C14TSP",
+            "C22TSP",
+            "C24TSP",
+            "CSN2TSP",
+            "G01TSP",
+            "G06TSP",
+            "G07TSP",
+            "G16TSP",
+            "G19TSP",
+            "G20TSP",
+            "G21TSP",
+            "G23TSP",
+            "G24TSP",
+            "GSN2",
+            "GSN3",
+            "GZ1TSP",
+            "L01TSP",
+            "L12TSP",
+            "L13TSP",
+            "Z01TSP",
+            "Z02TSP",
+            "Z06TSP",
+            "Z08TSP",
+            "Z13TSP",
+            "Z14TSP",
+            "Z16TSP",
+            "Z17TSP",
+            "ZSN2-Ve"
+          ],
+          "name": "plate_type",
+          "type": "String"
+        },
+        {
+          "data": [
+            "POS",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG",
+            "NEG",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "POS",
+            "NEG"
+          ],
+          "name": "pasting_pos_neg",
+          "type": "String"
+        },
+        {
+          "data": [
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM",
+            "PPM"
+          ],
+          "name": "uom",
+          "type": "String"
+        },
+        {
+          "data": [
+            340,
+            340,
+            340,
+            340,
+            360,
+            360,
+            360,
+            340,
+            360,
+            360,
+            420,
+            420,
+            360,
+            360,
+            340,
+            340,
+            360,
+            360,
+            360,
+            580,
+            580,
+            580,
+            580,
+            680,
+            680,
+            650,
+            650,
+            680,
+            680,
+            650,
+            660,
+            580,
+            580,
+            580,
+            580,
+            580,
+            580,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            630,
+            630,
+            630,
+            440,
+            630,
+            630,
+            630,
+            630,
+            630,
+            470,
+            470,
+            470,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            320,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            630,
+            630,
+            630,
+            440,
+            630,
+            630,
+            630,
+            630,
+            630,
+            470,
+            470,
+            470,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            440,
+            320
+          ],
+          "name": "mean_value",
+          "type": "Double"
+        },
+        {
+          "data": [
+            360,
+            360,
+            360,
+            360,
+            380,
+            380,
+            380,
+            360,
+            380,
+            380,
+            440,
+            440,
+            380,
+            380,
+            360,
+            360,
+            380,
+            380,
+            380,
+            600,
+            600,
+            600,
+            600,
+            700,
+            700,
+            670,
+            670,
+            700,
+            700,
+            670,
+            680,
+            600,
+            600,
+            600,
+            600,
+            600,
+            600,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            650,
+            650,
+            650,
+            460,
+            650,
+            650,
+            650,
+            650,
+            650,
+            490,
+            490,
+            490,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            340,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            650,
+            650,
+            650,
+            460,
+            650,
+            650,
+            650,
+            650,
+            650,
+            490,
+            490,
+            490,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            460,
+            340
+          ],
+          "name": "max_value",
+          "type": "Double"
+        },
+        {
+          "data": [
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Orifice",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "Expander",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG",
+            "ASG"
+          ],
+          "name": "pasting_machine",
+          "type": "String"
+        },
+        {
+          "data": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "name": "line_number",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP",
+            "PLP"
+          ],
+          "name": "section",
+          "type": "String"
+        },
+        {
+          "data": [
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009,
+            1009
+          ],
+          "name": "plant_id",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "name": "enabled",
+          "type": "Boolean"
+        },
+        {
+          "data": [
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            "Vimala Chowdary K"
+          ],
+          "name": "created_by",
+          "type": "String"
+        },
+        {
+          "data": [
+            1790675939987,
+            1790675939987,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939990,
+            1790675939993,
+            1790675939993,
+            1790675939993,
+            1790675939993,
+            1790675939993,
+            1790675939993,
+            1790675939997,
+            1790675940000,
+            1790675940000,
+            1790675940000,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940003,
+            1790675940007,
+            1790675940007,
+            1790675940007,
+            1790675940007,
+            1790675940007,
+            1790675940007,
+            1790675940007,
+            1790675940007,
+            1790675940013,
+            1790675940013,
+            1790675940013,
+            1790675940013,
+            1790675940013,
+            1790675940013,
+            1790675940013,
+            1790675940017,
+            1790675940017,
+            1790675940017,
+            1790675940017,
+            1790675940017,
+            1790675940017,
+            1790675940017,
+            1790675940020,
+            1790675940020,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940023,
+            1790675940027,
+            1790675940027,
+            1790675940027,
+            1790675940027,
+            1790675940027,
+            1790675940030,
+            1790675940037,
+            1790675940037,
+            1790675940040,
+            1790675940040,
+            1790675940043,
+            1790675940043,
+            1790675940043,
+            1790675940043,
+            1790675940043,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940047,
+            1790675940050,
+            1790675940050,
+            1790675940053,
+            1790675940057,
+            1790675940060,
+            1790675940067,
+            1790675940067
+          ],
+          "name": "created_at",
+          "type": "Date"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Vimala Chowdary K",
+            "Vimala Chowdary K",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "name": "updated_by",
+          "type": "String"
+        },
+        {
+          "data": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1791027679503,
+            1791027705180,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "name": "updated_at",
+          "type": "Date"
+        }
+      ]
+    },
+    "update": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": ""
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Columns": {
+      "persistent": true
+    },
+    "custom.plant": {
+      "persistent": true
+    },
+    "custom.section": {
+      "persistent": true
+    },
+    "custom.selected_data": {
+      "persistent": true
+    },
+    "custom.table_data": {
+      "binding": {
+        "config": {
+          "path": "view.custom.section"
+        },
+        "transforms": [
+          {
+            "code": "\tif value \u003d\u003d \u0027PLP\u0027:\n\t\tparams \u003d {\"section\": self.view.custom.section, \"plant_id\": self.view.custom.plant } \n\t\tdata \u003d system.db.execQuery(\"PlatePrep/Configuration/PlateTypes/Get_Plant_Types\",params)\n\t\treturn data\n\telse:\n\t\treturn []",
+            "type": "script"
+          },
+          {
+            "code": "\treturn value if value else []",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.update": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " CONFIGURATION \u003e PLATE MASTER",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "Plate Master",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header"
+        },
+        "position": {
+          "basis": "45px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "backgroundColor": "#1A4257",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px",
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label",
+              "visible": false
+            },
+            "props": {
+              "text": "MOLD",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title2"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\t# this is an add activity\n\tself.view.custom.update \u003d False \n\t\t\t\n\t# clear all the fields \t\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.item_code \u003d None\n\tself.view.custom.cycleTime \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.mold_selected \u003d None\n\tself.view.custom.plantid_selected \u003d 1\n\tself.view.custom.bottle_neck \u003dNone\n\tself.view.custom.positive_plate_per_battery \u003dNone\n\tself.view.custom.negative_plate_per_battery \u003dNone\n\t\n\t# Display dropdowns \u0026 footer\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\t# Color change for selected button\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\t\n\t# Display Save button\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\t\n\n\t\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add_button"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.image.icon.color": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.textStyle.color"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.textStyle.color"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/add_circle"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "3px",
+                    "borderBottomRightRadius": "3px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "3px",
+                    "borderTopRightRadius": "3px",
+                    "marginBottom": "5px",
+                    "marginRight": "10px",
+                    "marginTop": "5px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "ADD",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.update \u003d True\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.item_code \u003d None\n\tself.view.custom.cycleTime \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.mold_selected \u003d None\n\tself.view.custom.plantid_selected \u003d 1\n\tself.view.custom.bottle_neck \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.Sector \u003d None\n\t\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "edit_button"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.image.icon.color": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.textStyle.color"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.textStyle.color"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/edit"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "5px",
+                    "marginRight": "10px",
+                    "marginTop": "5px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "EDIT",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.ID \u003d None\n\tself.view.custom.cycle_time \u003d None\n\tself.view.custom.cos_cycle_time \u003d None\n\tself.view.custom.lineid_selected \u003d None\n\tself.view.custom.mold_selected \u003d None\n\tself.view.custom.plantid_selected \u003d None\n\tself.view.custom.negative_plate_per_battery \u003d None\n\tself.view.custom.positive_plate_per_battery \u003d None\n\tself.view.custom.PositivePlate \u003d None\n\tself.view.custom.NegativePlate \u003d None\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\tself.view.custom.update \u003d False"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "delete_button"
+                },
+                "position": {
+                  "basis": "100px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.image.icon.color": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.textStyle.color"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.textStyle.color"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \u0027#F3F6F4\u0027 if value \u003d\u003d \u0027#000000\u0027 else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/delete"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "5px",
+                    "marginRight": "10px",
+                    "marginTop": "5px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "DELETE",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onFileReceived": {
+                      "config": {
+                        "script": "\tuserName \u003d self.session.props.auth.user.userName\n\tfile_data \u003d event.file.getBytes()\n\tsection \u003d self.view.custom.section\n\tplantId \u003d self.view.custom.plant\n\tif section \u003d\u003d \u0027PLP\u0027:\n\t\tresult \u003d ABD2.Pasting.Plate_Types.importPlateTypes(file_data, section, plantId, userName)\n\t\n\tself.view.refreshBinding(\u0027custom.table_data\u0027)\n\t#self.clearUploads()"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "FileUpload",
+                  "tooltip": {
+                    "enabled": true,
+                    "style": {
+                      "marginTop": 40
+                    },
+                    "text": "Upload"
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "fileUploadIcon": {
+                    "color": "#FFFFFF",
+                    "path": "material/backup"
+                  },
+                  "style": {
+                    "backgroundColor": "#8BB3DB21",
+                    "borderStyle": "none",
+                    "classes": "",
+                    "enabled": {
+                      "cursor": "pointer"
+                    },
+                    "marginRight": "10px"
+                  }
+                },
+                "type": "ia.input.fileupload"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tsection \u003d self.view.custom.section\n\tif section \u003d\u003d \u0027PLP\u0027:\n\t\t# ---------------------------------------------------------\n\t\t# Download Configuration as Excel\n\t\t# ---------------------------------------------------------\n\t\t\n\t\tlogger \u003d system.util.getLogger(\"PlatePrep.PlateTypes\")\n\t\t\n\t\t# Get filter values from the View\n\t\tsection \u003d self.view.custom.section\n\t\tplantId \u003d self.view.custom.plant\n\t\t\n\t\t# Parameters for Named Query\n\t\t\n\t\t\n\t\ttry:\n\t\t\n\t\t    # -----------------------------------------------------\n\t\t    # Get data from Named Query\n\t\t    # -----------------------------------------------------\n\t\t    params \u003d {\n\t\t\t    \"section\": section,\n\t\t\t    \"plant_id\": plantId\n\t\t\t}\n\t\t    data \u003d system.db.execQuery(\n\t\t        \"PlatePrep/Configuration/PlateTypes/Get_Plant_Types\",\n\t\t        params\n\t\t    )\n\t\t\n\t\t    # -----------------------------------------------------\n\t\t    # Create Excel data based on Section\n\t\t    # -----------------------------------------------------\n\t\t    if section \u003d\u003d \"PLP\":\n\t\t\n\t\t        headers \u003d [\n\t\t            \"Part Number\",\n\t\t            \"Part Description\",\n\t\t            \"Plate Type\",\n\t\t            \"POS/NEG\",\n\t\t            \"UOM\",\n\t\t            \"Mean\",\n\t\t            \"Max\",\n\t\t            \"Pasting M/C\",\n\t\t            \"Line Number\"\n\t\t        ]\n\t\t\n\t\t        rows \u003d []\n\t\t\n\t\t        for row in range(data.getRowCount()):\n\t\t\n\t\t            rows.append([\n\t\t                data.getValueAt(row, \"part_number\"),\n\t\t                data.getValueAt(row, \"part_description\"),\n\t\t                data.getValueAt(row, \"plate_type\"),\n\t\t                data.getValueAt(row, \"pasting_pos_neg\"),\n\t\t                data.getValueAt(row, \"uom\"),\n\t\t                data.getValueAt(row, \"mean_value\"),\n\t\t                data.getValueAt(row, \"max_value\"),\n\t\t                data.getValueAt(row, \"pasting_machine\"),\n\t\t                data.getValueAt(row, \"line_number\")\n\t\t            ])\n\t\t\n\t\t    else:\n\t\t\n\t\t        # -------------------------------------------------\n\t\t        # Other section format\n\t\t        # Add your columns here\n\t\t        # -------------------------------------------------\n\t\t\n\t\t        headers \u003d [\n\t\t            \"Part Number\",\n\t\t            \"Part Description\"\n\t\t        ]\n\t\t\n\t\t        rows \u003d []\n\t\t\n\t\t        for row in range(data.getRowCount()):\n\t\t\n\t\t            rows.append([\n\t\t                data.getValueAt(row, \"part_number\"),\n\t\t                data.getValueAt(row, \"part_description\")\n\t\t            ])\n\t\t\n\t\t    # -----------------------------------------------------\n\t\t    # Create dataset\n\t\t    # -----------------------------------------------------\n\t\t    exportData \u003d system.dataset.toDataSet(\n\t\t        headers,\n\t\t        rows\n\t\t    )\n\t\t\n\t\t    # -----------------------------------------------------\n\t\t    # Convert dataset to Excel\n\t\t    # -----------------------------------------------------\n\t\t    excelBytes \u003d system.dataset.toExcel(\n\t\t        True,\n\t\t        [exportData]\n\t\t    )\n\t\t\n\t\t    # -----------------------------------------------------\n\t\t    # Download Excel\n\t\t    # -----------------------------------------------------\n\t\t    system.perspective.download(\n\t\t        \"Plate_Types.xlsx\",\n\t\t        excelBytes\n\t\t    )\n\t\t\n\t\t    logger.info(\n\t\t        \"Plate type Excel downloaded successfully. \"\n\t\t        \"Section: %s, Plant ID: %s, Records: %d\"\n\t\t        % (\n\t\t            section,\n\t\t            plantId,\n\t\t            data.getRowCount()\n\t\t        )\n\t\t    )\n\t\t\n\t\texcept Exception as e:\n\t\t\n\t\t    logger.error(\n\t\t        \"Plate type Excel download failed. \"\n\t\t        \"Section: %s, Plant ID: %s, Error: %s\"\n\t\t        % (\n\t\t            section,\n\t\t            plantId,\n\t\t            str(e)\n\t\t        )\n\t\t    )\n\t\n\t "
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon",
+                  "tooltip": {
+                    "enabled": true,
+                    "style": {
+                      "marginTop": 40
+                    },
+                    "text": "Download"
+                  }
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "props": {
+                  "path": "material/cloud_download",
+                  "style": {
+                    "cursor": "pointer"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "500px"
+            },
+            "props": {
+              "style": {
+                "padding": 0,
+                "paddingRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_1"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#1A4257",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px",
+            "marginBottom": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onRowClick": {
+                  "config": {
+                    "script": "\tself.view.custom.selected_data \u003d event.value\n\tsystem.perspective.print(event.value)\n\t\n#\tself.view.custom.PLP.part_number \u003d row.get(\u0027part_number\u0027,\u0027\u0027)\n#\tself.view.custom.PLP.description \u003d row.get(\u0027part_description\u0027,\u0027\u0027)\n#\tself.view.custom.PLP.plate_type \u003d row.get(\u0027plate_type\u0027,\u0027\u0027)\n#\tself.view.custom.PLP.pos_neg \u003d row.get(\u0027pasting_pos_neg\u0027,\u0027\u0027)\n#\tself.view.custom.PLP.uom \u003d row.get(\u0027uom\u0027,\u0027\u0027)\n#\tself.view.custom.PLP.mean \u003d row.get(\u0027mean_value\u0027,0)\n#\tself.view.custom.PLP.max \u003d row.get(\u0027max_value\u0027,0)\n#\tself.view.custom.PLP.machine \u003d row.get(\u0027pasting_machine\u0027,\u0027\u0027)\n#\tself.view.custom.PLP.line \u003d row.get(\u0027line_number\u0027,0)\n#\tself.view.custom.PLP.id \u003d row.get(\u0027id\u0027,\u0027\u0027)\n\t\n\t\n\t\n\t\n\t\n\t#\"value\":{\"Sr No\":3,\"part_number\":\"178-501-00115\",\"part_description\":\"C03TSP-1.0-EFB POS PLATE-ASX\",\"plate_type\":\"C03TSP\",\"pasting_pos_neg\":\"POS\",\"uom\":\"PPM\",\"mean_value\":440,\"max_value\":460,\"pasting_machine\":\"ASG\",\"line_number\":3,\"id\":411}}\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "mold_table"
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.columns": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Columns"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tsection \u003d self.view.custom.section\n\tcolumns \u003d value[section]\n\treturn columns",
+                      "type": "script"
+                    },
+                    {
+                      "code": "\treturn value if value else []",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.table_data"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "borderStyle": "none",
+                "outlineStyle": "none",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "padding": "5px",
+                "textOverflow": "clip"
+              },
+              "cells": {
+                "style": {
+                  "overflowWrap": "normal",
+                  "paddingRight": "5px"
+                }
+              },
+              "dragOrderable": false,
+              "emptyMessage": {
+                "noData": {
+                  "text": "No Open Tickets"
+                }
+              },
+              "headerStyle": {
+                "backgroundColor": "#1A4257",
+                "borderStyle": "none",
+                "color": "#FFF",
+                "fontSize": "18px",
+                "lineHeight": "3",
+                "outlineStyle": "none",
+                "overflowX": "hidden",
+                "textAlign": "center"
+              },
+              "pager": {
+                "bottom": false,
+                "style": {
+                  "overflowX": "hidden"
+                }
+              },
+              "rows": {
+                "style": {
+                  "fontSize": 16,
+                  "lineHeight": 3,
+                  "overflowWrap": "break-word",
+                  "overflowX": "hidden",
+                  "textOverflow": "clip"
+                }
+              },
+              "style": {
+                "borderStyle": "none",
+                "boxShadow": "2px 2px #D3D3D3",
+                "outlineStyle": "none",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "textOverflow": "clip"
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "DeleteMold",
+                  "pageScope": true,
+                  "script": "\t# implement your handler here\n\tparams \u003d payload[\u0027params\u0027]\n\tdelete_id \u003d params.get(\u0027ID\u0027)\n\tsystem.db.execQuery(\u0027KPI/Configuraion/Delete_Mold_Data\u0027,{\u0027ID\u0027:delete_id})\n\tself.view.refreshBinding(\u0027custom.table_details\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "fc_mold_table"
+        },
+        "position": {
+          "basis": "675px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "margin": "1px",
+            "marginLeft": "0px",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "padding": "1px"
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "Id_pass",
+              "pageScope": true,
+              "script": "\trow_data \u003d payload[\u0027rowData\u0027]\n\tId \u003d RowData.get(\u0027ID\u0027)\n\t\n\tself.view.custom.ID \u003d Id",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Part Number"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.part_number"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Item Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_part_number"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Description"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.part_description"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Item Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_part_desc"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Plate Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.plate_type"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Item Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "POS/NEG"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.pasting_pos_neg"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Item Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_pos_neg"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "UOM"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.uom"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Item Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_uom"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Mean"
+                },
+                "meta": {
+                  "name": "Markdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label",
+                    "marginBottom": "5px"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.mean_value"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 1",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "align": "left",
+                  "inputBounds": {
+                    "minimum": 1
+                  },
+                  "placeholder": "Enter Cycle Time...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.numeric-entry-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_mean"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Max"
+                },
+                "meta": {
+                  "name": "Markdown"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label",
+                    "marginBottom": "5px"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "NumericEntryField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.max_value"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 1",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "align": "left",
+                  "inputBounds": {
+                    "minimum": 1
+                  },
+                  "placeholder": "Enter Cycle Time...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.numeric-entry-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_max"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Machine"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.pasting_machine"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else \u0027\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": "Enter Item Code...",
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "fc_machine"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": "5px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Line"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Header/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "propConfig": {
+                  "props.allowCustomOptions": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.update}"
+                      },
+                      "enabled": false,
+                      "type": "expr"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.selected_data.line_number"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value if value else 0",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "maxMenuHeight": "auto",
+                  "options": [
+                    {
+                      "label": 1,
+                      "value": 1
+                    },
+                    {
+                      "label": 2,
+                      "value": 2
+                    },
+                    {
+                      "label": 3,
+                      "value": 3
+                    },
+                    {
+                      "label": 4,
+                      "value": 4
+                    }
+                  ],
+                  "placeholder": {
+                    "text": "Select Plant ID..."
+                  },
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_line"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.section} \u003d \"PLP\", True, False)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginTop": 5
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "flex-start",
+          "style": {
+            "margin": "1px",
+            "padding": "1px"
+          },
+          "wrap": "wrap"
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "data_populate",
+              "pageScope": true,
+              "script": "\tRowData \u003d payload[\u0027rowData\u0027]\n\tplant_Id \u003d RowData.get(\u0027Plant_ID\u0027)\n\tline_id \u003d RowData.get(\u0027Line_ID\u0027)\n\tmold \u003d RowData.get(\u0027Mold\u0027)\n\tcycle_time \u003d RowData.get(\u0027CycleTime\u0027)\n\t\n\tself.view.custom.cycle_time \u003d cycle_time\n\tself.view.custom.line_id \u003d line_id\n\tself.view.custom.plant_id \u003d plant_Id\n\tself.view.custom.mold_type \u003d mold\n\t\n\tself.view.custom.update \u003d True\n\tself.position.display \u003d True\n\tself.getChild(\"fc_plant_id\").getChild(\"NumericEntryField\").props.enabled \u003d False\n\tself.getChild(\"fc_line_id\").getChild(\"NumericEntryField\").props.enabled \u003d False\n\tself.getChild(\"fc_mold_type\").getChild(\"TextField\").props.enabled \u003d False\n\t",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsection \u003d self.view.custom.section\n\tsystem.perspective.sendMessage(messageType\u003dsection,payload\u003d{})"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "SAVE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "PLP",
+                  "pageScope": true,
+                  "script": "\t# Get Input from user\n\t\n\tlogger \u003d system.util.getLogger(\"PlatePrep.PlateTypes\")\n\t\n\ttry:\n\t\n\t    user \u003d self.session.props.auth.user.userName\n\t    section \u003d self.view.custom.section\n\t    plant_id \u003d self.view.custom.plant\n\t\n\t    part_number \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_part_number\").getChild(\"TextField\").props.text\n\t    part_description \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_part_desc\").getChild(\"TextField\").props.text\n\t    plate_type \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_type\").getChild(\"TextField\").props.text\n\t    pasting_pos_neg \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_pos_neg\").getChild(\"TextField\").props.text\n\t    uom \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_uom\").getChild(\"TextField\").props.text\n\t\n\t    mean_value \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_mean\").getChild(\"NumericEntryField\").props.value\n\t    max_value \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_max\").getChild(\"NumericEntryField\").props.value\n\t\n\t    pasting_machine \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_machine\").getChild(\"TextField\").props.text\n\t    line_number \u003d self.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_line\").getChild(\"Dropdown\").props.value\n\t\n\t\n\t    # ---------------------------------------------------------\n\t    # Validate required fields\n\t    # ---------------------------------------------------------\n\t\n\t    if not part_number or str(part_number).strip() \u003d\u003d \"\":\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter Part Number\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t    if not part_description or str(part_description).strip() \u003d\u003d \"\":\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter Part Description\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t    if not plate_type or str(plate_type).strip() \u003d\u003d \"\":\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter Plate Type\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t    if not pasting_pos_neg or str(pasting_pos_neg).strip() \u003d\u003d \"\":\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please select POS/NEG\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n#\t    if not uom or str(uom).strip() \u003d\u003d \"\":\n#\t        system.perspective.openPopup(\n#\t            \"warning\",\n#\t            \"Popup/Message_popupg\",\n#\t            params\u003d{\n#\t                \"Message\": \"Please enter UOM\",\n#\t                \"popupId\": \"warning\"\n#\t            },\n#\t            title\u003d\"Warning\",\n#\t            showCloseIcon\u003dFalse,\n#\t            modal\u003dTrue\n#\t        )\n#\t        return\n\t\n\t    if uom is None or str(uom).strip() \u003d\u003d \"\":\n\t    \tsystem.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter UOM Value\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t    \n\t    \n\t    if mean_value is None:\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter Mean Value\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t    if max_value is None:\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter Max Value\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t    if pasting_machine is None or str(pasting_machine).strip() \u003d\u003d \"\":\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please enter Pasting Machine\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t    if line_number is None or line_number \u003d\u003d \u0027\u0027 or line_number \u003d\u003d 0:\n\t        system.perspective.openPopup(\n\t            \"warning\",\n\t            \"Popup/Message_popup\",\n\t            params\u003d{\n\t                \"Message\": \"Please select Line Number\",\n\t                \"popupId\": \"warning\"\n\t            },\n\t            title\u003d\"Warning\",\n\t            showCloseIcon\u003dFalse,\n\t            modal\u003dTrue\n\t        )\n\t        return\n\t\n\t\n#\t    # ---------------------------------------------------------\n#\t    # Parameters for duplicate check PlatePrep/Configuration/PlateTypes/Check_Plate_Type_Exists_For_Update\n#\t    # ---------------------------------------------------------\n#\t\n#\t    checkParams \u003d {\n#\t        \"part_number\": part_number,\n#\t        \"plate_type\": plate_type,\n#\t        \"pasting_pos_neg\": pasting_pos_neg,\n#\t        \"section\": section,\n#\t        \"plant_id\": plant_id,\n#\t        \"part_description\": part_description,\n#\t        \"uom\": uom,\n#\t        \"mean_value\": mean_value,\n#\t        \"max_value\": max_value,\n#\t        \"pasting_machine\": pasting_machine,\n#\t        \"line_number\": line_number\n#\t    }\n#\t\n#\t\n#\t    # ---------------------------------------------------------\n#\t    # Check if record already exists\n#\t    # ---------------------------------------------------------\n#\t\n#\t    result \u003d system.db.runNamedQuery(\n#\t        \"PlatePrep/Configuration/PlateTypes/Check_Plate_Type_Exists_For_Update\",\n#\t        checkParams\n#\t    )\n#\t\n#\t    recordCount \u003d result.getValueAt(0, \"record_count\")\n#\t\n#\t    if recordCount \u003e 0:\n#\t\n#\t        system.perspective.openPopup(\n#\t            \"warning\",\n#\t            \"Popup/Message_popup\",\n#\t            params\u003d{\n#\t                \"Message\": \"This Plate Type already exists.\",\n#\t                \"popupId\": \"warning\"\n#\t            },\n#\t            title\u003d\"Duplicate Record\",\n#\t            showCloseIcon\u003dTrue,\n#\t            modal\u003dTrue\n#\t        )\n#\t\n#\t        return\n#\t\n\t\n\t    # ---------------------------------------------------------\n\t    # Insert new record\n\t    # ---------------------------------------------------------\n\n\t    \n\t    \n\t\n\t    update \u003d self.view.custom.update\n\t    if update:\n\t    \tid \u003d self.view.custom.selected_data.id\n\t    \tsystem.perspective.print(\"Inside if\")\n\t\t    \n\t    \tcheckParams \u003d {\n\t\t        \"part_number\": part_number,\n\t\t        \"plate_type\": plate_type,\n\t\t        \"pasting_pos_neg\": pasting_pos_neg,\n\t\t        \"section\": section,\n\t\t        \"plant_id\": plant_id,\n\t\t        \"part_description\": part_description,\n\t\t        \"uom\": uom,\n\t\t        \"mean_value\": mean_value,\n\t\t        \"max_value\": max_value,\n\t\t        \"pasting_machine\": pasting_machine,\n\t\t        \"line_number\": line_number,\n\t\t        \u0027id\u0027:id\n\t\t    }\n\t\t    \n\t    \tresult \u003d system.db.runNamedQuery(\n\t\t        \"PlatePrep/Configuration/PlateTypes/Check_Plate_Type_Exists_For_Update\",\n\t\t        checkParams\n\t\t    )\n\t\t    \n\t    \trecordCount \u003d result.getValueAt(0, \"record_count\")\n\t\t\n\t    \tif recordCount \u003e 0:\n\t\t\n\t\t        system.perspective.openPopup(\n\t\t            \"warning\",\n\t\t            \"Popup/Message_popup\",\n\t\t            params\u003d{\n\t\t                \"Message\": \"This Plate Type already exists.\",\n\t\t                \"popupId\": \"warning\"\n\t\t            },\n\t\t            title\u003d\"Duplicate Record\",\n\t\t            showCloseIcon\u003dTrue,\n\t\t            modal\u003dTrue\n\t\t        )\n\t\t\n\t\t        return\t \n\t\t\n\t\t       \t\n\t    \t\n\t    \tupadateParams \u003d {\n\t\t        \"part_number\": part_number,\n\t\t        \"part_description\": part_description,\n\t\t        \"plate_type\": plate_type,\n\t\t        \"pasting_pos_neg\": pasting_pos_neg,\n\t\t        \"uom\": uom,\n\t\t        \"mean_value\": mean_value,\n\t\t        \"max_value\": max_value,\n\t\t        \"pasting_machine\": pasting_machine,\n\t\t        \"line_number\": line_number,\n\t\t        \"section\": section,\n\t\t        \"plant_id\": plant_id,\n\t\t        \"updated_by\": user,\n\t\t        \"id\":id\n\t\t    }\n\t    \tsystem.db.execUpdate(\"PlatePrep/Configuration/PlateTypes/Update_Plate_Types\",upadateParams)\n\t\t   \n\t\t\t\n\t    else:\n\t\t    system.perspective.print(\"Inside else\")\n\t\t    # ---------------------------------------------------------\n\t\t    # Parameters for duplicate check PlatePrep/Configuration/PlateTypes/Check_Plate_Type_Exists_For_Update\n\t\t    # ---------------------------------------------------------\n\t\t\n\t\t    checkParams \u003d {\n\t\t        \"part_number\": part_number,\n\t\t        \"plate_type\": plate_type,\n\t\t        \"pasting_pos_neg\": pasting_pos_neg,\n\t\t        \"section\": section,\n\t\t        \"plant_id\": plant_id,\n\t\t        \"part_description\": part_description,\n\t\t        \"uom\": uom,\n\t\t        \"mean_value\": mean_value,\n\t\t        \"max_value\": max_value,\n\t\t        \"pasting_machine\": pasting_machine,\n\t\t        \"line_number\": line_number\n\t\t    }\n\t\t\n\t\t\n\t\t    # ---------------------------------------------------------\n\t\t    # Check if record already exists\n\t\t    # ---------------------------------------------------------\n\t\t\n\t\t    result \u003d system.db.runNamedQuery(\n\t\t        \"PlatePrep/Configuration/PlateTypes/Check_Plate_Type_Exists\",\n\t\t        checkParams\n\t\t    )\n\t\t\n\t\t    recordCount \u003d result.getValueAt(0, \"record_count\")\n\t\t\n\t\t    if recordCount \u003e 0:\n\t\t\n\t\t        system.perspective.openPopup(\n\t\t            \"warning\",\n\t\t            \"Popup/Message_popup\",\n\t\t            params\u003d{\n\t\t                \"Message\": \"This Plate Type already exists.\",\n\t\t                \"popupId\": \"warning\"\n\t\t            },\n\t\t            title\u003d\"Duplicate Record\",\n\t\t            showCloseIcon\u003dTrue,\n\t\t            modal\u003dTrue\n\t\t        )\n\t\t\n\t\t        return\n\t\t    insertParams \u003d {\n\t\t        \"part_number\": part_number,\n\t\t        \"part_description\": part_description,\n\t\t        \"plate_type\": plate_type,\n\t\t        \"pasting_pos_neg\": pasting_pos_neg,\n\t\t        \"uom\": uom,\n\t\t        \"mean_value\": mean_value,\n\t\t        \"max_value\": max_value,\n\t\t        \"pasting_machine\": pasting_machine,\n\t\t        \"line_number\": line_number,\n\t\t        \"section\": section,\n\t\t        \"plant_id\": plant_id,\n\t\t        \"created_by\": user\n\t\t    }\n\t\t\n\t\t\n\t\t    system.db.execUpdate(\n\t\t        \"PlatePrep/Configuration/PlateTypes/Insert_Plate_Types\",\n\t\t        insertParams\n\t\t    )\n\t\n\t\n\t    # ---------------------------------------------------------\n\t    # Success\n\t    # ---------------------------------------------------------\n\n\t\n\t\n\t    system.perspective.openPopup(\n\t        \"warning\",\n\t        \"Popup/Message_popup\",\n\t        params\u003d{\n\t            \"Message\": \"Plate Type saved successfully.\",\n\t            \"popupId\": \"warning\"\n\t        },\n\t        title\u003d\"Success\",\n\t        showCloseIcon\u003dTrue,\n\t        modal\u003dTrue\n\t    )\n\t    self.view.refreshBinding(\u0027custom.table_data\u0027)\n\t    self.view.custom.selected_data \u003d {}\n\t\n\t\n\texcept Exception as e:\n\t\n\t    logger.error(\n\t        \"Failed to save Plate Type. Error: %s\" % str(e)\n\t    )\n\t\n\t    system.perspective.openPopup(\n\t        \"warning\",\n\t        \"Popup/Message_popup\",\n\t        params\u003d{\n\t            \"Message\": \"Failed to save Plate Type\",\n\t            \"popupId\": \"warning\"\n\t        },\n\t        title\u003d\"Error\",\n\t        showCloseIcon\u003dTrue,\n\t        modal\u003dTrue\n\t    )",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tpath \u003d \u0027Popup/DTTracker_Confirmation\u0027\n\tparams \u003d {\n\t\u0027ID\u0027:\u0027CONFIRM\u0027,\n\t\u0027message_handler\u0027:\u0027delete\u0027,\n\t\u0027params\u0027:{}\n\t}\n\t#system.perspective.openPopup(id, view, params, title, position, showCloseIcon, draggable, resizable, modal, overlayDismiss, sessionId, pageId, viewportBound)\n\tsystem.perspective.openPopup(id\u003d\u0027CONFIRM\u0027, view\u003d\u0027Popup/delete_Confirmation\u0027,params\u003dparams ,showCloseIcon\u003dTrue,modal\u003dTrue)\n#\tsection \u003d self.view.custom.section\n#\tmessageType \u003d str(section)+\"_delete\"\n#\tsystem.perspective.sendMessage(messageType\u003dmessageType, payload\u003d{})\n\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "delete_button"
+            },
+            "position": {
+              "basis": "200px",
+              "display": false
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "DELETE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "PLP_delete",
+                  "pageScope": true,
+                  "script": "\ttry:\n\t\trow_id \u003d self.view.custom.selected_data.id\n\t\tpath \u003d \u0027PlatePrep/Configuration/PlateTypes/Delete_Plate_Type\u0027\n\t\tparams \u003d {\n\t\t\t\u0027id\u0027:row_id\n\t\t}\n\t\tsystem.perspective.print(\"Delete is happen {}\".format(row_id))\n\t\tsystem.db.execUpdate(path,params)\n\t\tsystem.perspective.openPopup(\n\t        \"warning\",\n\t        \"Popup/Message_popup\",\n\t        params\u003d{\n\t            \"Message\": \"Plate Type deleted successfully.\",\n\t            \"popupId\": \"warning\"\n\t        },\n\t        title\u003d\"Success\",\n\t        showCloseIcon\u003dTrue,\n\t        modal\u003dTrue\n\t    )\n\t    \n\t\tself.view.custom.selected_data \u003d {}\n\t\tself.view.refreshBinding(\u0027custom.table_data\u0027)\n\t\tsystem.perspective.closePopup(id\u003d\u0027CONFIRM\u0027)\n\texcept Exception as e:\n\t\tlogger.error(\n\t        \"Failed to save Plate Type. Error: %s\" % str(e)\n\t    )\n\t\tsystem.perspective.openPopup(\n\t        \"warning\",\n\t        \"Popup/Message_popup\",\n\t        params\u003d{\n\t            \"Message\": \"Failed to delete Plate Type\",\n\t            \"popupId\": \"warning\"\n\t        },\n\t        title\u003d\"Error\",\n\t        showCloseIcon\u003dTrue,\n\t        modal\u003dTrue\n\t    )\n\t    \n\t    ",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "delete",
+                  "pageScope": true,
+                  "script": "\tsection \u003d self.view.custom.section\n\tmessageType \u003d str(section)+\"_delete\"\n\tsystem.perspective.sendMessage(messageType\u003dmessageType, payload\u003d{})",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.selected_data \u003d {}\n#\tself.view.custom.cycleTime \u003d None\n#\tself.view.custom.cos_cycle_time \u003d None\n#\tself.view.custom.lineid_selected \u003d None\n#\tself.view.custom.mold_selected \u003d \u0027\u0027\n#\tself.view.custom.plantid_selected \u003d None\n#\tself.view.custom.ID \u003d None\n#\tself.view.custom.bottle_neck \u003d None\n#\tself.view.custom.item_code \u003d \u0027\u0027\n#\tself.view.custom.negative_plate_per_battery \u003d None\n#\tself.view.custom.positive_plate_per_battery \u003d None\n#\tself.view.custom.PositivePlate \u003d None\n#\tself.view.custom.NegativePlate \u003d None\n#\tself.view.custom.Sector \u003d \u0027\u0027"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "CLEAR",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"edit_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": "13px",
+                "marginTop": "13px",
+                "outlineStyle": "none"
+              },
+              "text": "CANCEL",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginTop": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

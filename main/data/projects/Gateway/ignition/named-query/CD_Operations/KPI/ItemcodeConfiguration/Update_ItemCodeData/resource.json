@@ -1,0 +1,69 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "autoBatchEnabled": false,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "cacheUnit": "SEC",
+    "database": "CD_PMS",
+    "enabled": true,
+    "fallbackEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Subclass",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Category",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MoldName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "item_code",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "description",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "username",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "ID",
+        "sqlType": 2
+      }
+    ],
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "type": "UpdateQuery",
+    "useMaxReturnSize": false,
+    "lastModification": {
+      "actor": "ign",
+      "timestamp": "2026-12-22T08:39:47Z"
+    }
+  }
+}

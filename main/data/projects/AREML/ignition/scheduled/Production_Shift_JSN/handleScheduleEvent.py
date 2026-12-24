@@ -1,0 +1,11 @@
+def handleScheduleEvent():
+	logger = system.util.getLogger('Shift Calculation')
+	logger.info(str(system.date.now()))
+	date = system.date.addHours(system.date.now(), -1)
+	prod = ABD2.KPI.Get.Production(date)
+	shiftDetails = Utility.Date.shift(date)
+	prod.shift = shiftDetails.get('ShiftName')
+	prod.start_date = shiftDetails.get('StartDateTime')
+	prod.end_date = shiftDetails.get('EndDateTime')
+	prod.assy_kpi(shift_tag = 'Edge Nodes_Shift/AREML_Shift')
+	logger.info(str(system.date.now()))

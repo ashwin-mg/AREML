@@ -1,0 +1,238 @@
+{
+  "custom": {
+    "color": "linear-gradient(90deg, #134e5e 0%, #71b280 100%)",
+    "fill": 90,
+    "fill2": 20,
+    "label": "Shift A CPM",
+    "unit": ""
+  },
+  "params": {
+    "color": "linear-gradient(90deg, #134e5e 0%, #71b280 100%)",
+    "fill": 90,
+    "label": "Shift A CPM",
+    "unit": ""
+  },
+  "propConfig": {
+    "custom.color": {
+      "binding": {
+        "config": {
+          "path": "view.params.color"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.fill": {
+      "binding": {
+        "config": {
+          "path": "view.params.fill"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.fill2": {
+      "persistent": true
+    },
+    "custom.label": {
+      "binding": {
+        "config": {
+          "path": "view.params.label"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.unit": {
+      "binding": {
+        "config": {
+          "path": "view.params.unit"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.color": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.fill": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unit": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start",
+          "textStyle": {
+            "color": "#D5D5D5",
+            "fontSize": 16
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "key": "linear-gradient(145deg, #00AC0091, #00AC00)"
+            },
+            "meta": {
+              "name": "Label_0"
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.fill}+\"%\""
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.style.background": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.color"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.fill}+\u0027 \u0027+{view.custom.unit}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "linear-gradient(145deg, #00AC0091, #00AC00)",
+                "overflow": "hidden"
+              },
+              "textStyle": {
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "paddingRight": "10px",
+                "textAlign": "end"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "custom": {
+              "key": "linear-gradient(145deg, #00AC0091, #00AC00)"
+            },
+            "meta": {
+              "name": "Label_2"
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.fill2}+\"%\""
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.fill2}+\u0027 \u0027+{view.custom.unit}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "background": "linear-gradient(90deg, #24558A 0%, #45BCF9 100%)",
+                "backgroundColor": "linear-gradient(145deg, #00AC0091, #00AC00)",
+                "overflow": "hidden"
+              },
+              "textStyle": {
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "paddingRight": "10px",
+                "textAlign": "end"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "100-{view.custom.fill}+\"%\""
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#FFFFFF00",
+        "margin": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

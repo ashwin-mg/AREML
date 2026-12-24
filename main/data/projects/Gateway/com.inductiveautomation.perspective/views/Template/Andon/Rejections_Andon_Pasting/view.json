@@ -1,0 +1,468 @@
+{
+  "custom": {},
+  "params": {
+    "Title": "Production",
+    "Unit": "(NUMBER OF BATTERIES)",
+    "User": "Surjith (1025)",
+    "nve_plate_rejects": "value",
+    "pve_plate_rejects": "value",
+    "top_rejections": {
+      "$": [
+        "ds",
+        192,
+        1790581266639
+      ],
+      "$columns": [
+        {
+          "data": [
+            11,
+            5
+          ],
+          "name": "Rejection",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "Bottom Frame Damages",
+            "Low Density"
+          ],
+          "name": "Faultcodes",
+          "type": "String"
+        }
+      ]
+    }
+  },
+  "propConfig": {
+    "params.Title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Unit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.User": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.nve_plate_rejects": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.pve_plate_rejects": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.top_rejections": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 75,
+      "width": 950
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "props": {
+              "path": "material/restore"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Title"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Header/Andon/sub_title",
+                "fontSize": "15px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": "",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Unit"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Header/Andon/sub_title2",
+                "fontSize": "15px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "basis": "40%"
+                    },
+                    "props": {
+                      "text": "+ve Plate Rejects:",
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "fontSize": "20px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.pve_plate_rejects"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Value",
+                        "fontSize": "20px",
+                        "overflow": "hidden",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Positive_PlateRejects_1"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "space-around",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderColor": "#D5D5D5",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "borderWidth": 1,
+                    "marginLeft": "5px",
+                    "overflow": "hidden",
+                    "paddingBottom": "1px",
+                    "paddingLeft": "1px",
+                    "paddingRight": "1px",
+                    "paddingTop": "1px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "basis": "40%"
+                    },
+                    "props": {
+                      "text": "-ve Plate Rejects:",
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "fontSize": "20px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.nve_plate_rejects"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Value",
+                        "fontSize": "20px",
+                        "overflow": "hidden",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Neg_PlateRejects_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "space-around",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderColor": "#D5D5D5",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "borderWidth": 1,
+                    "marginLeft": "5px",
+                    "overflow": "hidden",
+                    "paddingBottom": "1px",
+                    "paddingLeft": "1px",
+                    "paddingRight": "1px",
+                    "paddingTop": "1px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "basis": "40%"
+                    },
+                    "props": {
+                      "text": "Top 3 Rejections:",
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "fontSize": "20px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    len({view.params.top_rejections}) \u003e\u003d1 \u0026\u0026\r\n    !isNull({view.params.top_rejections}[0, \u0027Faultcodes\u0027]),\r\n    {view.params.top_rejections}[0, \u0027Faultcodes\u0027],\r\n    \u0027-\u0027\r\n)"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "fontSize": "15px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_2"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    len({view.params.top_rejections}) \u003e 1 \u0026\u0026\r\n    !isNull({view.params.top_rejections}[1, \u0027Faultcodes\u0027]),\r\n    {view.params.top_rejections}[1, \u0027Faultcodes\u0027],\r\n    \u0027-\u0027\r\n)"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "fontSize": "15px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_3"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "if(\r\n    len({view.params.top_rejections}) \u003e 2 \u0026\u0026\r\n    !isNull({view.params.top_rejections}[2, \u0027Faultcodes\u0027]),\r\n    {view.params.top_rejections}[2, \u0027Faultcodes\u0027],\r\n    \u0027-\u0027\r\n)"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "fontSize": "15px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Top_Rejects"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#0E2132",
+                    "borderBottomLeftRadius": 15,
+                    "borderBottomRightRadius": 15,
+                    "borderColor": "#D5D5D5",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 15,
+                    "borderTopRightRadius": 15,
+                    "borderWidth": 1,
+                    "marginLeft": "5px",
+                    "paddingBottom": "1px",
+                    "paddingLeft": "1px",
+                    "paddingRight": "1px",
+                    "paddingTop": "1px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Best"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "justify": "center"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "visible",
+            "paddingLeft": "2px",
+            "paddingRight": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#052C40",
+        "paddingBottom": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

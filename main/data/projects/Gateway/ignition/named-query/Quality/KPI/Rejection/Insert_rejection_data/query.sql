@@ -1,0 +1,24 @@
+INSERT INTO [dbo].[RejectionTracker]
+           ([PlantKey]
+           ,[SectionKey]
+           ,[SubSectionKey]
+           ,[LineKey]
+           ,[Station]
+           ,[RejectType]
+           ,[FaultCode]
+           ,[Comments]
+           ,[RejectionCount]
+            ,[CreatedBy]
+            ,[EntryTimestamp])
+     VALUES
+           (:PlantKey
+           ,:SectionKey
+           ,:SubSectionKey
+           ,:LineKey
+           ,:Station
+           ,:RejectType
+           ,:FaultCode
+           ,:Comments
+           ,:RejectionCount
+           ,:CreatedBy
+           ,:EntryTimestamp)

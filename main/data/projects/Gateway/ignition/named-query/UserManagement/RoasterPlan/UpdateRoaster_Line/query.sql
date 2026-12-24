@@ -1,0 +1,1 @@
+update shiftmonthschedule set line = :line, update_timestamp = GETDATE(), updated_by = :user where emp_code = :emp_code

@@ -1,0 +1,20 @@
+INSERT INTO dbo.CD2_ItemCodeData
+(
+    Subclass,
+    Category,
+    MoldName,
+    item_code,
+    description,
+    plant_id,
+    Enabled 
+)
+VALUES
+(
+    :Subclass,
+    :Category,
+    :MoldName,
+    :item_code,
+    :description,
+    2,
+    1
+);

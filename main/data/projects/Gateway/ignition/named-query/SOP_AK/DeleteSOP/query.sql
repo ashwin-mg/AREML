@@ -1,0 +1,1 @@
+DELETE FROM ChangeOver_SOP_Logs WHERE ID = :sopId

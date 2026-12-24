@@ -1,0 +1,218 @@
+{
+  "custom": {
+    "color": "#002142",
+    "enableAnimation": "false",
+    "max": 20,
+    "min": 10,
+    "textColor": "white",
+    "value": 20,
+    "warningHi": 1,
+    "warningLo": 0.5
+  },
+  "params": {
+    "enableAnimation": "false",
+    "key": "value",
+    "max": 20,
+    "min": 10,
+    "unit": 20
+  },
+  "propConfig": {
+    "custom.color": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.enableAnimation}\u003dtrue, if(toFloat({this.custom.value})\u003e\u003d{view.custom.max},\u0027#FF4747\u0027,\r\nif((({view.custom.max}-toFloat({this.custom.value}))\u003c\u003d {view.custom.warningHi} )\u0026\u0026 \r\n({view.custom.max}-toFloat({this.custom.value}))\u003e0,\u0027#FFFF8A\u0027,\u0027#002142\u0027)),\u0027#002142\u0027)"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.enableAnimation": {
+      "binding": {
+        "config": {
+          "path": "view.params.enableAnimation"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.max": {
+      "binding": {
+        "config": {
+          "expression": "toFloat({view.params.max})"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.min": {
+      "binding": {
+        "config": {
+          "expression": "toFloat({view.params.min})"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.textColor": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.color} \u003d \u0027#002142\u0027,\u0027white\u0027,\u0027black\u0027)"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.value": {
+      "binding": {
+        "config": {
+          "path": "view.params.unit"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.warningHi": {
+      "binding": {
+        "config": {
+          "expression": "{view.custom.max}*0.05"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.warningLo": {
+      "binding": {
+        "config": {
+          "expression": "{view.custom.min}*0.05"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.enableAnimation": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.key": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.max": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.min": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unit": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 39,
+      "width": 247
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_key"
+        },
+        "position": {
+          "basis": "50%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.key"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "classes": "Components/Label"
+          },
+          "textStyle": {
+            "fontSize": "22px",
+            "fontWeight": "bolder",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lbl_unit"
+        },
+        "position": {
+          "basis": "50%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.color"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.unit"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.textStyle.color": {
+            "binding": {
+              "config": {
+                "path": "view.custom.textColor"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "MobileScreen/container_color"
+          },
+          "textStyle": {
+            "fontSize": "22px",
+            "fontWeight": "bolder",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "custom": {
+    "expanded": true
+  },
+  "params": {
+    "Linecode": "L00"
+  },
+  "propConfig": {
+    "custom.expanded": {
+      "persistent": true
+    },
+    "params.Linecode": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 80
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Image"
+        },
+        "position": {
+          "basis": "72px"
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Amara_raja_group.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": [
+              {
+                "config": {
+                  "id": "MinDock_Test",
+                  "type": "close"
+                },
+                "scope": "C",
+                "type": "dock"
+              },
+              {
+                "config": {
+                  "id": "MaxDock_Test",
+                  "type": "open"
+                },
+                "scope": "C",
+                "type": "dock"
+              }
+            ]
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "color": "#003E69",
+          "path": "material/dehaze"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": [
+                  {
+                    "config": {
+                      "params": {},
+                      "view": "Page/COS_LineView"
+                    },
+                    "scope": "C",
+                    "type": "nav"
+                  },
+                  {
+                    "config": {
+                      "id": "MaxDock_Test",
+                      "type": "open"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  },
+                  {
+                    "config": {
+                      "id": "MinDock_Test",
+                      "type": "close"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "dashboard (6)"
+            },
+            "position": {
+              "basis": "28px"
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "m61.75 0c-33.795 0-61.75 27.955-61.75 61.75v66.292h426.792v-66.292c0-33.795-27.955-61.75-61.75-61.75zm222.667 42.709h57c11.782.046 21.296 9.634 21.25 21.416-.046 11.717-9.533 21.204-21.25 21.25h-57c-11.717-.046-21.204-9.533-21.25-21.25-.046-11.782 9.468-21.37 21.25-21.416zm-284.417 128v194.333c0 33.795 27.955 61.75 61.75 61.75h303.292c33.795 0 61.75-27.955 61.75-61.75v-194.333zm213.375 49.791c11.782.046 21.296 9.634 21.25 21.416v99.5c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-99.5c-.046-11.782 9.468-21.37 21.25-21.417.056.001.112.001.167.001zm-85.333 42.667c11.782-.046 21.371 9.468 21.417 21.25v.167 56.833c-.023 11.782-9.593 21.315-21.375 21.292-.014 0-.028 0-.042 0-11.733-.046-21.227-9.558-21.25-21.292v-56.833c-.046-11.782 9.468-21.371 21.25-21.417zm170.708 0c11.782.046 21.296 9.634 21.25 21.416v56.833c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-56.832c-.046-11.782 9.468-21.37 21.25-21.417z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "style": {
+                "fill": "#003E69"
+              },
+              "viewBox": "0 0 435 455"
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "custom": {
+          "path": "http://localhost:8088/data/perspective/client/saft/status"
+        },
+        "meta": {
+          "name": "fcdashboard",
+          "tooltip": {
+            "enabled": true,
+            "text": "Main Overview"
+          }
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "borderLeftColor": "#0071CE",
+            "borderLeftStyle": "none",
+            "borderLeftWidth": "5px",
+            "cursor": "pointer",
+            "marginTop": "20px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": [
+                  {
+                    "config": {
+                      "params": {},
+                      "view": "Page/mold_configuration"
+                    },
+                    "enabled": false,
+                    "scope": "C",
+                    "type": "nav"
+                  },
+                  {
+                    "config": {
+                      "id": "MaxDock_Test",
+                      "type": "open"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  },
+                  {
+                    "config": {
+                      "id": "MinDock_Test",
+                      "type": "close"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "dashboard (6)"
+            },
+            "position": {
+              "basis": "28px"
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M660-190q46 0 78-31.5t32-78.5q0-46-32-78t-78-32q-47 0-78.5 32T550-300q0 47 31.5 78.5T660-190ZM864-54 757-160q-21 14-45.5 22t-51.5 8q-71 0-120.5-49.5T490-300q0-70 49.5-120T660-470q70 0 120 50t50 120q0 28-8.5 52.5T799-202L905-96l-41 42ZM180-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v154q-24-11-49-17t-51-6q-42 0-78.5 13T516-480H279v60h185q-15 24-23.5 52T430-310H279v60h156q14 60 55.5 106T592-80H180Zm331-554h189L511-820l189 186-189-186v186Z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "style": {
+                "fill": "#003E69"
+              },
+              "viewBox": "0 -960 960 960"
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "custom": {
+          "path": "http://localhost:8088/data/perspective/client/saft/status"
+        },
+        "meta": {
+          "name": "fcquality",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "borderLeftColor": "#0071CE",
+            "borderLeftStyle": "none",
+            "borderLeftWidth": "5px",
+            "cursor": "pointer"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": [
+                  {
+                    "config": {
+                      "id": "MaxDock_Test",
+                      "type": "open"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  },
+                  {
+                    "config": {
+                      "id": "MinDock_Test",
+                      "type": "close"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "file-pen-solid-full"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M128.1 64C92.8 64 64.1 92.7 64.1 128L64.1 512C64.1 547.3 92.8 576 128.1 576L274.3 576L285.2 521.5C289.5 499.8 300.2 479.9 315.8 464.3L448 332.1L448 234.6C448 217.6 441.3 201.3 429.3 189.3L322.8 82.7C310.8 70.7 294.5 64 277.6 64L128.1 64zM389.6 240L296.1 240C282.8 240 272.1 229.3 272.1 216L272.1 122.5L389.6 240zM332.3 530.9L320.4 590.5C320.2 591.4 320.1 592.4 320.1 593.4C320.1 601.4 326.6 608 334.7 608C335.7 608 336.6 607.9 337.6 607.7L397.2 595.8C409.6 593.3 421 587.2 429.9 578.3L548.8 459.4L468.8 379.4L349.9 498.3C341 507.2 334.9 518.6 332.4 531zM600.1 407.9C622.2 385.8 622.2 350 600.1 327.9C578 305.8 542.2 305.8 520.1 327.9L491.3 356.7L571.3 436.7L600.1 407.9z",
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "style": {
+                "fill": "#003E69"
+              },
+              "viewBox": "0 0 540 640"
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "custom": {
+          "path": "http://localhost:8088/data/perspective/client/saft/status"
+        },
+        "meta": {
+          "name": "fcconfiguration",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "borderLeftColor": "#0071CE",
+            "borderLeftStyle": "none",
+            "borderLeftWidth": "5px",
+            "cursor": "pointer"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": [
+                  {
+                    "config": {
+                      "params": {},
+                      "view": "Page/Control_Room/User"
+                    },
+                    "scope": "C",
+                    "type": "nav"
+                  },
+                  {
+                    "config": {
+                      "id": "MaxDock_Test",
+                      "type": "open"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  },
+                  {
+                    "config": {
+                      "id": "MinDock_Test",
+                      "type": "close"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "dashboard (6)"
+            },
+            "position": {
+              "basis": "28px",
+              "display": false
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "m480.235 295.764c-47.263 0-70.976 57.258-37.558 90.675a15.767 15.767 0 0 1 0 22.3l-33.941 33.942a15.77 15.77 0 0 1 -22.3 0c-33.417-33.418-90.675-9.705-90.675 37.558a15.764 15.764 0 0 1 -15.761 15.761h-48a15.764 15.764 0 0 1 -15.765-15.765c0-47.321-57.215-71.018-90.675-37.558a15.769 15.769 0 0 1 -22.3 0l-33.937-33.942a15.769 15.769 0 0 1 0-22.3c33.418-33.417 9.705-90.675-37.558-90.675a15.764 15.764 0 0 1 -15.765-15.76v-48a15.764 15.764 0 0 1 15.765-15.765c47.263 0 70.976-57.258 37.558-90.675a15.769 15.769 0 0 1 0-22.3l33.942-33.942a15.767 15.767 0 0 1 22.3 0c33.417 33.418 90.675 9.705 90.675-37.558a15.764 15.764 0 0 1 15.76-15.76h48a15.764 15.764 0 0 1 15.765 15.765c0 47.263 57.258 70.976 90.675 37.558a15.768 15.768 0 0 1 22.3 0l33.941 33.942a15.767 15.767 0 0 1 0 22.3c-33.418 33.417-9.705 90.675 37.558 90.675a15.764 15.764 0 0 1 15.761 15.76v48a15.764 15.764 0 0 1 -15.765 15.765zm-77.27-39.809a146.965 146.965 0 1 0 -146.965 147.01 146.966 146.966 0 0 0 146.965-147.01zm-196.683-44.755a49.721 49.721 0 1 0 49.718-49.715 49.719 49.719 0 0 0 -49.718 49.715zm49.718 78.373a107.576 107.576 0 0 0 -95.815 58.62 132.961 132.961 0 0 0 191.624 0 107.563 107.563 0 0 0 -95.809-58.62z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "style": {
+                "fill": "#003E69"
+              },
+              "viewBox": "100 40 300,500"
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "custom": {
+          "path": "http://localhost:8088/data/perspective/client/saft/status"
+        },
+        "meta": {
+          "name": "fcuserManagement",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "hasRole(\u0027Administrator\u0027, {session.props.auth.user.userName},\u0027Saft\u0027)"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "borderLeftColor": "#0071CE",
+            "borderLeftStyle": "none",
+            "borderLeftWidth": "5px",
+            "cursor": "pointer"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onMouseOver": [
+          {
+            "config": {
+              "anchor": "fixed",
+              "autoBreakpoint": 480,
+              "content": "push",
+              "display": "visible",
+              "handle": "show",
+              "handleIcon": "",
+              "id": "MaxDock_Test",
+              "modal": false,
+              "resizable": false,
+              "size": 250,
+              "view": "Docks/MenuBar/MenuBar",
+              "viewParams": {}
+            },
+            "scope": "C",
+            "type": "alter-dock"
+          },
+          {
+            "config": {
+              "script": "\tself.view.custom.expanded \u003d True"
+            },
+            "scope": "G",
+            "type": "script"
+          },
+          {
+            "config": {
+              "id": "MaxDock",
+              "type": "open"
+            },
+            "enabled": false,
+            "scope": "C",
+            "type": "dock"
+          },
+          {
+            "config": {
+              "id": "MinDock",
+              "type": "close"
+            },
+            "enabled": false,
+            "scope": "C",
+            "type": "dock"
+          }
+        ]
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "classes": "Menu"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

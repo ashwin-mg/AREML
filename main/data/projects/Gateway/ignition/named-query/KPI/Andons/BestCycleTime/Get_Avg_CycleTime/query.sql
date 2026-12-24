@@ -1,0 +1,1 @@
+select avg(cycle_time) from {tableName} where datetime between :startTime and :endTime and cycle_time >10 

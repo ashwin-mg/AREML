@@ -1,0 +1,90 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "2dcec0fcccbee2a342e7767da01ecfd39a066bdc2dff0fa3e1d609d6c52d7203",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "akash",
+      "timestamp": "2026-11-05T12:16:34Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "Date",
+        "sqlType": 8
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Shift",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Line",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Sum_Act_CT",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Runtime",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "St_CT",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Production",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Avg_Act_CT",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Cycle_Count",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Planned_Downtime",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "Total_Availabletime",
+        "sqlType": 3
+      }
+    ]
+  }
+}

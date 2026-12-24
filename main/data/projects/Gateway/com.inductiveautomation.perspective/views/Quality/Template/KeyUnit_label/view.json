@@ -1,0 +1,98 @@
+{
+  "custom": {},
+  "params": {
+    "key": "value",
+    "unit": "value"
+  },
+  "propConfig": {
+    "params.key": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unit": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 39,
+      "width": 247
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_key"
+        },
+        "position": {
+          "basis": "70%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.key"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "borderRightColor": "#AAAAAA",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 1,
+            "classes": "Components/Label"
+          },
+          "textStyle": {
+            "classes": "Components/KIOSK/label2",
+            "overflow": "hidden",
+            "overflowWrap": "normal",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lbl_unit"
+        },
+        "position": {
+          "basis": "30%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.unit"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "MobileScreen/container_color"
+          },
+          "textStyle": {
+            "classes": "Components/KIOSK/units",
+            "overflow": "hidden",
+            "overflowWrap": "normal",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

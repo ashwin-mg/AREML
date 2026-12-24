@@ -1,0 +1,1 @@
+select concat(plantName, '-', plantid) as label, plantkey as value from plant 

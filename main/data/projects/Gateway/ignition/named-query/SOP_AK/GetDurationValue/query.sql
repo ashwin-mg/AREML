@@ -1,0 +1,1 @@
+SELECT Duration AS total_duration_min FROM Phase_Logs WHERE ID =  :phaseId  AND SOP_ID =  :sopId 

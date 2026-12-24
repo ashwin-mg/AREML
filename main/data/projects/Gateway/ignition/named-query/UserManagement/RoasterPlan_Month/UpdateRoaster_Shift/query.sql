@@ -1,0 +1,1 @@
+update Monthly_Shift_Schedule set [{day_column}] = :shift,updated_by = :user, update_timestamp = GETDATE() where emp_code = :emp_code and schedule_id = :id

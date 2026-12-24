@@ -1,0 +1,328 @@
+{
+  "custom": {},
+  "params": {
+    "columns": [
+      {
+        "align": "center",
+        "editable": false,
+        "field": "num",
+        "header": {
+          "align": "center",
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#0f1724",
+            "borderBottom": "1px solid #1f2a3c",
+            "borderRight": "1px solid #1f2a3c",
+            "boxShadow": "none",
+            "classes": "",
+            "color": "#8b95a7",
+            "fontSize": "13px",
+            "fontWeight": "bold"
+          },
+          "title": "#"
+        },
+        "justify": "center",
+        "render": "auto",
+        "resizable": true,
+        "sortable": false,
+        "style": {
+          "backgroundColor": "#0b1220",
+          "borderBottom": "1px solid #1f2a3c",
+          "borderRight": "1px solid #1f2a3c",
+          "classes": "",
+          "color": "#c9d1de",
+          "fontSize": "16px"
+        },
+        "visible": true,
+        "width": 40
+      },
+      {
+        "align": "center",
+        "editable": false,
+        "field": "coilType",
+        "header": {
+          "align": "center",
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#0f1724",
+            "borderBottom": "1px solid #1f2a3c",
+            "borderRight": "1px solid #1f2a3c",
+            "boxShadow": "none",
+            "classes": "",
+            "color": "#8b95a7",
+            "fontSize": "13px",
+            "fontWeight": "bold"
+          },
+          "title": "COIL TYPE"
+        },
+        "justify": "center",
+        "render": "auto",
+        "resizable": true,
+        "sortable": false,
+        "style": {
+          "backgroundColor": "#0b1220",
+          "borderBottom": "1px solid #1f2a3c",
+          "borderRight": "1px solid #1f2a3c",
+          "classes": "",
+          "color": "#ffffff",
+          "fontSize": "18px",
+          "fontWeight": "bold"
+        },
+        "visible": true,
+        "width": 110
+      },
+      {
+        "align": "center",
+        "editable": false,
+        "field": "stripCoilNo",
+        "header": {
+          "align": "center",
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#0f1724",
+            "borderBottom": "1px solid #1f2a3c",
+            "borderRight": "1px solid #1f2a3c",
+            "boxShadow": "none",
+            "classes": "",
+            "color": "#8b95a7",
+            "fontSize": "13px",
+            "fontWeight": "bold"
+          },
+          "title": "Strip Coil No."
+        },
+        "justify": "center",
+        "render": "auto",
+        "resizable": true,
+        "sortable": false,
+        "style": {
+          "backgroundColor": "#0b1220",
+          "borderBottom": "1px solid #1f2a3c",
+          "borderRight": "1px solid #1f2a3c",
+          "classes": "",
+          "color": "#c9d1de",
+          "fontSize": "16px"
+        },
+        "visible": true,
+        "width": 130
+      },
+      {
+        "align": "center",
+        "editable": false,
+        "field": "lastMeasured",
+        "header": {
+          "align": "center",
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#0f1724",
+            "borderBottom": "1px solid #1f2a3c",
+            "borderRight": "1px solid #1f2a3c",
+            "boxShadow": "none",
+            "classes": "",
+            "color": "#8b95a7",
+            "fontSize": "13px",
+            "fontWeight": "bold"
+          },
+          "title": "Last measured value"
+        },
+        "justify": "center",
+        "render": "auto",
+        "resizable": true,
+        "sortable": false,
+        "style": {
+          "backgroundColor": "#0b1220",
+          "borderBottom": "1px solid #1f2a3c",
+          "borderRight": "1px solid #1f2a3c",
+          "classes": "",
+          "color": "#c9d1de",
+          "fontSize": "16px"
+        },
+        "visible": true,
+        "width": 150
+      },
+      {
+        "align": "center",
+        "editable": false,
+        "field": "deltaSpec",
+        "header": {
+          "align": "center",
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#0f1724",
+            "borderBottom": "1px solid #1f2a3c",
+            "borderRight": "1px solid #1f2a3c",
+            "boxShadow": "none",
+            "classes": "",
+            "color": "#8b95a7",
+            "fontSize": "13px",
+            "fontWeight": "bold"
+          },
+          "title": "Δ vs SPEC"
+        },
+        "justify": "center",
+        "render": "auto",
+        "resizable": true,
+        "sortable": false,
+        "style": {
+          "backgroundColor": "#0b1220",
+          "borderBottom": "1px solid #1f2a3c",
+          "borderRight": "1px solid #1f2a3c",
+          "classes": "",
+          "color": "var(--primary--white)",
+          "fontSize": "16px",
+          "fontWeight": "bold"
+        },
+        "visible": true,
+        "width": 120
+      }
+    ],
+    "data": {
+      "$": [
+        "ds",
+        192,
+        1792664940313
+      ],
+      "$columns": [
+        {
+          "data": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "name": "num",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "A",
+            "",
+            "",
+            ""
+          ],
+          "name": "coilType",
+          "type": "String"
+        },
+        {
+          "data": [
+            1,
+            2,
+            null,
+            null
+          ],
+          "name": "stripCoilNo",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "name": "lastMeasured",
+          "type": "String"
+        },
+        {
+          "data": [
+            "0.10 mm",
+            "0.05 mm",
+            "",
+            ""
+          ],
+          "name": "deltaSpec",
+          "type": "String"
+        }
+      ]
+    }
+  },
+  "propConfig": {
+    "params.columns": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.data": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 152,
+      "width": 658
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.columns": {
+            "binding": {
+              "config": {
+                "path": "view.params.columns"
+              },
+              "type": "property"
+            }
+          },
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.params.data"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "bodyStyle": {
+            "backgroundColor": "#0b1220"
+          },
+          "cells": {
+            "style": {
+              "backgroundColor": "#0b1220"
+            }
+          },
+          "emptyMessage": {
+            "style": {
+              "backgroundColor": "#0b1220"
+            }
+          },
+          "headerStyle": {
+            "backgroundColor": "#0f1724",
+            "color": "#8b95a7"
+          },
+          "pager": {
+            "bottom": false
+          },
+          "rows": {
+            "style": {
+              "backgroundColor": "#0b1220"
+            }
+          },
+          "style": {
+            "backgroundColor": "#0b1220",
+            "border": "1px solid #1f2a3c"
+          }
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0b1220",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

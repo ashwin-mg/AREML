@@ -1,0 +1,781 @@
+{
+  "custom": {
+    "expanded": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.getChild(\"root\").getChild(\"FlexRepeater\").props.instances[0].selected\u003dFalse\n\t"
+        },
+        "enabled": false,
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "Linecode": "L00",
+    "display": true
+  },
+  "propConfig": {
+    "custom.expanded": {
+      "persistent": true
+    },
+    "params.Linecode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.display": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 347
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Image"
+                },
+                "position": {
+                  "basis": "72px"
+                },
+                "props": {
+                  "fit": {
+                    "mode": "percent"
+                  },
+                  "source": "/system/images/Amara_raja_group.png"
+                },
+                "type": "ia.display.image"
+              }
+            ],
+            "custom": {
+              "path": "/dashboard"
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.navigate(self.custom.path)"
+                  },
+                  "enabled": false,
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "182px"
+            },
+            "props": {
+              "style": {
+                "cursor": "pointer",
+                "overflow": "hidden",
+                "paddingLeft": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": [
+                  {
+                    "config": {
+                      "id": "Maxdock",
+                      "type": "close"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  },
+                  {
+                    "config": {
+                      "id": "Mindock",
+                      "type": "open"
+                    },
+                    "scope": "C",
+                    "type": "dock"
+                  }
+                ]
+              }
+            },
+            "meta": {
+              "name": "closeMenu"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "color": "#003E69",
+              "path": "material/arrow_back",
+              "style": {
+                "cursor": "pointer",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "70px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#FFFFFF",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "align": "auto",
+          "basis": "450px",
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances[0].display": {
+            "binding": {
+              "config": {
+                "path": "session.props.auth.user.roles"
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "code": "\tacessrole\u003d[\u0027Supervisor\u0027]\n\tLoginrole\u003dvalue\n\tfor role in acessrole:\t\n\t\tif role in Loginrole:\n\t\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.instances[1].display": {
+            "binding": {
+              "config": {
+                "path": "session.props.auth.user.roles"
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "code": "\tacessrole\u003d[\u0027Supervisor\u0027]\n\tLoginrole\u003dvalue\n\tfor role in acessrole:\t\n\t\tif role in Loginrole:\n\t\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.instances[2].child[0].display": {
+            "binding": {
+              "config": {
+                "expression": "if(\r\n    {session.props.auth.user.email} \u003d \"ykk@amararaja.com\" \r\n    || {session.props.auth.user.email} \u003d \"anl1@amararaja.com\" \r\n    || {session.props.auth.user.email} \u003d \"sid1@amararaja.com\" \r\n    || {session.props.auth.user.email} \u003d \"lpc1@amararaja.com\" \r\n    || {session.props.auth.user.email} \u003d \"kjgb@amararaja.com\" , \r\n    True, \r\n    False\r\n)\r\n"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          },
+          "props.instances[2].display": {
+            "binding": {
+              "config": {
+                "expression": "if(\r\n    {session.props.auth.user.email} \u003d \"yvssr@amararaja.com\" \r\n    || {session.props.auth.user.email} \u003d \"anl1@amararaja.com\" \r\n    || {session.props.auth.user.email} \u003d \"sid1@amararaja.com\" || {session.props.auth.user.email} \u003d \"mkt1@amararaja.com\" , \r\n    True, \r\n    False\r\n)\r\n"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "auto",
+            "grow": 0,
+            "shrink": 0
+          },
+          "instances": [
+            {
+              "child": [
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Machine Data",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/machine_data"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "LineData",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/LineData"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Change Over",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/changeover-sop"
+                }
+              ],
+              "display": true,
+              "dropAvailable": true,
+              "headerIcon": [
+                {
+                  "d": "m61.75 0c-33.795 0-61.75 27.955-61.75 61.75v66.292h426.792v-66.292c0-33.795-27.955-61.75-61.75-61.75zm222.667 42.709h57c11.782.046 21.296 9.634 21.25 21.416-.046 11.717-9.533 21.204-21.25 21.25h-57c-11.717-.046-21.204-9.533-21.25-21.25-.046-11.782 9.468-21.37 21.25-21.416zm-284.417 128v194.333c0 33.795 27.955 61.75 61.75 61.75h303.292c33.795 0 61.75-27.955 61.75-61.75v-194.333zm213.375 49.791c11.782.046 21.296 9.634 21.25 21.416v99.5c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-99.5c-.046-11.782 9.468-21.37 21.25-21.417.056.001.112.001.167.001zm-85.333 42.667c11.782-.046 21.371 9.468 21.417 21.25v.167 56.833c-.023 11.782-9.593 21.315-21.375 21.292-.014 0-.028 0-.042 0-11.733-.046-21.227-9.558-21.25-21.292v-56.833c-.046-11.782 9.468-21.371 21.25-21.417zm170.708 0c11.782.046 21.296 9.634 21.25 21.416v56.833c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-56.832c-.046-11.782 9.468-21.37 21.25-21.417z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "headerLabel": "Dashboards",
+              "headerTarget": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "selected": true,
+              "svgViewVox": "0 0 426.792 426.792"
+            },
+            {
+              "child": [
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Downtime Logger",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/DowntimeLogger"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Downtime Tracker",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/DowntimeTracker_History"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Rejection Logger",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/Rejection_logger"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Rejection Tracker",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/Rejection_tracker"
+                }
+              ],
+              "display": true,
+              "dropAvailable": true,
+              "headerIcon": [
+                {
+                  "d": "M660-190q46 0 78-31.5t32-78.5q0-46-32-78t-78-32q-47 0-78.5 32T550-300q0 47 31.5 78.5T660-190ZM864-54 757-160q-21 14-45.5 22t-51.5 8q-71 0-120.5-49.5T490-300q0-70 49.5-120T660-470q70 0 120 50t50 120q0 28-8.5 52.5T799-202L905-96l-41 42ZM180-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v154q-24-11-49-17t-51-6q-42 0-78.5 13T516-480H279v60h185q-15 24-23.5 52T430-310H279v60h156q14 60 55.5 106T592-80H180Zm331-554h189L511-820l189 186-189-186v186Z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "headerLabel": "Quality",
+              "headerTarget": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "selected": false,
+              "svgViewVox": "0 -960 960 960"
+            },
+            {
+              "child": [
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Recipe",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/recipe-configuration"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Downtime Schedule",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/downtime-schedule"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Downtime Faultcode ",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/faultcodeconfiguration"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Rejection Faultcode ",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/rejection_faultcodeconfiguration"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Itemcode Configuraton",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/item_code_config"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Changeover SOP Configuration",
+                  "nav": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/changeover-config"
+                }
+              ],
+              "display": true,
+              "dropAvailable": true,
+              "headerIcon": [
+                {
+                  "d": "M128.1 64C92.8 64 64.1 92.7 64.1 128L64.1 512C64.1 547.3 92.8 576 128.1 576L274.3 576L285.2 521.5C289.5 499.8 300.2 479.9 315.8 464.3L448 332.1L448 234.6C448 217.6 441.3 201.3 429.3 189.3L322.8 82.7C310.8 70.7 294.5 64 277.6 64L128.1 64zM389.6 240L296.1 240C282.8 240 272.1 229.3 272.1 216L272.1 122.5L389.6 240zM332.3 530.9L320.4 590.5C320.2 591.4 320.1 592.4 320.1 593.4C320.1 601.4 326.6 608 334.7 608C335.7 608 336.6 607.9 337.6 607.7L397.2 595.8C409.6 593.3 421 587.2 429.9 578.3L548.8 459.4L468.8 379.4L349.9 498.3C341 507.2 334.9 518.6 332.4 531zM600.1 407.9C622.2 385.8 622.2 350 600.1 327.9C578 305.8 542.2 305.8 520.1 327.9L491.3 356.7L571.3 436.7L600.1 407.9z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "headerLabel": "Configuration",
+              "headerTarget": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "selected": false,
+              "svgViewVox": "0 0 540 640"
+            },
+            {
+              "child": [
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Machine Status",
+                  "nav": true,
+                  "newTab": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/machine_status/AB"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Overview",
+                  "nav": true,
+                  "newTab": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/Cover/L00/M0"
+                },
+                {
+                  "display": "TRUE",
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Container \u0026 SmallParts",
+                  "nav": true,
+                  "newTab": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/CSP/L00M1L001M1"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Line Overview",
+                  "nav": true,
+                  "newTab": true,
+                  "subSelect": false,
+                  "target": "/new-page2"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "HistoricalData",
+                  "nav": true,
+                  "newTab": true,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/cd-historical-screen"
+                }
+              ],
+              "display": true,
+              "dropAvailable": true,
+              "headerIcon": [
+                {
+                  "d": "m61.75 0c-33.795 0-61.75 27.955-61.75 61.75v66.292h426.792v-66.292c0-33.795-27.955-61.75-61.75-61.75zm222.667 42.709h57c11.782.046 21.296 9.634 21.25 21.416-.046 11.717-9.533 21.204-21.25 21.25h-57c-11.717-.046-21.204-9.533-21.25-21.25-.046-11.782 9.468-21.37 21.25-21.416zm-284.417 128v194.333c0 33.795 27.955 61.75 61.75 61.75h303.292c33.795 0 61.75-27.955 61.75-61.75v-194.333zm213.375 49.791c11.782.046 21.296 9.634 21.25 21.416v99.5c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-99.5c-.046-11.782 9.468-21.37 21.25-21.417.056.001.112.001.167.001zm-85.333 42.667c11.782-.046 21.371 9.468 21.417 21.25v.167 56.833c-.023 11.782-9.593 21.315-21.375 21.292-.014 0-.028 0-.042 0-11.733-.046-21.227-9.558-21.25-21.292v-56.833c-.046-11.782 9.468-21.371 21.25-21.417zm170.708 0c11.782.046 21.296 9.634 21.25 21.416v56.833c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-56.832c-.046-11.782 9.468-21.37 21.25-21.417z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "headerLabel": "TV Dashboard",
+              "headerTarget": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "selected": false,
+              "svgViewVox": "0 0 426.792 426.792"
+            },
+            {
+              "child": [
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Roaster Planning",
+                  "nav": true,
+                  "newTab": false,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/roaster_management"
+                },
+                {
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Daily Roaster Planning",
+                  "nav": true,
+                  "newTab": false,
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/daily_roaster_managment"
+                }
+              ],
+              "display": true,
+              "dropAvailable": true,
+              "headerIcon": [
+                {
+                  "d": "m61.75 0c-33.795 0-61.75 27.955-61.75 61.75v66.292h426.792v-66.292c0-33.795-27.955-61.75-61.75-61.75zm222.667 42.709h57c11.782.046 21.296 9.634 21.25 21.416-.046 11.717-9.533 21.204-21.25 21.25h-57c-11.717-.046-21.204-9.533-21.25-21.25-.046-11.782 9.468-21.37 21.25-21.416zm-284.417 128v194.333c0 33.795 27.955 61.75 61.75 61.75h303.292c33.795 0 61.75-27.955 61.75-61.75v-194.333zm213.375 49.791c11.782.046 21.296 9.634 21.25 21.416v99.5c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-99.5c-.046-11.782 9.468-21.37 21.25-21.417.056.001.112.001.167.001zm-85.333 42.667c11.782-.046 21.371 9.468 21.417 21.25v.167 56.833c-.023 11.782-9.593 21.315-21.375 21.292-.014 0-.028 0-.042 0-11.733-.046-21.227-9.558-21.25-21.292v-56.833c-.046-11.782 9.468-21.371 21.25-21.417zm170.708 0c11.782.046 21.296 9.634 21.25 21.416v56.833c-.023 11.733-9.517 21.246-21.25 21.292-11.782.046-21.37-9.468-21.417-21.25 0-.014 0-.028 0-.042v-56.832c-.046-11.782 9.468-21.37 21.25-21.417z",
+                  "id": "path1240",
+                  "name": "path1240",
+                  "type": "path"
+                }
+              ],
+              "headerLabel": "User Management",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "selected": false,
+              "svgViewVox": "0 0 426.792 426.792"
+            },
+            {
+              "child": [
+                {
+                  "Label": "Version History",
+                  "Nav": true,
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Version History",
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/versionhistory"
+                },
+                {
+                  "Label": "Version History",
+                  "Nav": true,
+                  "display": true,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Changeover SOP",
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/changeover-sop"
+                },
+                {
+                  "Label": "Version History",
+                  "Nav": true,
+                  "display": false,
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Changeover Config",
+                  "path": true,
+                  "subSelect": false,
+                  "target": "/changeover-config"
+                }
+              ],
+              "display": false,
+              "dropAvailable": true,
+              "headerIcon": "value",
+              "headerLabel": "Testing",
+              "headerTarget": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "selected": false,
+              "svgViewVox": ""
+            }
+          ],
+          "path": "CDDocks/MenuBar/SingleMenu",
+          "style": {
+            "marginTop": "50px"
+          },
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "unselect",
+              "pageScope": true,
+              "script": "\tselectedMenu \u003d payload[\u0027selectMenu\u0027]\n\tfor item in self.props.instances:\n\t\tfor childItem in item[\u0027child\u0027]:\n\t\t\ttry:\n\t\t\t\tchildItem[\u0027subSelect\u0027] \u003d False\n\t\t\texcept:\n\t\t\t\tcontinue\n\t\tif item[\u0027headerLabel\u0027]!\u003dselectedMenu:\n\t\t\titem[\u0027selected\u0027] \u003d False\n\t\telse:\n\t\t\tif item[\u0027selected\u0027] \u003d\u003d True:\n\t\t\t\titem[\u0027selected\u0027] \u003d False\n\t\t\telse:\n\t\t\t\titem[\u0027selected\u0027] \u003d True\n\t\t\tsystem.perspective.openDock(\u0027maxDock\u0027)\n\t\t\t",
+              "sessionScope": true,
+              "viewScope": true
+            },
+            {
+              "messageType": "selection",
+              "pageScope": true,
+              "script": "\tif payload.get(\u0027dashboardSelected\u0027) \u003d\u003d True:\n\t\tself.props.instances[0].selected \u003d payload.get(\u0027dashboardSelected\u0027)\n\t\tself.props.instances[1].selected \u003d False\n\t\tself.props.instances[2].selected \u003d False\n\telif payload.get(\u0027reportSelected\u0027) \u003d\u003d True:\n\t\tself.props.instances[1].selected \u003d payload.get(\u0027reportSelected\u0027)\n\t\tself.props.instances[0].selected \u003d False\n\t\tself.props.instances[2].selected \u003d False\n\telse:\n\t\tself.props.instances[2].selected \u003d payload.get(\u0027userSelected\u0027)\n\t\tself.props.instances[1].selected \u003d False\n\t\tself.props.instances[0].selected \u003d False",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "lblDate"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "propConfig": {
+          "custom.utc": {
+            "binding": {
+              "config": {
+                "expression": "addMinutes(now(),(-getTimezoneOffset(now())*60))"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "this.custom.utc"
+              },
+              "transforms": [
+                {
+                  "formatType": "datetime",
+                  "formatValue": "dd-MMM-YYYY",
+                  "timezone": "UTC",
+                  "type": "format"
+                },
+                {
+                  "code": "\treturn \u0027Date: \u0027+ value",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "fontSize": "1em",
+            "textIndent": "10px"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lblTime"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "propConfig": {
+          "custom.utc": {
+            "binding": {
+              "config": {
+                "expression": "now()"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "now()"
+              },
+              "transforms": [
+                {
+                  "formatType": "datetime",
+                  "formatValue": {
+                    "time": "medium"
+                  },
+                  "type": "format"
+                },
+                {
+                  "code": "\treturn \"Time: \"+value",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "fontSize": "1em",
+            "textIndent": "10px"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onMouseOut": {
+          "config": {
+            "anchor": "scrollable",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "display": "visible",
+            "handle": "hide",
+            "handleIcon": "",
+            "id": "MinDock",
+            "modal": false,
+            "resizable": false,
+            "size": 75,
+            "view": "Docks/Menu",
+            "viewParams": {}
+          },
+          "scope": "C",
+          "type": "alter-dock"
+        }
+      }
+    },
+    "meta": {
+      "domId": "MenuBar",
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "menu"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

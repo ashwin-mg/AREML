@@ -1,0 +1,283 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Upload Files"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "props": {
+              "format": "ll",
+              "formattedValue": null,
+              "inputProps": {
+                "style": {
+                  "backgroundColor": "#001428",
+                  "borderBottomLeftRadius": "8px",
+                  "borderBottomRightRadius": "8px",
+                  "borderStyle": "solid",
+                  "borderTopLeftRadius": "8px",
+                  "borderTopRightRadius": "8px",
+                  "color": "#FFFFFF",
+                  "fontSize": "20px"
+                }
+              },
+              "modalStyle": {
+                "style": {
+                  "backgroundColor": "#001428",
+                  "color": "#FFFFFF"
+                }
+              },
+              "pickerType": "date",
+              "style": {
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.date-time-input"
+          },
+          {
+            "meta": {
+              "name": "dd_Line"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "options": [
+                {
+                  "label": "LINE 1",
+                  "value": "L00"
+                },
+                {
+                  "label": "LINE 2",
+                  "value": "L01"
+                },
+                {
+                  "label": "LINE 3",
+                  "value": "L02"
+                },
+                {
+                  "label": "LINE 4",
+                  "value": "L03"
+                },
+                {
+                  "label": "LINE 5",
+                  "value": "L04"
+                },
+                {
+                  "label": "LINE 6",
+                  "value": "L05"
+                },
+                {
+                  "label": "LINE 7",
+                  "value": "L06"
+                },
+                {
+                  "label": "LINE 8",
+                  "value": "L07"
+                }
+              ],
+              "placeholder": {
+                "text": "Select Line"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "dd_Shift"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "options": [
+                {
+                  "label": "Shift A",
+                  "value": "Shift A"
+                },
+                {
+                  "label": "Shift B",
+                  "value": "Shift B"
+                },
+                {
+                  "label": "Shift C",
+                  "value": "Shift C"
+                }
+              ],
+              "placeholder": {
+                "text": "Select Shift"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Select"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#001428",
+            "classes": "",
+            "marginLeft": "15px",
+            "marginRight": "15px"
+          }
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "btn_Upload"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Upload"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "draggable": true,
+                    "id": "uploadpopup",
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "close",
+                    "viewPath": "Test/UploadPopup",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around",
+          "style": {
+            "marginTop": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "EmbeddedView"
+            },
+            "props": {
+              "path": "Quality/OxideMill"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "menuType": "modern",
+          "style": {
+            "classes": "Components/Tab"
+          },
+          "tabSize": {
+            "height": 50
+          },
+          "tabStyle": {
+            "active": {
+              "color": "#FFFFFF",
+              "fontSize": "18px"
+            },
+            "inactive": {
+              "color": "#FFFFFF",
+              "fontSize": "18px"
+            }
+          },
+          "tabs": [
+            "Oxide Mill",
+            "Assembly"
+          ]
+        },
+        "type": "ia.container.tab"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "MobileScreen/container_color"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "custom": {
+    "diviation": 8.641975308641975
+  },
+  "params": {
+    "ActualValue": 592,
+    "TargetValue": 648,
+    "Title": "Production",
+    "Unit": "",
+    "micro_stoppage_loss": "value",
+    "micro_stoppage_losstime": "value"
+  },
+  "propConfig": {
+    "custom.diviation": {
+      "binding": {
+        "config": {
+          "expression": "(({view.params.TargetValue}-{view.params.ActualValue})/{view.params.TargetValue})*100.0"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.ActualValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.TargetValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Unit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.micro_stoppage_loss": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.micro_stoppage_losstime": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 320,
+      "width": 950
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "path": "material/restore"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": ""
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Title"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "classes": "Header/Andon/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": ""
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.Unit"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "paddingTop": 4
+              },
+              "textStyle": {
+                "classes": "Header/Andon/sub_title2"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "55px"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "alignVertical": "bottom",
+                  "text": "Target",
+                  "textStyle": {
+                    "classes": "Components/Andon/Text",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.TargetValue"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/Value",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Target"
+            },
+            "position": {
+              "basis": "25%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "borderBottomLeftRadius": 15,
+                "borderBottomRightRadius": 15,
+                "borderColor": "#D5D5D5",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 15,
+                "borderTopRightRadius": 15,
+                "borderWidth": 1,
+                "classes": "Components/Andon/Value_bgd_Highlight",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "Actual",
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.ActualValue"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.textStyle.color": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({view.custom.diviation}\u003e10,\u0027#F80707\u0027,if({view.custom.diviation}\u003e5,\u0027yellow\u0027,\u0027green\u0027))"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Value"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Actual"
+                },
+                "position": {
+                  "basis": "30%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "borderRightColor": "#D5D5D5",
+                    "borderRightStyle": "solid",
+                    "borderRightWidth": 1,
+                    "classes": "Components/Andon/Value_bgd_Highlight"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "Micro Stoppage Loss (No\u0027s)",
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.micro_stoppage_loss"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "textStyle": {
+                        "classes": "Components/Andon/Value",
+                        "color": "#F80707"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "_\u003e10deviation"
+                },
+                "position": {
+                  "basis": "30%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "borderRightColor": "#D5D5D5",
+                    "borderRightStyle": "solid",
+                    "borderRightWidth": 1,
+                    "classes": "Components/Andon/Value_bgd_Highlight"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label_1"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "Micro Stoppage (Mins)",
+                      "textStyle": {
+                        "classes": "Components/Andon/Text",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.micro_stoppage_losstime"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "textAlign": "center"
+                      },
+                      "textStyle": {
+                        "classes": "Components/Andon/Value",
+                        "color": "yellow"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "_5to10deviation"
+                },
+                "position": {
+                  "basis": "30%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "classes": "Components/Andon/Value_bgd_Highlight"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Actual"
+            },
+            "position": {
+              "basis": "75%",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "10px",
+                "borderBottomRightRadius": "10px",
+                "borderColor": "#D5D5D5",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": "10px",
+                "borderTopRightRadius": "10px",
+                "borderWidth": "1px",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": 10
+              },
+              "text": "0 - 5%",
+              "textStyle": {
+                "classes": "Components/Andon/legends",
+                "color": "#47FF47"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": 10
+              },
+              "text": "5 - 10%",
+              "textStyle": {
+                "classes": "Components/Andon/legends",
+                "color": "#FFFF00"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": 10
+              },
+              "text": "\u003e 10%",
+              "textStyle": {
+                "classes": "Components/Andon/legends",
+                "color": "#FF8C00"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Bottom"
+        },
+        "props": {
+          "style": {
+            "fontSize": 18,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "direction": "column",
+      "justify": "space-evenly",
+      "style": {
+        "backgroundColor": "#052C40"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

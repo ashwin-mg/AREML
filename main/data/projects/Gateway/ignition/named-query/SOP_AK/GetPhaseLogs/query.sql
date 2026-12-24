@@ -1,0 +1,1 @@
+select pl.Phase,pl.ID,:sopID AS sopID, pl.Standard_time_mins, pl.Start_Time,pl.End_Time,pl.Duration  from phase_logs pl  where pl.sop_id = :sopID order by pl.steporder asc

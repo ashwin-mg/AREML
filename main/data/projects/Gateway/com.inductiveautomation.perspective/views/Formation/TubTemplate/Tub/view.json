@@ -1,0 +1,237 @@
+{
+  "custom": {},
+  "params": {
+    "notification": 1,
+    "status": "Priority order to unload",
+    "tubNumber": 1
+  },
+  "propConfig": {
+    "params.notification": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.status": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tubNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 60,
+      "width": 105
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "90px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.status"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#47FFFF",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": "Electrolyte nearing peak temp.",
+                          "output": "#FFFF66"
+                        },
+                        {
+                          "input": "Ready to Load",
+                          "output": "#B5E4B5"
+                        },
+                        {
+                          "input": "Under Charging",
+                          "output": "#D8ECFF"
+                        },
+                        {
+                          "input": "Charging Completed – To be unloaded",
+                          "output": "#005B8F"
+                        },
+                        {
+                          "input": "Priority order to unload",
+                          "output": "#E93F4A"
+                        },
+                        {
+                          "input": "Tub down",
+                          "output": "#F2C4D2"
+                        },
+                        {
+                          "input": "Not in use",
+                          "output": "#B9B9B9"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tubNumber"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \"Tub \" + str(value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.textStyle.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.status"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": "Charging Completed – To be unloaded",
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": "Priority order to unload",
+                          "output": "#FFFFFF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "10px",
+                "borderBottomRightRadius": "10px",
+                "borderTopLeftRadius": "10px",
+                "borderTopRightRadius": "10px",
+                "marginBottom": "5px",
+                "marginLeft": "5px",
+                "marginRight": "5px",
+                "textAlign": "center"
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "marginTop": "10px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF1818",
+                "borderBottomLeftRadius": "40px",
+                "borderBottomRightRadius": "40px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "40px",
+                "borderTopRightRadius": "40px"
+              },
+              "text": 1,
+              "textStyle": {
+                "color": "#fff",
+                "fontSize": 12,
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "20px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.notification"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tif value \u003d\u003d 0:\n\t\treturn False\n\telse:\n\t\treturn True",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "marginBottom": "20px",
+            "marginLeft": "-10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

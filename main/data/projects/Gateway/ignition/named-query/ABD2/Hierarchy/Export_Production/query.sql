@@ -1,0 +1,1 @@
+SELECT distinct count(Battery_Part_No) Production ,Shift ,Assembly_Line_Number from Assembly_New where created_date between :starttime   and  :endtime  Group By Shift ,Assembly_Line_Number  

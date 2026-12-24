@@ -1,0 +1,1607 @@
+{
+  "custom": {
+    "azure_data": [
+      {
+        "Agent": "AREML_Test",
+        "BytesPerSecond": 0,
+        "FailedToday": 0,
+        "LastOffline": {
+          "$": [
+            "ts",
+            192,
+            1784117514694
+          ],
+          "$ts": 1784114497041
+        },
+        "LastOnline": {
+          "$": [
+            "ts",
+            192,
+            1784117514694
+          ],
+          "$ts": 1784114498563
+        },
+        "MessagesPerSecond": 0,
+        "MessagesToday": 28,
+        "Queued": 0,
+        "Status": "Online"
+      },
+      {
+        "Agent": "CD2_Test",
+        "BytesPerSecond": 0,
+        "FailedToday": 0,
+        "LastOffline": {
+          "$": [
+            "ts",
+            192,
+            1784117514694
+          ],
+          "$ts": 1784115645252
+        },
+        "LastOnline": {
+          "$": [
+            "ts",
+            192,
+            1784117514694
+          ],
+          "$ts": 1784115646957
+        },
+        "MessagesPerSecond": 0,
+        "MessagesToday": 106,
+        "Queued": 0,
+        "Status": "Online"
+      }
+    ],
+    "key": {
+      "$": [
+        "ds",
+        192,
+        1784117519960
+      ],
+      "$columns": [
+        {
+          "data": [
+            "AREML_Test",
+            "CD2_Test"
+          ],
+          "name": "Tag Agent",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Online",
+            "Online"
+          ],
+          "name": "Status",
+          "type": "String"
+        },
+        {
+          "data": [
+            28,
+            106
+          ],
+          "name": "Messages Today",
+          "type": "Long"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Failed Today",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            6.39,
+            24.48
+          ],
+          "name": "Bytes Today (MB)",
+          "type": "Double"
+        },
+        {
+          "data": [
+            1636,
+            6266
+          ],
+          "name": "Azure Usage",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Queue",
+          "type": "Long"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Msg/sec",
+          "type": "Double"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Bytes/sec",
+          "type": "Double"
+        },
+        {
+          "data": [
+            1784114498563,
+            1784115646957
+          ],
+          "name": "Last Online",
+          "type": "Date"
+        },
+        {
+          "data": [
+            1784114497041,
+            1784115645252
+          ],
+          "name": "Last Offline",
+          "type": "Date"
+        }
+      ]
+    },
+    "key_1": {
+      "$": [
+        "ds",
+        192,
+        1784117507987
+      ],
+      "$columns": [
+        {
+          "data": [
+            "AREML_Test",
+            "CD2_Test"
+          ],
+          "name": "Tag Agent",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Online",
+            "Online"
+          ],
+          "name": "Status",
+          "type": "String"
+        },
+        {
+          "data": [
+            28,
+            106
+          ],
+          "name": "Messages Today",
+          "type": "Long"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Failed Today",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            6.39,
+            24.48
+          ],
+          "name": "Bytes Today (MB)",
+          "type": "Double"
+        },
+        {
+          "data": [
+            1636,
+            6266
+          ],
+          "name": "Azure Usage",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Queue",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Msg/sec",
+          "type": "Double"
+        },
+        {
+          "data": [
+            0,
+            0
+          ],
+          "name": "Bytes/sec",
+          "type": "Double"
+        },
+        {
+          "data": [
+            1784114498563,
+            1784115646957
+          ],
+          "name": "Last Online",
+          "type": "Date"
+        },
+        {
+          "data": [
+            1784114497041,
+            1784115645252
+          ],
+          "name": "Last Offline",
+          "type": "Date"
+        }
+      ]
+    },
+    "red": {
+      "_alarm_notification_": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7c5cf51c",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@286887ff",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1fd1f0f9",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1ed0292c",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6c378d23",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@8cb825",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@10cad6f5",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@f4c0489",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5f42ced6"
+      ],
+      "_alarm_system_": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@173ea16",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@76e4601c",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@504df492",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@55bcece6",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3b83eafb",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6e328917",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@51e40927",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@630d0421",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@47fdee89"
+      ],
+      "_alarmshelf_": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@30a51a65",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@29675e4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@301e7509",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5d0c79",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6f264bb1",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5eae3ae4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1d5bba05",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@758d4313",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@282be5d0"
+      ],
+      "client_auth_token_runtime_provider": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5b82497f",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@58bdb49b",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4f481564",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6229bcfc",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@35a59854",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@9fb17",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@fe52d47",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2084be1b",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@397af567"
+      ],
+      "internaldb": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@121d8b",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3a6a188b",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7c511c4d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@13563702",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5a2b7fc0",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@30ef9a4e",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@44a85b6a",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@66e48ada",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@67302cb9",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2b41f7fb",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2db48af2"
+      ],
+      "project-AREML": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1bc6a69a",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6f4477c4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@9f7db71",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2d2d0b9b",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@24c7f7d6",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@68f15edd",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5f6a3ce1",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1ddd9d9d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3859791d"
+      ],
+      "project-CD2": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6b20fdec",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1a5e9544",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@13ca89e",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@635919d2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6ddaac6c",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3c0e026",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@675cd098",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1ddd9d9d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3859791d"
+      ],
+      "project-Gateway": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4b36039",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@188ddcc8",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@c4594e",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@67ced75c",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@431afcf7",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@350713c0",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@17ab2207",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1ddd9d9d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3859791d"
+      ],
+      "project-TV_DASHBOARD": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@789befa8",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3cddc786",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@72917ec6",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2cb082a8",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3a50355a",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@68e32461",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@117d00f5",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1ddd9d9d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3859791d"
+      ],
+      "project-manager": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@78c102f2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@64e6399",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@12a7cae3",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1fb35264",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5146f08f",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@24e10395",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@8bd3538",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@514b970d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@ac5ba20"
+      ],
+      "project-samplequickstart": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@23042699",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@303ef8e7",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3b1c7232",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@240d5d35",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7929d4e7",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3e17e2e5",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@66429af7",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1ddd9d9d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3859791d"
+      ],
+      "tagprovider-Azure Injector": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6e340488",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@77d832b",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@47369a53",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@583ccc7d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2f4ea7cf",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@44c11dd6",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3756e31f",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@9b78eac",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@539d208a"
+      ],
+      "tagprovider-MQTT Distributor": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2ee65e43",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@d186639",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6bbc3d9d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@47ed76d4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@26189fe4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@687f0cb0",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@622594f7",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4e5205b1",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2cd74420"
+      ],
+      "tagprovider-MQTT Engine": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@31881da2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4c60c228",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7461ae04",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7024b17e",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@717d67f2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3bc69a77",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@42ae1285",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@17d4e4ef",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@d0c5310"
+      ],
+      "tagprovider-MQTT Transmission": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@567872a2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1f7ea882",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1f30ee69",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@2a47d1cd",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@10643d7f",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7a34ad49",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@626f57c0",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@76b23bf9",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@478c6f95"
+      ],
+      "tagprovider-Sample_Tags": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6f5a5eb4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4428aa95",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@339997aa",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6ea5e3de",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@65e490b2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6419e299",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1bc21d77",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5a38b6c2",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@1b18dc37"
+      ],
+      "tagprovider-System": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@224194ee",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@64aa92c4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@17f2624",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4c6dc5d3",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7aa26b8c",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4aaefaae",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3218abd9",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@10f9b314",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@79ee548c"
+      ],
+      "tagprovider-default": [
+        "com.inductiveautomation.ignition.common.BasicMetricValue@126ef3e7",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3d7dad50",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@4ca126e9",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@47861f50",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@6fa7288f",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@3fe01f06",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@7ab3e07d",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@d381ce4",
+        "com.inductiveautomation.ignition.common.BasicMetricValue@5b8dae9c"
+      ]
+    },
+    "red_1": {
+      "historyLevel": "Full",
+      "primary": {
+        "activity": "Active",
+        "ip": "10.220.1.10",
+        "name": "Ignition-ARSRVG031",
+        "role": "Master"
+      },
+      "projectState": "Good",
+      "secondary": {
+        "ip": "10.220.1.13",
+        "name": "Ignition-ARSRVG031",
+        "status": "Connected"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.azure_data": {
+      "binding": {
+        "config": {
+          "expression": "now(1000)"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "    now \u003d system.date.now()\n\n    today530 \u003d system.date.setTime(now, 5, 30, 0)\n\n    if now.before(today530):\n        start \u003d system.date.addDays(today530, -1)\n    else:\n        start \u003d today530\n    \n    agents \u003d [\"AREML_Test\", \"CD2_Test\"]\n\n    data \u003d []\n\n    for agent in agents:\n\n        base \u003d \"[Azure Injector]Azure Injector Info/%s/\" % agent\n\n        livePaths \u003d [\n            base + \"Online\",\n            base + \"Messages Queued\",\n            base + \"Messages Per Second\",\n            base + \"Bytes Per Second\",\n            base + \"Online DateTime\",\n            base + \"Offline DateTime\"\n        ]\n\n        qv \u003d system.tag.readBlocking(livePaths)\n\n        online \u003d bool(qv[0].value)\n        queued \u003d qv[1].value if qv[1].quality.isGood() else 0\n        msgPerSec \u003d qv[2].value if qv[2].quality.isGood() else 0\n        bytesPerSec \u003d qv[3].value if qv[3].quality.isGood() else 0\n        onlineDT \u003d qv[4].value if qv[4].quality.isGood() else None\n        offlineDT \u003d qv[5].value if qv[5].quality.isGood() else None\n\n        hist \u003d system.tag.queryTagHistory(\n            paths\u003d[\n                base + \"Messages Pushed\",\n                base + \"Messages Failed\"\n            ],\n            startDate\u003dstart,\n            endDate\u003dnow,\n            returnSize\u003d-1,\n            returnFormat\u003d\"Wide\"\n        )\n\n        py \u003d hist #system.dataset.toPyDataSet(hist)\n\n        pushedToday \u003d 0\n        failedToday \u003d 0\n\n        if len(py) \u003e 1:\n\n            pushCol \u003d \"Azure Injector Info/%s/Messages Pushed\" % agent\n            failCol \u003d \"Azure Injector Info/%s/Messages Failed\" % agent\n\n            firstPush \u003d py[0][pushCol] or 0\n            lastPush \u003d py[len(py)-1][pushCol] or 0\n\n            firstFail \u003d py[0][failCol] or 0\n            lastFail \u003d py[len(py)-1][failCol] or 0\n\n            pushedToday \u003d int(lastPush - firstPush)\n            failedToday \u003d int(lastFail - firstFail)\n\n        data.append({\n            \"Agent\": agent,\n            \"Status\": \"Online\" if online else \"Offline\",\n            \"MessagesToday\": pushedToday,\n            \"FailedToday\": failedToday,\n            \"Queued\": queued,\n            \"MessagesPerSecond\": round(float(msgPerSec), 2),\n            \"BytesPerSecond\": round(float(bytesPerSec), 2),\n            \"LastOnline\": onlineDT,\n            \"LastOffline\": offlineDT\n        })\n\n    return data",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.key": {
+      "binding": {
+        "config": {
+          "expression": "now(1200)"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "\timport math\n\t\n\tdef safeLong(value):\n\t    try:\n\t        if value is None:\n\t            return 0\n\t        return long(value)\n\t    except:\n\t        return 0\n\t\n\tdef getFirstLast(pyData, column, rowCount):\n\t    first \u003d 0\n\t    last \u003d 0\n\t    for i in range(rowCount):\n\t        v \u003d pyData[i][column]\n\t        if v is not None:\n\t            first \u003d safeLong(v)\n\t            break\n\t    for i in range(rowCount - 1, -1, -1):\n\t        v \u003d pyData[i][column]\n\t        if v is not None:\n\t            last \u003d safeLong(v)\n\t            break\n\t    return first, last\n\t\n\tdef qOk(qv):\n\t    \"\"\"True if a qualified value exists and its quality is good.\"\"\"\n\t    try:\n\t        return qv is not None and qv.quality is not None and qv.quality.isGood()\n\t    except:\n\t        return False\n\t\n\tnow \u003d system.date.now()\n\ttoday530 \u003d system.date.setTime(now, 5, 30, 0)\n\tif now.before(today530):\n\t    start \u003d system.date.addDays(today530, -2)\n\telse:\n\t    start \u003d today530\n\t\n\tagents \u003d [\"AREML_Test\", \"CD2_Test\"]\n\theaders \u003d [\n\t    \"Tag Agent\", \"Status\", \"Messages Today\", \"Failed Today\",\n\t    \"Bytes Today (MB)\", \"Azure Usage\", \"Queue\", \"Msg/sec\",\n\t    \"Bytes/sec\", \"Last Online\", \"Last Offline\"\n\t]\n\t\n\tliveSuffixes \u003d [\n\t    \"Online\", \"Messages Queued\", \"Messages Per Second\",\n\t    \"Bytes Per Second\", \"Online DateTime\", \"Offline DateTime\"\n\t]\n\thistSuffixes \u003d [\"Messages Pushed\", \"Messages Failed\", \"Bytes Pushed\"]\n\t\n\tdef basePath(agent):\n\t    return \"[Azure Injector]Azure Injector Info/%s/\" % agent\n\t\n\trows \u003d []\n\t\n\t# ---- Live tag reads: readBlocking won\u0027t throw for missing tags, it just\n\t# returns Bad-quality qualified values, so this part is already \"safe\".\n\t# We still guard it in case the provider itself is unavailable in dev. ----\n\tlivePaths \u003d []\n\tfor agent in agents:\n\t    b \u003d basePath(agent)\n\t    livePaths.extend([b + s for s in liveSuffixes])\n\t\n\ttry:\n\t    liveResults \u003d system.tag.readBlocking(livePaths)\n\texcept:\n\t    liveResults \u003d [None] * len(livePaths)\n\t\n\t# ---- History query: THIS is what typically throws in dev when the tags\n\t# don\u0027t exist / historian isn\u0027t configured. Wrap it and fall back to\n\t# an empty PyDataSet so downstream code just sees \"no history rows\". ----\n\thistPaths \u003d []\n\tfor agent in agents:\n\t    b \u003d basePath(agent)\n\t    histPaths.extend([b + s for s in histSuffixes])\n\t\n\tpy \u003d None\n\trowCount \u003d 0\n\ttry:\n\t    hist \u003d system.tag.queryTagHistory(\n\t        paths\u003dhistPaths,\n\t        startDate\u003dstart,\n\t        endDate\u003dnow,\n\t        returnSize\u003d-1,\n\t        returnFormat\u003d\"Wide\"\n\t    )\n\t    py \u003d hist #system.dataset.toPyDataSet(hist)\n\t    rowCount \u003d len(py)\n\texcept:\n\t    py \u003d None\n\t    rowCount \u003d 0\n\t\n\tfor i, agent in enumerate(agents):\n\t    liveOffset \u003d i * len(liveSuffixes)\n\t    chunk \u003d liveResults[liveOffset:liveOffset + len(liveSuffixes)]\n\t    online, queued, mps, bps, onlineDt, offlineDt \u003d chunk\n\t\n\t    # If the \"Online\" tag itself isn\u0027t good quality, treat the whole\n\t    # agent as unavailable (dev environment) and skip it -\u003e empty rows.\n\t    if not qOk(online):\n\t        continue\n\t\n\t    pushCol \u003d \"Azure Injector Info/%s/Messages Pushed\" % agent\n\t    failCol \u003d \"Azure Injector Info/%s/Messages Failed\" % agent\n\t    bytesCol \u003d \"Azure Injector Info/%s/Bytes Pushed\" % agent\n\t\n\t    msgToday \u003d failToday \u003d bytesToday \u003d 0\n\t    if py is not None and rowCount \u003e 0:\n\t        try:\n\t            firstPush, lastPush \u003d getFirstLast(py, pushCol, rowCount)\n\t            firstFail, lastFail \u003d getFirstLast(py, failCol, rowCount)\n\t            firstBytes, lastBytes \u003d getFirstLast(py, bytesCol, rowCount)\n\t            msgToday \u003d max(0, lastPush - firstPush)\n\t            failToday \u003d max(0, lastFail - firstFail)\n\t            bytesToday \u003d max(0, lastBytes - firstBytes)\n\t        except:\n\t            msgToday \u003d failToday \u003d bytesToday \u003d 0\n\t\n\t    bytesMB \u003d round(bytesToday / 1024.0 / 1024.0, 2)\n\t    azureUsage \u003d int(math.ceil(bytesToday / 4096.0))\n\t\n\t    rows.append([\n\t        agent,\n\t        \"Online\" if online.value else \"Offline\",\n\t        msgToday,\n\t        failToday,\n\t        bytesMB,\n\t        azureUsage,\n\t        queued.value if qOk(queued) else 0,\n\t        round(float(mps.value), 2) if qOk(mps) and mps.value is not None else 0.0,\n\t        round(float(bps.value), 2) if qOk(bps) and bps.value is not None else 0.0,\n\t        onlineDt.value if qOk(onlineDt) else None,\n\t        offlineDt.value if qOk(offlineDt) else None\n\t    ])\n\t\n\treturn system.dataset.toDataSet(headers, rows)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.key_1": {
+      "binding": {
+        "config": {
+          "expression": "now(2000)"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "\timport math\n\t\n\tdef safeLong(value):\n\t    try:\n\t        if value is None:\n\t            return 0\n\t        return long(value)\n\t    except:\n\t        return 0\n\t\n\tdef getFirstLast(pyData, column, rowCount):\n\t    \"\"\"Single indexed scan from each end instead of reversed(list(pyData)).\"\"\"\n\t    first \u003d 0\n\t    last \u003d 0\n\t    for i in range(rowCount):\n\t        v \u003d pyData[i][column]\n\t        if v is not None:\n\t            first \u003d safeLong(v)\n\t            break\n\t    for i in range(rowCount - 1, -1, -1):\n\t        v \u003d pyData[i][column]\n\t        if v is not None:\n\t            last \u003d safeLong(v)\n\t            break\n\t    return first, last\n\t\n\tnow \u003d system.date.now()\n\ttoday530 \u003d system.date.setTime(now, 5, 30, 0)\n\tif now.before(today530):\n\t    start \u003d system.date.addDays(today530, -2)\n\telse:\n\t    start \u003d today530\n\t\n\tagents \u003d [\"AREML_Test\", \"CD2_Test\"]\n\theaders \u003d [\n\t    \"Tag Agent\", \"Status\", \"Messages Today\", \"Failed Today\",\n\t    \"Bytes Today (MB)\", \"Azure Usage\", \"Queue\", \"Msg/sec\",\n\t    \"Bytes/sec\", \"Last Online\", \"Last Offline\"\n\t]\n\t\n\t# ---- Build paths once for ALL agents, then do ONE history query and ONE live read ----\n\tliveSuffixes \u003d [\n\t    \"Online\", \"Messages Queued\", \"Messages Per Second\",\n\t    \"Bytes Per Second\", \"Online DateTime\", \"Offline DateTime\"\n\t]\n\thistSuffixes \u003d [\"Messages Pushed\", \"Messages Failed\", \"Bytes Pushed\"]\n\t\n\tdef basePath(agent):\n\t    return \"[Azure Injector]Azure Injector Info/%s/\" % agent\n\t\n\tlivePaths \u003d []\n\thistPaths \u003d []\n\tfor agent in agents:\n\t    b \u003d basePath(agent)\n\t    livePaths.extend([b + s for s in liveSuffixes])\n\t    histPaths.extend([b + s for s in histSuffixes])\n\t\n\tliveResults \u003d system.tag.readBlocking(livePaths)\n\t\n\thist \u003d system.tag.queryTagHistory(\n\t    paths\u003dhistPaths,\n\t    startDate\u003dstart,\n\t    endDate\u003dnow,\n\t    returnSize\u003d-1,\n\t    returnFormat\u003d\"Wide\"\n\t)\n\tpy \u003d hist #system.dataset.toPyDataSet(hist)\n\trowCount \u003d len(py)\n\t\n\trows \u003d []\n\tfor i, agent in enumerate(agents):\n\t    liveOffset \u003d i * len(liveSuffixes)\n\t    online, queued, mps, bps, onlineDt, offlineDt \u003d liveResults[liveOffset:liveOffset + len(liveSuffixes)]\n\t\n\t    pushCol \u003d \"Azure Injector Info/%s/Messages Pushed\" % agent\n\t    failCol \u003d \"Azure Injector Info/%s/Messages Failed\" % agent\n\t    bytesCol \u003d \"Azure Injector Info/%s/Bytes Pushed\" % agent\n\t\n\t    msgToday \u003d failToday \u003d bytesToday \u003d 0\n\t    if rowCount \u003e 0:\n\t        firstPush, lastPush \u003d getFirstLast(py, pushCol, rowCount)\n\t        firstFail, lastFail \u003d getFirstLast(py, failCol, rowCount)\n\t        firstBytes, lastBytes \u003d getFirstLast(py, bytesCol, rowCount)\n\t        msgToday \u003d max(0, lastPush - firstPush)\n\t        failToday \u003d max(0, lastFail - firstFail)\n\t        bytesToday \u003d max(0, lastBytes - firstBytes)\n\t\n\t    bytesMB \u003d round(bytesToday / 1024.0 / 1024.0, 2)\n\t    azureUsage \u003d int(math.ceil(bytesToday / 4096.0))\n\t\n\t    rows.append([\n\t        agent,\n\t        \"Online\" if online.value else \"Offline\",\n\t        msgToday,\n\t        failToday,\n\t        bytesMB,\n\t        azureUsage,\n\t        queued.value or 0,\n\t        round(float(mps.value or 0), 2),\n\t        round(float(bps.value or 0), 2),\n\t        onlineDt.value,\n\t        offlineDt.value\n\t    ])\n\t\n\treturn system.dataset.toDataSet(headers, rows)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.red": {
+      "binding": {
+        "config": {
+          "expression": "now(1000)"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "\tfrom com.inductiveautomation.ignition.gateway import IgnitionGateway\n#\ts \u003d IgnitionGateway.get().getRedundancyManager().getSettings()\n#\t\n#\treturn {\n#\t    \"ganHost\": s.getGanHost(),\n#\t    \"ganPort\": s.getGanPort(),\n#\t    \"httpAddresses\": str(s.getHttpAddresses()),\n#\t    \"nodeRole\": str(s.getNodeRole()),\n#\t    \"standbyActivity\": str(s.getStandbyActivityLevel()),\n#\t    \"localInterface\": str(s.getLocalInterfaceBind())\n#\t}\n\trm \u003d IgnitionGateway.get().getRedundancyManager()\n\treturn rm.getMetrics()\n\n\n\n\n#\trm \u003d IgnitionGateway.get().getRedundancyManager()\n##\treturn dir(rm.getDirectSettings())\n#\treturn dir(rm.getSettings())\n\n\n\n\n\n\n\n#\treturn dir(rm)\n#\tresult \u003d {}\n#\t\n#\ttry:\n#\t    result[\"localAddress\"] \u003d str(rm.getLocalAddress())\n#\texcept:\n#\t    result[\"localAddress\"] \u003d None\n#\t\n#\ttry:\n#\t    result[\"peerAddress\"] \u003d str(rm.getPeerAddress())\n#\texcept:\n#\t    result[\"peerAddress\"] \u003d None\n#\t\n#\ttry:\n#\t    result[\"currentState\"] \u003d str(rm.getCurrentState())\n#\texcept:\n#\t    result[\"currentState\"] \u003d None\n#\t\n#\ttry:\n#\t    result[\"peerConnectionStatus\"] \u003d str(rm.getPeerConnectionStatus())\n#\texcept:\n#\t    result[\"peerConnectionStatus\"] \u003d None\n#\t\n#\ttry:\n#\t    result[\"peerSystemMap\"] \u003d dict(rm.getPeerSystemMap())\n#\texcept:\n#\t    try:\n#\t        result[\"peerSystemMap\"] \u003d str(rm.getPeerSystemMap())\n#\t    except:\n#\t        result[\"peerSystemMap\"] \u003d None\n#\t\n#\ttry:\n#\t    result[\"allHttpAddresses\"] \u003d [str(x) for x in rm.getAllHttpAddresses()]\n#\texcept:\n#\t    result[\"allHttpAddresses\"] \u003d None\n#\t\n#\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.red_1": {
+      "binding": {
+        "config": {
+          "expression": "now(1800)"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "\tfrom com.inductiveautomation.ignition.gateway import IgnitionGateway\n\timport re\n\t\n\trm \u003d IgnitionGateway.get().getRedundancyManager()\n\t\n\t# Local Gateway\n\tlocalName \u003d system.tag.readBlocking([\"[System]Gateway/SystemName\"])[0].value\n\tlocalIP \u003d rm.getLocalAddress()\n\t\n\t# Peer Gateway\n\tpeerName \u003d str(rm.getPeerAddress()).split(\":\")[-1]\n\t\n\tpeerStatus \u003d str(rm.getPeerConnectionStatus())\n\t\n\tm \u003d re.search(r\u0027peerId\u003d([^\\]]+)\u0027, peerStatus)\n\tpeerIP \u003d m.group(1) if m else \"\"\n\t\n\tconnected \u003d \"Connected\" if \"isConnected\u003dtrue\" in peerStatus else \"Disconnected\"\n\t\n\t# Current State\n\tstate \u003d str(rm.getCurrentState())\n\t\n\trole \u003d re.search(r\u0027Role\u003d([^,]+)\u0027, state)\n\tactivity \u003d re.search(r\u0027Activity level\u003d([^,]+)\u0027, state)\n\tprojectState \u003d re.search(r\u0027Project state\u003d([^,]+)\u0027, state)\n\thistoryLevel \u003d re.search(r\u0027History level\u003d([^,]+)\u0027, state)\n\t\n\treturn {\n\t    \"primary\": {\n\t        \"name\": localName,\n\t        \"ip\": localIP,\n\t        \"role\": role.group(1) if role else \"\",\n\t        \"activity\": activity.group(1) if activity else \"\"\n\t    },\n\t    \"secondary\": {\n\t        \"name\": peerName,\n\t        \"ip\": peerIP,\n\t        \"status\": connected\n\t    },\n\t    \"projectState\": projectState.group(1) if projectState else \"\",\n\t    \"historyLevel\": historyLevel.group(1) if historyLevel else \"\"\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "basis": "34px"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "basis": "400px"
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.custom.key_1"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "TagAgent",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Tag Agent"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Status",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Status"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "MessagesToday",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Delivery"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "FailedToday",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Failed Today"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "BytesToday(MB)",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "BytesToday(MB)"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "AzureUsage",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Azure Usage"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Queue",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Queue"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Msgpersec",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Msg / sec"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Bytespersec",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Bytes / sec"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY HH:mm:ss",
+              "editable": false,
+              "field": "LastOnline",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Last Online"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY HH:mm:ss",
+              "editable": false,
+              "field": "LastOffline",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Last Offline"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            }
+          ]
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

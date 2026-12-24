@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "Localhost_Read",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "e4632550caa21dd86337c1dbb00698875a355174b7afaf49245a9dfbcc6d4bd1",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Rohan",
+      "timestamp": "2026-12-04T06:29:09Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "lineId",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "previousPN",
+        "sqlType": 7
+      }
+    ]
+  }
+}

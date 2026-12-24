@@ -1,0 +1,1578 @@
+{
+  "custom": {
+    "key": "value",
+    "recipieOven": {
+      "$": [
+        "ds",
+        192,
+        1797425870696
+      ],
+      "$columns": [
+        {
+          "data": [
+            "SLI",
+            "SLI",
+            "SLI",
+            "SLI",
+            "STEAM",
+            "STEAM",
+            "STEAM",
+            "STEAM"
+          ],
+          "name": "Recipe",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Oven 1",
+            "Oven 2",
+            "Oven 24",
+            "Oven 3",
+            "Oven 21",
+            "Oven 23",
+            "Oven 25",
+            "Oven 26"
+          ],
+          "name": "Oven",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Dry",
+            "Dry",
+            "Dry",
+            "--",
+            "--",
+            "--",
+            "Loading",
+            "--"
+          ],
+          "name": "Stage",
+          "type": "String"
+        },
+        {
+          "data": [
+            1797405777111,
+            1797405787510,
+            1797405787866,
+            null,
+            null,
+            null,
+            1797413630714,
+            null
+          ],
+          "name": "Start",
+          "type": "Date"
+        },
+        {
+          "data": [
+            5.6,
+            5.6,
+            5.6,
+            null,
+            null,
+            null,
+            3.4,
+            null
+          ],
+          "name": "Hours",
+          "type": "Double"
+        }
+      ]
+    }
+  },
+  "params": {
+    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03"
+  },
+  "propConfig": {
+    "custom.devData": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027ABD2.KPI.Curing.getDeviations\u0027, 30000, {view.params.tagPath})"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.key": {
+      "persistent": true
+    },
+    "custom.recipieOven": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027ABD2.KPI.Curing.getRecipeOvenDataset\u0027, 5000, {view.params.tagPath})"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 900,
+      "width": 1900
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "title"
+                },
+                "props": {
+                  "style": {
+                    "color": "#FFFFFF",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "28px",
+                    "fontWeight": "700",
+                    "letterSpacing": "0.5px"
+                  },
+                  "text": "OVEN PROCESS · LIVE KPI"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "date"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateFormat(now(60000),\u0027dd-MMM-yyyy\u0027)"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#131c2e",
+                    "border": "1px solid #2a3a5c",
+                    "borderRadius": "14px",
+                    "color": "#cbd5e1",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "marginLeft": "12px",
+                    "padding": "4px 16px"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "shift"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]Shift/ShiftStartDate"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\n\n    try:\n        if value is None:\n            return \"No Shift\"\n\n        if not quality.isGood():\n            return \"No Shift\"\n\n        # Convert input to DateTime if it is a String\n        if isinstance(value, basestring):\n            value \u003d system.date.parse(\n                value,\n                \"MMM d, yyyy, h:mm:ss a\"\n            )\n\n        # Get hour from ShiftStart\n        hour \u003d system.date.getHour24(value)\n\n        # Identify shift\n        if 6 \u003c\u003d hour \u003c 14:\n            return \"Shift A - 06:00-14:00\"\n\n        elif 14 \u003c\u003d hour \u003c 22:\n            return \"Shift B - 14:00-22:00\"\n\n        else:\n            return \"Shift C - 22:00-06:00\"\n\n    except Exception as e:\n        return \"Error: \" + str(e)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#131c2e",
+                    "border": "1px solid #2a3a5c",
+                    "borderRadius": "14px",
+                    "color": "#cbd5e1",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "marginLeft": "12px",
+                    "padding": "4px 16px"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "all"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "t": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{t}/kpi_oven_count"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "\u0027All \u0027 + toStr(coalesce({value}, 0)) + \u0027 ovens\u0027",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#131c2e",
+                    "border": "1px solid #2a3a5c",
+                    "borderRadius": "14px",
+                    "color": "#cbd5e1",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "marginLeft": "12px",
+                    "padding": "4px 16px"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "headLeft"
+            },
+            "props": {
+              "alignItems": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "sample"
+                },
+                "props": {
+                  "style": {
+                    "color": "#6b7a99",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "11px",
+                    "fontWeight": "600",
+                    "letterSpacing": "1px"
+                  },
+                  "text": "SAMPLE DATA"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "dot"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#22c55e",
+                    "borderRadius": "50%",
+                    "height": "9px",
+                    "margin": "0 16px 0 6px",
+                    "width": "9px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "clock"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateFormat(now(1000),\u0027HH:mm:ss\u0027)"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "color": "#FFFFFF",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "34px",
+                    "fontWeight": "700"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "headRight"
+            },
+            "props": {
+              "alignItems": "center"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "marginBottom": "14px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "title"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "t": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{t}/kpi_oven_count"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "\u0027OVEN STATUS · \u0027 + toStr(coalesce({value}, 0)) + \u0027 OVENS\u0027",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "color": "#6b7a99",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "11px",
+                    "fontWeight": "600",
+                    "letterSpacing": "1.5px",
+                    "textTransform": "uppercase"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "running"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_running_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#4ade80",
+                        "label": "RUNNING"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "idle"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_idle_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#60a5fa",
+                        "label": "IDLE"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "down"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_down_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#f87171",
+                        "label": "DOWN"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "maint"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_maint_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#a78bfa",
+                        "label": "MAINT."
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "numbers"
+                },
+                "props": {
+                  "style": {
+                    "height": "52px",
+                    "marginTop": "4px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "ovenStatus"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#131c2e",
+                "borderColor": "#1f2b44",
+                "borderRadius": "4px",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "marginRight": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "title"
+                },
+                "props": {
+                  "style": {
+                    "color": "#6b7a99",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "11px",
+                    "fontWeight": "600",
+                    "letterSpacing": "1.5px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "RECIPE RUNNING"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "sli"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_sli_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "SLI"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "efb"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_efb_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "EFB"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "steam"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_steam_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "STEAM"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "numbers"
+                },
+                "props": {
+                  "style": {
+                    "height": "52px",
+                    "marginTop": "4px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "recipeRunning"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#131c2e",
+                "borderColor": "#1f2b44",
+                "borderRadius": "4px",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "marginRight": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "title"
+                },
+                "props": {
+                  "style": {
+                    "color": "#6b7a99",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "11px",
+                    "fontWeight": "600",
+                    "letterSpacing": "1.5px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "STAGE (WET \u003d STEAM / WATER)"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "load"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_load_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "LOAD"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "cure"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_cure_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "CURE"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "inter"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_inter_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "INTER"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "wet"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_wet_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "WET"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "dry"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_dry_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#FFFFFF",
+                        "label": "DRY"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "numbers"
+                },
+                "props": {
+                  "style": {
+                    "height": "52px",
+                    "marginTop": "4px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "stage"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#131c2e",
+                "borderColor": "#1f2b44",
+                "borderRadius": "4px",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "marginRight": "10px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "title"
+                },
+                "props": {
+                  "style": {
+                    "color": "#6b7a99",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "11px",
+                    "fontWeight": "600",
+                    "letterSpacing": "1.5px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "DEVIATIONS"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "devOvens"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_deviation_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#f59e0b",
+                        "label": "OVENS"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "devTotal"
+                    },
+                    "position": {
+                      "basis": "64px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.params.value": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "t": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{t}/kpi_deviation_count"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "coalesce({value}, 0)",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "color": "#f59e0b",
+                        "label": "DEVIATIONS"
+                      },
+                      "path": "Curing/Templates/NumberCard"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "numbers"
+                },
+                "props": {
+                  "style": {
+                    "height": "52px",
+                    "marginTop": "4px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "n"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px"
+                          },
+                          "text": "Temp"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "v"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "fontWeight": "700",
+                            "marginLeft": "4px"
+                          },
+                          "text": "0"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "d"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "margin": "0 6px"
+                          },
+                          "text": "·"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "f1"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "n"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px"
+                          },
+                          "text": "Humidity"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "v"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "fontWeight": "700",
+                            "marginLeft": "4px"
+                          },
+                          "text": "0"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "d"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "margin": "0 6px"
+                          },
+                          "text": "·"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "f2"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "n"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px"
+                          },
+                          "text": "Air flow"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "v"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "fontWeight": "700",
+                            "marginLeft": "4px"
+                          },
+                          "text": "0"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "d"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "margin": "0 6px"
+                          },
+                          "text": "·"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "f3"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "n"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px"
+                          },
+                          "text": "Cycle time"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "v"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "t": "{view.params.tagPath}"
+                                },
+                                "tagPath": "{t}/kpi_deviation_count"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "toStr(coalesce({value}, 0))",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "fontWeight": "700",
+                            "marginLeft": "4px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "d"
+                        },
+                        "position": {
+                          "display": false
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#94a3b8",
+                            "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                            "fontSize": "12px",
+                            "margin": "0 6px"
+                          },
+                          "text": "·"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "f4"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "footer"
+                },
+                "props": {
+                  "alignItems": "center",
+                  "style": {
+                    "marginTop": "6px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "deviations"
+            },
+            "position": {
+              "basis": "350px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#1a0f18",
+                "borderColor": "#5b1d2e",
+                "borderRadius": "4px",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "marginRight": "0px",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "kpiRow"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "height": "112px",
+            "marginBottom": "14px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ovenGrid"
+            },
+            "position": {
+              "basis": "0%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "expression": "runScript(\u0027ABD2.KPI.Curing.ovenList\u0027, 30000, {view.params.tagPath})"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "start",
+              "alignItems": "start",
+              "elementPosition": {
+                "basis": "calc((100% - 62px) / 7)",
+                "grow": 0,
+                "shrink": 0
+              },
+              "path": "Curing/Templates/OvenCard",
+              "style": {
+                "gap": "10px",
+                "overflowX": "hidden",
+                "overflowY": "auto"
+              },
+              "useDefaultViewWidth": false,
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "t"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#FFFFFF",
+                        "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                        "fontSize": "14px",
+                        "fontWeight": "700",
+                        "letterSpacing": "1.5px"
+                      },
+                      "text": "ACTIVE DEVIATIONS"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "c"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.devData.summary}"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                        "fontSize": "12px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "dh"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "backgroundColor": "#1f1118",
+                    "borderBottom": "1px solid #5b1d2e",
+                    "borderLeft": "3px solid #ef4444",
+                    "padding": "10px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "devList"
+                },
+                "position": {
+                  "basis": "0%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.devData.rows}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "alignContent": "start",
+                  "direction": "column",
+                  "elementPosition": {
+                    "grow": 0,
+                    "shrink": 0
+                  },
+                  "path": "Curing/Templates/DeviationRow",
+                  "style": {
+                    "overflowY": "auto"
+                  },
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              },
+              {
+                "meta": {
+                  "name": "legend"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "color": "#6b7a99",
+                    "fontFamily": "\u0027Barlow Condensed\u0027,\u0027Arial Narrow\u0027,Arial,sans-serif",
+                    "fontSize": "10px",
+                    "padding": "8px 14px",
+                    "whiteSpace": "pre-wrap"
+                  },
+                  "text": "T temperature · H humidity · A air flow · C cycle time\n▲ above / ▼ below set point · red \u003d deviation outside recipe profile"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "devPanel"
+            },
+            "position": {
+              "basis": "350px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#140d16",
+                "borderColor": "#5b1d2e",
+                "borderRadius": "4px",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "marginLeft": "12px",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "main"
+        },
+        "position": {
+          "basis": "0%",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0b1120",
+        "overflow": "hidden",
+        "padding": "16px 20px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

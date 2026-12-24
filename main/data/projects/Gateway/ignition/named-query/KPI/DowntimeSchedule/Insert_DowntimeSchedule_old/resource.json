@@ -1,0 +1,80 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "7f8495c1067eec39c10ce3d5d9fc56145f423b2bef42aac668014260ce045479",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "Sai",
+      "timestamp": "2026-11-26T14:31:37Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "line",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actionDate",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "userName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "A",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "B",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "C",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "subSectionKey",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sectionKey",
+        "sqlType": 2
+      }
+    ]
+  }
+}

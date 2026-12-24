@@ -1,0 +1,79 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "autoBatchEnabled": false,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "cacheUnit": "SEC",
+    "database": "CD_PMS",
+    "enabled": true,
+    "fallbackEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "line",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "A",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "B",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "C",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actionDate",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "userName",
+        "sqlType": 7
+      }
+    ],
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "type": "UpdateQuery",
+    "useMaxReturnSize": false,
+    "lastModification": {
+      "actor": "ign",
+      "timestamp": "2026-12-22T09:59:01Z"
+    }
+  }
+}

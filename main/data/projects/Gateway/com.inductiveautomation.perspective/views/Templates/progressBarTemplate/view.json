@@ -1,0 +1,187 @@
+{
+  "custom": {},
+  "params": {
+    "label": "A",
+    "max": 2,
+    "value": 6
+  },
+  "propConfig": {
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.max": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 28,
+      "width": 366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lblName"
+        },
+        "position": {
+          "basis": "28px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#ffffff",
+            "fontSize": "18px",
+            "fontWeight": "bold",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "progressBar"
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.max": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.max} \u003e 0, {view.params.max}, 1)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.max} \u003e 0, {view.params.value}, 0)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "bar": {
+            "color": "#22c55e",
+            "determinate": {
+              "style": {
+                "backgroundColor": "#22c55e",
+                "borderRadius": "3px"
+              }
+            },
+            "style": {
+              "backgroundColor": "#0b1220"
+            }
+          },
+          "style": {
+            "height": "18px"
+          },
+          "track": {
+            "determinate": {
+              "style": {
+                "backgroundColor": "#131c2b",
+                "borderRadius": "3px"
+              }
+            }
+          }
+        },
+        "type": "ia.display.progress"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lblCount"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.value"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#ffffff",
+                "fontSize": "16px",
+                "fontWeight": "bold",
+                "marginLeft": "10px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lblMax"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"/ \" + toStr({view.params.max})"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#8b95a7",
+                "fontSize": "14px",
+                "marginLeft": "3px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fcCounter"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "baseline",
+          "justify": "flex-end"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "style": {
+        "overflow": "hidden",
+        "padding": "2px 8px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

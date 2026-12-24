@@ -1,0 +1,22 @@
+INSERT INTO [dbo].[DowntimeTracker]    
+           ([SectionKey]
+           ,[SubSectionKey]
+           ,[LineKey]
+           ,[EquipmentKey]
+           ,[StartTime]
+           ,[EndTime]
+           ,[Shift]
+           ,[ItemCode]
+           ,[StdCycleTime]
+           ,[SourceID])
+     VALUES
+           (:Sectionkey
+           ,:SubsecKey
+           ,:LineKey
+           ,:EquipmentKey
+           ,:StartTime
+           ,:EndTime
+           ,:Shift
+           ,:ItemCode
+           ,:StdCycleTime
+           ,:SourceId)

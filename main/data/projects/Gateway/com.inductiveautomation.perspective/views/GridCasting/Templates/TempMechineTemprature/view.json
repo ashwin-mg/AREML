@@ -1,0 +1,202 @@
+{
+  "custom": {},
+  "params": {
+    "borderLeftColor": "blue",
+    "labelHeader": "LP 5-in-1",
+    "mechineSP": "M1 · SP 480±8°C",
+    "tempratureColor": "yellow",
+    "tempratureValue": "467C"
+  },
+  "propConfig": {
+    "params.borderLeftColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.labelHeader": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.mechineSP": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tempratureColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tempratureValue": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 63,
+      "width": 305
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblHeader"
+                },
+                "position": {
+                  "basis": "20px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.labelHeader"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "GridCard/GridCardHeader",
+                    "color": "#FFFFFF",
+                    "fontWeight": "700"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblMechineName"
+                },
+                "position": {
+                  "basis": "20px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.mechineSP"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "GridCard/GridCardHeader",
+                    "color": "#737e8b",
+                    "fontSize": "15px"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcMechine"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-evenly",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblTempValue"
+                },
+                "position": {
+                  "basis": "20px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "if(isNull({view.params.tempratureValue}) || toStr({view.params.tempratureValue}) \u003d \"\", \"0°C\", numberFormat({view.params.tempratureValue}, \"0\") + \"°C\")"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.textStyle.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.tempratureColor"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  },
+                  "textStyle": {
+                    "classes": "GridCard/GridCardValue"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcTemprature"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcMechineTemprature"
+        },
+        "position": {
+          "basis": "30px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.style.borderLeftColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.borderLeftColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderLeft": "5px solid #4747FF",
+        "borderLeftColor": "blue",
+        "classes": "GridCard/CardView",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

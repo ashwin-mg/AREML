@@ -1,0 +1,6 @@
+SELECT TOP 1
+       Operator
+FROM areml.dbo.CD2_PNTracking
+WHERE CYCLETIME = :CycleTime
+  AND Operator IS NOT NULL
+ORDER BY STARTTIME DESC;

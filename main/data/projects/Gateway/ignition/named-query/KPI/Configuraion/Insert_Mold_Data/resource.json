@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "09add958580c8e1753b8a16f480af2fc1d1f18d82e41309597992fa7210442df",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:19Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "battery_type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "cycle_time",
+        "sqlType": 5
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "line_id",
+        "sqlType": 3
+      }
+    ]
+  }
+}

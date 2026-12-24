@@ -1,0 +1,264 @@
+{
+  "custom": {},
+  "params": {
+    "line_status": "Running"
+  },
+  "propConfig": {
+    "params.line_status": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 192,
+      "width": 527
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lblStatus"
+        },
+        "position": {
+          "basis": "25%"
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if(upper({view.params.line_status})\u003d\u0027RUNNING\u0027,\r\nif(({view.params.line_values.kpi_line_uptime}\u003c 0.85) \u0026\u0026 ({view.params.line_values.kpi_line_uptime}\u003e\u003d0.75),\u0027#FFFF00\u0027,\r\nif(({view.params.line_values.kpi_line_uptime}\u003c 0.75),\u0027#FF0000\u0027,\u0027#00FF00\u0027)),\u0027#FF0000\u0027)"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "\"line Current Status : \"+{view.params.line_status}"
+              },
+              "overlayOptOut": true,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "red",
+            "borderBottomLeftRadius": "8px",
+            "borderBottomRightRadius": "8px",
+            "borderTopLeftRadius": "8px",
+            "borderTopRightRadius": "8px"
+          },
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblValue"
+                },
+                "position": {
+                  "basis": 200
+                },
+                "props": {
+                  "text": 47.21,
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "18pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText"
+                },
+                "position": {
+                  "basis": 200
+                },
+                "props": {
+                  "text": "Total Downtime (Min)",
+                  "textStyle": {
+                    "color": "#9CA3AF",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcTotalDowntime"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblValue"
+                },
+                "position": {
+                  "basis": 200
+                },
+                "props": {
+                  "text": 47.21,
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "18pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText"
+                },
+                "position": {
+                  "basis": 200
+                },
+                "props": {
+                  "text": "Planned Downtime (Min)",
+                  "textStyle": {
+                    "color": "#9CA3AF",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcPlannedDowntime"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblValue"
+                },
+                "position": {
+                  "basis": 200
+                },
+                "props": {
+                  "text": 47.21,
+                  "textStyle": {
+                    "color": "#ffffff",
+                    "fontSize": "18pt"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblText"
+                },
+                "position": {
+                  "basis": 200
+                },
+                "props": {
+                  "text": "Unplanned Downtime (Min)",
+                  "textStyle": {
+                    "color": "#9CA3AF",
+                    "fontSize": "12pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcUnplannedDowntime"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#001428",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "margin": "0.5rem",
+                "overflow": "visible",
+                "padding": "0.5rem",
+                "paddingLeft": "1rem"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcDowntime"
+        },
+        "position": {
+          "basis": "75%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#002142",
+        "borderBottomLeftRadius": "8px",
+        "borderBottomRightRadius": "8px",
+        "borderTopLeftRadius": "8px",
+        "borderTopRightRadius": "8px",
+        "color": "#ffffff",
+        "padding": "16px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

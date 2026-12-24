@@ -1,0 +1,10 @@
+--SELECT STRING_AGG(mold_id, ',') AS MoldList
+--FROM (
+    --SELECT DISTINCT TOP (3) A.mold_id
+    --FROM [areml].[dbo].[PNTRACKING] B
+    --INNER JOIN ItemCodeToLine A
+     --   ON A.item_code = B.PARTNUMBER
+   -- WHERE B.LineID = :Line
+    --  AND A.mold_id <> :Mold
+  --  ORDER BY A.mold_id
+--) T;

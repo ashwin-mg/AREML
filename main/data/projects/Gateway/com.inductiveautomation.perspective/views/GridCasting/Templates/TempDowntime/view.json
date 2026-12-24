@@ -1,0 +1,249 @@
+{
+  "custom": {},
+  "params": {
+    "MechineNames": [
+      "GC-03",
+      "GC-07"
+    ],
+    "header": "Ladle nozzle blokage",
+    "minutes": 74,
+    "rank": 1,
+    "totalMinutes": ""
+  },
+  "propConfig": {
+    "params.MechineNames": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.header": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.minutes": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rank": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.totalMinutes": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 74,
+      "width": 399
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lblRank"
+            },
+            "position": {
+              "basis": "30px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.rank"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "GridCard/GridCardValue",
+                "color": "#FFFFFF"
+              },
+              "textStyle": {
+                "fontWeight": "600",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblReason"
+                },
+                "position": {
+                  "basis": "20px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.header"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "GridCard/GridCardValue"
+                  },
+                  "textStyle": {
+                    "fontSize": "15px"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblMachines"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.MechineNames"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value is None:\n\t\treturn \u0027\u0027\n\tif isinstance(value, basestring):\n\t\treturn value\n\treturn \u0027, \u0027.join([str(x) for x in value])",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "GridCard/GridCardHeader"
+                  },
+                  "textStyle": {
+                    "color": "#737e8b",
+                    "fontSize": "12px"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Progress"
+                },
+                "position": {
+                  "basis": "10px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.max": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.totalMinutes"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.minutes}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "bar": {
+                    "color": "#FF0000"
+                  },
+                  "style": {
+                    "marginBottom": "1px"
+                  },
+                  "track": {
+                    "color": "#808080"
+                  }
+                },
+                "type": "ia.display.progress"
+              }
+            ],
+            "meta": {
+              "name": "fcDowntimeReason"
+            },
+            "position": {
+              "basis": "30px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "lblMinutes"
+            },
+            "position": {
+              "basis": "80px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.minutes"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "GridCard/GridCardValue"
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fcDowntime"
+        },
+        "position": {
+          "basis": "60px",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "marginLeft": "10px",
+            "marginRight": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderTopColor": "#808080",
+        "borderTopStyle": "solid",
+        "borderTopWidth": "1px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

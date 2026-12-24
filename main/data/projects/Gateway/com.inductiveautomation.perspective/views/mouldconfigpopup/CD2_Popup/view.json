@@ -1,0 +1,200 @@
+{
+  "custom": {
+    "fileData": ""
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.fileData \u003d\u0027\u0027"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "From": ""
+  },
+  "propConfig": {
+    "custom.fileData": {
+      "persistent": true
+    },
+    "params.From": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 708
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Upload Files"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "file": "value",
+          "fileName": "value",
+          "uploadedFile": "com.inductiveautomation.perspective.gateway.components.common.UploadedFile@4eabe003"
+        },
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\n\tfile_data \u003d event.file.getBytes()\n\tself.view.custom.fileData \u003d file_data\n\tfile \u003d event.file\n\tself.custom.file \u003d file.getBytes()\n\tself.custom.fileName \u003d file.name.lower()\n\n#    try:\n#        data \u003d upload.getExcelData(file)\n#        \n#        system.db.execUpdate(\"SOP_AK/DisableMoldMatrix\")\n#        \n#        \n#        for row in data:\n#            params \u003d {\n#            \t\"ChangeOver_Type\":row[\"ChangeOver_Type\"],\n#            \t\"Mold_From\":row[\"Mold_From\"],\n#            \t\"Mold_To\":row[\"Mold_To\"]\n#            }\n#            system.db.execQuery(\"SOP_AK/InsertMoldMatrix\",params)\n#            system.perspective.print(row)\n#\n#    except Exception as e:\n#        system.perspective.print(\"Error: {}\".format(str(e)))"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#001428",
+            "classes": "",
+            "marginLeft": "15px",
+            "marginRight": "15px"
+          }
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "    logger \u003d system.util.getLogger(\u0027File Upload\u0027)\n    file_data \u003d self.view.custom.fileData\n    userName \u003d self.session.props.auth.user.userName\n    if file_data:\n    \tlogger.info(\"File received from user: \" + str(userName))\n    \tpayload \u003d {\"fileData\":file_data , \"userName\":userName}\n    \tsystem.perspective.sendMessage(messageType\u003d\u0027file_upload_Step\u0027,payload\u003dpayload)\n#    \tif self.view.params.From \u003d\u003d \u0027MoldMatrix\u0027:\n#\t\t\tsystem.perspective.sendMessage(messageType\u003d\u0027file_upload_Mold\u0027,payload\u003dpayload)\n#    \telif self.view.params.From \u003d\u003d \u0027Steps\u0027:\n#    \t\tsystem.perspective.sendMessage(messageType\u003d\u0027file_upload_Step\u0027,payload\u003dpayload)\n\t\t\n    \tsystem.perspective.closePopup(\u0027\u0027)\n    \tself.view.custom.fileData \u003d None\n    else:\n\t\tmessage \u003d \"Upload the File Properly\"\n\t\tsystem.perspective.openPopup(\u0027error\u0027,\u0027Popup/Error_Popup\u0027, params\u003d{\u0027Message\u0027: message})\n\t\tsystem.perspective.closePopup(\u0027\u0027)\n\t\treturn"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Upload",
+              "tooltip": {
+                "text": "Select Date to Upload"
+              }
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "!{this.props.enabled}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "Upload"
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "insertmoldmatrix",
+                  "pageScope": true,
+                  "script": "\t# Message Handler Script\n\n\tfile \u003d self.getChild(\"FileUpload\").custom.file\n\tfileName \u003d self.getChild(\"FileUpload\").custom.fileName\n\t\n\ttry:\n\t    if not file or not fileName:\n\t        system.perspective.print(\"No file selected\")\n\t        return\n\t\n\t    data \u003d upload.getExcelData(file, fileName)\n\t\n\t    if not data:\n\t        system.perspective.print(\"No data found in file\")\n\t        return\n\t\n\t    system.db.execUpdate(\"SOP_AK/DisableMoldMatrix\")\n\t\n\t    for row in data:\n\t        try:\n\t            params \u003d {\n\t                \"ChangeOver_Type\": str(row.get(\"ChangeOver_Type\", \"\")).strip(),\n\t                \"Mold_From\": str(row.get(\"Mold_From\", \"\")).strip(),\n\t                \"Mold_To\": str(row.get(\"Mold_To\", \"\")).strip()\n\t            }\n\t\n\t            if not params[\"Mold_From\"] or not params[\"Mold_To\"] or not params[\"ChangeOver_Type\"]:\n\t                continue\n\t\n\t            system.db.execQuery(\"SOP_AK/InsertMoldMatrix\", params)\n\t\n\t        except Exception as rowError:\n\t            system.perspective.print(\"Row error: {}\".format(str(rowError)))\n\t\n\t    system.perspective.closePopup(\"mouldUploadPopup\")\n\t\n\texcept Exception as e:\n\t    system.perspective.print(\"Error: {}\".format(str(e)))\n",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "insertmoldsteps",
+                  "pageScope": true,
+                  "script": "\tfile \u003d self.getChild(\"FileUpload\").custom.file\n\tfileName \u003d self.getChild(\"FileUpload\").custom.fileName\n\ttry:\n\t    if not file or not fileName:\n\t        system.perspective.print(\"No file selected\")\n\t        return\n\t    data \u003d upload.getExcelData(file, fileName)\n\t    if not data:\n\t        system.perspective.print(\"No data found in file\")\n\t        return\n\t    system.db.execUpdate(\"SOP_AK/DisableMoldsteps\")\n\t    for row in data:\n\t        try:\n\t            params \u003d {\n\t                \"ID\": int(row.get(\"ID\", 0)),\n\t                \"Changeover_Type\": str(row.get(\"Changeover_Type\", \"\")).strip(),\n\t                \"enabled\": int(row.get(\"enabled\", 1)),\n\t                \"Operator\": str(row.get(\"Operator\", \"\")).strip(),\n\t                \"Phase\": str(row.get(\"Phase\", \"\")).strip(),\n\t                \"Standard_Time_Mins\": float(row.get(\"Standard_Time_Mins\", 0)),\n\t                \"Step\": str(row.get(\"Step\", \"\")).strip()\n\t            }\n\t            if not params[\"Changeover_Type\"] or not params[\"Step\"]:\n\t                continue\n\t            system.db.execQuery(\"SOP_AK/InsertMoldMatrixSteps\", params)\n\t        except Exception as rowError:\n\t            system.perspective.print(\"Row error: {}\".format(str(rowError)))\n\t    system.perspective.closePopup(\"mouldUploadPopup\")\n\texcept Exception as e:\n\t    system.perspective.print(\"Error: {}\".format(str(e)))",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "draggable": true,
+                    "id": "mouldUploadPopup",
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "close",
+                    "viewPath": "mouldconfigpopup/Popup",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -196,7 +196,7 @@ class ShiftExcelWriter:
 
 async def discover_simulation_tags(client: Client, idx: int) -> list[tuple[str, object]]:
     """Browse Objects/Simulation/<Category>/<Tag> and return sorted (label, node) pairs."""
-    sim_node = await client.nodes.objects.get_child([f"{idx}:Simulation"])
+    sim_node = await client.nodes.objects.get_child_from_string(f"{idx}:Simulation")
     category_nodes = await sim_node.get_children()
     discovered: list[tuple[str, object]] = []
 

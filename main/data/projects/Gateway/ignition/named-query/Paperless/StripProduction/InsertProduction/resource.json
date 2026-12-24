@@ -1,0 +1,55 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "f242e0ff31bfb7a481523f6a97b543980eb93b13b127555d544f2403770dfba1",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "nikhil",
+      "timestamp": "2026-11-12T11:40:47Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "stripType",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "coilsProduced",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "targetCoils",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "operatingTime",
+        "sqlType": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,2609 @@
+{
+  "custom": {
+    "DownTimeType": [
+      {
+        "label": "Planned",
+        "value": "Planned"
+      },
+      {
+        "label": "Unplanned",
+        "value": "Unplanned"
+      }
+    ],
+    "DowntimeTypeSelected": "",
+    "FaultCodeSelected": null,
+    "FaultCodes": [],
+    "FaultkeySelected": 7,
+    "LossType": [],
+    "LossTypeSelected": "",
+    "RootCause": {
+      "$": [
+        "ds",
+        192,
+        1798085411302
+      ],
+      "$columns": [
+        {
+          "data": [],
+          "name": "value",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "label",
+          "type": "String"
+        }
+      ]
+    },
+    "RootCauseSelected": "",
+    "SelectedTableData": null,
+    "Table_data": [
+      {
+        "DowntimeType": "Planned",
+        "FaultCode": "PM",
+        "FaultKey": 111,
+        "LossType": "PM",
+        "RootCause": null,
+        "Serial_No": 1
+      },
+      {
+        "DowntimeType": "Planned",
+        "FaultCode": "NPD Trial",
+        "FaultKey": 112,
+        "LossType": "NPD Trial",
+        "RootCause": null,
+        "Serial_No": 2
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "No manpower",
+        "FaultKey": 113,
+        "LossType": "No manpower",
+        "RootCause": null,
+        "Serial_No": 3
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Change Over",
+        "FaultKey": 114,
+        "LossType": "Change Over",
+        "RootCause": "Process setting with setup Approval,Quality setup,Other,Robot Setting,Hot Runner Startup,Mold Change,Color Change,Insert Change - Offline,Insert Change - Online",
+        "Serial_No": 4
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Start up Losses",
+        "FaultKey": 115,
+        "LossType": "Start up Losses",
+        "RootCause": null,
+        "Serial_No": 5
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Waiting for Quality to be checked",
+        "FaultKey": 116,
+        "LossType": "Waiting for Quality to be checked",
+        "RootCause": null,
+        "Serial_No": 6
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Air/Power",
+        "FaultKey": 117,
+        "LossType": "Air/Power",
+        "RootCause": null,
+        "Serial_No": 7
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Break",
+        "FaultKey": 118,
+        "LossType": "Break",
+        "RootCause": null,
+        "Serial_No": 8
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Lack of Material",
+        "FaultKey": 119,
+        "LossType": "Lack of Material",
+        "RootCause": null,
+        "Serial_No": 9
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Material conveying issue",
+        "FaultKey": 120,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Blower Motor Failed,Vacuum Loss,Material Choked,Filter Blocked,Controller Failed,Valve Not Working,Other",
+        "Serial_No": 10
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Robot issue",
+        "FaultKey": 121,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Robot Not Catching the Part,Pendent Not working,Sub Arm not working,Main Arm not working,Traverse not working,Part Detection sensor failed,Other",
+        "Serial_No": 11
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "sprue picker issue",
+        "FaultKey": 122,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Gripper Damaged,Sensor not working,Sensor position disturbed,Sprue picker power supply failed,Pendent not working,Valve Not Working,Other",
+        "Serial_No": 12
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Auto loader not working",
+        "FaultKey": 123,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Hopper Damaged,Diverter valve failed,Filter damaged,Cylinder not working,Other",
+        "Serial_No": 13
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Hot runner problem",
+        "FaultKey": 124,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Mold Connectors loose,Heaters Shorted,Lump formed on manifold,Fuse failed,Thermocouple failed,Controller problem,Thermocouple opened,Other",
+        "Serial_No": 14
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "same post jig issue",
+        "FaultKey": 125,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Same post sensor not working,Limit switch disturbed,Cylinder failed,Alignment missed,Other",
+        "Serial_No": 15
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "printing screen damage",
+        "FaultKey": 126,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 16
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "robot remote not working",
+        "FaultKey": 127,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Communication Cable not working,Display problem,Program corrupted,Display Failure,Other",
+        "Serial_No": 17
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "positive insert change",
+        "FaultKey": 128,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 18
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "material spillage issue",
+        "FaultKey": 129,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 19
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "material block issue",
+        "FaultKey": 130,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 20
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "robo bush not properly inserting in mold",
+        "FaultKey": 131,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 21
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "MTC Temperature issue",
+        "FaultKey": 132,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 22
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Barrel temperature issue",
+        "FaultKey": 133,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Thermocouple Opened,Thermocouple Failed,Heater Failed,Heater Contactor Failed,SSR Failed,Lump Leakage,TC card failed,Other",
+        "Serial_No": 23
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "clamping issue",
+        "FaultKey": 134,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "DC Valve not working,IO Module Failed,Linear Scale disturbed,Linear Scale Failed,Clamping Cylinder issue,Traverse cylinders issue,Other",
+        "Serial_No": 24
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "motor off issue",
+        "FaultKey": 135,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": "Motor Over Load,Communication error,Over load relay problem,error in drive,Motor tripped,Other",
+        "Serial_No": 25
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Drive alarm",
+        "FaultKey": 136,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Drive failed,Drive fans not working,Pump failed,Communication error,Prs Transducer problem,Incoming Supply problem,Other",
+        "Serial_No": 26
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Lump Leakage issue",
+        "FaultKey": 137,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Nozzle Butting issue,Nozzle tip damaged,Sprue Bush Damaged,Locating problem,Lump drooling,Centering Problem,Temperature variation issue,Other",
+        "Serial_No": 27
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Printing issue",
+        "FaultKey": 138,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Display not working,Auto mode not working,Foot pedal not working,Screen is not getting down,Limit sensor not working,Control card failed,Other",
+        "Serial_No": 28
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Refilling issue",
+        "FaultKey": 139,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Valve Stuck/Not working,IO Module Failed,Ring plunger problem,Hydro motor problem,Back pressure valve problem,Foreign material contaminated,Other",
+        "Serial_No": 29
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Door issue",
+        "FaultKey": 140,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Limit switch not working,Gear motor problem,door drive alarm,redudant limit switch error,Wheels damaged,Other",
+        "Serial_No": 30
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "injection function not working",
+        "FaultKey": 141,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Direction valve problem,Analog card failed,Cylinder Seals damaged,Nozzle Blocked,Ring plunger broken,Pump failed,Other",
+        "Serial_No": 31
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "nozzle temperature issue",
+        "FaultKey": 142,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Nozzle heater failed,Thermocouple Opened,Thermocouple failed,Lump Leakage,SSR Failed,TC card failed,Other",
+        "Serial_No": 32
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Machine tripping issue",
+        "FaultKey": 143,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Display off,Main supply tripped,SMPS Failed,Cables Shorted,Other",
+        "Serial_No": 33
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "cushion variation issue",
+        "FaultKey": 144,
+        "LossType": "Machine Breakdown",
+        "RootCause": null,
+        "Serial_No": 34
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Oil pipe damage",
+        "FaultKey": 145,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Worn out,Crimping issue,Due to high oil pressure,Due to rubbing,Other",
+        "Serial_No": 35
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Ejection issue",
+        "FaultKey": 146,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Ejection Cylinder not working,Ejection plate not moving,Ejection rod broken,Ejector Pins Damaged,IO Card Problem,Ejector Linear scale Problem,Other",
+        "Serial_No": 36
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "convert alarm issue",
+        "FaultKey": 147,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Drive failed,Drive overloaded,Motor pump failed,Motor Failed,Drive over heated,Communication error,Other",
+        "Serial_No": 37
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "core sensor issue",
+        "FaultKey": 148,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Core Sensor disturbed,Core sensors failed,Core sensor cable damaged,Other",
+        "Serial_No": 38
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "lubrication issue",
+        "FaultKey": 149,
+        "LossType": "Machine Breakdown",
+        "RootCause": "grease level low,lubrication timeout,lubrication manifold blocked,Other",
+        "Serial_No": 39
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "mold safety alarm",
+        "FaultKey": 150,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Clamping value disturbed,Foreign Particles in mold,Parameters Changed,Clamping pressures low,High pressure clamping valve problem,Other",
+        "Serial_No": 40
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "bush sensing issue",
+        "FaultKey": 151,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Bush sensor damaged,Bush sensor disturbed,Bush sensor cable damaged,Bush sensor failed,Other",
+        "Serial_No": 41
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "oil leakage issue",
+        "FaultKey": 152,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Seals Damaged,oring Damaged,Hose Damaged,Metal Pipe crack,Other",
+        "Serial_No": 42
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Screen printing issue",
+        "FaultKey": 153,
+        "LossType": "Quality Breakdown",
+        "RootCause": "Display not working,Auto mode not working,Foot pedal not working,Screen is not getting down,Limit sensor not working,Control card failed,Other",
+        "Serial_No": 43
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "power trip issue",
+        "FaultKey": 154,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Main Supply Off,Cable Shorted,Motor winding failed,Contactor Failed,MCCB failed,MCCB Tripped,Other",
+        "Serial_No": 44
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "mold opening issue",
+        "FaultKey": 155,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Mold Opening pressure not developed,Directional control valve not working,DC supply problem,Mold Unlevel,Mold Pillar Broken/Bend,Linear Scale problem,Other",
+        "Serial_No": 45
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "auto line hole punching station sensor problem",
+        "FaultKey": 156,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Sensor damaged ,Sensor failed,Sensor cable damaged,Sensor position disturbed,Other",
+        "Serial_No": 46
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "nozzle blocking issue",
+        "FaultKey": 157,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Metal piece stuck in nozzle tip,Nozzle hole blocked,Other",
+        "Serial_No": 47
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "half shots issue",
+        "FaultKey": 158,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Sprue bush hole Blocked,Gate Point Blocked,Nozzle heater Failed,Mold overcooling,Injection not properly working,Backpressure Valve Problem,Other",
+        "Serial_No": 48
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "bush placement issue",
+        "FaultKey": 159,
+        "LossType": "Machine Breakdown",
+        "RootCause": null,
+        "Serial_No": 49
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "oil level low issue",
+        "FaultKey": 160,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Oil level low in tank,Oil level sensor error,Other",
+        "Serial_No": 50
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Line automation machine issue",
+        "FaultKey": 161,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Auto mode not working,Pick \u0026 place station problem,Stations not working,Sensor not working,Other",
+        "Serial_No": 51
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "oil temperature high issue",
+        "FaultKey": 162,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Cooling Line valve is in off condition,No water flow in cooling line,Water low pressure,Oil filtration motor failed,Other",
+        "Serial_No": 52
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "sensor adjustment",
+        "FaultKey": 163,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Sensor disturbed,Other",
+        "Serial_No": 53
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "dielectric testing failure",
+        "FaultKey": 164,
+        "LossType": "Machine Breakdown",
+        "RootCause": "PLC error,KV meter failed,HV transformer failed,Sensor is not working,Fuse failed,cable opened,Other",
+        "Serial_No": 54
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "pad printing issue",
+        "FaultKey": 165,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Pad printing station not moving,Sensor not ON,Air low,Other",
+        "Serial_No": 55
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "hopper side moving issue",
+        "FaultKey": 166,
+        "LossType": "Machine Breakdown",
+        "RootCause": null,
+        "Serial_No": 56
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Injection Unit Functioning Issue",
+        "FaultKey": 167,
+        "LossType": "Machine Breakdown",
+        "RootCause": null,
+        "Serial_No": 57
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "machine functions not working issue",
+        "FaultKey": 168,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Pump failed,Motor Failed,IO module failed,Program error,Proportional valve not working,Dc supply Issue,Other",
+        "Serial_No": 58
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "split nut sensor issue",
+        "FaultKey": 169,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Split nut sensor damaged,Sensor disturbed,Split sensor failed,Split nut fully closed,pancake position error,Other",
+        "Serial_No": 59
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "clamping problem [processes adjustment]",
+        "FaultKey": 170,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Low clamping process parameters issue ,High clamping pressure issue,Valve is not activated,tonnage issue,Other",
+        "Serial_No": 60
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Motor over load issue",
+        "FaultKey": 171,
+        "LossType": "Machine Breakdown",
+        "RootCause": null,
+        "Serial_No": 61
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "auto line deflashing station sensor issue",
+        "FaultKey": 172,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Sensor failed ,Sensor position error,Sensor cable damaged,Other",
+        "Serial_No": 62
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "bush picking issue",
+        "FaultKey": 173,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Fixture alignment disturbed,grippers damaged,Sensor not working,Bushes problem,Other",
+        "Serial_No": 63
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Oil filteration issue",
+        "FaultKey": 174,
+        "LossType": "Machine Breakdown",
+        "RootCause": "Oil filteration motor failed,Filteration pump failed,Filtration motor On relay failed,Filtration sensor error,Other",
+        "Serial_No": 64
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Component Flash issue",
+        "FaultKey": 175,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Parting line area,Moving parts area,Cavity splits matching area,Stripper insert matching area,Other",
+        "Serial_No": 65
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Water line issue",
+        "FaultKey": 176,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Air lock,Scaling forming,Wrong connection,Manifold blockage,Other",
+        "Serial_No": 66
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Water mark issue",
+        "FaultKey": 177,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Cooling nipple damage,Hitting Robo with water line,O ring Damage,Crack in insert,Other",
+        "Serial_No": 67
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "cover mold breakdown vent hole pin damage",
+        "FaultKey": 178,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Double shot,Core sensor not working,Side core miss alignment,Hydraulic cylender Mall functioning,Other",
+        "Serial_No": 68
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Runner Stuck up issue",
+        "FaultKey": 179,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Insufficient Draft Angle in Runner,Low Mold / Runner Plate Temperature,Poor Surface Finish or Damage in Runner,Incorrect Ejection System Design,Material-Related Issues,No Air Venting,Other",
+        "Serial_No": 69
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Cam shaft broken issue",
+        "FaultKey": 180,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Side core not in a position,Operator hand touching for miss alignment,Friction between Cam and side core,Lubrication not done,Other",
+        "Serial_No": 70
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "cavity stuck",
+        "FaultKey": 181,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Forign material contamination,Shot delay,Cold material entering in mold,Miss alignment of nozzle and sprue bush,Nozzle temp,Insufficient material,Other",
+        "Serial_No": 71
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "cavity vent hole pin broken issue",
+        "FaultKey": 182,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Double shot,Core sensor not working,Side core miss alignment,Hydraulic cylender Mall functioning,Other",
+        "Serial_No": 72
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "rib catching issue",
+        "FaultKey": 183,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Air vent,Pin holes forming in Rib area,Back pressure,Other",
+        "Serial_No": 73
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "mold pin damage issue",
+        "FaultKey": 184,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Double shot,Robo not taken runnuer,Flashes strucked in side core,Camping tonnage issue,Other",
+        "Serial_No": 74
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "stress mark issue",
+        "FaultKey": 185,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Polishing issue,More cooling,More Opening speed,More shot size,Ribs catching,In sufficient draft angle,Other",
+        "Serial_No": 75
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "side cam bend issue",
+        "FaultKey": 186,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Side core position change,Cam pin softness,Other",
+        "Serial_No": 76
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Rib cutting",
+        "FaultKey": 187,
+        "LossType": "Mold Breakdown",
+        "RootCause": "High Ejection Force,Double shot,Over-Packing / Excess Holding Pressure,Other",
+        "Serial_No": 77
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "gate point block issue",
+        "FaultKey": 188,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Raw material contamination,Wear and tear of Ring plunger,Cold material entering in sprue bush,Other",
+        "Serial_No": 78
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "bush rubbing/catching issue",
+        "FaultKey": 189,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Bush wall thickness variation,Double shot,Core pin bend,Bush Stuck up due to denting,Other",
+        "Serial_No": 79
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "core oil pipe changed",
+        "FaultKey": 190,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Not routing properly,Crushed between core and cavity,Threads worn out,Burst due to High oil pressure,Other",
+        "Serial_No": 80
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Running time Core support rod broken issue",
+        "FaultKey": 191,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Bolt broken issue,Threads worn out in rod,Miss alignment of cylender plates,Other",
+        "Serial_No": 81
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "vent pin damage",
+        "FaultKey": 192,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Double shot,Core sensor not working,Side core miss alignment,Hydraulic cylender Mall functioning,Other",
+        "Serial_No": 82
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "pin flash cutter damage and flash cleaning",
+        "FaultKey": 193,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Double shot,Core sensor not working,Side core miss alignment,Hydraulic cylender Mall functioning,Other",
+        "Serial_No": 83
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "air bubbles issue",
+        "FaultKey": 194,
+        "LossType": "Quality Breakdown",
+        "RootCause": "Air vent not sufficient,Process issue,Mold cooling issue,Temp issue,Other",
+        "Serial_No": 84
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "negative insert dent mark",
+        "FaultKey": 195,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Bush strucking,Miss handling while working,using  on moldMetal while working,Robo bolt falling between core and cavity,Other",
+        "Serial_No": 85
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "cavity rubbing issue",
+        "FaultKey": 196,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Friction between core and cavity,Due to sharp edges of mold splits,Burr forming between parting lines,Improper polishing,Other",
+        "Serial_No": 86
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "cavity catching",
+        "FaultKey": 197,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Forign material contamination,Shot delay,Cold material entering in mold,Miss alignment of nozzle and sprue bush,Nozzle temp,Insufficient material,Other",
+        "Serial_No": 87
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "rib damage",
+        "FaultKey": 198,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Air vent,Pin holes forming in Rib area,Back pressure,Other",
+        "Serial_No": 88
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "bush crushing issue",
+        "FaultKey": 199,
+        "LossType": "Mold Breakdown",
+        "RootCause": "Not suitable core pin,Double shot,More back pressure,Bush with flashs,Wrong bush inserting,Other",
+        "Serial_No": 89
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "bush flash issue",
+        "FaultKey": 200,
+        "LossType": "Quality Breakdown",
+        "RootCause": null,
+        "Serial_No": 90
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "corrosion mark issue",
+        "FaultKey": 201,
+        "LossType": "Quality Breakdown",
+        "RootCause": null,
+        "Serial_No": 91
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "black mark issue",
+        "FaultKey": 202,
+        "LossType": "Quality Breakdown",
+        "RootCause": null,
+        "Serial_No": 92
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "material issue",
+        "FaultKey": 203,
+        "LossType": "Quality Breakdown",
+        "RootCause": null,
+        "Serial_No": 93
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Other Loss",
+        "FaultKey": 204,
+        "LossType": "Mold Breakdown",
+        "RootCause": null,
+        "Serial_No": 94
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Other Loss",
+        "FaultKey": 205,
+        "LossType": "Quality Breakdown",
+        "RootCause": null,
+        "Serial_No": 95
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Other Loss",
+        "FaultKey": 206,
+        "LossType": "Machine Breakdown",
+        "RootCause": null,
+        "Serial_No": 96
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Other Loss",
+        "FaultKey": 207,
+        "LossType": "Auxillary Breakdown",
+        "RootCause": null,
+        "Serial_No": 97
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Other Loss",
+        "FaultKey": 208,
+        "LossType": "M/C Cleaning",
+        "RootCause": null,
+        "Serial_No": 98
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Lack of Skids",
+        "FaultKey": 209,
+        "LossType": "Lack of Packing Material",
+        "RootCause": null,
+        "Serial_No": 99
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Lack of Sumo Pallets",
+        "FaultKey": 210,
+        "LossType": "Lack of Packing Material",
+        "RootCause": null,
+        "Serial_No": 100
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Lack of Bins",
+        "FaultKey": 211,
+        "LossType": "Lack of Packing Material",
+        "RootCause": null,
+        "Serial_No": 101
+      },
+      {
+        "DowntimeType": "Planned",
+        "FaultCode": "Communication meeting/Open forums/Trainings/Mock drills",
+        "FaultKey": 212,
+        "LossType": "Communication meeting/Meeting",
+        "RootCause": null,
+        "Serial_No": 102
+      },
+      {
+        "DowntimeType": "Planned",
+        "FaultCode": "JH",
+        "FaultKey": 213,
+        "LossType": "JH",
+        "RootCause": null,
+        "Serial_No": 103
+      },
+      {
+        "DowntimeType": "Planned",
+        "FaultCode": "Any It realted  issue",
+        "FaultKey": 215,
+        "LossType": "IT  Issue",
+        "RootCause": null,
+        "Serial_No": 104
+      },
+      {
+        "DowntimeType": "Unplanned",
+        "FaultCode": "Machine is running, but downtime is showing.",
+        "FaultKey": 216,
+        "LossType": "Machine is running, but downtime is showing.",
+        "RootCause": "The data is not being received on the dashboard.",
+        "Serial_No": 105
+      }
+    ],
+    "deleteMode": true,
+    "update": false
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.FaultCodeSelected \u003d None\n\tself.getChild(\"root\").getChild(\"fc_dropdown\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_cancel_pb\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_footer\").position.display \u003d False\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.getChild(\"root\").getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\""
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Class": {
+      "persistent": true
+    },
+    "custom.DownTimeType": {
+      "persistent": true
+    },
+    "custom.DowntimeTypeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_downtime_type/dttype_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.FaultCodeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_fault_code/faultcode_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.FaultCodes": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "DowntimeType": "{view.custom.DowntimeTypeSelected}",
+            "LossType": "{view.custom.LossTypeSelected}",
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/FaultCodeConfiguration/Get_Faultcode",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.FaultkeySelected": {
+      "persistent": true
+    },
+    "custom.LossType": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "DowntimeType": "{view.custom.DowntimeTypeSelected}",
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/FaultCodeConfiguration/Get_LossType",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.LossTypeSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_Loss_Type/Loss_Type_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.RootCause": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "DowntimeType": "{view.custom.DowntimeTypeSelected}",
+            "FaultCode": "{view.custom.FaultCodeSelected}",
+            "LossType": "{view.custom.LossTypeSelected}",
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/FaultCodeConfiguration/Get_RootCause"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.RootCauseSelected": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/fc_dropdown/fc_root_cause/root_cause_dropdown.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.SelectedTableData": {
+      "binding": {
+        "config": {
+          "path": "/root/fc_Faultcode_table/faultcode_table.props.selection.data[0]"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.Sub_Class": {
+      "persistent": true
+    },
+    "custom.Table_data": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/FaultCodeConfiguration/Get_FaultcodeTable",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.deleteMode": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 768,
+      "width": 1366
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " CONFIGURATION \u003eFAULTCODE CONFIGURATION",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "props": {
+              "text": "FAULT CODE CONFIGURATION",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_0"
+        },
+        "position": {
+          "basis": "45PX",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1A4257",
+            "border": "1px solid #0E2337",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderRadius": "8px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "color": "#FFFFFF",
+            "display": "flex",
+            "fontWeight": "bold",
+            "height": "40px",
+            "justifyContent": "center",
+            "marginBottom": "10px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label",
+              "visible": false
+            },
+            "props": {
+              "text": "FAULT CODE",
+              "textStyle": {
+                "classes": "Header/KIOSK/sub_title2"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.RootCauseSelected \u003d None\n\tself.view.custom.update \u003d False\n\tself.view.custom.deleteMode \u003d False\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d True\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\t\n\n\t\n"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "icon": {
+                      "path": "material/add_circle"
+                    },
+                    "width": 20
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "ADD",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.update \u003d True\n\tself.view.custom.deleteMode \u003d False\n\t\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\t\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.getSibling(\"delete_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d False\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d True"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "edit_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/edit"
+                    }
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "EDIT",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.view.custom.RootCauseSelected \u003d None\n\tself.view.custom.update \u003d False\n\tself.view.custom.deleteMode \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_dropdown\").getChild(\"fc_fault_code\").getChild(\"faultcode_dropdown\").props.allowCustomOptions \u003d False\n\tself.getSibling(\"add_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.getSibling(\"edit_button\").props.textStyle.color \u003d \u0027#FFFFFF\u0027\n\tself.props.textStyle.color \u003d \u0027#000000\u0027\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"delete_button\").position.display \u003d True\n\tself.parent.parent.parent.getChild(\"fc_footer\").getChild(\"save_button\").position.display \u003d False\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "delete_button"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "icon": {
+                      "path": "material/delete"
+                    },
+                    "width": 20
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "DELETE",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tself.view.refreshBinding(\"custom.Table_data\")"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "refresh_button"
+                },
+                "position": {
+                  "basis": "120px"
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "icon": {
+                      "path": "material/refresh"
+                    },
+                    "width": 20
+                  },
+                  "style": {
+                    "borderBottomLeftRadius": "5px",
+                    "borderBottomRightRadius": "5px",
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": "5px",
+                    "borderTopRightRadius": "5px",
+                    "marginBottom": "2px",
+                    "marginRight": "10px",
+                    "marginTop": "2px",
+                    "outlineStyle": "none"
+                  },
+                  "text": "REFRESH",
+                  "textStyle": {
+                    "color": "#FFFFFF",
+                    "fontSize": 16
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tsystem.perspective.openPopup(\n\t\tid\u003d\"uploadpopup\",\n\t\tview\u003d\"CD_Operations/Popups/File_UploadPopup\",\n\t\tparams\u003d{},\n\t\tmodal\u003dTrue,\n\t\tshowCloseIcon\u003dFalse,\n\t\tDraggable\u003dFalse,\n\t\tbackgroundDismissible\u003dTrue\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_Upload",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "text": "Upload Configuration",
+                    "width": ""
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/cloud_upload",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook\n\tfrom java.io import ByteArrayOutputStream\n\timport system\n\n\twb \u003d XSSFWorkbook()\n\tsheet \u003d wb.createSheet(\"DowntimeFaultCodes\")\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tdata \u003d system.db.execQuery(\"CD_Operations/KPI/FaultCodeConfiguration/Get_FaultcodeTable\", {\"plant_id\": plantId})\n\n\theaders \u003d [\"Sl.No\", \"DowntimeType\", \"LossType\", \"FaultCode\", \"RootCause\"]\n\theaderRow \u003d sheet.createRow(0)\n\tfor i, h in enumerate(headers):\n\t\theaderRow.createCell(i).setCellValue(h)\n\n\trowIndex \u003d 1\n\tserial \u003d 1\n\tfor row in data:\n\t\texcelRow \u003d sheet.createRow(rowIndex)\n\t\texcelRow.createCell(0).setCellValue(serial)\n\t\texcelRow.createCell(1).setCellValue(str(row[\"DowntimeType\"] or \"\"))\n\t\texcelRow.createCell(2).setCellValue(str(row[\"LossType\"] or \"\"))\n\t\texcelRow.createCell(3).setCellValue(str(row[\"FaultCode\"] or \"\"))\n\t\texcelRow.createCell(4).setCellValue(str(row[\"RootCause\"] or \"\"))\n\t\trowIndex +\u003d 1\n\t\tserial +\u003d 1\n\n\toutput \u003d ByteArrayOutputStream()\n\twb.write(output)\n\tbytesData \u003d output.toByteArray()\n\tfileName \u003d system.date.format(system.date.now(), \u0027yyyyMMdd\u0027) + \"_DowntimeFaultCodes_Template.xlsx\"\n\tsystem.perspective.download(filename\u003dfileName, data\u003dbytesData)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon_Download",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom-left",
+                    "text": "Download Template",
+                    "width": ""
+                  }
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "path": "material/cloud_download",
+                  "style": {
+                    "cursor": "pointer",
+                    "padding": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "500px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_header_1"
+        },
+        "position": {
+          "basis": "45px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-between",
+          "style": {
+            "backgroundColor": "#1A4257",
+            "borderBottomLeftRadius": "5px",
+            "borderBottomRightRadius": "5px",
+            "borderStyle": "none",
+            "borderTopLeftRadius": "5px",
+            "borderTopRightRadius": "5px",
+            "borderWidth": 1,
+            "color": "#FFFFFF",
+            "fontWeight": "bold",
+            "margin": "1px",
+            "marginBottom": "10px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "key": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ID",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "ID"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubSectionName",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "50%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "title": "Section ID"
+                  },
+                  "justify": "center",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": "",
+                    "overflowWrap": "break-word",
+                    "textOverflow": "clip"
+                  },
+                  "visible": true,
+                  "width": 120
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "SubStation",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sub Section ID"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Equipment_ID",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Fault Code"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 50
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Downtime_Type",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "DownTime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": 80
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "Description",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Description"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "120%"
+                }
+              ]
+            },
+            "events": {
+              "component": {
+                "onRowClick": {
+                  "config": {
+                    "script": "\tvalue \u003d event.value\n\tself.view.custom.DowntimeTypeSelected\u003d value[\u0027DowntimeType\u0027]\n\tself.view.custom.LossTypeSelected \u003d value[\u0027LossType\u0027]\n\tself.view.custom.FaultCodeSelected \u003d value[\u0027FaultCode\u0027]\n\tself.view.custom.FaultkeySelected \u003d self.props.selection.data[0].FaultKey\n\tself.view.custom.RootCauseSelected \u003d [i.strip() for i in value[\u0027RootCause\u0027].split(\u0027,\u0027)] if value[\u0027RootCause\u0027] else None\n"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "faultcode_table"
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.Table_data"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "bodyStyle": {
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "padding": "10px",
+                "textOverflow": "clip"
+              },
+              "cells": {
+                "style": {
+                  "overflowWrap": "normal",
+                  "paddingRight": "5px"
+                }
+              },
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "Serial_No",
+                  "filter": {
+                    "enabled": false,
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Sl_no"
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 30
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "FaultKey",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "FaultKey"
+                  },
+                  "justify": "left",
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": false,
+                  "width": 100
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "DowntimeType",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "Downtime Type"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "100%"
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "LossType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "LossType"
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "FaultCode",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "FaultCode"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "80%"
+                },
+                {
+                  "align": "center",
+                  "editable": false,
+                  "field": "RootCause",
+                  "footer": {
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "title": "RootCause"
+                  },
+                  "justify": "left",
+                  "render": "string",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": false,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "visible": true,
+                  "width": "100%"
+                }
+              ],
+              "dragOrderable": false,
+              "emptyMessage": {
+                "noData": {
+                  "text": "No Open Tickets"
+                }
+              },
+              "headerStyle": {
+                "backgroundColor": "#1A4257",
+                "borderStyle": "none",
+                "color": "#FFF",
+                "fontSize": "16px",
+                "lineHeight": "30px",
+                "outlineStyle": "none",
+                "overflowX": "hidden",
+                "textAlign": "center"
+              },
+              "nullFormat": {
+                "includeNullStrings": true,
+                "nullFormatValue": "-",
+                "strict": true
+              },
+              "pager": {
+                "bottom": false,
+                "style": {
+                  "overflowX": "hidden"
+                }
+              },
+              "rows": {
+                "style": {
+                  "overflowWrap": "break-word",
+                  "overflowX": "hidden",
+                  "textOverflow": "clip"
+                }
+              },
+              "style": {
+                "borderStyle": "none",
+                "boxShadow": "2px 2px #D3D3D3",
+                "outlineStyle": "none",
+                "overflowWrap": "break-word",
+                "overflowX": "hidden",
+                "textOverflow": "clip"
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "fc_Faultcode_table"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "margin": "1px",
+            "marginLeft": "0px",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "padding": "1px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Downtime Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "dttype_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.DownTimeType"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Downtime Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_downtime_type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Loss Type"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "Loss_Type_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.LossType"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "placeholder": {
+                    "text": "Select Loss Type..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_Loss_Type"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Fault Code"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "faultcode_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.FaultCodes"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "placeholder": {
+                    "text": "Select Fault Code..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": null
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_fault_code"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "custom": {
+                  "text": "Root Cause"
+                },
+                "meta": {
+                  "name": "Markdown_0"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "custom.binding": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"\u003chtml\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e\" + {this.custom.text} + \"\u003c/span\u003e\u003cspan style\u003d\u0027color: red;\u0027\u003e*\u003c/span\u003e\u003cspan style\u003d\u0027color: white;\u0027\u003e:\u003c/span\u003e\u003c/div\u003e\u003c/html\u003e\"\r\n"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.binding"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "markdown": {
+                    "escapeHtml": false
+                  },
+                  "style": {
+                    "classes": "Components/KIOSK/label"
+                  }
+                },
+                "type": "ia.display.markdown"
+              },
+              {
+                "meta": {
+                  "name": "root_cause_dropdown"
+                },
+                "position": {
+                  "basis": "30px",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!{view.custom.deleteMode}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.options": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.RootCause"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "allowCustomOptions": true,
+                  "multiSelect": true,
+                  "placeholder": {
+                    "text": "Select Root Cause..."
+                  },
+                  "showClearIcon": true,
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fc_root_cause"
+            },
+            "position": {
+              "basis": "650px"
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "style": {
+                "marginLeft": "1%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_dropdown"
+        },
+        "position": {
+          "basis": "150px",
+          "display": false,
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start",
+          "style": {
+            "margin": "1px",
+            "padding": "1px"
+          },
+          "wrap": "wrap"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Close the dropdowns (editing options)\n\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_footer\").position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 10,
+                "borderBottomRightRadius": 10,
+                "borderTopLeftRadius": 10,
+                "borderTopRightRadius": 10
+              },
+              "text": "cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_cancel_pb"
+        },
+        "position": {
+          "basis": "50px",
+          "display": false
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "marginLeft": "10px",
+            "marginRight": "10px",
+            "marginTop": 0
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tfaultcode \u003d self.view.custom.FaultCodeSelected\n\tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\tlossType \u003d self.view.custom.LossTypeSelected\n\n\tif lossType is not None and faultcode is not None and dt_type is not None:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_Confirmation\",\n\t\t\ttitle\u003d\"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t\tmodal\u003dTrue\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "save_button"
+            },
+            "position": {
+              "basis": "200px",
+              "display": false
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "SAVE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "Save",
+                  "pageScope": true,
+                  "script": "\tlogger \u003d system.util.getLogger(\"FaultCodeConfiguration\")\n\tfaultcode \u003d self.view.custom.FaultCodeSelected\n\tdt_type \u003d self.view.custom.DowntimeTypeSelected\n\tloss_type \u003d self.view.custom.LossTypeSelected\n\trootCause \u003d \",\".join(self.view.custom.RootCauseSelected) if self.view.custom.RootCauseSelected else None\n\tFaultKey \u003d self.view.custom.FaultkeySelected\n\tupdate \u003d self.view.custom.update\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tuserName \u003d self.session.props.auth.user.userName\n\n\tif loss_type is not None and faultcode is not None and dt_type is not None:\n\t\tif not update:\n\t\t\tsystem.db.execUpdate(\"CD_Operations/KPI/FaultCodeConfiguration/Insert_Faultcode\", {\n\t\t\t\t\"plant_id\": plantId,\n\t\t\t\t\"FaultCode\": faultcode,\n\t\t\t\t\"DowntimeType\": dt_type,\n\t\t\t\t\"LossType\": loss_type,\n\t\t\t\t\"RootCause\": rootCause,\n\t\t\t\t\"username\": userName\n\t\t\t})\n\t\t\tlogger.info(\"Inserted fault code\")\n\t\telse:\n\t\t\tsystem.db.execUpdate(\"CD_Operations/KPI/FaultCodeConfiguration/Update_Faultcode\", {\n\t\t\t\t\"plant_id\": plantId,\n\t\t\t\t\"FaultCode\": faultcode,\n\t\t\t\t\"DowntimeType\": dt_type,\n\t\t\t\t\"LossType\": loss_type,\n\t\t\t\t\"RootCause\": rootCause,\n\t\t\t\t\"FaultKey\": FaultKey,\n\t\t\t\t\"username\": userName\n\t\t\t})\n\t\t\tlogger.info(\"Updated fault code\")\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please complete all required fields before submitting\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.RootCauseSelected \u003d None\n\tself.view.custom.FaultkeySelected \u003d None\n\tself.view.refreshBinding(\"custom.Table_data\")\n\tsystem.perspective.closePopup(\u0027\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tfaultKey \u003d self.view.custom.FaultkeySelected\n\n\tif faultKey is not None:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027deleteconfirmation\u0027,\n\t\t\t\"CD_Operations/Popups/delete_Confirmation\",\n\t\t\tparams\u003d{\"message_handler\": \"delete\"},\n\t\t\ttitle\u003d\"Confirmation\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please select the record for deleting.\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "delete_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "DELETE",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "delete",
+                  "pageScope": true,
+                  "script": "\tfaultKey \u003d self.view.custom.FaultkeySelected\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tif faultKey is not None:\n\t\tsystem.db.execUpdate(\"CD_Operations/KPI/FaultCodeConfiguration/Delete_Faultcode\", {\n\t\t\t\"FaultKey\": faultKey,\n\t\t\t\"plant_id\": plantId,\n\t\t\t\"updated_by\":self.session.props.auth.user.userName\n\t\t})\n\telse:\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027warning\u0027,\n\t\t\t\"CD_Operations/Popups/DTTracker_warning\",\n\t\t\tparams\u003d{\"Message\": \"Please select the record for deleting.\"},\n\t\t\ttitle\u003d\"Warning\",\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tmodal\u003dTrue\n\t\t)\n\tself.view.custom.FaultkeySelected \u003d None\n\tself.view.refreshBinding(\"custom.Table_data\")\n\tsystem.perspective.closePopup(\u0027deleteconfirmation\u0027)",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Clear the selected data\n\tself.view.custom.DowntimeTypeSelected \u003d None\n\tself.view.custom.FaultCodeSelected \u003d None\n\tself.view.custom.LossTypeSelected \u003d None\n\tself.view.custom.RootCause \u003d None"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_button"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "CLEAR",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\t# Close the dropdowns (editing options)\n\tself.parent.parent.getChild(\"fc_dropdown\").position.display \u003d False\n\tself.parent.position.display \u003d False\n\tself.parent.parent.getChild(\"fc_footer\").position.display \u003d False\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"add_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\tself.parent.parent.getChild(\"fc_header_1\").getChild(\"FlexContainer\").getChild(\"delete_button\").props.textStyle.color \u003d \"#FFFFFF\"\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "cancel_pb"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "5px",
+                "borderBottomRightRadius": "5px",
+                "borderStyle": "none",
+                "borderTopLeftRadius": "5px",
+                "borderTopRightRadius": "5px",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "outlineStyle": "none"
+              },
+              "text": "CANCEL",
+              "textStyle": {
+                "fontSize": 18
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginTop": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "backgroundColor": "#001428",
+        "padding": 10
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "file_upload",
+          "pageScope": true,
+          "script": "\tfileData \u003d payload[\"fileData\"]\n\tuserName \u003d payload[\"userName\"]\n\tplantId \u003d self.session.custom.cdPlant.PlantKey\n\tCD_Operations.FileUpload.uploadDowntimeFaultCode(fileData, userName, plantId)\n\tself.view.refreshBinding(\"custom.Table_data\")",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

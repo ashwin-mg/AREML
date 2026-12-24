@@ -1,0 +1,534 @@
+{
+  "custom": {
+    "DowntimeType": {
+      "$": [
+        "ds",
+        192,
+        1797934842691
+      ],
+      "$columns": [
+        {
+          "data": [],
+          "name": "Type",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "id",
+          "type": "Integer"
+        }
+      ]
+    },
+    "delete": []
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.delete \u003d []\n\tself.getChild(\"root\").getChild(\"fc_Select\").getChild(\"dd_Reason\").props.value \u003d \u0027\u0027"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.DowntimeType": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "plant_id": "{session.custom.cdPlant.PlantKey}"
+          },
+          "queryPath": "CD_Operations/KPI/DowntimeSchedule/Get_PlannedScheduleType"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.delete": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 708
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Add Planned Downtime Type"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "dd_Shift"
+            },
+            "position": {
+              "basis": "30%",
+              "display": false,
+              "grow": 1
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "options": [
+                {
+                  "label": "Shift A",
+                  "value": "Shift A"
+                },
+                {
+                  "label": "Shift B",
+                  "value": "Shift B"
+                },
+                {
+                  "label": "Shift C",
+                  "value": "Shift C"
+                }
+              ],
+              "placeholder": {
+                "text": "Select Shift"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "text": "Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "dd_Reason"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.DowntimeType"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\toptions \u003d []\n\tfor option in value.getColumnAsList(0):\n\t\toptions.append({\u0027value\u0027:option,\u0027label\u0027:option})\n\treturn options",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "dropdownOptionStyle": {
+                "backgroundColor": "#001428",
+                "color": "#D5D5D5",
+                "fontWeight": "bold"
+              },
+              "placeholder": {
+                "text": "Select Downtime Type"
+              },
+              "style": {
+                "backgroundColor": "transparent",
+                "borderBottomLeftRadius": "8px",
+                "borderBottomRightRadius": "8px",
+                "borderTopLeftRadius": "8px",
+                "borderTopRightRadius": "8px",
+                "color": "#FFFFFF",
+                "fontSize": "20px",
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "fc_Select"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.custom.DowntimeType"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Type",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": false,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "id",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Delete"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "view",
+              "resizable": false,
+              "sort": "none",
+              "sortable": false,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {
+                "deleteMessage": "DeleteReason",
+                "edit": false
+              },
+              "viewPath": "Template/EditDeleteTemplate",
+              "visible": true,
+              "width": ""
+            }
+          ],
+          "pager": {
+            "bottom": false
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "DeleteReason",
+              "pageScope": true,
+              "script": "\t# implement your handler here\n\trowData \u003d payload.get(\u0027rowData\u0027)\n\trow_id \u003d rowData.get(\u0027id\u0027) \n\tdelete  \u003d self.view.custom.delete\n\tdelete.append(row_id)",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\ttry:\n\t\tnew_type \u003d self.parent.parent.getChild(\"fc_Select\").getChild(\"dd_Reason\").props.value\n\t\tuserName \u003d self.session.props.auth.user.userName\n\t\tplantKey \u003d self.session.custom.cdPlant.PlantKey\n\t\texisting \u003d self.view.custom.DowntimeType.getColumnAsList(0)\n\t\tif new_type and new_type not in existing:\n\t\t\tparams \u003d {\u0027plant_id\u0027: plantKey, \u0027type\u0027: new_type, \u0027userName\u0027: userName}\n\t\t\tsystem.db.execUpdate(\u0027CD_Operations/KPI/DowntimeSchedule/Insert_PlannedScheduleType\u0027, params)\n\t\tdelete \u003d self.view.custom.delete\n\t\tif delete:\n\t\t\tfor row_id in delete:\n\t\t\t\tsystem.db.execUpdate(\u0027CD_Operations/KPI/DowntimeSchedule/Update_PlannedScheduleType\u0027, {\u0027id\u0027: row_id, \u0027userName\u0027: userName})\n\t\tsystem.perspective.closePopup(\u0027\u0027)\n\texcept:\n\t\tpass"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Upload",
+              "tooltip": {
+                "text": "Select Date to Upload"
+              }
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "!{this.props.enabled}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "Save"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"fc_Select\").getChild(\"dd_Reason\").props.value \u003d \u0027\u0027\n\tself.view.custom.delete \u003d []"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Clear"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Clear"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\u0027\u0027)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

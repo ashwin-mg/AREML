@@ -1,0 +1,129 @@
+{
+  "custom": {},
+  "params": {
+    "delete": true,
+    "deleteMessage": "value",
+    "edit": true,
+    "rowData": "value"
+  },
+  "propConfig": {
+    "params.delete": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.deleteMessage": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.edit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowData": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 21,
+      "width": 40
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tRowData \u003d self.view.params.rowData\n\tpayload \u003d {\u0027rowData\u0027:RowData}\n\tsystem.perspective.sendMessage(\u0027data_populate\u0027, payload)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "iconEdit"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.edit"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "material/edit",
+          "style": {
+            "cursor": "pointer"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "DeleteConfirmation",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "type": "open",
+                "viewParams": {
+                  "message_handler": "{view.params.deleteMessage}",
+                  "params": "{view.params.rowData}"
+                },
+                "viewPath": "Popup/delete_Confirmation",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "iconDelete"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.delete"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "material/delete",
+          "style": {
+            "cursor": "pointer",
+            "marginLeft": "0.2rem"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center"
+    },
+    "type": "ia.container.flex"
+  }
+}

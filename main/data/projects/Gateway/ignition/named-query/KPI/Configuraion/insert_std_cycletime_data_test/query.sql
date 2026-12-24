@@ -1,0 +1,32 @@
+INSERT INTO [dbo].[ItemCodeToLine_testing2]
+(
+    [item_code],
+    [mold_id],
+    [cycle_time],
+    [cos_cycle_time],
+    [plant_id],
+    [line_id],
+    [bottle_neck],
+    [description],
+    [createdBy],
+    [Negative_plate_per_battery],
+    [Positive_plate_per_battery],
+    [Positive_Plate],
+    [Negative_Plate]
+)
+VALUES
+(
+    :item_code,
+    :mold_id,
+    :cycle_time,
+    :Cos_CycleTime,
+    :plant_id,
+    :line_id,
+    :bottle_neck,
+    :description,
+    :userName,
+    :Positive_plate_per_battery,
+    :Negative_plate_per_battery,
+    :NegativePlate,
+    :PositivePlate
+);

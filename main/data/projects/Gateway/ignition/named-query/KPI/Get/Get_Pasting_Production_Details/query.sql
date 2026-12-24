@@ -1,0 +1,18 @@
+SELECT TOP 1 [ID]
+      ,[Line]
+      ,[Process_Name]
+      ,[Shift_Date]
+      ,[Shift]
+      ,[Scheduled_Shift_Start]
+      ,[Scheduled_Shift_End]
+      ,[Actual_Shift_Start]
+      ,[Bucket_Start]
+      ,[Bucket_End]
+      ,[Running_Type]
+      ,[Starting_Count]
+      ,[Ending_Count]
+      ,[Production_Count]
+      ,[Counter_Status]
+  FROM [PLP_Catcher_Production_1Min]
+  WHERE Line = :line AND  Shift_Date = CAST(:shiftStart AS Date) AND Shift = :shift
+  ORDER BY Bucket_End DESC

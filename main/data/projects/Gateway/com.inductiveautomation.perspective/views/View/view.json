@@ -1,0 +1,1063 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "DashboardTitle"
+                },
+                "props": {
+                  "style": {
+                    "color": "#00c8ff",
+                    "fontFamily": "Rajdhani, sans-serif",
+                    "fontSize": "22px",
+                    "fontWeight": "700",
+                    "letterSpacing": "3px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "⬡ PACKING ANALYTICS"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "ShiftBadge"
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(135deg, #1a3a8a, #0e6aad)",
+                    "border": "1px solid #2a5ab0",
+                    "color": "#e0efff",
+                    "fontFamily": "Rajdhani, sans-serif",
+                    "fontSize": "11px",
+                    "fontWeight": "700",
+                    "letterSpacing": "1px",
+                    "padding": "3px 10px"
+                  },
+                  "text": "SHIFT REPORT"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "TitleGroup"
+            },
+            "props": {
+              "alignItems": "center",
+              "gap": "16px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "DateTimeClock"
+            },
+            "props": {
+              "style": {
+                "color": "#6b7a99",
+                "fontFamily": "Share Tech Mono, monospace",
+                "fontSize": "12px"
+              },
+              "text": "21-02-2026  |  {now}"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "TopBar"
+        },
+        "props": {
+          "alignItems": "center",
+          "justifyContent": "space-between",
+          "style": {
+            "background": "linear-gradient(90deg, #0a1628 0%, #07090f 100%)",
+            "borderBottom": "2px solid #00c8ff",
+            "padding": "10px 24px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "KPI_RunHours_Label"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontSize": "10px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5px",
+                        "marginBottom": "6px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "TOTAL RUN HOURS"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_RunHours_Value"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4a9eff",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "26px",
+                        "lineHeight": "1"
+                      },
+                      "text": "410"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_RunHours_Sub"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "10px",
+                        "marginTop": "4px"
+                      },
+                      "text": "Mins (A+B)"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "KPI_RunHours"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "#0d1220",
+                    "border": "1px solid #1a2640",
+                    "borderTop": "3px solid #4a9eff",
+                    "flex": "1",
+                    "padding": "12px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "KPI_Volume_Label"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontSize": "10px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5px",
+                        "marginBottom": "6px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "VOLUME PACKED"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_Volume_Value"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#00c8ff",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "26px",
+                        "lineHeight": "1"
+                      },
+                      "text": "235"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_Volume_Sub"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "10px",
+                        "marginTop": "4px"
+                      },
+                      "text": "KL (A+B)"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "KPI_Volume"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "#0d1220",
+                    "border": "1px solid #1a2640",
+                    "borderTop": "3px solid #00c8ff",
+                    "flex": "1",
+                    "padding": "12px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "KPI_CPM_Label"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontSize": "10px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5px",
+                        "marginBottom": "6px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "AVG EFF. CPM"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_CPM_Value"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#00e676",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "26px",
+                        "lineHeight": "1"
+                      },
+                      "text": "28.63"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_CPM_Sub"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "10px",
+                        "marginTop": "4px"
+                      },
+                      "text": "Containers/Min"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "KPI_CPM"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "#0d1220",
+                    "border": "1px solid #1a2640",
+                    "borderTop": "3px solid #00e676",
+                    "flex": "1",
+                    "padding": "12px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "KPI_POs_Label"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontSize": "10px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5px",
+                        "marginBottom": "6px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "TOTAL POs"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_POs_Value"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4a9eff",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "26px",
+                        "lineHeight": "1"
+                      },
+                      "text": "6"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_POs_Sub"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "10px",
+                        "marginTop": "4px"
+                      },
+                      "text": "A:3   B:3"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "KPI_POs"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "#0d1220",
+                    "border": "1px solid #1a2640",
+                    "borderTop": "3px solid #4a9eff",
+                    "flex": "1",
+                    "padding": "12px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "KPI_ExcessPails_Label"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontSize": "10px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5px",
+                        "marginBottom": "6px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "EXCESS PAILS"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_ExcessPails_Value"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#ff4444",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "26px",
+                        "lineHeight": "1"
+                      },
+                      "text": "20"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_ExcessPails_Sub"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "10px",
+                        "marginTop": "4px"
+                      },
+                      "text": "Deviation: 560"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "KPI_ExcessPails"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "#0d1220",
+                    "border": "1px solid #1a2640",
+                    "borderTop": "3px solid #ff4444",
+                    "flex": "1",
+                    "padding": "12px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "KPI_FillAccuracy_Label"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontSize": "10px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5px",
+                        "marginBottom": "6px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "FILL ACCURACY"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_FillAccuracy_Value"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#00e676",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "26px",
+                        "lineHeight": "1"
+                      },
+                      "text": "100.7%"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "KPI_FillAccuracy_Sub"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#6b7a99",
+                        "fontFamily": "Share Tech Mono, monospace",
+                        "fontSize": "10px",
+                        "marginTop": "4px"
+                      },
+                      "text": "Avg Nozzle 1+2"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "KPI_FillAccuracy"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "background": "#0d1220",
+                    "border": "1px solid #1a2640",
+                    "borderTop": "3px solid #00e676",
+                    "flex": "1",
+                    "padding": "12px 14px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "KPIStrip"
+            },
+            "props": {
+              "gap": "10px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "PackingEfficiency_Header"
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(90deg, #1a3a8a 0%, #0e5a9e 100%)",
+                    "borderBottom": "1px solid #2a5ab0",
+                    "color": "#c8e0ff",
+                    "fontFamily": "Rajdhani, sans-serif",
+                    "fontSize": "13px",
+                    "fontWeight": "700",
+                    "letterSpacing": "2px",
+                    "padding": "6px 14px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "● PACKING EFFICIENCY — SHIFT WISE"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "PackingEfficiency_Table"
+                },
+                "props": {
+                  "columns": [
+                    {
+                      "field": "sno",
+                      "header": "SNO",
+                      "width": 50
+                    },
+                    {
+                      "field": "date",
+                      "header": "DATE",
+                      "width": 110
+                    },
+                    {
+                      "field": "equipment",
+                      "header": "EQUIPMENT",
+                      "width": 120
+                    },
+                    {
+                      "field": "shift",
+                      "header": "SHIFT",
+                      "width": 70
+                    },
+                    {
+                      "field": "runHours",
+                      "header": "RUN HRS (MIN)",
+                      "width": 130
+                    },
+                    {
+                      "field": "volume",
+                      "header": "VOLUME (KL)",
+                      "width": 120
+                    },
+                    {
+                      "field": "cpm",
+                      "header": "EFF. CPM",
+                      "width": 100
+                    },
+                    {
+                      "field": "pos",
+                      "header": "POs",
+                      "width": 60
+                    }
+                  ],
+                  "data": [
+                    {
+                      "cpm": 28.5,
+                      "date": "21-02-2026",
+                      "equipment": "WB Bulk-1",
+                      "pos": 3,
+                      "runHours": 210,
+                      "shift": "A",
+                      "sno": 1,
+                      "volume": 120
+                    },
+                    {
+                      "cpm": 28.75,
+                      "date": "21-02-2026",
+                      "equipment": "WB Bulk-1",
+                      "pos": 3,
+                      "runHours": 200,
+                      "shift": "B",
+                      "sno": 2,
+                      "volume": 115
+                    }
+                  ],
+                  "style": {
+                    "background": "#0d1220",
+                    "color": "#cdd6f4",
+                    "fontFamily": "Share Tech Mono, monospace",
+                    "fontSize": "12px"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "PackingEfficiencyTable"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "background": "#0d1220",
+                "border": "1px solid #1a2640"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "YieldLoss_Header"
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(90deg, #1a3a8a 0%, #0e5a9e 100%)",
+                    "borderBottom": "1px solid #2a5ab0",
+                    "color": "#c8e0ff",
+                    "fontFamily": "Rajdhani, sans-serif",
+                    "fontSize": "13px",
+                    "fontWeight": "700",
+                    "letterSpacing": "2px",
+                    "padding": "6px 14px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "● YIELD LOSS — PO WISE"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "YieldLoss_Table"
+                },
+                "props": {
+                  "columns": [
+                    {
+                      "field": "date",
+                      "header": "DATE",
+                      "width": 110
+                    },
+                    {
+                      "field": "poNo",
+                      "header": "PO NO",
+                      "width": 110
+                    },
+                    {
+                      "field": "equipment",
+                      "header": "EQUIPMENT",
+                      "width": 110
+                    },
+                    {
+                      "field": "packSize",
+                      "header": "PACK SZ",
+                      "width": 80
+                    },
+                    {
+                      "field": "batchWPL",
+                      "header": "BATCH WPL",
+                      "width": 90
+                    },
+                    {
+                      "field": "mixerQty",
+                      "header": "MIXER QTY (KG)",
+                      "width": 130
+                    },
+                    {
+                      "field": "fillerQty",
+                      "header": "FILLER QTY",
+                      "width": 110
+                    },
+                    {
+                      "field": "containersMixer",
+                      "header": "CONTAINERS MIXER",
+                      "width": 140
+                    },
+                    {
+                      "field": "containersFiller",
+                      "header": "CONTAINERS FILLER",
+                      "width": 150
+                    },
+                    {
+                      "field": "deviationPack",
+                      "header": "DEV PACK",
+                      "width": 90
+                    },
+                    {
+                      "field": "excessPails",
+                      "header": "EXCESS PAILS",
+                      "width": 110
+                    }
+                  ],
+                  "data": [
+                    {
+                      "batchWPL": 1.4,
+                      "containersFiller": 2420,
+                      "containersMixer": 2400,
+                      "date": "21-02-2026",
+                      "deviationPack": 560,
+                      "equipment": "WB Bulk-1",
+                      "excessPails": 20,
+                      "fillerQty": 67760,
+                      "mixerQty": 67200,
+                      "packSize": 20,
+                      "poNo": "123456789"
+                    },
+                    {
+                      "_rowNote": "Subtotals",
+                      "batchWPL": null,
+                      "containersFiller": null,
+                      "containersMixer": null,
+                      "date": "",
+                      "deviationPack": 115,
+                      "equipment": "",
+                      "excessPails": 3,
+                      "fillerQty": null,
+                      "mixerQty": null,
+                      "packSize": null,
+                      "poNo": ""
+                    }
+                  ],
+                  "style": {
+                    "background": "#0d1220",
+                    "color": "#cdd6f4",
+                    "fontFamily": "Share Tech Mono, monospace",
+                    "fontSize": "12px"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "YieldLossTable"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "background": "#0d1220",
+                "border": "1px solid #1a2640"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "ExcessGiveAway_Header"
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(90deg, #1a3a8a 0%, #0e5a9e 100%)",
+                    "borderBottom": "1px solid #2a5ab0",
+                    "color": "#c8e0ff",
+                    "fontFamily": "Rajdhani, sans-serif",
+                    "fontSize": "13px",
+                    "fontWeight": "700",
+                    "letterSpacing": "2px",
+                    "padding": "6px 14px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "● EXCESS GIVE AWAY — PO WISE"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "ExcessGiveAway_Table"
+                },
+                "props": {
+                  "columns": [
+                    {
+                      "field": "sno",
+                      "header": "SNO",
+                      "width": 50
+                    },
+                    {
+                      "field": "poNo",
+                      "header": "PO NO",
+                      "width": 110
+                    },
+                    {
+                      "field": "mixNo",
+                      "header": "MIX NO",
+                      "width": 80
+                    },
+                    {
+                      "field": "productName",
+                      "header": "PRODUCT NAME",
+                      "width": 150
+                    },
+                    {
+                      "field": "equipment",
+                      "header": "EQUIPMENT",
+                      "width": 110
+                    },
+                    {
+                      "field": "packSize",
+                      "header": "PACK SIZE",
+                      "width": 90
+                    },
+                    {
+                      "field": "nozzleNo",
+                      "header": "NOZZLE NO",
+                      "width": 90
+                    },
+                    {
+                      "field": "excessGiveAway",
+                      "header": "EXCESS GIVE AWAY (G)",
+                      "width": 160
+                    },
+                    {
+                      "field": "shortGiveAway",
+                      "header": "SHORT GIVE AWAY (G)",
+                      "width": 160
+                    },
+                    {
+                      "field": "netGiveAway",
+                      "header": "NET GIVE AWAY (G)",
+                      "width": 150
+                    },
+                    {
+                      "field": "acdViolations",
+                      "header": "ACD VIOLATIONS",
+                      "width": 130
+                    }
+                  ],
+                  "data": [
+                    {
+                      "acdViolations": 0,
+                      "equipment": "WB Bulk-1",
+                      "excessGiveAway": 200,
+                      "mixNo": 131,
+                      "netGiveAway": 170,
+                      "nozzleNo": 1,
+                      "packSize": 20,
+                      "poNo": "12345678",
+                      "productName": "All dry WF 10",
+                      "shortGiveAway": 30,
+                      "sno": 1
+                    }
+                  ],
+                  "style": {
+                    "background": "#0d1220",
+                    "color": "#cdd6f4",
+                    "fontFamily": "Share Tech Mono, monospace",
+                    "fontSize": "12px"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "ExcessGiveAwayTable"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "background": "#0d1220",
+                "border": "1px solid #1a2640"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FillingAccuracy_Header"
+                },
+                "props": {
+                  "style": {
+                    "background": "linear-gradient(90deg, #1a3a8a 0%, #0e5a9e 100%)",
+                    "borderBottom": "1px solid #2a5ab0",
+                    "color": "#c8e0ff",
+                    "fontFamily": "Rajdhani, sans-serif",
+                    "fontSize": "13px",
+                    "fontWeight": "700",
+                    "letterSpacing": "2px",
+                    "padding": "6px 14px",
+                    "textTransform": "uppercase"
+                  },
+                  "text": "● FILLING ACCURACY — NOZZLE WISE"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "FillingAccuracy_Table"
+                },
+                "props": {
+                  "columns": [
+                    {
+                      "field": "sno",
+                      "header": "SNO",
+                      "width": 50
+                    },
+                    {
+                      "field": "poNo",
+                      "header": "PO NO",
+                      "width": 110
+                    },
+                    {
+                      "field": "mixNo",
+                      "header": "MIX NO",
+                      "width": 90
+                    },
+                    {
+                      "field": "productName",
+                      "header": "PRODUCT NAME",
+                      "width": 160
+                    },
+                    {
+                      "field": "equipment",
+                      "header": "EQUIPMENT",
+                      "width": 120
+                    },
+                    {
+                      "field": "packSize",
+                      "header": "PACK SIZE",
+                      "width": 90
+                    },
+                    {
+                      "field": "nozzleNo",
+                      "header": "NOZZLE NO",
+                      "width": 100
+                    },
+                    {
+                      "field": "accuracy",
+                      "header": "ACCURACY",
+                      "width": 110
+                    },
+                    {
+                      "field": "status",
+                      "header": "STATUS",
+                      "width": 100
+                    }
+                  ],
+                  "data": [
+                    {
+                      "accuracy": "100.20%",
+                      "equipment": "WB Bulk-1",
+                      "mixNo": 120,
+                      "nozzleNo": 1,
+                      "packSize": 20,
+                      "poNo": "12345678",
+                      "productName": "All Dry WF 10",
+                      "sno": 1,
+                      "status": "PASS"
+                    },
+                    {
+                      "accuracy": "101.10%",
+                      "equipment": "WB Bulk-1",
+                      "mixNo": 120,
+                      "nozzleNo": 2,
+                      "packSize": 20,
+                      "poNo": "12345678",
+                      "productName": "All Dry WF 10",
+                      "sno": 2,
+                      "status": "REVIEW"
+                    }
+                  ],
+                  "style": {
+                    "background": "#0d1220",
+                    "color": "#cdd6f4",
+                    "fontFamily": "Share Tech Mono, monospace",
+                    "fontSize": "12px"
+                  }
+                },
+                "type": "ia.display.table"
+              }
+            ],
+            "meta": {
+              "name": "FillingAccuracyTable"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "background": "#0d1220",
+                "border": "1px solid #1a2640"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "PageContent"
+        },
+        "props": {
+          "direction": "column",
+          "gap": "18px",
+          "style": {
+            "padding": "18px 20px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Footer_Live"
+            },
+            "props": {
+              "style": {
+                "color": "#00e676"
+              },
+              "text": "● LIVE"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Footer_Equipment"
+            },
+            "props": {
+              "text": "Equipment: WB Bulk-1"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Footer_Date"
+            },
+            "props": {
+              "text": "Date: 21-02-2026"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Footer_Shifts"
+            },
+            "props": {
+              "text": "Shifts: A \u0026 B"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "props": {
+          "alignItems": "center",
+          "gap": "20px",
+          "style": {
+            "borderTop": "1px solid #1a2640",
+            "color": "#6b7a99",
+            "fontFamily": "Share Tech Mono, monospace",
+            "fontSize": "10px",
+            "padding": "8px 20px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "gap": "0px",
+      "justifyContent": "flex-start",
+      "style": {
+        "background": "#07090f",
+        "color": "#cdd6f4",
+        "fontFamily": "Exo 2, sans-serif",
+        "minHeight": "100vh"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

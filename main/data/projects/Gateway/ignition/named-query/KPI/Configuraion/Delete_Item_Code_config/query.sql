@@ -1,0 +1,2 @@
+DELETE FROM dbo.CD2_ItemCodeData
+WHERE ID = :ID 

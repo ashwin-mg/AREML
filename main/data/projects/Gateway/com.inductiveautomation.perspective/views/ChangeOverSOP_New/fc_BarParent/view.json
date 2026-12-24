@@ -1,0 +1,98 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 92,
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "props": {
+          "params": {
+            "Name": "Preparatory",
+            "Value": 100
+          },
+          "path": "ChangeOverSOP_New/fc_phaseLevelBar"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView_0"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "props": {
+          "params": {
+            "Name": "Unloading",
+            "Value": 33
+          },
+          "path": "ChangeOverSOP_New/fc_phaseLevelBar"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView_1"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "props": {
+          "params": {
+            "Name": "Loading",
+            "Value": "0"
+          },
+          "path": "ChangeOverSOP_New/fc_phaseLevelBar"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView_2"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "props": {
+          "params": {
+            "Name": "Sample Production",
+            "Value": "0\n"
+          },
+          "path": "ChangeOverSOP_New/fc_phaseLevelBar"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView_3"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "props": {
+          "params": {
+            "Name": "Supervisor Check",
+            "Value": "0\n"
+          },
+          "path": "ChangeOverSOP_New/fc_phaseLevelBar"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

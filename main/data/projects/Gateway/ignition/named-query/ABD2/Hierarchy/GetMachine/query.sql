@@ -1,0 +1,1 @@
+select machinekey as value, machineName as label from cd2_machines where linekey = :linekey 

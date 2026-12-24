@@ -1,0 +1,80 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "cacheUnit": "SEC",
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "type": "UpdateQuery",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "CD_PMS",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "41dfb540ae6b66a7430359e875590abed2209ebf61b5f56e149068fbdbad51b9",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-12-23T09:39:07Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "class",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "sub_class",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "cycletime",
+        "sqlType": 4
+      },
+      {
+        "type": "Parameter",
+        "identifier": "cavity",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 2
+      },
+      {
+        "type": "Parameter",
+        "identifier": "MoldName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "machine",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "category",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "username",
+        "sqlType": 7
+      }
+    ]
+  }
+}

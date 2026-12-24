@@ -1,0 +1,211 @@
+{
+  "custom": {},
+  "params": {
+    "label": "Metric Label",
+    "subLabel": "sub label",
+    "unit": "",
+    "value": 50,
+    "valueColor": "#FFFFFF"
+  },
+  "propConfig": {
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.subLabel": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unit": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.valueColor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 110,
+      "width": 260
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_label"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "FOF_Monitor/CardLabel"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lbl_value"
+        },
+        "propConfig": {
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.valueColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "transforms": [
+                {
+                  "expression": "{value}+{view.params.unit}",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "FOF_Monitor/CardValue"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress"
+        },
+        "position": {
+          "basis": "5px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.unit"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn True if value \u003d\u003d \"%\" or value \u003d\u003d \"Mbps\" else False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.bar.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn \"#00D492\" if value \u003c 80 else \"#D40042\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.max": {
+            "binding": {
+              "config": {
+                "path": "view.params.unit"
+              },
+              "transforms": [
+                {
+                  "fallback": 100,
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "%",
+                      "output": 100
+                    },
+                    {
+                      "input": "Mbps",
+                      "output": 1024
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "bar": {},
+          "style": {
+            "marginTop": "6px"
+          },
+          "track": {
+            "color": "#1D293D80",
+            "style": {
+              "borderStyle": "none"
+            }
+          }
+        },
+        "type": "ia.display.progress"
+      },
+      {
+        "meta": {
+          "name": "lbl_sub"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.subLabel"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "FOF_Monitor/CardSubLabel"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/Card"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "custom": {},
+  "params": {
+    "value": "Success"
+  },
+  "propConfig": {
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 140
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Dot"
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "transforms": [
+                {
+                  "code": "\tv \u003d str(value).lower()\n\tgood \u003d [\"success\",\"running\",\"valid\",\"activated\",\"normal\",\"connected\",\"yes\"]\n\tbad \u003d [\"error\",\"failed\",\"not running\",\"no\"]\n\twarn \u003d [\"warn\",\"warning\",\"slow\",\"reconnecting\",\"near threshold\",\"pending\"]\n\tif v in good:\n\t\treturn \"#34D399\"\n\telif v in bad:\n\t\treturn \"#E5484D\"\n\telif v in warn:\n\t\treturn \"#F5A623\"\n\telse:\n\t\treturn \"#8CA0B3\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "FOF_Monitor/Dot"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "propConfig": {
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "transforms": [
+                {
+                  "code": "\tv \u003d str(value).lower()\n\tgood \u003d [\"success\",\"running\",\"valid\",\"activated\",\"normal\",\"connected\",\"yes\"]\n\tbad \u003d [\"error\",\"failed\",\"not running\",\"no\"]\n\twarn \u003d [\"warn\",\"warning\",\"slow\",\"reconnecting\",\"near threshold\",\"pending\"]\n\tif v in good:\n\t\treturn \"#34D399\"\n\telif v in bad:\n\t\treturn \"#E5484D\"\n\telif v in warn:\n\t\treturn \"#F5A623\"\n\telse:\n\t\treturn \"#8CA0B3\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "13px"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "justify": "center",
+      "style": {
+        "backgroundColor": "#FFFFFF00"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "custom": {},
+  "params": {
+    "CurrentMold": "B2",
+    "LineCode": "L03",
+    "MoldChangeTime": "##",
+    "MoldCycleTime": 23,
+    "NextMold": "##"
+  },
+  "propConfig": {
+    "params.CurrentMold": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.LineCode": {
+      "paramDirection": "inout"
+    },
+    "params.MoldChangeTime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.MoldCycleTime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.NextMold": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 390
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Time"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[System]Gateway/CurrentDateTime"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "formatType": "datetime",
+                      "formatValue": {
+                        "date": "medium",
+                        "time": "short"
+                      },
+                      "type": "format"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginRight": "10px"
+              },
+              "textStyle": {
+                "fontSize": "14pt"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lblshift"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(\u0027Shift: \u0027,{[default]Shift/Shift}[\u0027ShiftName\u0027])"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "Shift: A",
+              "textStyle": {
+                "fontSize": "14pt",
+                "textAlign": "end"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "fcDatetimeShift"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "ddLine"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.LineCode"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "dropdownOptionStyle": {
+                    "backgroundColor": "#001428",
+                    "color": "#D5D5D5",
+                    "fontWeight": "bold"
+                  },
+                  "options": [
+                    {
+                      "label": "LINE 1",
+                      "value": "L00"
+                    },
+                    {
+                      "label": "LINE 2",
+                      "value": "L01"
+                    },
+                    {
+                      "label": "LINE 3",
+                      "value": "L02"
+                    },
+                    {
+                      "label": "LINE 4",
+                      "value": "L03"
+                    },
+                    {
+                      "label": "LINE 5",
+                      "value": "L04"
+                    },
+                    {
+                      "label": "LINE 6",
+                      "value": "L05"
+                    },
+                    {
+                      "label": "LINE 7",
+                      "value": "L06"
+                    },
+                    {
+                      "label": "LINE 8",
+                      "value": "L07"
+                    }
+                  ],
+                  "style": {
+                    "backgroundColor": "transparent",
+                    "borderBottomLeftRadius": "8px",
+                    "borderBottomRightRadius": "8px",
+                    "borderTopLeftRadius": "8px",
+                    "borderTopRightRadius": "8px",
+                    "fontSize": "20px"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "fcLineDropdown"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "flex-start",
+              "direction": "column",
+              "style": {
+                "paddingLeft": "1px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblCurrentMold"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"Current Mold : \" + {view.params.CurrentMold}"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblNextChangeover"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"Next Change over: \" + {view.params.NextMold}"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcLineMold"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "center",
+              "justify": "space-between",
+              "style": {
+                "marginTop": "10px",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "lblText"
+                },
+                "props": {
+                  "text": "Mold Cycle Time : ",
+                  "textStyle": {
+                    "color": "#9CA3AF"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "lblCycleTime"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.MoldCycleTime} + \" sec\""
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "5px"
+                  },
+                  "textStyle": {
+                    "color": "lightgreen"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fcCycleTime"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "alignContent": "center",
+              "alignItems": "center",
+              "style": {
+                "classes": "MobileScreen/container_border MobileScreen/container_color",
+                "marginBottom": "10px",
+                "marginTop": "10px",
+                "overflow": "visible",
+                "padding": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fcLine"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "justify": "space-between",
+          "style": {
+            "marginTop": "10px",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "borderBottomColor": "#204459",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "1pt",
+        "borderLeftStyle": "none",
+        "borderRightStyle": "none",
+        "borderTopStyle": "none",
+        "color": "#ffffff"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

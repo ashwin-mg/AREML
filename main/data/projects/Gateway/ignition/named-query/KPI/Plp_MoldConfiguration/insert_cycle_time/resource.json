@@ -1,0 +1,65 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "localhost",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "67388258ca4169bd9f19e940b1a39d9710b6b86fc5e87d1a5d7c365022edb707",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "mohan",
+      "timestamp": "2026-08-26T10:55:19Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "paste_recipe",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "actual_running_speed",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plant_id",
+        "sqlType": 3
+      },
+      {
+        "type": "Parameter",
+        "identifier": "section_type",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "createdBy",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "plate_profile",
+        "sqlType": 7
+      }
+    ]
+  }
+}

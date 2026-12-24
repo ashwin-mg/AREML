@@ -1,0 +1,245 @@
+{
+  "custom": {
+    "fileData": ""
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.fileData \u003d\u0027\u0027\n\tday \u003d system.date.parse(system.date.format(system.date.midnight(system.date.now()), \"yyyy-MM-dd HH:mm:ss\"))\n\tself.getChild(\"root\").getChild(\"fc_Select\").getChild(\"DateTimeInput\").props.value \u003d day"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.fileData": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 708
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lbl_Header"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Components/Andon/Text"
+          },
+          "text": "Upload Files"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "DateTimeInput"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.maxDate": {
+                "binding": {
+                  "config": {
+                    "expression": "addDays(now(),1)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.minDate": {
+                "binding": {
+                  "config": {
+                    "expression": "now(0)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "format": "ll",
+              "formattedValue": "Mar 11, 2026",
+              "inputProps": {
+                "style": {
+                  "backgroundColor": "#001428",
+                  "borderBottomLeftRadius": "8px",
+                  "borderBottomRightRadius": "8px",
+                  "borderStyle": "solid",
+                  "borderTopLeftRadius": "8px",
+                  "borderTopRightRadius": "8px",
+                  "color": "#FFFFFF",
+                  "fontSize": "20px"
+                }
+              },
+              "modalStyle": {
+                "style": {
+                  "backgroundColor": "#001428",
+                  "color": "#FFFFFF"
+                }
+              },
+              "pickerType": "date",
+              "style": {
+                "marginBottom": "15px",
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "15px"
+              },
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1773206107265
+                ],
+                "$ts": 1773167400000
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "fc_Select"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "events": {
+          "component": {
+            "onFileReceived": {
+              "config": {
+                "script": "\tlogger \u003d system.util.getLogger(\"Roaster File Upload\")\n\tfile_data \u003d event.file.getBytes()\n\tself.view.custom.fileData \u003d file_data\n\tlogger.info(\"File Uploaded\")\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FileUpload"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#001428",
+            "classes": "",
+            "marginLeft": "15px",
+            "marginRight": "15px"
+          }
+        },
+        "type": "ia.input.fileupload"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\timport sys\n\tlogger \u003d system.util.getLogger(\"RoasterPlan Upload\")\n\n\tfile_data \u003d self.view.custom.fileData\n\tactionDate \u003d self.parent.parent.getChild(\"fc_Select\").getChild(\"DateTimeInput\").props.value\n\tuserName \u003d self.session.props.auth.user.userName\n\tplantKey \u003d self.session.custom.cdPlant.PlantKey\n\n\tif not file_data:\n\t\tsystem.perspective.openPopup(\n\t\t\t\"error\",\n\t\t\t\"Popup/Error_Popup\",\n\t\t\tparams\u003d{\"Message\": \"\u003cp\u003e\u003cstrong\u003eError:\u003c/strong\u003e Please select an Excel file to upload.\u003c/p\u003e\"}\n\t\t)\n\t\treturn\n\n\ttry:\n\t\terrors \u003d CD_Operations.FileUpload.uploadMonthSchedule(file_data, actionDate, userName, plantKey)\n\t\tsystem.perspective.sendMessage(\"dtschedule_refresh\")\n\t\tsystem.perspective.closePopup(\"uploadpopup\")\n\n\t\tif errors:\n\t\t\thtml \u003d [\n\t\t\t\t\"\u003cp\u003e\u003cstrong\u003eUpload completed with some errors:\u003c/strong\u003e\u003c/p\u003e\",\n\t\t\t\t\"\u003cul\u003e\"\n\t\t\t]\n\t\t\tfor e in errors:\n\t\t\t\thtml.append(\"\u003cli\u003eRow {}: {}\u003c/li\u003e\".format(e.get(\"row\"), e.get(\"error\")))\n\t\t\thtml.append(\"\u003c/ul\u003e\")\n\t\t\tsystem.perspective.openPopup(\n\t\t\t\t\"error\",\n\t\t\t\t\"Popup/Error_Popup\",\n\t\t\t\tparams\u003d{\"Message\": \"\".join(html)}\n\t\t\t)\n\texcept Exception:\n\t\tlogger.error(\"Upload failed: \" + str(sys.exc_info()))\n\t\tsystem.perspective.closePopup(\"uploadpopup\")\n\t\tmessage \u003d (\n\t\t\t\"\u003cp\u003e\u003cstrong\u003eError:\u003c/strong\u003e An issue occurred while uploading the shift schedule.\u003c/p\u003e\"\n\t\t\t\"\u003cp\u003ePlease check:\u003c/p\u003e\"\n\t\t\t\"\u003col\u003e\"\n\t\t\t\"\u003cli\u003eThe Excel format matches the expected columns.\u003c/li\u003e\"\n\t\t\t\"\u003cli\u003eEmp.Code and Emp.Name are filled for each row.\u003c/li\u003e\"\n\t\t\t\"\u003c/ol\u003e\"\n\t\t)\n\t\tsystem.perspective.openPopup(\n\t\t\t\"error\",\n\t\t\t\"Popup/Error_Popup\",\n\t\t\tparams\u003d{\"Message\": message}\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_Upload",
+              "tooltip": {
+                "text": "Select Date to Upload"
+              }
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "!{this.props.enabled}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{.../fc_Select/DateTimeInput.props.value}!\u003dNone"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "text": "Upload"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\"uploadpopup\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btn_cancel"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "fc_footer"
+        },
+        "position": {
+          "basis": "70px"
+        },
+        "props": {
+          "alignItems": "center",
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#001428",
+        "color": "#FFFFFF",
+        "padding": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "pages": {
+    "/DowntimeLogger": {
+      "title": "Downtime Logger",
+      "viewPath": "CD_Operations/Pages/DowntimeLogger"
+    },
+    "/DowntimeTracker_History": {
+      "title": "Downtime Tracker",
+      "viewPath": "CD_Operations/Pages/Downtime_Tracker"
+    },
+    "/daily_roaster_managment": {
+      "title": "Daily Roaster Planning",
+      "viewPath": "CD_Operations/Pages/DailyRoasterPlanning"
+    },
+    "/downtime-schedule": {
+      "title": "Downtime Schedule",
+      "viewPath": "CD_Operations/Pages/Downtime_Schedule"
+    },
+    "/faultcodeconfiguration": {
+      "title": "Faultcode Configuration",
+      "viewPath": "CD_Operations/Pages/Faultcode_Configuration"
+    },
+    "/item_code_config": {
+      "title": "Item Code Configuration",
+      "viewPath": "CD_Operations/Pages/Itemcode_configuration"
+    },
+    "/recipe-configuration": {
+      "title": "Recipe Configuration",
+      "viewPath": "CD_Operations/Pages/recipe_main"
+    },
+    "/rejection_faultcodeconfiguration": {
+      "title": "Rejection Fault Codes",
+      "viewPath": "CD_Operations/Pages/Rejection_faultcode_configuration"
+    },
+    "/roaster_management": {
+      "title": "Roaster Planning",
+      "viewPath": "CD_Operations/Pages/RoasterPlanning"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "left-right",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "Mindock",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 75,
+        "viewParams": {},
+        "viewPath": "CDDocks/Menu"
+      },
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "Maxdock",
+        "modal": false,
+        "resizable": false,
+        "show": "auto",
+        "size": 250,
+        "viewParams": {},
+        "viewPath": "CDDocks/MenuBar/MenuBar"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 50,
+        "viewParams": {},
+        "viewPath": "CDDocks/Header"
+      }
+    ]
+  }
+}

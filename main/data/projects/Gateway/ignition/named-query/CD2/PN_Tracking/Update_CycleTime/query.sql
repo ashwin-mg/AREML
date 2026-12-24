@@ -1,0 +1,3 @@
+UPDATE CD2_PNTracking
+SET CYCLETIME = :cycle
+WHERE ID = :id

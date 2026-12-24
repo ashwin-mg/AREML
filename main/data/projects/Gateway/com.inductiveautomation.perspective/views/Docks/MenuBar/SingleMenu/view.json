@@ -1,0 +1,234 @@
+{
+  "custom": {},
+  "params": {
+    "child": [
+      {
+        "Label": "Subheader1",
+        "Nav": true,
+        "display": true,
+        "instancePosition": {},
+        "instanceStyle": {
+          "classes": ""
+        },
+        "path": true,
+        "target": ""
+      },
+      {
+        "Label": "Subheader2",
+        "Nav": true,
+        "display": true,
+        "instancePosition": {},
+        "instanceStyle": {
+          "classes": ""
+        },
+        "path": true,
+        "target": ""
+      }
+    ],
+    "display": true,
+    "dropAvailable": true,
+    "headerIcon": "value",
+    "headerLabel": "value1",
+    "headerTarget": "",
+    "selected": true,
+    "svgViewVox": ""
+  },
+  "propConfig": {
+    "params.child": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.display": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.dropAvailable": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.headerIcon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.headerLabel": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.headerTarget": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.selected": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.svgViewVox": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 347
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.display"
+              },
+              "enabled": false,
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "position.display": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.display"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.dropdown": {
+            "binding": {
+              "config": {
+                "path": "view.params.dropAvailable"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.imagePath": {
+            "binding": {
+              "config": {
+                "path": "view.params.headerIcon"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.label": {
+            "binding": {
+              "config": {
+                "path": "view.params.headerLabel"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.svgViewBox": {
+            "binding": {
+              "config": {
+                "path": "view.params.svgViewVox"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.target": {
+            "binding": {
+              "config": {
+                "path": "view.params.headerTarget"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.viewDrop": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.selected"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "display": true
+          },
+          "path": "Docks/MenuBar/Header",
+          "useDefaultViewHeight": true
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "path": "view.params.child"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.height": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.selected},50*len({this.props.instances}),0)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "auto",
+            "grow": 0,
+            "shrink": 0
+          },
+          "elementStyle": {
+            "overflow": "hidden"
+          },
+          "path": "Docks/MenuBar/SubHeader",
+          "style": {
+            "overflow": "hidden",
+            "paddingLeft": "0px",
+            "transition": "height 0.1s linear"
+          },
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "config": {
+            "expression": "if({view.params.selected},\u0027focusMenu\u0027,\u0027menu\u0027)"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden",
+        "transition": "all 0.5 linear"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

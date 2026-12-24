@@ -1,0 +1,4108 @@
+{
+  "custom": {
+    "dbconnections": [
+      {
+        "DBType": "MSSQL",
+        "Name": "CD2",
+        "Problem": "",
+        "Status": "Valid",
+        "Throughput": "29.6 queries/min"
+      },
+      {
+        "DBType": "MSSQL",
+        "Name": "DAQs",
+        "Problem": "",
+        "Status": "Valid",
+        "Throughput": "4.68 queries/sec"
+      },
+      {
+        "DBType": "MSSQL",
+        "Name": "EMS",
+        "Problem": "java.sql.SQLException: Cannot create PoolableConnectionFactory (Login failed for user \u0027fof1\u0027. ClientConnectionId:5416127c-62e9-42d9-ae6b-b160b8cb38c1)\r\n\tat org.apache.commons.dbcp2.BasicDataSource.createPoolableConnectionFactory(BasicDataSource.java:656)\r\n\tat org.apache.commons.dbcp2.BasicDataSource.createDataSource(BasicDataSource.java:534)\r\n\tat org.apache.commons.dbcp2.BasicDataSource.getConnection(BasicDataSource.java:734)\r\n\tat com.inductiveautomation.ignition.gateway.datasource.DatasourceImpl.getConnectionInternal(DatasourceImpl.java:300)\r\n\tat com.inductiveautomation.ignition.gateway.datasource.DatasourceImpl.runTest(DatasourceImpl.java:253)\r\n\tat com.inductiveautomation.ignition.gateway.datasource.DatasourceManagerImpl$FaultedDatasourceRetryer.lambda$newRetryRunnable$0(DatasourceManagerImpl.java:1097)\r\n\tat com.inductiveautomation.ignition.common.execution.impl.BasicExecutionEngine$TrackedTask.run(BasicExecutionEngine.java:593)\r\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\r\n\tat java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)\r\n\tat java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)\r\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\r\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\r\n\tat java.base/java.lang.Thread.run(Unknown Source)\r\nCaused by: com.microsoft.sqlserver.jdbc.SQLServerException: Login failed for user \u0027fof1\u0027. ClientConnectionId:5416127c-62e9-42d9-ae6b-b160b8cb38c1\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:265)\r\n\tat com.microsoft.sqlserver.jdbc.TDSTokenHandler.onEOF(tdsparser.java:283)\r\n\tat com.microsoft.sqlserver.jdbc.TDSParser.parse(tdsparser.java:129)\r\n\tat com.microsoft.sqlserver.jdbc.TDSParser.parse(tdsparser.java:37)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.sendLogon(SQLServerConnection.java:5560)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.logon(SQLServerConnection.java:4289)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection$LogonCommand.doExecute(SQLServerConnection.java:4227)\r\n\tat com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7417)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:3488)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.connectHelper(SQLServerConnection.java:2978)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.login(SQLServerConnection.java:2628)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.connectInternal(SQLServerConnection.java:2471)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerConnection.connect(SQLServerConnection.java:1470)\r\n\tat com.microsoft.sqlserver.jdbc.SQLServerDriver.connect(SQLServerDriver.java:915)\r\n\tat org.apache.commons.dbcp2.DriverConnectionFactory.createConnection(DriverConnectionFactory.java:52)\r\n\tat org.apache.commons.dbcp2.PoolableConnectionFactory.makeObject(PoolableConnectionFactory.java:357)\r\n\tat org.apache.commons.dbcp2.BasicDataSource.validateConnectionFactory(BasicDataSource.java:103)\r\n\tat org.apache.commons.dbcp2.BasicDataSource.createPoolableConnectionFactory(BasicDataSource.java:652)\r\n\t... 12 more\r\n",
+        "Status": "Faulted",
+        "Throughput": "N/A"
+      },
+      {
+        "DBType": "MSSQL",
+        "Name": "localhost",
+        "Problem": "",
+        "Status": "Valid",
+        "Throughput": "39.97 queries/sec"
+      },
+      {
+        "DBType": "MSSQL",
+        "Name": "localhost_Dev",
+        "Problem": "",
+        "Status": "Valid",
+        "Throughput": "6.0 queries/min"
+      },
+      {
+        "DBType": "MSSQL",
+        "Name": "Traceability",
+        "Problem": "",
+        "Status": "Valid",
+        "Throughput": "1.78 queries/sec"
+      }
+    ],
+    "dbfailed": 1,
+    "gatewayinfo": {
+      "cpu": "2%",
+      "disk": "82%",
+      "diskSpace": "17.67 GB",
+      "gatewayTime": "2026-08-06 10:26:53 am",
+      "licenseState": "Activated",
+      "memory": "37%",
+      "systemName": "Ignition-ARSRVG031",
+      "timezone": "Asia/Calcutta",
+      "uptime": "43d 15h 55m"
+    },
+    "gatewayuptime": "43d 15h 55m",
+    "moduledetails": [
+      {
+        "Id": "com.inductiveautomation.alarm-notification",
+        "Name": "Alarm Notification",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "6.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.ablegacy",
+        "Name": "Allen-Bradley Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "6.1.48"
+      },
+      {
+        "Id": "com.cirruslink.injector.azure.gateway",
+        "Name": "Azure Injector",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.0.30"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.bacnet",
+        "Name": "BACnet Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "2.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.dnp3v2",
+        "Name": "DNP3 Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "1.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.iec61850",
+        "Name": "IEC 61850 Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "1.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.dnp3",
+        "Name": "Legacy DNP3 Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.logix",
+        "Name": "Logix Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "5.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.micro800",
+        "Name": "Micro800 Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "1.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.mitsubishi",
+        "Name": "Mitsubishi Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "1.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.modbus",
+        "Name": "Modbus Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "7.1.48"
+      },
+      {
+        "Id": "com.cirruslink.mqtt.distributor.gateway",
+        "Name": "MQTT Distributor",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.0.30"
+      },
+      {
+        "Id": "com.cirruslink.mqtt.engine.gateway",
+        "Name": "MQTT Engine",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.0.30"
+      },
+      {
+        "Id": "com.cirruslink.mqtt.transmission.gateway",
+        "Name": "MQTT Transmission",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.0.30"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.omron",
+        "Name": "Omron Driver",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua",
+        "Name": "OPC-UA",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "9.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.perspective",
+        "Name": "Perspective",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "2.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.reporting",
+        "Name": "Reporting",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "6.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.siemens",
+        "Name": "Siemens Drivers",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "6.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.symbol-factory",
+        "Name": "Symbol Factory",
+        "State": "LOADED",
+        "Status": "Activated",
+        "Version": "7.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.taghistorian",
+        "Name": "Tag Historian",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "4.1.48"
+      },
+      {
+        "Id": "com.inductiveautomation.opcua.drivers.tcpudp",
+        "Name": "UDP and TCP Drivers",
+        "State": "RUNNING",
+        "Status": "Activated",
+        "Version": "6.1.48"
+      }
+    ],
+    "perspectivesessioncount": 4,
+    "redundancydetails": {
+      "historyLevel": "Full",
+      "primary": {
+        "activity": "Active",
+        "ip": "10.220.1.10",
+        "name": "Ignition-ARSRVG031",
+        "role": "Master"
+      },
+      "projectState": "Good",
+      "secondary": {
+        "ip": "10.220.1.13",
+        "name": "Ignition-ARSRVG031",
+        "status": "Connected"
+      }
+    },
+    "sessioncount": 44,
+    "sessiondetails": [
+      {
+        "address": "10.248.0.46",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "1 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.234.1.114",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "26 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "27 days 15 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "172.25.1.3",
+        "authorized": "Yes",
+        "device": "Designer",
+        "lastComms": "9 minutes ago",
+        "project": "CD2",
+        "sessionSource": "Ignition Designer",
+        "uptime": "a few seconds",
+        "user": "avin"
+      },
+      {
+        "address": "10.228.2.72",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "6 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "15 days 15 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "172.25.1.3",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "a few seconds",
+        "project": "Gateway",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "a few seconds",
+        "user": "avin"
+      },
+      {
+        "address": "10.228.1.95",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "5 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "2 days 13 hours",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.228.1.212",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "37 days 19 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "127.0.0.1",
+        "authorized": "Yes",
+        "device": "Designer",
+        "lastComms": "7 hours ago",
+        "project": "Gateway",
+        "sessionSource": "Ignition Designer",
+        "uptime": "15 days 22 hours",
+        "user": "nikhil"
+      },
+      {
+        "address": "10.248.0.55",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "1 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.220.1.10",
+        "authorized": "Yes",
+        "device": "Designer",
+        "lastComms": "7 hours ago",
+        "project": "Gateway",
+        "sessionSource": "Ignition Designer",
+        "uptime": "13 days 20 hours",
+        "user": "mohan"
+      },
+      {
+        "address": "10.228.3.200",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "5 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "3 days 6 hours",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.228.1.11",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "7 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "1 hours 2 minutes",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.228.2.67",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "41 days 12 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.1.93",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "20 minutes ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "3 hours 17 minutes",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.228.0.178",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "17 days 10 hours",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.248.0.47",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "58 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.2.69",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "41 days 12 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.41",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "20 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.49",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "37 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "27 days 15 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.234.1.127",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "7 hours ago",
+        "project": "CD2",
+        "sessionSource": "Browser, Edge",
+        "uptime": "2 hours 53 minutes",
+        "user": "Banda Giri Babu"
+      },
+      {
+        "address": "10.228.1.240",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "8 days 2 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.0.177",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "18 days 11 hours",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.228.1.211",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "5 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "15 days 17 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.38",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "1 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "27 days 15 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.39",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "1 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.1.227",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "6 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "55 minutes",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.248.0.56",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "a few seconds",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "27 days 15 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.58",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "2 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "16 days 18 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.31",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "3 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "26 days 17 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.1.46",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "8 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "29 minutes",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.234.0.156",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "62 hours ago",
+        "project": "CD2",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "11 minutes",
+        "user": "Lakshmi Prasad C"
+      },
+      {
+        "address": "10.248.0.32",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "55 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.1.215",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "37 days 16 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.248.0.57",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "a few seconds",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "27 days 0 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.1.94",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "6 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "12 hours 32 minutes",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.231.0.241",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "3 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "11 minutes",
+        "user": "Vimala Chowdary K"
+      },
+      {
+        "address": "10.248.0.34",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "a few seconds",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "27 days 15 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.231.0.56",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "3 minutes ago",
+        "project": "CD2",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "1 hours 3 minutes",
+        "user": "Banda Giri Babu"
+      },
+      {
+        "address": "10.228.3.137",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "71 hours ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "1 hours 0 minutes",
+        "user": "Abd2-Assembly Production"
+      },
+      {
+        "address": "10.228.2.68",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "37 days 10 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.228.2.65",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "7 hours ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "41 days 12 hours",
+        "user": "Unauthenticated"
+      },
+      {
+        "address": "10.231.0.150",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "6 minutes ago",
+        "project": "AREML",
+        "sessionSource": "Browser, Edge",
+        "uptime": "24 minutes",
+        "user": "Vimala Chowdary K"
+      },
+      {
+        "address": "10.234.1.130",
+        "authorized": "Yes",
+        "device": "Windows",
+        "lastComms": "3 hours ago",
+        "project": "CD2",
+        "sessionSource": "Browser, Edge",
+        "uptime": "31 minutes",
+        "user": "Banda Giri Babu"
+      },
+      {
+        "address": "10.248.0.37",
+        "authorized": "Yes",
+        "device": "Linux",
+        "lastComms": "25 minutes ago",
+        "project": "TV_DASHBOARD",
+        "sessionSource": "Browser, Chrome",
+        "uptime": "14 days 0 hours",
+        "user": "Unauthenticated"
+      }
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.dbconnections": {
+      "binding": {
+        "config": {
+          "expression": "now(300000)"
+        },
+        "transforms": [
+          {
+            "code": "\tconnections \u003d system.db.getConnections()\n\t\n\trequiredColumns \u003d [\"Name\", \"DBType\", \"Status\", \"Problem\", \"Throughput\"]\n\t\n\tpyData \u003d system.dataset.toPyDataSet(connections)\n\t\n\tresult \u003d []\n\tfaultedCount \u003d 0\n\tfor row in pyData:\n\t    rowData \u003d {}\n\t    status \u003d row[\"Status\"]\n\t    if status \u003d\u003d \"Faulted\":\n\t    \tfaultedCount +\u003d 1\n\t    for col in requiredColumns:\n\t        \n\t        \n\t        if col \u003d\u003d \"Throughput\":\n\t            tp \u003d float(row[col])\n\t\n\t            if tp \u003c 0:\n\t                rowData[col] \u003d \"N/A\"\n\t            elif tp \u003c 1:\n\t                rowData[col] \u003d \"%.1f queries/min\" % (tp * 60)\n\t            else:\n\t                rowData[col] \u003d \"%.2f queries/sec\" % tp\n\t        else:\n\t            rowData[col] \u003d row[col]\n\t\n\t    result.append(rowData)\n\tself.custom.dbfailed \u003d faultedCount\n\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.dbfailed": {
+      "persistent": true
+    },
+    "custom.gatewayinfo": {
+      "binding": {
+        "config": {
+          "expression": "now(1000)"
+        },
+        "transforms": [
+          {
+            "code": "    value \u003d \u0027[System]Gateway/\u0027\n    paths \u003d [\n        value + \"Performance/CPU Usage\",\n        value + \"Performance/Memory Utilization\",\n        value + \"Performance/Disk Utilization\",\n        value + \"Performance/Available Disk Space (MB)\",\n        value + \"UptimeSeconds\",\n        value + \"CurrentDateTime\",\n        value + \"Timezone\",\n        value + \"SystemName\",\n        value + \"LicenseState\"\n    ]\n\n    qvs \u003d system.tag.readBlocking(paths)\n\n    diskMB \u003d float(qvs[3].value)\n    diskSpace \u003d \"%.2f GB\" % (diskMB / 1024.0) if diskMB \u003e\u003d 1024 else \"%.0f MB\" % diskMB\n\n    uptime \u003d int(qvs[4].value)\n    days \u003d uptime // 86400\n    hours \u003d (uptime % 86400) // 3600\n    minutes \u003d (uptime % 3600) // 60\n\n    if days:\n        uptimeStr \u003d \"%dd %dh %dm\" % (days, hours, minutes)\n    elif hours:\n        uptimeStr \u003d \"%dh %dm\" % (hours, minutes)\n    elif minutes:\n        uptimeStr \u003d \"%dm\" % minutes\n    else:\n        uptimeStr \u003d \"%ds\" % uptime\n\n    return {\n        \"cpu\": \"%.0f%%\" % (qvs[0].value * 100),\n        \"memory\": \"%.0f%%\" % (qvs[1].value * 100),\n        \"disk\": \"%.0f%%\" % (qvs[2].value * 100),\n        \"diskSpace\": diskSpace,\n        \"uptime\": uptimeStr,\n        \"gatewayTime\": system.date.format(qvs[5].value, \"yyyy-MM-dd hh:mm:ss a\"),\n        \"timezone\": qvs[6].value,\n        \"systemName\": qvs[7].value,\n        \"licenseState\": qvs[8].value\n    }",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.gatewayuptime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[System]Gateway/UptimeSeconds"
+        },
+        "transforms": [
+          {
+            "code": "\tseconds \u003d value\n\tdays \u003d seconds // 86400\n\thours \u003d (seconds % 86400) // 3600\n\tminutes \u003d (seconds % 3600) // 60\n\tresult \u003d \"%dd %dh %dm\" % (days, hours, minutes)\n\treturn result\n",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.moduledetails": {
+      "binding": {
+        "config": {
+          "expression": "now(1800000)"
+        },
+        "transforms": [
+          {
+            "code": "\tds \u003d system.util.getModules()\n\tpyData \u003d system.dataset.toPyDataSet(ds)\n\t\n\tresult \u003d []\n\t\n\tfor row in pyData:\n\t    rowDict \u003d {}\n\t    for col in ds.getColumnNames():\n\t        rowDict[col] \u003d row[col]\n\t    result.append(rowDict)\n\t\n\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.perspectivesessioncount": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[System]Gateway/Sessions/SessionCount"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.redundancydetails": {
+      "binding": {
+        "config": {
+          "expression": "now(1000)"
+        },
+        "transforms": [
+          {
+            "code": "\tfrom com.inductiveautomation.ignition.gateway import IgnitionGateway\n\timport re\n\tdef normalize(value):\n\t\tif value is None:\n\t\t\treturn None\n\t\n\t\tvalue \u003d str(value).strip()\n\t\n\t\tif value.lower() in (\" \", \"none\", \"\u003cnull\u003e\", \"null\"):\n\t\t\treturn \u0027N/A\u0027\n\t\n\t\treturn value\n\t\t\n\trm \u003d IgnitionGateway.get().getRedundancyManager()\n\t\n\tlocalName \u003d system.tag.readBlocking([\"[System]Gateway/SystemName\"])[0].value or None\n\tlocalIP \u003d rm.getLocalAddress() or None\n\t\n\tpeer \u003d str(rm.getPeerAddress())\n\tpeerName \u003d peer.split(\":\")[-1] if peer else None\n\t\n\tpeerStatus \u003d str(rm.getPeerConnectionStatus())\n\t\n\tm \u003d re.search(r\u0027peerId\u003d([^\\]]+)\u0027, peerStatus)\n\tpeerIP \u003d m.group(1) if m else None\n\t\n\tconnected \u003d \"Connected\" if \"isConnected\u003dtrue\" in peerStatus else \"Disconnected\"\n\t\n\tstate \u003d str(rm.getCurrentState())\n\t\n\trole \u003d re.search(r\u0027Role\u003d([^,]+)\u0027, state)\n\tactivity \u003d re.search(r\u0027Activity level\u003d([^,]+)\u0027, state)\n\tprojectState \u003d re.search(r\u0027Project state\u003d([^,]+)\u0027, state)\n\thistoryLevel \u003d re.search(r\u0027History level\u003d([^,]+)\u0027, state)\n\t\n\treturn {\n\t    \"primary\": {\n\t        \"name\": normalize(localName),\n\t        \"ip\": normalize(localIP),\n\t        \"role\": normalize(role.group(1) if role else None),\n\t        \"activity\": normalize(activity.group(1) if activity else None)\n\t    },\n\t    \"secondary\": {\n\t        \"name\": normalize(peerName),\n\t        \"ip\": normalize(peerIP),\n\t        \"status\": normalize(connected)\n\t    },\n\t    \"projectState\": normalize(projectState.group(1) if projectState else None),\n\t    \"historyLevel\": normalize(historyLevel.group(1) if historyLevel else None)\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.sessioncount": {
+      "persistent": true
+    },
+    "custom.sessiondetails": {
+      "binding": {
+        "config": {
+          "expression": "now(18000000)"
+        },
+        "transforms": [
+          {
+            "code": "\tsessions \u003d system.perspective.getSessionInfo()\n#\treturn sessions\n\n\tresult \u003d []\n\tsessioncount \u003d 0\n\tfor session in sessions:\n\t    sessioncount +\u003d 1\n\t    uptimeSec \u003d int(session.get(\"uptime\", 0)) / 1000\n\t\n\t    days \u003d uptimeSec // 86400\n\t    hours \u003d (uptimeSec % 86400) // 3600\n\t    minutes \u003d (uptimeSec % 3600) // 60\n\t\n\t    if days \u003e 0:\n\t        uptime \u003d \"%d days %d hours\" % (days, hours)\n\t    elif hours \u003e 0:\n\t        uptime \u003d \"%d hours %d minutes\" % (hours, minutes)\n\t    elif minutes \u003e 0:\n\t        uptime \u003d \"%d minutes\" % minutes\n\t    else:\n\t        uptime \u003d \"a few seconds\"\n\t\n\t    # Authorized\n\t    authorized \u003d \"Yes\" if session.get(\"authorized\") else \"No\"\n\t\n\t    # Last Communication\n\t    lastComm \u003d session.get(\"lastComm\", 0)\n\t    if lastComm \u003c 60:\n\t        lastComms \u003d \"a few seconds\"\n\t    elif lastComm \u003c 3600:\n\t        lastComms \u003d \"%d minutes ago\" % (lastComm // 60)\n\t    else:\n\t        lastComms \u003d \"%d hours ago\" % (lastComm // 3600)\n\t\n\t    # Parse User Agent\n\t    userAgent \u003d session.get(\"userAgent\", \"\")\n\t\n\t    if userAgent \u003d\u003d \"\u003cdesigner\u003e\":\n\t        device \u003d \"Designer\"\n\t        sessionSource \u003d \"Ignition Designer\"\n\t    else:\n\t        ua \u003d userAgent.lower()\n\t\n\t        # Device\n\t        if \"windows\" in ua:\n\t            device \u003d \"Windows\"\n\t        elif \"mac\" in ua:\n\t            device \u003d \"macOS\"\n\t        elif \"linux\" in ua:\n\t            device \u003d \"Linux\"\n\t        elif \"android\" in ua:\n\t            device \u003d \"Android\"\n\t        elif \"iphone\" in ua or \"ipad\" in ua:\n\t            device \u003d \"iOS\"\n\t        else:\n\t            device \u003d \"Unknown\"\n\t\n\t        # Browser\n\t        if \"edg\" in ua:\n\t            browser \u003d \"Edge\"\n\t        elif \"chrome\" in ua:\n\t            browser \u003d \"Chrome\"\n\t        elif \"firefox\" in ua:\n\t            browser \u003d \"Firefox\"\n\t        elif \"safari\" in ua:\n\t            browser \u003d \"Safari\"\n\t        else:\n\t            browser \u003d \"Unknown\"\n\t\n\t        sessionSource \u003d \"Browser, %s\" % browser\n\t\n\t    result.append({\n\t        \"address\": session.get(\"clientAddress\", \"\"),\n\t        \"authorized\": authorized,\n\t        \"device\": device,\n\t        \"lastComms\": lastComms,\n\t        \"project\": session.get(\"project\", \"\"),\n\t        \"sessionSource\": sessionSource,\n\t        \"uptime\": uptime,\n\t        \"user\": session.get(\"username\", \"\")\n\t    })\n\t\n\tself.custom.sessioncount \u003d sessioncount\n\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1000,
+      "width": 1400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "nav_header"
+        },
+        "position": {
+          "display": false
+        },
+        "props": {
+          "params": {
+            "activeTab": "L1 - Ignition"
+          },
+          "path": "FOF_Monitor/Nav_Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "card_uptime"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.gatewayuptime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "Gateway Uptime",
+                "subLabel": "",
+                "valueColor": "#34D399"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_sessions"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.sessioncount"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.valueColor": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.params.value"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003e 0:\n\t\treturn \u0027#34D399\u0027\n\telse:\n\t\treturn \u0027#FFFFFF\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "Perspective sessions",
+                "subLabel": "Active"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_script_fail"
+            },
+            "position": {
+              "display": false,
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "label": "Script Failures",
+                "subLabel": "Errors",
+                "value": 3,
+                "valueColor": "#E5484D"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "card_db"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.value": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.dbfailed"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "label": "DB Connections",
+                "subLabel": "Failed",
+                "valueColor": "#E5484D"
+              },
+              "path": "FOF_Monitor/Stat_Card"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "stat_row"
+        },
+        "position": {
+          "basis": "130px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_title"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "FOF_Monitor/SectionTitle"
+                      },
+                      "text": "Gateway Uptime"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_badge"
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "rgba(52,211,153,0.15)",
+                        "classes": "FOF_Monitor/Badge",
+                        "color": "#34D399"
+                      },
+                      "text": "Normal"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "header_row"
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "marginBottom": "10px",
+                    "marginLeft": "4px",
+                    "marginRight": "4px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "row_cpu_lbl"
+                        },
+                        "position": {
+                          "basis": "60px"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#90A1B9",
+                            "fontSize": "12px"
+                          },
+                          "text": "CPU"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "row_cpu_bar"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "bar": {
+                            "color": "#34D399"
+                          },
+                          "style": {
+                            "marginLeft": "8px",
+                            "marginRight": "8px"
+                          },
+                          "track": {
+                            "color": "#0A1B2B",
+                            "style": {
+                              "borderStyle": "none"
+                            }
+                          },
+                          "value": 3
+                        },
+                        "type": "ia.display.progress"
+                      },
+                      {
+                        "meta": {
+                          "name": "row_cpu_val"
+                        },
+                        "position": {
+                          "basis": "34px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.gatewayinfo.cpu"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontSize": "12px",
+                            "textAlign": "right"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "row_cpu"
+                    },
+                    "position": {
+                      "basis": "22px"
+                    },
+                    "props": {
+                      "alignItems": "center"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "row_mem_lbl"
+                        },
+                        "position": {
+                          "basis": "60px"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#90A1B9",
+                            "fontSize": "12px"
+                          },
+                          "text": "Memory"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "row_mem_bar"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "bar": {
+                            "color": "#F5A623"
+                          },
+                          "style": {
+                            "marginLeft": "8px",
+                            "marginRight": "8px"
+                          },
+                          "track": {
+                            "color": "#0A1B2B",
+                            "style": {
+                              "borderStyle": "none"
+                            }
+                          },
+                          "value": 72
+                        },
+                        "type": "ia.display.progress"
+                      },
+                      {
+                        "meta": {
+                          "name": "row_mem_val"
+                        },
+                        "position": {
+                          "basis": "34px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.gatewayinfo.memory"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontSize": "12px",
+                            "textAlign": "right"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "row_mem"
+                    },
+                    "position": {
+                      "basis": "22px"
+                    },
+                    "props": {
+                      "alignItems": "center"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "row_disk_lbl"
+                        },
+                        "position": {
+                          "basis": "60px"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#90A1B9",
+                            "fontSize": "12px"
+                          },
+                          "text": "Disk"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "row_disk_bar"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "bar": {
+                            "color": "#F5A623"
+                          },
+                          "style": {
+                            "marginLeft": "8px",
+                            "marginRight": "8px"
+                          },
+                          "track": {
+                            "color": "#0A1B2B",
+                            "style": {
+                              "borderStyle": "none"
+                            }
+                          },
+                          "value": 71
+                        },
+                        "type": "ia.display.progress"
+                      },
+                      {
+                        "meta": {
+                          "name": "row_disk_val"
+                        },
+                        "position": {
+                          "basis": "34px"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.gatewayinfo.disk"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#FFFFFF",
+                            "fontSize": "12px",
+                            "textAlign": "right"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "row_disk"
+                    },
+                    "position": {
+                      "basis": "22px"
+                    },
+                    "props": {
+                      "alignItems": "center"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "info_disk"
+                    },
+                    "position": {
+                      "basis": "18px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "\u0027System Disk : \u0027 + {view.custom.gatewayinfo.diskSpace}"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#5E7387",
+                        "fontSize": "11px",
+                        "marginTop": "4px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "info_uptime"
+                    },
+                    "position": {
+                      "basis": "18px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "\u0027System Uptime : \u0027+ {view.custom.gatewayinfo.uptime}"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#5E7387",
+                        "fontSize": "11px",
+                        "marginTop": "4px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "info_time"
+                    },
+                    "position": {
+                      "basis": "18px"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "\u0027Gateway Time : \u0027+ {view.custom.gatewayinfo.gatewayTime} + \u0027 | \u0027 + {view.custom.gatewayinfo.timezone}"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#5E7387",
+                        "fontSize": "11px",
+                        "marginTop": "4px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "body"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#132F4C",
+                    "borderRadius": "8px",
+                    "padding": "12px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "gateway_uptime_panel"
+            },
+            "position": {
+              "basis": "180px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "FOF_Monitor/SectionPanel"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "lbl_title"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "FOF_Monitor/SectionTitle"
+                      },
+                      "text": "Redundancy Status"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "lbl_badge"
+                    },
+                    "propConfig": {
+                      "props.style.color": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.redundancydetails.projectState"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\tif value.lower() \u003d\u003d \u0027good\u0027:\n\t\treturn \u0027#34D399\u0027\n\telse:\n\t\treturn \u0027#E5484D\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.redundancydetails.projectState"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "rgba(52,211,153,0.15)",
+                        "classes": "FOF_Monitor/Badge"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "header_row"
+                },
+                "props": {
+                  "alignItems": "center",
+                  "justify": "space-between",
+                  "style": {
+                    "marginBottom": "10px",
+                    "marginLeft": "4px",
+                    "marginRight": "4px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "primary_label"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#90A1B9",
+                            "fontSize": "16px"
+                          },
+                          "text": "Primary"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "primary_value"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.primary.activity"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\tif value.lower() \u003d\u003d \u0027active\u0027:\n\t\treturn \u0027#34D399\u0027\n\telse:\n\t\treturn \u0027#F5A623\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.primary.activity"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "fontSize": "20px",
+                            "fontWeight": "700",
+                            "marginTop": "4px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "primary_node"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.primary.name"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#5E7387",
+                            "fontSize": "14px",
+                            "marginTop": "6px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "primary_ip"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.primary.ip"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#5E7387",
+                            "fontSize": "14px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "primary"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "backgroundColor": "#132F4C",
+                        "borderRadius": "8px",
+                        "marginBottom": "1px",
+                        "marginLeft": "20px",
+                        "marginTop": "1px",
+                        "padding": "12px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "arrow_icon"
+                    },
+                    "position": {
+                      "basis": "40px"
+                    },
+                    "props": {
+                      "path": "material/swap_horiz",
+                      "style": {
+                        "color": "#5E7387"
+                      }
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "secondary_label"
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#90A1B9",
+                            "fontSize": "16px"
+                          },
+                          "text": "Secondary"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "secondary_value"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.secondary.status"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\tif value.lower() \u003d\u003d \u0027connected\u0027:\n\t\treturn \u0027#34D399\u0027\n\telse:\n\t\treturn \u0027#F5A623\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.secondary.status"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "fontSize": "20px",
+                            "fontWeight": "700",
+                            "marginTop": "4px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "secondary_node"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.secondary.name"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#5E7387",
+                            "fontSize": "14px",
+                            "marginTop": "6px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "secondary_ip"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.redundancydetails.secondary.ip"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#5E7387",
+                            "fontSize": "14px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "secondary"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "backgroundColor": "#132F4C",
+                        "borderRadius": "8px",
+                        "marginBottom": "1px",
+                        "marginRight": "20px",
+                        "marginTop": "1px",
+                        "padding": "12px",
+                        "textAlign": "center"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "body"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "alignItems": "center"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "redundancy_panel"
+            },
+            "position": {
+              "basis": "180px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "FOF_Monitor/SectionPanel"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "row_gateway_redundancy"
+        },
+        "position": {
+          "basis": "230px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "perspective_sessions"
+            },
+            "position": {
+              "basis": "330px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.badgeText": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.sessioncount} + \u0027 Sessions\u0027"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.data.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.sessiondetails"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(52,211,153,0.15)",
+                "badgeColor": "#34D399",
+                "columns": [
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "device",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Device"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "user",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "User"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "authorized",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Authorized?"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "FOF_Monitor/Status_Badge_Render",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "project",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Project"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "uptime",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Uptime"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "lastComms",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Last Comms"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "address",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Address"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "sessionSource",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Session Source"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  }
+                ],
+                "data": {
+                  "columns": [
+                    "device",
+                    "user",
+                    "authorized",
+                    "project",
+                    "uptime",
+                    "lastComms",
+                    "address",
+                    "sessionSource"
+                  ]
+                },
+                "title": "Perspective Sessions"
+              },
+              "path": "FOF_Monitor/Status_Table_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_sessions"
+        },
+        "position": {
+          "basis": "340px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "script_failures"
+            },
+            "position": {
+              "basis": "260px",
+              "display": false,
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(229,72,77,0.15)",
+                "badgeColor": "#E5484D",
+                "badgeText": "3 Error",
+                "columns": [
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "project",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Project"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "report",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Report"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "lastRun",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Last Run"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "runSec",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Run (sec)"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "status",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Status"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "FOF_Monitor/Status_Badge_Render",
+                    "visible": true,
+                    "width": ""
+                  }
+                ],
+                "data": {
+                  "columns": [
+                    "project",
+                    "report",
+                    "lastRun",
+                    "runSec",
+                    "status"
+                  ],
+                  "data": [
+                    {
+                      "lastRun": "5 mins ago",
+                      "project": "AREML",
+                      "report": "cd2.kpl",
+                      "runSec": "60 sec",
+                      "status": "Disabled"
+                    },
+                    {
+                      "lastRun": "5 mins ago",
+                      "project": "AREML",
+                      "report": "cd2.kpl",
+                      "runSec": "60 sec",
+                      "status": "Success"
+                    },
+                    {
+                      "lastRun": "5 mins ago",
+                      "project": "AREML",
+                      "report": "cd2.kpl",
+                      "runSec": "60 sec",
+                      "status": "Error"
+                    },
+                    {
+                      "lastRun": "5 mins ago",
+                      "project": "AREML",
+                      "report": "cd2.kpl",
+                      "runSec": "60 sec",
+                      "status": "Slow"
+                    },
+                    {
+                      "lastRun": "5 mins ago",
+                      "project": "AREML",
+                      "report": "cd2.kpl",
+                      "runSec": "60 sec",
+                      "status": "Disabled"
+                    },
+                    {
+                      "lastRun": "5 mins ago",
+                      "project": "AREML",
+                      "report": "cd2.kpl",
+                      "runSec": "60 sec",
+                      "status": "Success"
+                    }
+                  ]
+                },
+                "title": "Script Failures"
+              },
+              "path": "FOF_Monitor/Status_Table_Panel"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "db_status"
+            },
+            "position": {
+              "basis": "260px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.badgeColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.dbfailed"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003e \u00270\u0027:\n\t\treturn \u0027#34D399\u0027\n\telse:\n\t\treturn \u0027#E5484D\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.params.badgeText": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.dbfailed} + \u0027 Failed\u0027"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.data.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.dbconnections"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(229,72,77,0.15)",
+                "columns": [
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Name",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Name"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "DBType",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "DB Type"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Status",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Status"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Throughput",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Throughput"
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Throughput"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Problem",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Problem"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": false,
+                    "width": ""
+                  }
+                ],
+                "data": {
+                  "columns": [
+                    "Name",
+                    "DBType",
+                    "Status",
+                    "Problem",
+                    "Throughput"
+                  ]
+                },
+                "title": "Database Connections"
+              },
+              "path": "FOF_Monitor/Status_Table_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_script_db"
+        },
+        "position": {
+          "basis": "270px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "module_details"
+            },
+            "position": {
+              "basis": "440px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.data.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.moduledetails"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "badgeBg": "rgba(52,211,153,0.15)",
+                "badgeColor": "#34D399",
+                "badgeText": "Normal",
+                "columns": [
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Id",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Id"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": false,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Name",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Name"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Version",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Version"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "auto",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "State",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "State"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "FOF_Monitor/Status_Badge_Render",
+                    "visible": true,
+                    "width": ""
+                  },
+                  {
+                    "align": "center",
+                    "boolean": "checkbox",
+                    "dateFormat": "MM/DD/YYYY",
+                    "editable": false,
+                    "field": "Status",
+                    "filter": {
+                      "boolean": {
+                        "condition": ""
+                      },
+                      "date": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "enabled": false,
+                      "number": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "string": {
+                        "condition": "",
+                        "value": ""
+                      },
+                      "visible": "on-hover"
+                    },
+                    "footer": {
+                      "align": "center",
+                      "justify": "left",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": ""
+                    },
+                    "header": {
+                      "align": "center",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      },
+                      "title": "Status"
+                    },
+                    "justify": "center",
+                    "nullFormat": {
+                      "includeNullStrings": false,
+                      "nullFormatValue": "",
+                      "strict": false
+                    },
+                    "number": "value",
+                    "numberFormat": "0,0.##",
+                    "progressBar": {
+                      "bar": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "max": 100,
+                      "min": 0,
+                      "track": {
+                        "color": "",
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "value": {
+                        "enabled": true,
+                        "format": "0,0.##",
+                        "justify": "center",
+                        "style": {
+                          "classes": ""
+                        }
+                      }
+                    },
+                    "render": "view",
+                    "resizable": true,
+                    "sort": "none",
+                    "sortable": false,
+                    "strictWidth": false,
+                    "style": {
+                      "classes": ""
+                    },
+                    "toggleSwitch": {
+                      "color": {
+                        "selected": "",
+                        "unselected": ""
+                      }
+                    },
+                    "viewParams": {},
+                    "viewPath": "",
+                    "visible": true,
+                    "width": ""
+                  }
+                ],
+                "data": {
+                  "columns": [
+                    "Id",
+                    "Name",
+                    "Version",
+                    "State",
+                    "Status"
+                  ]
+                },
+                "title": "Module Details"
+              },
+              "path": "FOF_Monitor/Status_Table_Panel"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "row_module"
+        },
+        "position": {
+          "basis": "450px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "FOF_Monitor/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

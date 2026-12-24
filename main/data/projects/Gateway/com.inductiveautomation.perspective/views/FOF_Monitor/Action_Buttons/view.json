@@ -1,0 +1,115 @@
+{
+  "custom": {},
+  "params": {
+    "mode": "add",
+    "rowData": "value"
+  },
+  "propConfig": {
+    "params.mode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 140
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\trowData \u003d self.view.params.rowData\n\tsystem.perspective.sendMessage(\n\t\t    messageType\u003d\"Add\",\n\t\t    payload\u003d{\"rowData\": rowData}\n\t\t)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "btn_add"
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2E8CFF",
+            "borderRadius": "6px",
+            "color": "#FFFFFF",
+            "cursor": "pointer",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "marginRight": "8px",
+            "padding": "6px 14px",
+            "textAlign": "center"
+          },
+          "text": "Add"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\trowData \u003d self.view.params.rowData\n\tsystem.perspective.sendMessage(\n\t\t    messageType\u003d\"Delete\",\n\t\t    payload\u003d{\"rowData\": rowData}\n\t\t)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "btn_delete"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.mode"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value \u003d\u003d \u0027add\u0027:\n\t\treturn False\n\telse:\n\t\treturn True",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#E5484D",
+            "borderRadius": "6px",
+            "color": "#FFFFFF",
+            "cursor": "pointer",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "padding": "6px 14px",
+            "textAlign": "center"
+          },
+          "text": "Delete"
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "justify": "center",
+      "style": {
+        "backgroundColor": "#FFFFFF00"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

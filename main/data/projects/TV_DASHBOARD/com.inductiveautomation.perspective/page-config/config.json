@@ -1,0 +1,86 @@
+{
+  "pages": {
+    "/:LineCode": {
+      "docks": {
+        "cornerPriority": "left-right",
+        "top": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 75,
+            "viewParams": {},
+            "viewPath": "Docks/Header"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Page/COS_LineView"
+    },
+    "/Assembly/:data": {
+      "title": "",
+      "viewPath": "Page/Andon/Andon"
+    },
+    "/CD2/:data": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/TV_CnS_MachineView"
+    },
+    "/CD2/Cover/:LineCode/:MachineCode": {
+      "title": "",
+      "viewPath": "cover_machine_view_test/Cover_MachineView_MainView_Carousel"
+    },
+    "/CD2/machine_status/:LineCode": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/TV_Dashboard"
+    },
+    "/Cover_refresh": {
+      "title": "",
+      "viewPath": "cover_machine_view_test/Cover_MachineView_MainView_Carousel"
+    },
+    "/KPI": {
+      "title": "",
+      "viewPath": "Page/KPI/KPI"
+    },
+    "/LD_board": {
+      "title": "",
+      "viewPath": "Page/Leader_Board/leader_board"
+    },
+    "/LD_board_Overall": {
+      "title": "",
+      "viewPath": "Page/Leader_Board/leader_board_master"
+    },
+    "/LineView": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/LineView"
+    },
+    "/PastingKPI": {
+      "title": "",
+      "viewPath": "Pasting-KPI/KPI_Overview"
+    },
+    "/PastingOverall": {
+      "title": "",
+      "viewPath": "Page/Andon/Andon_pasting"
+    },
+    "/machineData_DB": {
+      "title": "",
+      "viewPath": "Page/CD2/Machine_Data/Main_view"
+    },
+    "/machine_status/:LineCode": {
+      "title": "",
+      "viewPath": "Page/CD2/Dashboard/TV_Dashboard"
+    },
+    "/new-page1": {
+      "title": "",
+      "viewPath": "DowntimeTracker_KIOSK (2)"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "left-right"
+  }
+}

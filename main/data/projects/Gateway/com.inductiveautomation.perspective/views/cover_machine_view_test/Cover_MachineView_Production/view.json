@@ -1,0 +1,6169 @@
+{
+  "custom": {
+    "ActualValue": 208,
+    "CurrentRecipe": "H4CVR.J3-J4REG",
+    "LineName": "E",
+    "LineNumber": 5,
+    "TagPath": "[default]Edge Nodes/AREML/CD2/P05/L04/M2",
+    "TargetValue": 367,
+    "best_cycletime": 0,
+    "category": "COVER",
+    "dwn_time_prod_loss": 0,
+    "employeename": "Employee Name",
+    "machine_status": "RUNNING",
+    "machinekey": 33,
+    "machinename": "500T-02",
+    "machines": [],
+    "micro_stoppage_loss": 66,
+    "stdCycleTime": 72
+  },
+  "params": {
+    "LineCode": "L04",
+    "MachineCode": "M2",
+    "MachineData": {
+      "Avg_cycle_time": 81.44,
+      "Rejection_data": [
+        {
+          "data": [],
+          "name": "RejectionID",
+          "type": "Integer"
+        },
+        {
+          "data": [],
+          "name": "LineName",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "MachineName",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "Date",
+          "type": "Date"
+        },
+        {
+          "data": [],
+          "name": "Shift",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "ItemCode",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "DefectCode",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "RejectionCount",
+          "type": "Integer"
+        },
+        {
+          "data": [],
+          "name": "Comments",
+          "type": "String"
+        },
+        {
+          "data": [],
+          "name": "EntryTimestamp",
+          "type": "Date"
+        }
+      ],
+      "configured": true,
+      "downtime_data": [
+        {
+          "data": [
+            89648,
+            89554,
+            89453,
+            89284,
+            89120,
+            89095,
+            88935,
+            88922,
+            88903,
+            88888,
+            88886,
+            88835,
+            88718,
+            88699,
+            88526,
+            88460,
+            88342
+          ],
+          "name": "DowntimeID",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E",
+            "E"
+          ],
+          "name": "LineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02",
+            "500T-02"
+          ],
+          "name": "MachineName",
+          "type": "String"
+        },
+        {
+          "data": [
+            1778315400000,
+            1778298743583,
+            1778286600000,
+            1778257800000,
+            1778202032077,
+            1778229000000,
+            1778202032077,
+            1778200191183,
+            1778200200000,
+            1778199863717,
+            1778199395257,
+            1778187039487,
+            1778171400000,
+            1778170944203,
+            1778125826250,
+            1778142600000,
+            1778125826250
+          ],
+          "name": "StartTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            1778320070177,
+            1778315400000,
+            1778298743583,
+            1778286600000,
+            null,
+            1778257800000,
+            1778229000000,
+            null,
+            1778200191183,
+            1778200200000,
+            1778199778610,
+            1778187347717,
+            1778173742890,
+            1778171400000,
+            null,
+            1778150358297,
+            1778142600000
+          ],
+          "name": "EndTime",
+          "type": "Date"
+        },
+        {
+          "data": [
+            "Waiting for Instruction",
+            "Not Scheduled",
+            "Not Scheduled",
+            "Not Scheduled",
+            null,
+            "Not Scheduled",
+            "Not Scheduled",
+            null,
+            null,
+            "Other Loss",
+            "core sensor issue",
+            "core sensor issue",
+            "Communication meeting/Meeting",
+            "Other Loss",
+            null,
+            "Waiting for Instruction",
+            "Not Scheduled"
+          ],
+          "name": "FaultCode",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Unplanned",
+            "Planned",
+            "Planned",
+            "Planned",
+            null,
+            "Planned",
+            "Planned",
+            null,
+            null,
+            "Unplanned",
+            "Unplanned",
+            "Unplanned",
+            "Planned",
+            "Unplanned",
+            null,
+            "Unplanned",
+            "Planned"
+          ],
+          "name": "DowntimeType",
+          "type": "String"
+        },
+        {
+          "data": [
+            4670,
+            16657,
+            12143,
+            28800,
+            null,
+            28800,
+            26968,
+            null,
+            -9,
+            337,
+            383,
+            308,
+            2342,
+            456,
+            null,
+            7758,
+            16774
+          ],
+          "name": "downtimeseconds",
+          "type": "Integer"
+        },
+        {
+          "data": [
+            "Machine running but down time showing due to system error axcend team working",
+            "",
+            "",
+            null,
+            null,
+            "",
+            "",
+            null,
+            null,
+            "",
+            "",
+            null,
+            null,
+            "",
+            null,
+            "Machine running but down time showing due to system error axcend team working",
+            ""
+          ],
+          "name": "comments",
+          "type": "String"
+        },
+        {
+          "data": [
+            "",
+            "",
+            "",
+            "",
+            null,
+            "",
+            "",
+            null,
+            null,
+            "",
+            "Core Sensor disturbed",
+            "Core Sensor disturbed",
+            "",
+            "",
+            null,
+            "",
+            ""
+          ],
+          "name": "rootcause",
+          "type": "String"
+        },
+        {
+          "data": [
+            "Waiting for Instruction",
+            "Not Scheduled",
+            "Not Scheduled",
+            "Not Scheduled",
+            null,
+            "Not Scheduled",
+            "Not Scheduled",
+            null,
+            null,
+            "M/C Cleaning",
+            "Machine Breakdown",
+            "Machine Breakdown",
+            "Communication meeting/Meeting",
+            "M/C Cleaning",
+            null,
+            "Waiting for Instruction",
+            "Not Scheduled"
+          ],
+          "name": "losstype",
+          "type": "String"
+        }
+      ],
+      "downtime_starttime": 1778328360000,
+      "escalation_level": 0,
+      "in_use": true,
+      "kpi_avg_cycle_time": 81.44000244140625,
+      "kpi_avg_std_cycle_time": 72,
+      "kpi_machine_availability": 0.6417197,
+      "kpi_machine_ct_deviation_loss": 93,
+      "kpi_machine_cycle_count": 104,
+      "kpi_machine_cycle_time": 8471,
+      "kpi_machine_downtime": 78.93368,
+      "kpi_machine_micro_stoppage_loss": 65.77806,
+      "kpi_machine_micro_stoppage_time": 78.93368,
+      "kpi_machine_name": "500T-02",
+      "kpi_machine_oee": 0.56733567,
+      "kpi_machine_performance": 0.88408643,
+      "kpi_machine_planned_downtime": 0,
+      "kpi_machine_production": 208,
+      "kpi_machine_production_lost": 0,
+      "kpi_machine_quality": 1,
+      "kpi_machine_recorded_downtime": 0,
+      "kpi_machine_rejection": null,
+      "kpi_machine_runtime": 13200,
+      "kpi_machine_status": "RUNNING",
+      "kpi_machine_trgproduction": 367,
+      "kpi_machine_unplanned_downtime": 0,
+      "kpi_machine_uptime": 0.6417197,
+      "kpi_std_cycle_time": 72,
+      "line_name": "E",
+      "meta_category": "COVER",
+      "meta_class": "IMM",
+      "meta_mold_name": "H4 Cover (J3-J4)",
+      "meta_recipes": "H4CVR.J3-J4REG",
+      "meta_sub_class": "ABD",
+      "production_gap": 159,
+      "table_name": "M500T02_24_63",
+      "uptime_starttime": 1778328601000
+    },
+    "lineData": {
+      "M1": {
+        "Avg_cycle_time": 79.31,
+        "Rejection_data": [
+          {
+            "data": [
+              6264,
+              6265,
+              6282,
+              6283
+            ],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778178600000,
+              1778178600000,
+              1778178600000,
+              1778178600000
+            ],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "A  ",
+              "A  ",
+              "C  ",
+              "C  "
+            ],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [
+              "128-451-00009A",
+              "128-451-00009A",
+              "128-451-00009A",
+              "128-451-00009A"
+            ],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "BLACK MARKS",
+              "Dummay",
+              "STRESS MARKS",
+              "Dummay"
+            ],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              4,
+              4,
+              2,
+              10
+            ],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              ""
+            ],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778230565640,
+              1778230576663,
+              1778285726003,
+              1778285740416
+            ],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89721,
+              89714,
+              89263,
+              89171,
+              89044,
+              88982,
+              88800,
+              88735,
+              88693,
+              88525,
+              88459,
+              88430,
+              88392,
+              88357,
+              88327,
+              88319,
+              88308,
+              88296,
+              88288,
+              88283,
+              88280,
+              88210,
+              88199,
+              88198,
+              88192,
+              88182,
+              88172,
+              88143,
+              88135,
+              88133
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01",
+              "480T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778324016573,
+              1778323287157,
+              1778256157323,
+              1778239872573,
+              1778220093507,
+              1778206777873,
+              1778180123303,
+              1778171276927,
+              1778170482333,
+              1778141516757,
+              1778142600000,
+              1778141516757,
+              1778136210107,
+              1778129127400,
+              1778122465920,
+              1778120357063,
+              1778119247343,
+              1778117787407,
+              1778116814730,
+              1778115747020,
+              1778115398873,
+              1778110099760,
+              1778107638493,
+              1778107121163,
+              1778105455043,
+              1778103757763,
+              1778100920037,
+              1778095033027,
+              1778093662130,
+              1778093186897
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778324601947,
+              1778323764467,
+              1778257072920,
+              1778240825237,
+              1778220444720,
+              1778208167583,
+              1778180692703,
+              1778173579173,
+              1778170794597,
+              null,
+              1778145184760,
+              1778142600000,
+              1778136633383,
+              1778129596730,
+              1778123115283,
+              1778122278777,
+              1778120357063,
+              1778119247343,
+              1778117787407,
+              1778116078307,
+              1778115747020,
+              1778110593920,
+              1778108005663,
+              1778107555367,
+              1778106003450,
+              1778104351230,
+              1778101402263,
+              1778095415293,
+              1778094041323,
+              1778093662130
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "mold opening issue",
+              "mold opening issue",
+              "Runner Stuck up issue",
+              "machine functions not working issue",
+              "bush flash issue",
+              "Other Loss",
+              "mold opening issue",
+              "Communication meeting/Meeting",
+              "mold opening issue",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Machine tripping issue",
+              "Break",
+              "Other Loss",
+              "Other Loss",
+              "Other Loss",
+              "Other Loss",
+              "Other Loss",
+              "corrosion mark issue",
+              "black mark issue",
+              "clamping issue",
+              "clamping issue",
+              "clamping issue",
+              "clamping issue",
+              "clamping issue",
+              "mold opening issue",
+              "mold opening issue",
+              "mold opening issue",
+              "Ejection issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              585,
+              477,
+              915,
+              953,
+              351,
+              1390,
+              569,
+              2303,
+              312,
+              null,
+              2584,
+              1084,
+              423,
+              469,
+              650,
+              1921,
+              1110,
+              1460,
+              973,
+              331,
+              349,
+              494,
+              367,
+              434,
+              548,
+              594,
+              482,
+              382,
+              379,
+              476
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "burn mark issue",
+              null,
+              null,
+              "",
+              null,
+              "Monthly communication meeting",
+              "",
+              "",
+              "",
+              "ejection forward isssue",
+              "ejection forward issue",
+              "EJECTION FORWARD ISSUE",
+              "EJECTION FORWARD ISSUE",
+              "EJECTION FORWARD ISSUE",
+              "",
+              "",
+              null,
+              "Clamping position not reached ",
+              "Clamping position not reached ",
+              "Clamping position not reached ",
+              null,
+              "",
+              null,
+              null,
+              null
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Linear Scale problem",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Linear Scale disturbed",
+              "Linear Scale disturbed",
+              "Linear Scale disturbed",
+              "Linear Scale disturbed",
+              "Clamping Cylinder issue",
+              "Linear Scale problem",
+              "Mold Opening pressure not developed",
+              "Mold Opening pressure not developed",
+              "Ejection plate not moving"
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Quality Breakdown",
+              "Quality Breakdown",
+              "Mold Breakdown",
+              "Communication meeting/Meeting",
+              "Mold Breakdown",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Break",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Quality Breakdown",
+              "Quality Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328348000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 79.30999755859375,
+        "kpi_avg_std_cycle_time": 80,
+        "kpi_machine_availability": 0.9133205,
+        "kpi_machine_ct_deviation_loss": 12,
+        "kpi_machine_cycle_count": 152,
+        "kpi_machine_cycle_time": 12056,
+        "kpi_machine_downtime": 19.096594,
+        "kpi_machine_micro_stoppage_loss": 1.0474448,
+        "kpi_machine_micro_stoppage_time": 1.3965931,
+        "kpi_machine_name": "480T-01",
+        "kpi_machine_oee": 0.9212664,
+        "kpi_machine_performance": 1.0087,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 304,
+        "kpi_machine_production_lost": 13.275,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 17.7,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 330,
+        "kpi_machine_unplanned_downtime": 17.7,
+        "kpi_machine_uptime": 0.9133205,
+        "kpi_std_cycle_time": 80,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "TT1 Cover (A1-A2)",
+        "meta_recipes": "TT1-COVER-A1.A2",
+        "meta_sub_class": "TBD",
+        "production_gap": 26,
+        "table_name": "M480T01_KY_62",
+        "uptime_starttime": 1778328659000
+      },
+      "M10": {
+        "Avg_cycle_time": 26.6,
+        "Rejection_data": [
+          {
+            "data": [
+              6274,
+              6275
+            ],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "280T-02",
+              "280T-02"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778178600000,
+              1778178600000
+            ],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "A  ",
+              "A  "
+            ],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [
+              "128-751-00019A",
+              "128-751-00019A"
+            ],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "BUSH BEND",
+              "Other"
+            ],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              8,
+              16
+            ],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              ""
+            ],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778230771176,
+              1778230793726
+            ],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89736,
+              89651,
+              89518,
+              89403,
+              89350,
+              89334,
+              89258,
+              89231,
+              89199,
+              89161,
+              89155,
+              89115,
+              89020,
+              89003,
+              88990,
+              88936,
+              88864,
+              88721,
+              88697,
+              88669,
+              88532,
+              88468,
+              88431,
+              88399,
+              88369,
+              88340,
+              88300,
+              88284
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02",
+              "280T-02"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778325370150,
+              1778315400000,
+              1778292318113,
+              1778278357807,
+              1778264633000,
+              1778260267520,
+              1778254207367,
+              1778250494643,
+              1778245785720,
+              1778238142960,
+              1778236583263,
+              1778229254587,
+              1778214888837,
+              1778211032830,
+              1778208459120,
+              1778202062440,
+              1778195259413,
+              1778171400000,
+              1778170819360,
+              1778162876660,
+              1778141441227,
+              1778142600000,
+              1778141441227,
+              1778138013637,
+              1778131848937,
+              1778125343750,
+              1778118585897,
+              1778116131307
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778326921760,
+              1778315919380,
+              1778315400000,
+              1778280343950,
+              1778264982340,
+              1778260643007,
+              1778254952003,
+              1778253543690,
+              1778250302350,
+              1778239398247,
+              1778236886557,
+              1778229596937,
+              1778215949997,
+              1778211374067,
+              1778209050727,
+              1778202867327,
+              1778195570697,
+              1778173736390,
+              1778171400000,
+              1778164583557,
+              null,
+              1778144785920,
+              1778142600000,
+              1778138502103,
+              1778132536687,
+              1778125942353,
+              1778119448763,
+              1778116439640
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              "Start up Losses",
+              "Not Scheduled",
+              "Runner Stuck up issue",
+              "Runner Stuck up issue",
+              "Runner Stuck up issue",
+              "Change Over",
+              "Change Over",
+              "Change Over",
+              "Break",
+              "Break",
+              "Other Loss",
+              "Break",
+              "bush flash issue",
+              "bush flash issue",
+              "bush flash issue",
+              "bush crushing issue",
+              "Communication meeting/Meeting",
+              "Other Loss",
+              "Break",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Door issue",
+              "Barrel temperature issue",
+              "bush flash issue",
+              "bush flash issue",
+              "bush flash issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              1551,
+              519,
+              23082,
+              1986,
+              349,
+              376,
+              745,
+              3049,
+              4517,
+              1256,
+              303,
+              342,
+              1061,
+              342,
+              591,
+              805,
+              311,
+              2336,
+              581,
+              1707,
+              null,
+              2185,
+              1159,
+              489,
+              688,
+              599,
+              863,
+              308
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              null,
+              "lack of bins",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Machine cleaning",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              "Machine cleaning",
+              "",
+              null,
+              "Monthly communication meeting",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "",
+              "",
+              "Insufficient Draft Angle in Runner",
+              "Insufficient Draft Angle in Runner",
+              "Insufficient Draft Angle in Runner",
+              "Quality setup",
+              "Mold Change",
+              "Mold Change",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Bush with flashs",
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Start up Losses",
+              "Not Scheduled",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Change Over",
+              "Change Over",
+              "Change Over",
+              "Break",
+              "Break",
+              "M/C Cleaning",
+              "Break",
+              "Quality Breakdown",
+              "Quality Breakdown",
+              "Quality Breakdown",
+              "Mold Breakdown",
+              "Communication meeting/Meeting",
+              "M/C Cleaning",
+              "Break",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Quality Breakdown",
+              "Quality Breakdown",
+              "Quality Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328395000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 26.600000381469727,
+        "kpi_avg_std_cycle_time": 50,
+        "kpi_machine_availability": 0.84051895,
+        "kpi_machine_ct_deviation_loss": 0,
+        "kpi_machine_cycle_count": 417,
+        "kpi_machine_cycle_time": 11095,
+        "kpi_machine_downtime": 35.32795,
+        "kpi_machine_micro_stoppage_loss": 11.373539,
+        "kpi_machine_micro_stoppage_time": 9.477949,
+        "kpi_machine_name": "280T-02",
+        "kpi_machine_oee": 1.5799228,
+        "kpi_machine_performance": 1.8796992,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 417,
+        "kpi_machine_production_lost": 31.02,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 25.85,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 264,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0.84051895,
+        "kpi_std_cycle_time": 50,
+        "line_name": "E",
+        "meta_category": "NA",
+        "meta_class": "IMM",
+        "meta_mold_name": "NA",
+        "meta_recipes": "3Ah Top Cover H1-H8",
+        "meta_sub_class": "NA",
+        "production_gap": -153,
+        "table_name": "M280T02_27_71",
+        "uptime_starttime": 1778328662000
+      },
+      "M11": {
+        "Avg_cycle_time": 32.75,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89720,
+              89710,
+              89684,
+              89679,
+              89608,
+              89566,
+              89532,
+              89526,
+              89517,
+              89513,
+              89422,
+              89408,
+              89368,
+              89254,
+              89244,
+              89225,
+              89121,
+              89098,
+              89031,
+              89014,
+              88980,
+              88883,
+              88848,
+              88833,
+              88820,
+              88793,
+              88752,
+              88684,
+              88670,
+              88661,
+              88650,
+              88643,
+              88628,
+              88615,
+              88597,
+              88533,
+              88469,
+              88414,
+              88401,
+              88385,
+              88373,
+              88328,
+              88294,
+              88286,
+              88277,
+              88265,
+              88204,
+              88186,
+              88174,
+              88161,
+              88138,
+              88132
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01",
+              "200T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778323721543,
+              1778322731593,
+              1778318192737,
+              1778317368820,
+              1778309385760,
+              1778301158117,
+              1778294442290,
+              1778293871663,
+              1778292204897,
+              1778291876557,
+              1778281885487,
+              1778279138637,
+              1778270219553,
+              1778254055237,
+              1778252675900,
+              1778249810820,
+              1778218121300,
+              1778229000000,
+              1778218121300,
+              1778213470450,
+              1778206662197,
+              1778198525687,
+              1778191056690,
+              1778186903383,
+              1778183537913,
+              1778178328163,
+              1778171578080,
+              1778167773037,
+              1778162869643,
+              1778160339163,
+              1778157960683,
+              1778156081840,
+              1778154474257,
+              1778151297883,
+              1778148706897,
+              1778140882760,
+              1778142600000,
+              1778140882760,
+              1778138262907,
+              1778135125597,
+              1778132995183,
+              1778122596020,
+              1778117272423,
+              1778116545727,
+              1778115255437,
+              1778114022990,
+              1778108830530,
+              1778104386840,
+              1778101257623,
+              1778098471837,
+              1778093714903,
+              1778092995107
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778324949713,
+              1778323119980,
+              1778319169780,
+              1778318081610,
+              1778313584997,
+              1778303049990,
+              1778297651450,
+              1778294280083,
+              1778293081870,
+              1778292182923,
+              1778282657237,
+              1778280492160,
+              1778270886300,
+              1778254371547,
+              1778253070203,
+              1778252098297,
+              null,
+              1778245363320,
+              1778229000000,
+              1778214721710,
+              1778209017703,
+              1778198895037,
+              1778192010537,
+              1778187246820,
+              1778183916357,
+              1778179500333,
+              1778173786483,
+              1778168877397,
+              1778164011957,
+              1778160693527,
+              1778158337040,
+              1778156418160,
+              1778154838577,
+              1778152087683,
+              1778149251480,
+              null,
+              1778145079257,
+              1778142600000,
+              1778140882760,
+              1778136750357,
+              1778134817157,
+              1778126935380,
+              1778122536967,
+              1778117272423,
+              1778116494647,
+              1778114420360,
+              1778109216943,
+              1778104839323,
+              1778101725087,
+              1778098838243,
+              1778094771140,
+              1778093690840
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "Barrel temperature issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "Communication meeting/Meeting",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "motor off issue",
+              "Runner Stuck up issue",
+              "clamping issue",
+              "motor off issue",
+              "motor off issue",
+              "mold opening issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              1228,
+              388,
+              977,
+              713,
+              4199,
+              1891,
+              3209,
+              409,
+              877,
+              306,
+              772,
+              1354,
+              667,
+              316,
+              395,
+              2288,
+              null,
+              16363,
+              10879,
+              1251,
+              2355,
+              370,
+              954,
+              343,
+              379,
+              1172,
+              2208,
+              1104,
+              1142,
+              354,
+              377,
+              337,
+              364,
+              790,
+              545,
+              null,
+              2479,
+              1718,
+              2620,
+              1625,
+              1822,
+              4339,
+              5264,
+              727,
+              1239,
+              398,
+              386,
+              453,
+              468,
+              367,
+              1057,
+              695
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "",
+              "null",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              "Monthly communication meeting",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              null
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Motor Over Load",
+              "Motor Over Load",
+              "",
+              "",
+              "",
+              "Communication error",
+              "Communication error",
+              "",
+              "",
+              "",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor tripped",
+              "Motor Over Load",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              "",
+              "",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              "Motor Over Load",
+              null,
+              "",
+              "",
+              "Communication error",
+              "Communication error",
+              "",
+              "",
+              "Communication error",
+              "",
+              "",
+              "",
+              "Motor Over Load",
+              "Insufficient Draft Angle in Runner",
+              "Clamping Cylinder issue",
+              "Motor tripped",
+              "Motor Over Load",
+              "Mold Opening pressure not developed"
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328417000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 32.75,
+        "kpi_avg_std_cycle_time": 21.8,
+        "kpi_machine_availability": 1.0768989,
+        "kpi_machine_ct_deviation_loss": 534,
+        "kpi_machine_cycle_count": 434,
+        "kpi_machine_cycle_time": 14215,
+        "kpi_machine_downtime": -16.941807,
+        "kpi_machine_micro_stoppage_loss": 0,
+        "kpi_machine_micro_stoppage_time": 0,
+        "kpi_machine_name": "200T-01",
+        "kpi_machine_oee": 0.7168241,
+        "kpi_machine_performance": 0.6656489,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 1736,
+        "kpi_machine_production_lost": 151.65138,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 55.1,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 2422,
+        "kpi_machine_unplanned_downtime": 55.1,
+        "kpi_machine_uptime": 1.0768989,
+        "kpi_std_cycle_time": 21.8,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "26Ah Top Cover (M1-M4)",
+        "meta_recipes": "26AH_TOPlid_M1M4",
+        "meta_sub_class": "MVRLA",
+        "production_gap": 686,
+        "table_name": "M200T01_27_72",
+        "uptime_starttime": 1778328661000
+      },
+      "M12": {
+        "Avg_cycle_time": 45.25,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89398,
+              89347,
+              88841,
+              88836,
+              88621,
+              88534,
+              88470,
+              88274
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "350T-12",
+              "350T-12",
+              "350T-12",
+              "350T-12",
+              "350T-12",
+              "350T-12",
+              "350T-12",
+              "350T-12"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778276921307,
+              1778263615917,
+              1778188041653,
+              1778187148710,
+              1778153147743,
+              1778114475367,
+              1778142600000,
+              1778114475367
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778277265603,
+              1778267098430,
+              1778188408940,
+              1778188041653,
+              1778153668267,
+              null,
+              1778143843763,
+              1778142600000
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "sprue picker issue",
+              "Change Over",
+              "Robot issue",
+              "Robot issue",
+              "Robot issue",
+              null,
+              "Communication meeting/Meeting",
+              "PM"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              344,
+              3483,
+              367,
+              893,
+              521,
+              null,
+              1243,
+              28125
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "Monthly communication meeting",
+              "MOULD PM"
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Sensor position disturbed",
+              "Colour change,Process setting with setup Approval",
+              "Robot Not Catching the Part",
+              "Robot Not Catching the Part",
+              "Robot Not Catching the Part",
+              null,
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Auxillary Breakdown",
+              "Change Over",
+              "Auxillary Breakdown",
+              "Auxillary Breakdown",
+              "Auxillary Breakdown",
+              null,
+              "Communication meeting/Meeting",
+              "PM"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328376000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 45.25,
+        "kpi_avg_std_cycle_time": 45,
+        "kpi_machine_availability": 0.99756664,
+        "kpi_machine_ct_deviation_loss": 19,
+        "kpi_machine_cycle_count": 291,
+        "kpi_machine_cycle_time": 13168,
+        "kpi_machine_downtime": -0.07590097,
+        "kpi_machine_micro_stoppage_loss": 0,
+        "kpi_machine_micro_stoppage_time": 0,
+        "kpi_machine_name": "350T-12",
+        "kpi_machine_oee": 0.99205524,
+        "kpi_machine_performance": 0.9944751,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 2328,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 2347,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0.99756664,
+        "kpi_std_cycle_time": 45,
+        "line_name": "E",
+        "meta_category": "SMALL PART",
+        "meta_class": "IMM",
+        "meta_mold_name": "Handle-01 (G1-G8)",
+        "meta_recipes": "handle_1_G1G8",
+        "meta_sub_class": "ABD",
+        "production_gap": 19,
+        "table_name": "M350T12_27_73",
+        "uptime_starttime": 1778328647000
+      },
+      "M13": {
+        "Avg_cycle_time": 15.81,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89177,
+              88641
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "50T-01",
+              "50T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778240859733,
+              1778155756517
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778241309147,
+              1778156814543
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "clamping issue",
+              "clamping issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              450,
+              1058
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Machine Breakdown",
+              "Machine Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328419000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 15.8100004196167,
+        "kpi_avg_std_cycle_time": 15,
+        "kpi_machine_availability": 0.99798185,
+        "kpi_machine_ct_deviation_loss": 186,
+        "kpi_machine_cycle_count": 833,
+        "kpi_machine_cycle_time": 13173,
+        "kpi_machine_downtime": 0.41142792,
+        "kpi_machine_micro_stoppage_loss": 1.6457117,
+        "kpi_machine_micro_stoppage_time": 0.41142792,
+        "kpi_machine_name": "50T-01",
+        "kpi_machine_oee": 0.94685185,
+        "kpi_machine_performance": 0.9487666,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 3332,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 3520,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0.99798185,
+        "kpi_std_cycle_time": 15,
+        "line_name": "E",
+        "meta_category": "SMALL PART",
+        "meta_class": "IMM",
+        "meta_mold_name": "AGM Chamber Closer (1-4)",
+        "meta_recipes": "AGM.CHAMBER",
+        "meta_sub_class": "ABD",
+        "production_gap": 188,
+        "table_name": "M50T01_27_74",
+        "uptime_starttime": 1778328672000
+      },
+      "M14": {
+        "Avg_cycle_time": 0,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": false,
+        "downtime_data": [
+          {
+            "data": [],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": null,
+        "escalation_level": null,
+        "in_use": false,
+        "kpi_avg_cycle_time": 0,
+        "kpi_avg_std_cycle_time": 0,
+        "kpi_machine_availability": 0,
+        "kpi_machine_ct_deviation_loss": 0,
+        "kpi_machine_cycle_count": 0,
+        "kpi_machine_cycle_time": 0,
+        "kpi_machine_downtime": 220.31264,
+        "kpi_machine_micro_stoppage_loss": 0,
+        "kpi_machine_micro_stoppage_time": 220.31264,
+        "kpi_machine_name": null,
+        "kpi_machine_oee": 0,
+        "kpi_machine_performance": 0,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 0,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 0,
+        "kpi_machine_status": "NA",
+        "kpi_machine_trgproduction": 0,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0,
+        "kpi_std_cycle_time": 0,
+        "line_name": "E",
+        "meta_category": "NA",
+        "meta_class": "IMM",
+        "meta_mold_name": "NA",
+        "meta_recipes": null,
+        "meta_sub_class": "NA",
+        "production_gap": 0,
+        "table_name": "M3_Data",
+        "uptime_starttime": null
+      },
+      "M2": {
+        "Avg_cycle_time": 81.44,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89648,
+              89554,
+              89453,
+              89284,
+              89120,
+              89095,
+              88935,
+              88922,
+              88903,
+              88888,
+              88886,
+              88835,
+              88718,
+              88699,
+              88526,
+              88460,
+              88342
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02",
+              "500T-02"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778315400000,
+              1778298743583,
+              1778286600000,
+              1778257800000,
+              1778202032077,
+              1778229000000,
+              1778202032077,
+              1778200191183,
+              1778200200000,
+              1778199863717,
+              1778199395257,
+              1778187039487,
+              1778171400000,
+              1778170944203,
+              1778125826250,
+              1778142600000,
+              1778125826250
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778320070177,
+              1778315400000,
+              1778298743583,
+              1778286600000,
+              null,
+              1778257800000,
+              1778229000000,
+              null,
+              1778200191183,
+              1778200200000,
+              1778199778610,
+              1778187347717,
+              1778173742890,
+              1778171400000,
+              null,
+              1778150358297,
+              1778142600000
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "Waiting for Instruction",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              null,
+              null,
+              "Other Loss",
+              "core sensor issue",
+              "core sensor issue",
+              "Communication meeting/Meeting",
+              "Other Loss",
+              null,
+              "Waiting for Instruction",
+              "Not Scheduled"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Planned",
+              "Planned",
+              "Planned",
+              null,
+              "Planned",
+              "Planned",
+              null,
+              null,
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              null,
+              "Unplanned",
+              "Planned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              4670,
+              16657,
+              12143,
+              28800,
+              null,
+              28800,
+              26968,
+              null,
+              -9,
+              337,
+              383,
+              308,
+              2342,
+              456,
+              null,
+              7758,
+              16774
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "Machine running but down time showing due to system error axcend team working",
+              "",
+              "",
+              null,
+              null,
+              "",
+              "",
+              null,
+              null,
+              "",
+              "",
+              null,
+              null,
+              "",
+              null,
+              "Machine running but down time showing due to system error axcend team working",
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              null,
+              null,
+              "",
+              "Core Sensor disturbed",
+              "Core Sensor disturbed",
+              "",
+              "",
+              null,
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Waiting for Instruction",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              null,
+              null,
+              "M/C Cleaning",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Communication meeting/Meeting",
+              "M/C Cleaning",
+              null,
+              "Waiting for Instruction",
+              "Not Scheduled"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328360000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 81.44000244140625,
+        "kpi_avg_std_cycle_time": 72,
+        "kpi_machine_availability": 0.6417197,
+        "kpi_machine_ct_deviation_loss": 93,
+        "kpi_machine_cycle_count": 104,
+        "kpi_machine_cycle_time": 8471,
+        "kpi_machine_downtime": 78.93368,
+        "kpi_machine_micro_stoppage_loss": 65.77806,
+        "kpi_machine_micro_stoppage_time": 78.93368,
+        "kpi_machine_name": "500T-02",
+        "kpi_machine_oee": 0.56733567,
+        "kpi_machine_performance": 0.88408643,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 208,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 367,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0.6417197,
+        "kpi_std_cycle_time": 72,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "H4 Cover (J3-J4)",
+        "meta_recipes": "H4CVR.J3-J4REG",
+        "meta_sub_class": "ABD",
+        "production_gap": 159,
+        "table_name": "M500T02_24_63",
+        "uptime_starttime": 1778328601000
+      },
+      "M3": {
+        "Avg_cycle_time": 77.98,
+        "Rejection_data": [
+          {
+            "data": [
+              6297
+            ],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "450T-08"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778178600000
+            ],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "C  "
+            ],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [
+              "128-501-00726A"
+            ],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "STRESS MARKS"
+            ],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              2
+            ],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              ""
+            ],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778286050380
+            ],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89735,
+              89693,
+              89610,
+              89581,
+              89543,
+              89492,
+              89428,
+              89228,
+              89221,
+              89197,
+              89059,
+              88998,
+              88987,
+              88979,
+              88785,
+              88739,
+              88611,
+              88527,
+              88461,
+              88389,
+              88381,
+              88377,
+              88346,
+              88213,
+              88205
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08",
+              "450T-08"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778325357253,
+              1778319309897,
+              1778310043427,
+              1778303242257,
+              1778296431153,
+              1778288433980,
+              1778283055683,
+              1778249853813,
+              1778249208167,
+              1778245245293,
+              1778223622753,
+              1778209760353,
+              1778207899553,
+              1778206502063,
+              1778176342030,
+              1778171370930,
+              1778150629063,
+              1778135490903,
+              1778142600000,
+              1778135490903,
+              1778134398903,
+              1778133342560,
+              1778126321783,
+              1778110720417,
+              1778109161823
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778326122883,
+              1778320825617,
+              1778310655050,
+              1778303770227,
+              1778303242257,
+              1778289236793,
+              1778283373203,
+              1778251221430,
+              1778249549523,
+              1778245865790,
+              1778224090337,
+              1778212164083,
+              1778208410003,
+              1778207557223,
+              1778178156997,
+              1778173481103,
+              1778150956533,
+              null,
+              1778150629063,
+              1778142600000,
+              1778134762130,
+              1778134113313,
+              1778129801653,
+              1778111377100,
+              1778109771477
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              "Refilling issue",
+              "same post jig issue",
+              "Change Over",
+              "Not Scheduled",
+              "same post jig issue",
+              "hopper side moving issue",
+              "side cam bend issue",
+              "Refilling issue",
+              "Refilling issue",
+              "Barrel temperature issue",
+              "same post jig issue",
+              "same post jig issue",
+              "same post jig issue",
+              "Change Over",
+              "Communication meeting/Meeting",
+              "Start up Losses",
+              null,
+              "core oil pipe changed",
+              "Not Scheduled",
+              "Other Loss",
+              "core oil pipe changed",
+              "core oil pipe changed",
+              "core sensor issue",
+              "core sensor issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              null,
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              765,
+              1516,
+              612,
+              528,
+              6811,
+              803,
+              318,
+              1368,
+              341,
+              620,
+              468,
+              2404,
+              511,
+              1055,
+              1814,
+              2111,
+              327,
+              null,
+              8029,
+              7110,
+              364,
+              771,
+              3480,
+              657,
+              610
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              null,
+              "Runner pieces strucked in hopper material blocked ",
+              "",
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              "",
+              null,
+              "Oil marks issue",
+              "",
+              "",
+              "",
+              "",
+              null,
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "",
+              "",
+              "Insert change",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Heater Contactor Failed",
+              "",
+              "",
+              "",
+              "Insert change",
+              "",
+              "",
+              null,
+              "Other",
+              "",
+              "",
+              "",
+              "",
+              "Core Sensor disturbed",
+              "Core Sensor disturbed"
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Machine Breakdown",
+              "Auxillary Breakdown",
+              "Change Over",
+              "Not Scheduled",
+              "Auxillary Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Auxillary Breakdown",
+              "Auxillary Breakdown",
+              "Auxillary Breakdown",
+              "Change Over",
+              "Communication meeting/Meeting",
+              "Start up Losses",
+              null,
+              "Mold Breakdown",
+              "Not Scheduled",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328390000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 77.9800033569336,
+        "kpi_avg_std_cycle_time": 72,
+        "kpi_machine_availability": 0.80938715,
+        "kpi_machine_ct_deviation_loss": 58,
+        "kpi_machine_cycle_count": 137,
+        "kpi_machine_cycle_time": 10684,
+        "kpi_machine_downtime": 41.99442,
+        "kpi_machine_micro_stoppage_loss": 3.3120155,
+        "kpi_machine_micro_stoppage_time": 3.9744186,
+        "kpi_machine_name": "450T-08",
+        "kpi_machine_oee": 0.7473182,
+        "kpi_machine_performance": 0.9233137,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 274,
+        "kpi_machine_production_lost": 31.683332,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 38.02,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 367,
+        "kpi_machine_unplanned_downtime": 25.27,
+        "kpi_machine_uptime": 0.80938715,
+        "kpi_std_cycle_time": 72,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "T6-COVER-M1-M2",
+        "meta_recipes": "T6-COVER-M1-M2",
+        "meta_sub_class": "ABD",
+        "production_gap": 93,
+        "table_name": "M450T08_27_64",
+        "uptime_starttime": 1778328617000
+      },
+      "M4": {
+        "Avg_cycle_time": 0,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89649,
+              89454,
+              89285,
+              89096,
+              88904,
+              88719,
+              88462,
+              88320,
+              88248
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "450T-13",
+              "450T-13",
+              "450T-13",
+              "450T-13",
+              "450T-13",
+              "450T-13",
+              "450T-13",
+              "450T-13",
+              "450T-13"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778315400000,
+              1778286600000,
+              1778257800000,
+              1778229000000,
+              1778200200000,
+              1778171400000,
+              1778142600000,
+              1778121581903,
+              1778113800000
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              1778315400000,
+              1778286600000,
+              1778257800000,
+              1778229000000,
+              1778200200000,
+              1778171400000,
+              1778142600000,
+              1778120579907
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              28800,
+              28800,
+              28800,
+              28800,
+              28800,
+              28800,
+              21019,
+              6779
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              null,
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled",
+              "Not Scheduled"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778121581000,
+        "escalation_level": 5,
+        "in_use": true,
+        "kpi_avg_cycle_time": 0,
+        "kpi_avg_std_cycle_time": 0,
+        "kpi_machine_availability": 0,
+        "kpi_machine_ct_deviation_loss": 0,
+        "kpi_machine_cycle_count": 0,
+        "kpi_machine_cycle_time": 0,
+        "kpi_machine_downtime": 220.31264,
+        "kpi_machine_micro_stoppage_loss": 330.46893,
+        "kpi_machine_micro_stoppage_time": 220.31264,
+        "kpi_machine_name": "450T-13",
+        "kpi_machine_oee": 0,
+        "kpi_machine_performance": 0,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 0,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 0,
+        "kpi_machine_status": "DOWN",
+        "kpi_machine_trgproduction": 0,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0,
+        "kpi_std_cycle_time": 40,
+        "line_name": "E",
+        "meta_category": "CONTAINER",
+        "meta_class": "IMM",
+        "meta_mold_name": "4AH Container (A1-A4)",
+        "meta_recipes": "4Ah Container A1-A4",
+        "meta_sub_class": "SBD",
+        "production_gap": 0,
+        "table_name": "M450T13_27_65",
+        "uptime_starttime": 1778121581000
+      },
+      "M5": {
+        "Avg_cycle_time": 0,
+        "Rejection_data": [
+          {
+            "data": [
+              6287
+            ],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "400T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778178600000
+            ],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "C  "
+            ],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [
+              "127-751-00017A"
+            ],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Dummay"
+            ],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              36
+            ],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              ""
+            ],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778285843860
+            ],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89650,
+              89455,
+              89286,
+              89097,
+              89048,
+              88905,
+              88720,
+              88463,
+              88249
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "400T-01",
+              "400T-01",
+              "400T-01",
+              "400T-01",
+              "400T-01",
+              "400T-01",
+              "400T-01",
+              "400T-01",
+              "400T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778315400000,
+              1778286600000,
+              1778257800000,
+              1778229000000,
+              1778220486537,
+              1778200200000,
+              1778171400000,
+              1778142600000,
+              1778113800000
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              1778315400000,
+              1778286600000,
+              1778257800000,
+              1778229000000,
+              1778220313213,
+              1778200200000,
+              1778171400000,
+              1778142600000
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              "Waiting for Instruction",
+              "Not Scheduled",
+              "Waiting for Instruction",
+              "Not Scheduled",
+              "Waiting for Instruction",
+              "Not Scheduled"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Planned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              28800,
+              28800,
+              28800,
+              8514,
+              20113,
+              28800,
+              28800,
+              28800
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              null,
+              "",
+              null,
+              "Machine running but down time showing due to system error axcend team working",
+              "",
+              "machine running but showing down time",
+              "",
+              "Machine running but down time showing due to system error axcend team working",
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Not Scheduled",
+              "Not Scheduled",
+              "Waiting for Instruction",
+              "Not Scheduled",
+              "Waiting for Instruction",
+              "Not Scheduled",
+              "Waiting for Instruction",
+              "Not Scheduled"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778220486000,
+        "escalation_level": 5,
+        "in_use": true,
+        "kpi_avg_cycle_time": 0,
+        "kpi_avg_std_cycle_time": 0,
+        "kpi_machine_availability": 0,
+        "kpi_machine_ct_deviation_loss": 0,
+        "kpi_machine_cycle_count": 0,
+        "kpi_machine_cycle_time": 0,
+        "kpi_machine_downtime": 220.31264,
+        "kpi_machine_micro_stoppage_loss": 330.46893,
+        "kpi_machine_micro_stoppage_time": 220.31264,
+        "kpi_machine_name": "400T-01",
+        "kpi_machine_oee": 0,
+        "kpi_machine_performance": 0,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 0,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 0,
+        "kpi_machine_status": "DOWN",
+        "kpi_machine_trgproduction": 0,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0,
+        "kpi_std_cycle_time": 40,
+        "line_name": "E",
+        "meta_category": "CONTAINER",
+        "meta_class": "IMM",
+        "meta_mold_name": "3Ah Container (N1-N4)",
+        "meta_recipes": "3AH N1-N4 CONTAINER",
+        "meta_sub_class": "SBD",
+        "production_gap": 0,
+        "table_name": "M400T01_KY_66",
+        "uptime_starttime": 1778220486000
+      },
+      "M6": {
+        "Avg_cycle_time": 115.6,
+        "Rejection_data": [
+          {
+            "data": [
+              6299
+            ],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "460T-03"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778178600000
+            ],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "C  "
+            ],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [
+              "128-504-00134A"
+            ],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "BLACK MARKS"
+            ],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              12
+            ],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              ""
+            ],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778286080836
+            ],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89663,
+              89495,
+              89304,
+              89194,
+              89075,
+              89070,
+              89066,
+              89054,
+              89034,
+              89002,
+              88972,
+              88923,
+              88824,
+              88816,
+              88807,
+              88770,
+              88749,
+              88696,
+              88690,
+              88681,
+              88665,
+              88662,
+              88660,
+              88528,
+              88464,
+              88424
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03",
+              "460T-03"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778315208523,
+              1778288654350,
+              1778257636783,
+              1778244727577,
+              1778227069497,
+              1778226166500,
+              1778225363247,
+              1778222821367,
+              1778218365427,
+              1778211048680,
+              1778205821100,
+              1778200240787,
+              1778184092670,
+              1778182739597,
+              1778181432557,
+              1778173761437,
+              1778171571640,
+              1778170830950,
+              1778170163983,
+              1778166979203,
+              1778161974643,
+              1778161453907,
+              1778159813277,
+              1778141267763,
+              1778142600000,
+              1778141267763
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778315615840,
+              1778295696343,
+              1778258029323,
+              1778245315690,
+              1778227453627,
+              1778226447153,
+              1778225720137,
+              1778223163713,
+              1778218747913,
+              1778211373740,
+              1778207038010,
+              1778200456917,
+              1778184369060,
+              1778183393540,
+              1778182739597,
+              1778174290270,
+              1778173761437,
+              1778171288247,
+              1778170598090,
+              1778167344947,
+              1778162259017,
+              1778161974643,
+              1778160322417,
+              null,
+              1778145178903,
+              1778142600000
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "Other Loss",
+              "Not Scheduled",
+              "Other Loss",
+              "Other Loss",
+              "Other Loss",
+              null,
+              "bush flash issue",
+              "Material conveying issue",
+              "bush flash issue",
+              "bush flash issue",
+              "Change Over",
+              null,
+              null,
+              "Change Over",
+              "Change Over",
+              "clamping issue",
+              "Communication meeting/Meeting",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              null,
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              null,
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              407,
+              7042,
+              393,
+              588,
+              384,
+              281,
+              357,
+              342,
+              382,
+              325,
+              1217,
+              216,
+              277,
+              654,
+              1307,
+              529,
+              2190,
+              458,
+              435,
+              365,
+              285,
+              521,
+              509,
+              null,
+              2578,
+              1333
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "Machine cleaning",
+              "",
+              "machine cleaning",
+              "Oil cleaning",
+              "",
+              null,
+              "",
+              null,
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              null,
+              "Monthly communication meeting",
+              ""
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              "",
+              "Blower Motor Failed",
+              "",
+              "",
+              "Quality setup",
+              null,
+              null,
+              "Process setting with setup Approval",
+              "Insert change",
+              "Clamping Cylinder issue",
+              "",
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              null,
+              "",
+              ""
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "M/C Cleaning",
+              "Not Scheduled",
+              "M/C Cleaning",
+              "M/C Cleaning",
+              "M/C Cleaning",
+              null,
+              "Quality Breakdown",
+              "Auxillary Breakdown",
+              "Quality Breakdown",
+              "Quality Breakdown",
+              "Change Over",
+              null,
+              null,
+              "Change Over",
+              "Change Over",
+              "Machine Breakdown",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              null,
+              "Machine Breakdown",
+              "Machine Breakdown",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328399000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 115.5999984741211,
+        "kpi_avg_std_cycle_time": 100,
+        "kpi_machine_availability": 1.0071266,
+        "kpi_machine_ct_deviation_loss": 34,
+        "kpi_machine_cycle_count": 115,
+        "kpi_machine_cycle_time": 13294,
+        "kpi_machine_downtime": -1.5700734,
+        "kpi_machine_micro_stoppage_loss": 0,
+        "kpi_machine_micro_stoppage_time": 0,
+        "kpi_machine_name": "460T-03",
+        "kpi_machine_oee": 0.8712167,
+        "kpi_machine_performance": 0.8650519,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 230,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 264,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 1.0071266,
+        "kpi_std_cycle_time": 100,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "N100 Cover (A3-A4)",
+        "meta_recipes": "N100 Cover (A3-A4)",
+        "meta_sub_class": "ABD",
+        "production_gap": 34,
+        "table_name": "M460T03_NA_67",
+        "uptime_starttime": 1778328604000
+      },
+      "M7": {
+        "Avg_cycle_time": 75.48,
+        "Rejection_data": [
+          {
+            "data": [
+              6301,
+              6302
+            ],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "450T-14",
+              "450T-14"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778178600000,
+              1778178600000
+            ],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "C  ",
+              "C  "
+            ],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [
+              "128-501-00576A",
+              "128-501-00576A"
+            ],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "BLACK MARKS",
+              "Dummay"
+            ],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              2,
+              4
+            ],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              ""
+            ],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778286108800,
+              1778286118130
+            ],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89718,
+              89496,
+              89375,
+              89056,
+              88954,
+              88906,
+              88882,
+              88845,
+              88812,
+              88803,
+              88746,
+              88655,
+              88579,
+              88529,
+              88465,
+              88426,
+              88250,
+              88231,
+              88196
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14",
+              "450T-14"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778323644600,
+              1778288795827,
+              1778272301153,
+              1778223090507,
+              1778204007637,
+              1778200200000,
+              1778198527370,
+              1778190742053,
+              1778182042677,
+              1778180744503,
+              1778171498137,
+              1778159185460,
+              1778145004620,
+              1778141245603,
+              1778142600000,
+              1778141245603,
+              1778113800000,
+              1778113257393,
+              1778106758033
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778327397697,
+              1778296225870,
+              1778275981160,
+              1778228718497,
+              1778205110667,
+              1778201572347,
+              1778200200000,
+              1778195912240,
+              1778182505727,
+              1778181040510,
+              1778173547257,
+              1778163647527,
+              1778148574707,
+              null,
+              1778144870623,
+              1778142600000,
+              1778114039417,
+              1778113800000,
+              1778107095030
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              null,
+              "Not Scheduled",
+              "Change Over",
+              "Not Scheduled",
+              "bush flash issue",
+              "Other Loss",
+              "Not Scheduled",
+              "Change Over",
+              "Door issue",
+              null,
+              "Communication meeting/Meeting",
+              "Change Over",
+              "Door issue",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              null,
+              "Door issue",
+              "Door issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Planned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Planned",
+              "Planned",
+              null,
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              3753,
+              7430,
+              3680,
+              5628,
+              1103,
+              1372,
+              1673,
+              5170,
+              463,
+              296,
+              2049,
+              4462,
+              3570,
+              null,
+              2270,
+              1355,
+              239,
+              543,
+              337
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              null,
+              "",
+              "Front door limit switch not working",
+              null,
+              "Monthly communication meeting",
+              "",
+              null,
+              null,
+              null
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "",
+              "Mold Change",
+              "",
+              "",
+              "",
+              "",
+              "Mold Change",
+              "Limit switch not working",
+              null,
+              "",
+              "Insert change",
+              "",
+              null,
+              "",
+              "",
+              null,
+              "Limit switch not working",
+              "Limit switch not working"
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              null,
+              "Not Scheduled",
+              "Change Over",
+              "Not Scheduled",
+              "Quality Breakdown",
+              "M/C Cleaning",
+              "Not Scheduled",
+              "Change Over",
+              "Machine Breakdown",
+              null,
+              "Communication meeting/Meeting",
+              "Change Over",
+              "Machine Breakdown",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              null,
+              "Machine Breakdown",
+              "Machine Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328247000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 75.4800033569336,
+        "kpi_avg_std_cycle_time": 60,
+        "kpi_machine_availability": 0.7262386,
+        "kpi_machine_ct_deviation_loss": 122,
+        "kpi_machine_cycle_count": 127,
+        "kpi_machine_cycle_time": 9586,
+        "kpi_machine_downtime": 64.372665,
+        "kpi_machine_micro_stoppage_loss": 1.8226662,
+        "kpi_machine_micro_stoppage_time": 1.8226662,
+        "kpi_machine_name": "450T-14",
+        "kpi_machine_oee": 0.5772962,
+        "kpi_machine_performance": 0.7949126,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 254,
+        "kpi_machine_production_lost": 62.55,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 62.55,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 440,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 0.7262386,
+        "kpi_std_cycle_time": 60,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "D31 Cover ASG (A1-A2)",
+        "meta_recipes": "D31 Cover ASG (A1-A2)",
+        "meta_sub_class": "ABD",
+        "production_gap": 186,
+        "table_name": "M450T14_SR_68",
+        "uptime_starttime": 1778328668000
+      },
+      "M8": {
+        "Avg_cycle_time": 35.23,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89630,
+              89628,
+              89617,
+              89615,
+              89602,
+              89593,
+              88822,
+              88750,
+              88530,
+              88466,
+              88425,
+              88366,
+              88316,
+              88309,
+              88306,
+              88224,
+              88216
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01",
+              "260T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778313994677,
+              1778313448017,
+              1778311303507,
+              1778310944103,
+              1778307774087,
+              1778305974427,
+              1778183924453,
+              1778171521327,
+              1778141242610,
+              1778142600000,
+              1778141242610,
+              1778131452560,
+              1778120245557,
+              1778119333697,
+              1778118842060,
+              1778112853780,
+              1778111413750
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778314960023,
+              1778313778767,
+              1778312623667,
+              1778311303507,
+              1778310356210,
+              1778306264160,
+              1778184883670,
+              1778173664203,
+              null,
+              1778144825183,
+              1778142600000,
+              1778132161523,
+              1778123079577,
+              1778120245557,
+              1778119333697,
+              1778113311953,
+              1778111943667
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "Other Loss",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Not Scheduled",
+              null,
+              "Runner Stuck up issue",
+              "Communication meeting/Meeting",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Barrel temperature issue",
+              "Change Over",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Runner Stuck up issue",
+              "Runner Stuck up issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              null,
+              "Unplanned",
+              "Planned",
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              966,
+              330,
+              1320,
+              359,
+              2582,
+              290,
+              959,
+              2143,
+              null,
+              2225,
+              1358,
+              709,
+              2834,
+              912,
+              491,
+              458,
+              530
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              null,
+              "Monthly communication meeting",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              "Insufficient Draft Angle in Runner",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "Colour change,Mold Change",
+              "",
+              "",
+              "Insufficient Draft Angle in Runner",
+              "Insufficient Draft Angle in Runner"
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "M/C Cleaning",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Not Scheduled",
+              null,
+              "Mold Breakdown",
+              "Communication meeting/Meeting",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Change Over",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328399000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 35.22999954223633,
+        "kpi_avg_std_cycle_time": 32,
+        "kpi_machine_availability": 1.0010909,
+        "kpi_machine_ct_deviation_loss": 149,
+        "kpi_machine_cycle_count": 375,
+        "kpi_machine_cycle_time": 13214,
+        "kpi_machine_downtime": 0.60913813,
+        "kpi_machine_micro_stoppage_loss": 1.142134,
+        "kpi_machine_micro_stoppage_time": 0.60913813,
+        "kpi_machine_name": "260T-01",
+        "kpi_machine_oee": 0.90930766,
+        "kpi_machine_performance": 0.9083168,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 1500,
+        "kpi_machine_production_lost": 0,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 0,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 1650,
+        "kpi_machine_unplanned_downtime": 0,
+        "kpi_machine_uptime": 1.0010909,
+        "kpi_std_cycle_time": 32,
+        "line_name": "E",
+        "meta_category": "SMALL PART",
+        "meta_class": "IMM",
+        "meta_mold_name": "65Ah Handle (1-4)",
+        "meta_recipes": "65Ah Handle (1-4)",
+        "meta_sub_class": "MVRLA",
+        "production_gap": 150,
+        "table_name": "M260T01_NA_69",
+        "uptime_starttime": 1778328631000
+      },
+      "M9": {
+        "Avg_cycle_time": 25.37,
+        "Rejection_data": [
+          {
+            "data": [],
+            "name": "RejectionID",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "Date",
+            "type": "Date"
+          },
+          {
+            "data": [],
+            "name": "Shift",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "ItemCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "DefectCode",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "RejectionCount",
+            "type": "Integer"
+          },
+          {
+            "data": [],
+            "name": "Comments",
+            "type": "String"
+          },
+          {
+            "data": [],
+            "name": "EntryTimestamp",
+            "type": "Date"
+          }
+        ],
+        "configured": true,
+        "downtime_data": [
+          {
+            "data": [
+              89680,
+              89618,
+              89600,
+              89594,
+              89587,
+              89577,
+              89552,
+              89541,
+              89522,
+              89512,
+              89498,
+              89486,
+              89393,
+              89366,
+              89229,
+              89212,
+              89192,
+              89182,
+              89176,
+              89149,
+              88791,
+              88788,
+              88751,
+              88531,
+              88467,
+              88423,
+              88336,
+              88180,
+              88136
+            ],
+            "name": "DowntimeID",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E",
+              "E"
+            ],
+            "name": "LineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01",
+              "220T-01"
+            ],
+            "name": "MachineName",
+            "type": "String"
+          },
+          {
+            "data": [
+              1778317736207,
+              1778311326833,
+              1778307210607,
+              1778306098487,
+              1778304621040,
+              1778303198187,
+              1778298582453,
+              1778296235053,
+              1778293615397,
+              1778291524270,
+              1778288835393,
+              1778287352587,
+              1778275640937,
+              1778269750007,
+              1778250159187,
+              1778247811780,
+              1778244419400,
+              1778242252137,
+              1778240717600,
+              1778235182827,
+              1778177744440,
+              1778176927620,
+              1778171565077,
+              1778141201047,
+              1778142600000,
+              1778141201047,
+              1778124691110,
+              1778103101573,
+              1778093686793
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778318068593,
+              1778312251703,
+              1778308338707,
+              1778306390737,
+              1778304972360,
+              1778303862317,
+              1778299115977,
+              1778297222047,
+              1778294838657,
+              1778293244083,
+              1778289487053,
+              1778288317833,
+              1778276087400,
+              1778270122523,
+              1778250536747,
+              1778248336333,
+              1778244984870,
+              1778243424307,
+              1778242252137,
+              1778235722373,
+              1778178190030,
+              1778177662410,
+              1778173762417,
+              null,
+              1778145037253,
+              1778142600000,
+              1778126472940,
+              1778103733207,
+              1778094827240
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "mold opening issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              null,
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "motor off issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "cavity stuck",
+              "Runner Stuck up issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue",
+              "Ejection issue",
+              "Barrel temperature issue",
+              "Change Over",
+              "Runner Stuck up issue",
+              "Runner Stuck up issue",
+              "Runner Stuck up issue",
+              "Communication meeting/Meeting",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "motor off issue",
+              "Barrel temperature issue",
+              "Barrel temperature issue"
+            ],
+            "name": "FaultCode",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              null,
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned",
+              "Planned",
+              null,
+              "Planned",
+              "Planned",
+              "Unplanned",
+              "Unplanned",
+              "Unplanned"
+            ],
+            "name": "DowntimeType",
+            "type": "String"
+          },
+          {
+            "data": [
+              332,
+              925,
+              1128,
+              292,
+              351,
+              664,
+              533,
+              987,
+              1223,
+              1720,
+              652,
+              965,
+              447,
+              372,
+              377,
+              525,
+              565,
+              1172,
+              1535,
+              540,
+              446,
+              735,
+              2197,
+              null,
+              2437,
+              1399,
+              1781,
+              632,
+              1141
+            ],
+            "name": "downtimeseconds",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              null,
+              null,
+              null,
+              null,
+              "Monthly communication meeting",
+              "",
+              "",
+              null,
+              null
+            ],
+            "name": "comments",
+            "type": "String"
+          },
+          {
+            "data": [
+              "",
+              "",
+              "",
+              null,
+              "Heater Contactor Failed",
+              "Heater Contactor Failed",
+              "Communication error",
+              "Heater Contactor Failed",
+              "",
+              "",
+              "Heater Contactor Failed",
+              "",
+              "Nozzle temp",
+              "Insufficient Draft Angle in Runner",
+              "",
+              "",
+              "",
+              "",
+              "Mold Change",
+              "",
+              "Insufficient Draft Angle in Runner",
+              "Insufficient Draft Angle in Runner",
+              "",
+              null,
+              "",
+              "",
+              "",
+              "Lump Leakage",
+              "Thermocouple Failed"
+            ],
+            "name": "rootcause",
+            "type": "String"
+          },
+          {
+            "data": [
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              null,
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Mold Breakdown",
+              "Machine Breakdown",
+              "Change Over",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Mold Breakdown",
+              "Communication meeting/Meeting",
+              null,
+              "Communication meeting/Meeting",
+              "Communication meeting/Meeting",
+              "Machine Breakdown",
+              "Machine Breakdown",
+              "Machine Breakdown"
+            ],
+            "name": "losstype",
+            "type": "String"
+          }
+        ],
+        "downtime_starttime": 1778328408000,
+        "escalation_level": 0,
+        "in_use": true,
+        "kpi_avg_cycle_time": 25.3700008392334,
+        "kpi_avg_std_cycle_time": 23.4,
+        "kpi_machine_availability": 0.9517394,
+        "kpi_machine_ct_deviation_loss": 249,
+        "kpi_machine_cycle_count": 495,
+        "kpi_machine_cycle_time": 12563,
+        "kpi_machine_downtime": 10.558482,
+        "kpi_machine_micro_stoppage_loss": 12.893544,
+        "kpi_machine_micro_stoppage_time": 5.028482,
+        "kpi_machine_name": "220T-01",
+        "kpi_machine_oee": 0.87779963,
+        "kpi_machine_performance": 0.9223492,
+        "kpi_machine_planned_downtime": 0,
+        "kpi_machine_production": 1980,
+        "kpi_machine_production_lost": 14.179488,
+        "kpi_machine_quality": 1,
+        "kpi_machine_recorded_downtime": 5.53,
+        "kpi_machine_rejection": null,
+        "kpi_machine_runtime": 13200,
+        "kpi_machine_status": "RUNNING",
+        "kpi_machine_trgproduction": 2256,
+        "kpi_machine_unplanned_downtime": 5.53,
+        "kpi_machine_uptime": 0.9517394,
+        "kpi_std_cycle_time": 23.4,
+        "line_name": "E",
+        "meta_category": "COVER",
+        "meta_class": "IMM",
+        "meta_mold_name": "42Ah Top Cover (M1-M4)",
+        "meta_recipes": "42AHTOP_NEW_M1M4",
+        "meta_sub_class": "MVRLA",
+        "production_gap": 276,
+        "table_name": "M220T01_28_70",
+        "uptime_starttime": 1778328652000
+      },
+      "Std_cycle_time": 100,
+      "kpi_line_avg_ct": 30.731771,
+      "kpi_line_ct_deviation_loss": 534,
+      "kpi_line_name": "E",
+      "kpi_line_planned_downtime": 0,
+      "kpi_line_production": 12563,
+      "kpi_line_std_ct": 28,
+      "kpi_line_trgproduction": 14227,
+      "kpi_line_unplanned_downtime": 103.6
+    }
+  },
+  "propConfig": {
+    "custom.ActualValue": {
+      "binding": {
+        "config": {
+          "path": "view.params.MachineData.kpi_machine_production"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.CurrentRecipe": {
+      "binding": {
+        "config": {
+          "path": "view.params.MachineData.meta_recipes"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.LineName": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "expression",
+          "tagPath": "\"[default]Edge Nodes/AREML/CD2/P05/\"+{view.params.LineCode}+\"/kpi_line_name\""
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.LineNumber": {
+      "binding": {
+        "config": {
+          "expression": "toInt(right({view.params.LineCode},1))+1"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.TagPath": {
+      "binding": {
+        "config": {
+          "expression": "\"[default]Edge Nodes/AREML/CD2/P05/\"+ {view.params.LineCode} +\"/\" + {view.params.MachineCode}"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.TargetValue": {
+      "binding": {
+        "config": {
+          "path": "view.params.MachineData.kpi_machine_trgproduction"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.best_cycletime": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "MachineName": "{view.custom.machinename}",
+            "MoldName": "{view.custom.machinename}"
+          },
+          "queryPath": "CD2/PN_Tracking/best_avg_cycle_time"
+        },
+        "transforms": [
+          {
+            "code": "\tif not value or value.getRowCount() \u003d\u003d 0:\n\t    return 0\n\tavg \u003d value.getValueAt(0, \"BestAvgCycleTime\")\n\treturn round(avg, 2) if avg is not None else None",
+            "type": "script"
+          }
+        ],
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.category": {
+      "binding": {
+        "config": {
+          "path": "view.params.MachineData.meta_category"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.dwn_time_prod_loss": {
+      "binding": {
+        "config": {
+          "expression": "ROUND({view.params.MachineData.kpi_machine_production_lost})"
+        },
+        "overlayOptOut": true,
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.employeename": {
+      "persistent": true
+    },
+    "custom.machine_status": {
+      "binding": {
+        "config": {
+          "path": "view.params.MachineData.kpi_machine_status"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.machinekey": {
+      "binding": {
+        "config": {
+          "parameters": {
+            "linekey": "{view.custom.LineNumber}",
+            "machineId": "{view.params.MachineCode}"
+          },
+          "polling": {
+            "enabled": true,
+            "rate": "60"
+          },
+          "queryPath": "CD2/KPI/Get/Get_MachineKey_By_MachineIdandLinekey",
+          "returnFormat": "scalar"
+        },
+        "overlayOptOut": true,
+        "type": "query"
+      },
+      "persistent": true
+    },
+    "custom.machinename": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "TagPath": "{view.custom.TagPath}"
+          },
+          "tagPath": "{TagPath}/kpi_machine_name"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.machines": {
+      "persistent": true
+    },
+    "custom.micro_stoppage_loss": {
+      "binding": {
+        "config": {
+          "expression": "ROUND({view.params.MachineData.kpi_machine_micro_stoppage_loss})"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.stdCycleTime": {
+      "binding": {
+        "config": {
+          "path": "view.params.MachineData.kpi_std_cycle_time"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.LineCode": {
+      "paramDirection": "input"
+    },
+    "params.MachineCode": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.MachineData": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "TagPath": "{view.custom.TagPath}"
+          },
+          "tagPath": "{TagPath}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.lineData": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "expression",
+          "tagPath": "\"[default]Edge Nodes/AREML/CD2/P05/\"+{view.params.LineCode}"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ProductionPanel"
+            },
+            "position": {
+              "basis": "65%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.ActualValue": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.ActualValue"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.Btw5to10_Prod": {
+                "binding": {
+                  "config": {
+                    "path": ".../CosCycleChart.props.params.limit_counts.Normal_Count"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.Grt10_Prod": {
+                "binding": {
+                  "config": {
+                    "path": ".../CosCycleChart.props.params.limit_counts.High_count"
+                  },
+                  "enabled": false,
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.TargetValue": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.TargetValue"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.dwn_time_production_lost": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.dwn_time_prod_loss"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.dwn_time_production_lost_time": {
+                "binding": {
+                  "config": {
+                    "expression": "round({view.params.MachineData.kpi_machine_recorded_downtime},2)"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "props.params.micro_stoppage_lost": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.micro_stoppage_loss"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.micro_stoppage_lost_time": {
+                "binding": {
+                  "config": {
+                    "expression": "round({view.params.MachineData.kpi_machine_micro_stoppage_time},2)"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "Btw5to10_Prod": "value",
+                "Grt10_Prod": "value",
+                "Title": "Production",
+                "Unit": ""
+              },
+              "path": "cover_machine_view_test/ProductionPanel_COS",
+              "style": {
+                "classes": "Components/Panel",
+                "marginRight": "2px"
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "MTD_performance"
+            },
+            "position": {
+              "basis": "40%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.Battery_Part_ID": {
+                "binding": {
+                  "config": {
+                    "parameters": {
+                      "line_number": "{view.custom.LineNumber}",
+                      "shiftStart": "{[default]Edge Nodes/AREML/Shift[0,2]}"
+                    },
+                    "queryPath": "KPI/Get/GET_BATTERY_ID"
+                  },
+                  "overlayOptOut": true,
+                  "type": "query"
+                }
+              },
+              "props.params.User": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.employeename"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.best_cycle_time": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.best_cycletime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.params.linId": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.LineCode"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "Title": "MTD Best Performance",
+                "Unit": "(For the Current Mold)",
+                "current_cycle_time": 20
+              },
+              "path": "cover_machine_view_test/BestCycleTime",
+              "style": {
+                "classes": "Components/Panel",
+                "marginLeft": "2px"
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "100%",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0E1B29",
+        "color": "#FFFFFF"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

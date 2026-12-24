@@ -1,0 +1,20 @@
+{
+  "base": {
+    "style": {
+      "fontSize": "200%",
+      "fontWeight": "normal"
+    }
+  },
+  "variants": [
+    {
+      "media": {
+        "feature": "minWidth",
+        "value": "500px"
+      },
+      "style": {
+        "fontSize": "400%",
+        "fontWeight": "bold"
+      }
+    }
+  ]
+}

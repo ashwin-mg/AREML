@@ -1,0 +1,1 @@
+insert into pntracking(partnumber,lineid,ValidationFlag)values(:partnumber,:lineId,1)

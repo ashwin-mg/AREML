@@ -1,0 +1,741 @@
+{
+  "custom": {
+    "area": "sec",
+    "energy_consumption": 0,
+    "lead_consumption": 0,
+    "section": "SEC02",
+    "sub_area": "",
+    "sub_section_selected": "",
+    "total_downtime": 216.37
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "#\tself.getChild(\"root\").getChild(\"Header\").getChild(\"FlexContainer_0\").getChild(\"Dropdown_section\").props.value \u003d \u0027SEC02\u0027"
+        },
+        "enabled": false,
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "actual_production": 884,
+    "availability": 0.6894,
+    "oee": 0.6743179,
+    "performance": 0.9792,
+    "planned_downtime": 0,
+    "production": 4602,
+    "quality": 0.9989,
+    "section": "SEC02",
+    "sub_area": "SUBSEC02",
+    "sub_section": "SUBSEC02",
+    "target_production": 1073,
+    "total_downtime": 216.37,
+    "unplanned_downtime": 0,
+    "uptime": 0.69
+  },
+  "propConfig": {
+    "custom.area": {
+      "binding": {
+        "config": {
+          "expression": "if ({view.params.section} \u003d \"SEC02\",\"sec\",\"subsec\")"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.energy_consumption": {
+      "binding": {
+        "config": {
+          "struct": {
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\n\timport system\n\n\tsection \u003d value.get(\"section\") or \"\"\n\tsub_area \u003d value.get(\"sub_area\") or \"\"\n\tsub_area \u003d sub_area.lstrip(\"/\")\n\n\t# Build base path\n\tif sub_area:\n\t\tbasePath \u003d \"[default]Edge Nodes/AREML/ABD2/P02/{}/{}\".format(section, sub_area)\n\telse:\n\t\tbasePath \u003d \"[default]Edge Nodes/AREML/ABD2/P02/{}\".format(section)\n\n\t# Direct tag path\n\ttagPath \u003d basePath + \"/kpi_sec_energy_consumption\"\n\n\t# Read tag\n\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\n\t# Validate quality\n\tif not qv.quality.isGood():\n\t\treturn 0\n\n\tif qv.value is None:\n\t\treturn 0\n\n\t# Return value\n\treturn round(float(qv.value), 2)",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.lead_consumption": {
+      "binding": {
+        "config": {
+          "struct": {
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\n\timport system\n\n\tsection \u003d value.get(\"section\") or \"\"\n\tsub_area \u003d value.get(\"sub_area\") or \"\"\n\tsub_area \u003d sub_area.lstrip(\"/\")\n\n\t# Build base path\n\tif sub_area:\n\t\tbasePath \u003d \"[default]Edge Nodes/AREML/ABD2/P02/{}/{}\".format(section, sub_area)\n\telse:\n\t\tbasePath \u003d \"[default]Edge Nodes/AREML/ABD2/P02/{}\".format(section)\n\n\t# Direct tag path\n\ttagPath \u003d basePath + \"/kpi_sec_lead_consumption\"\n\n\t# Read tag\n\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\n\t# Validate quality\n\tif not qv.quality.isGood():\n\t\treturn 0\n\n\tif qv.value is None:\n\t\treturn 0\n\n\t# Return value\n\treturn round(float(qv.value), 2)",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.section": {
+      "binding": {
+        "config": {
+          "path": "view.params.section"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.sub_area": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.sub_section_selected}\u003d\u0027\u0027,\u0027\u0027,\"/\" + {view.custom.sub_section_selected})"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.sub_section_selected": {
+      "binding": {
+        "config": {
+          "expression": "if ({/root/Header/FlexContainer_0/Dropdown_subsection.position.display} \u003d False,\u0027\u0027,{/root/Header/FlexContainer_0/Dropdown_subsection.props.value})"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.total_downtime": {
+      "binding": {
+        "config": {
+          "struct": {
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tsection \u003d value.get(\"section\") or \"\"\n\tsub_area \u003d value.get(\"sub_area\") or \"\"\n\tsub_area \u003d sub_area.lstrip(\"/\")\n\tif sub_area !\u003d \"\":\n\t    baseFolder \u003d \"[default]Edge Nodes/AREML/ABD2/P02/{}/{}\".format(section, sub_area)\n\telse:\n\t    baseFolder \u003d \"[default]Edge Nodes/AREML/ABD2/P02/{}\".format(section)\n\t    \n\ttagName \u003d \"kpi_recorded_downtime\" # changed by avin on 01/07/2026 - \"kpi_line_downtime\"\n\tresults \u003d system.tag.browse(baseFolder)\n\ttagPaths \u003d []\n\tfor r in results.getResults():\n\t    name \u003d str(r[\"name\"])\n\t    tagType \u003d str(r[\"tagType\"])\n\t    if name.startswith(\"L0\") and tagType \u003d\u003d \"UdtInstance\":\n\t        tagPaths.append(\"{}/{}/{}\".format(baseFolder, name, tagName))\n\tif len(tagPaths) \u003d\u003d 0:\n\t\treturn 0\n\t\t\n\tqvs \u003d system.tag.readBlocking(tagPaths)\n\t\n\ttotal \u003d 0\n\tfor qv in qvs:\n\t    if qv.quality.isGood():\n\t        total +\u003d float(qv.value or 0)\n\t\n\treturn round(total, 2)",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.actual_production": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_production"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.availability": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_availability"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.oee": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_oee"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.performance": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_performance"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.planned_downtime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_planned_downtime"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\treturn round(value,2)\n\telse:\n\t\treturn 0",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.quality": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_quality"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.section": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sub_area": {
+      "paramDirection": "inout"
+    },
+    "params.sub_section": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/Header/FlexContainer_0/Dropdown_subsection.props.value"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.target_production": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_trgproduction"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.total_downtime": {
+      "binding": {
+        "config": {
+          "path": "view.custom.total_downtime"
+        },
+        "overlayOptOut": true,
+        "type": "property"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.unplanned_downtime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_unplanned_downtime"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\treturn round(value,2)\n\telse:\n\t\treturn 0",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.uptime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "area": "{view.custom.area}",
+            "section": "{view.custom.section}",
+            "sub_area": "{view.custom.sub_area}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/{section}{sub_area}/kpi_{area}_uptime"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "text": " DASHBOARDS \u003e KPI",
+          "textStyle": {
+            "classes": "Header/BreadCrumbs"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "80px"
+                },
+                "props": {
+                  "text": "KPI",
+                  "textStyle": {
+                    "classes": "Header/Andon/sub_title"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown_section"
+                },
+                "position": {
+                  "basis": "256px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "path": "view.params.section"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Assembly",
+                      "value": "SEC02"
+                    },
+                    {
+                      "label": "Plate Prep",
+                      "value": "SEC01"
+                    }
+                  ],
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  }
+                },
+                "type": "ia.input.dropdown"
+              },
+              {
+                "meta": {
+                  "name": "Dropdown_subsection"
+                },
+                "position": {
+                  "basis": "256px"
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({view.params.section} \u003d \"SEC01\",True,False)"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "options": [
+                    {
+                      "label": "Oxide Mill",
+                      "value": "SUBSEC00"
+                    },
+                    {
+                      "label": "Casting",
+                      "value": "SUBSEC01"
+                    },
+                    {
+                      "label": "Pasting",
+                      "value": "SUBSEC02"
+                    },
+                    {
+                      "label": "Curing",
+                      "value": "SUBSEC03"
+                    }
+                  ],
+                  "style": {
+                    "classes": "Components/Dropdown_Style"
+                  },
+                  "value": "SUBSEC02"
+                },
+                "type": "ia.input.dropdown"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Time"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/CurrentDateTime"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "formatType": "datetime",
+                          "formatValue": {
+                            "date": "medium",
+                            "time": "short"
+                          },
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "marginRight": "10px"
+                  },
+                  "textStyle": {
+                    "classes": "Components/Andon/label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "concat(\u0027Shift: \u0027,{[default]Shift/ShiftDetails}[\u0027ShiftName\u0027])"
+                      },
+                      "overlayOptOut": true,
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/label Components/Andon/Text"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "ProductionPanel"
+        },
+        "position": {
+          "basis": "20%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.actual": {
+            "binding": {
+              "config": {
+                "path": "view.params.actual_production"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.area": {
+            "binding": {
+              "config": {
+                "path": "view.custom.area"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.availability": {
+            "binding": {
+              "config": {
+                "path": "view.params.availability"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.oee": {
+            "binding": {
+              "config": {
+                "path": "view.params.oee"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.performance": {
+            "binding": {
+              "config": {
+                "path": "view.params.performance"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.quality": {
+            "binding": {
+              "config": {
+                "path": "view.params.quality"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.section": {
+            "binding": {
+              "config": {
+                "path": "view.custom.section"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.sub_area": {
+            "binding": {
+              "config": {
+                "path": "view.custom.sub_area"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.target": {
+            "binding": {
+              "config": {
+                "path": "view.params.target_production"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.uptime": {
+            "binding": {
+              "config": {
+                "path": "view.params.uptime"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "select": true,
+            "title": "Section KPI"
+          },
+          "path": "Template/KPI/production",
+          "style": {
+            "classes": "Components/Panel",
+            "overflow": "auto",
+            "padding": "10px"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "LineStatus"
+        },
+        "position": {
+          "basis": "30%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.energy_consumption": {
+            "binding": {
+              "config": {
+                "path": "view.custom.energy_consumption"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.lead_consumption": {
+            "binding": {
+              "config": {
+                "path": "view.custom.lead_consumption"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.planned_downtime": {
+            "binding": {
+              "config": {
+                "path": "view.params.planned_downtime"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.total_downtime": {
+            "binding": {
+              "config": {
+                "path": "view.params.total_downtime"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.params.unplanned_downtime": {
+            "binding": {
+              "config": {
+                "path": "view.params.unplanned_downtime"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "Title": "Section Status"
+          },
+          "path": "Template/KPI/downtime",
+          "style": {
+            "classes": "Components/Panel",
+            "overflow": "auto"
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0E1B29",
+        "color": "#FFFFFF",
+        "overflow": "visible",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "custom": {
+    "act_cycletime": 18.12,
+    "elapsed_time": 415.7,
+    "key": "value",
+    "rejection_count": 0,
+    "runtime": 367.57,
+    "std_cycletime": 16.5,
+    "total_Production_count": 1181,
+    "uptime": 24942
+  },
+  "params": {
+    "enable_meta": "True",
+    "header": "Performance",
+    "kpiHeader": "",
+    "line_no": 1,
+    "path": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/",
+    "sub_header_left": "",
+    "sub_header_right": "",
+    "value": ".9",
+    "value_left": "",
+    "value_right": ""
+  },
+  "propConfig": {
+    "custom.act_cycletime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line_no": "{view.params.line_no}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L0{line_no}/kpi_line_cos_cycle_time"
+        },
+        "transforms": [
+          {
+            "code": "\timport math\n\t\n\tif value is None:\n\t    return None\n\treturn math.floor(float(value) * 100) / 100",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.elapsed_time": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line": "{view.params.line_no}",
+            "path": "{view.params.path}"
+          },
+          "tagPath": "{path}L0{line}/kpi_line_runtime"
+        },
+        "transforms": [
+          {
+            "expression": "round({value}/60.0,2)",
+            "type": "expression"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.key": {
+      "persistent": true
+    },
+    "custom.rejection_count": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line_no": "{view.params.line_no}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L0{line_no}/total_reject_count"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.runtime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line": "{view.params.line_no}",
+            "path": "{view.params.path}"
+          },
+          "tagPath": "{path}L0{line}/kpi_line_total_cycle_time"
+        },
+        "transforms": [
+          {
+            "expression": "round({value}/60.0,2)",
+            "type": "expression"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.std_cycletime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line_no": "{view.params.line_no}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L0{line_no}/kpi_line_std_cycletime"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.total_Production_count": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line_no": "{view.params.line_no}"
+          },
+          "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC02/L0{line_no}/kpi_line_production"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.tss": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line": "{view.params.line_no}",
+            "path": "{view.params.path}"
+          },
+          "tagPath": "{path}L0{line}/kpi_line_runtime"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.uptime": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "line": "{view.params.line_no}",
+            "path": "{view.params.path}"
+          },
+          "tagPath": "{path}L0{line}/kpi_line_runtime"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.enable_meta": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.header": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.kpiHeader": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.line_no": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.path": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.sub_header_left": {
+      "binding": {
+        "config": {
+          "expression": "if({view.params.kpiHeader}\u003d\u0027Quality\u0027,\u0027Total ProductionCount\u0027,if({view.params.kpiHeader}\u003d\u0027Performance\u0027,\u0027Act Cycletime\u0027,if({view.params.kpiHeader}\u003d\u0027Availability\u0027,\u0027Runtime\u0027,\u0027\u0027)))\r\n"
+        },
+        "type": "expr"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.sub_header_right": {
+      "binding": {
+        "config": {
+          "expression": "if({view.params.kpiHeader}\u003d\u0027Quality\u0027,\u0027Reject Count\u0027,if({view.params.kpiHeader}\u003d\u0027Performance\u0027,\u0027Std Cycletime\u0027,if({view.params.kpiHeader}\u003d\u0027Availability\u0027,\u0027Elapsed Time\u0027,\u0027\u0027)))"
+        },
+        "type": "expr"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value_left": {
+      "binding": {
+        "config": {
+          "expression": "if({view.params.kpiHeader} \u003d \u0027Quality\u0027,{view.custom.total_Production_count},if({view.params.kpiHeader} \u003d \u0027Performance\u0027,{view.custom.act_cycletime},if({view.params.kpiHeader} \u003d \u0027Availability\u0027,{view.custom.runtime},\u0027\u0027)))\r\n"
+        },
+        "type": "expr"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.value_right": {
+      "binding": {
+        "config": {
+          "expression": "if({view.params.kpiHeader}\u003d\u0027Quality\u0027,{view.custom.rejection_count},if({view.params.kpiHeader}\u003d\u0027Performance\u0027,{view.custom.std_cycletime},if({view.params.kpiHeader}\u003d\u0027Availability\u0027,{view.custom.elapsed_time},\u0027\u0027)))\r\n"
+        },
+        "type": "expr"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.header"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Components/Andon/Text",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "SimpleGauge"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.value}*100"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "formatType": "numeric",
+                      "formatValue": "##.##",
+                      "type": "format"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "animate": true,
+              "arc": {
+                "width": 25
+              },
+              "endAngle": 405,
+              "label": {
+                "color": "#FFFFFF",
+                "maxDecimal": 2,
+                "offsetY": 12,
+                "size": 30,
+                "units": "%"
+              },
+              "startAngle": 135,
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.chart.simple-gauge"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "75%",
+          "grow": 1
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "sub_header_left"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.sub_header_left"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/resp/label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "sub_header_right"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.sub_header_right"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/resp/label"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_sub_header"
+            },
+            "position": {
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "value_left"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.value_left"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/label",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "value_right"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.value_right"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "classes": "Components/Andon/label",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "fc_value"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "fc_meta_data"
+        },
+        "position": {
+          "basis": "15%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.enable_meta"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "basis": "auto",
+      "grow": 0,
+      "shrink": 1
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-around",
+      "style": {
+        "borderBottomLeftRadius": 15,
+        "borderBottomRightRadius": 15,
+        "borderColor": "#D5D5D5",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": 15,
+        "borderTopRightRadius": 15,
+        "borderWidth": 1,
+        "classes": "Components/Andon/Value_bgd_Highlight",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

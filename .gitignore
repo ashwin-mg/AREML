@@ -1,4 +1,39 @@
+# Environment & secrets
 depedencies/.env
+
+# Data logger runtime outputs
 depedencies/logs/*.xlsx
 depedencies/logs/*.tmp
+
+# Ignition Gen SDK local cache and state
+.ign/
+depedencies/.ign/
+
+# OS, editor, and Office temporary/lock files
+.DS_Store
+Thumbs.db
+~$*
 *.log
+*.tmp
+*.bak
+
+# Ignition 8.3 auto-generated caches and internal resource blobs
+**/.resources/
+**/jar-cache/
+
+# Ignition runtime state, volatile SQLite/H2 DBs, and instance-only files
+*/data/.context.tmp
+*/data/.alarms_*
+*/data/request
+*/data/response
+*/data/metricsdb/
+*/data/config/ignition/tags/valueStore.idb
+*/data/config/resources/local/ignition/local-system-properties/
+*/data/config/resources/migration-log-*.md
+*/data/modules/com.cirrus-link/*/h2/
+*/data/var/com.inductiveautomation.historian/
+*/data/var/com.inductiveautomation.vision/
+*/data/var/ignition/alarm-journal/
+*/data/var/ignition/audit-log/
+*/data/var/ignition/store-forward/
+*/data/var/ignition/tags/*/references.idb

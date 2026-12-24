@@ -1,0 +1,1 @@
+update CD2_ShiftSchedule set [{day_column}] = :shift where Emp.code = :emp_code    

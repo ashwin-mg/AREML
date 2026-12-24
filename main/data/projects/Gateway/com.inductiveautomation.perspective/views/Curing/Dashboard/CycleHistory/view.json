@@ -1,0 +1,942 @@
+{
+  "custom": {
+    "cycle": "ALL",
+    "exportMsg": "",
+    "ovenPath": ""
+  },
+  "params": {
+    "tagPath": "[default]Edge Nodes/AREML/ABD2/P02/SEC01/SUBSEC03"
+  },
+  "propConfig": {
+    "custom.cycleOptions": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027ABD2.KPI.Curing.getCycleOptions\u0027, 10000, {view.custom.ovenPath})"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.history": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027ABD2.KPI.Curing.getCycleHistory\u0027, 10000, {view.custom.ovenPath}, {view.custom.cycle})"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.ovenOptions": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027ABD2.KPI.Curing.getOvenOptions\u0027, 30000, {view.params.tagPath})"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.summary": {
+      "binding": {
+        "config": {
+          "expression": "runScript(\u0027ABD2.KPI.Curing.getCycleHistorySummary\u0027, 10000, {view.custom.ovenPath}, {view.custom.cycle})"
+        },
+        "type": "expr"
+      }
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 760,
+      "width": 1280
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "title"
+            },
+            "props": {
+              "style": {
+                "color": "#ffffff",
+                "fontFamily": "Inter,Arial,sans-serif",
+                "fontSize": "20px",
+                "fontWeight": "700",
+                "letterSpacing": "0.4px"
+              },
+              "text": "OVEN PROCESS · CYCLE HISTORY"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "clock"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "dateFormat(now(1000),\u0027dd-MMM-yyyy  |  HH:mm:ss\u0027)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#ffffff",
+                "fontFamily": "Inter,Arial,sans-serif",
+                "fontSize": "14px"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "header"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1a4257",
+            "justifyContent": "space-between",
+            "padding": "16px 28px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "ovenFieldCaption"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#3f5361",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "12px",
+                        "fontWeight": "600",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Select oven"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "ovenDropdown"
+                    },
+                    "position": {
+                      "basis": "44px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.ovenOptions"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.ovenPath"
+                          },
+                          "type": "property"
+                        },
+                        "onChange": {
+                          "enabled": true,
+                          "script": "\tself.view.custom.cycle \u003d \u0027ALL\u0027"
+                        }
+                      }
+                    },
+                    "props": {
+                      "clearable": false,
+                      "placeholder": {
+                        "text": "Select oven"
+                      },
+                      "style": {
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "14px"
+                      }
+                    },
+                    "type": "ia.input.dropdown"
+                  }
+                ],
+                "meta": {
+                  "name": "ovenField"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "gap": "6px",
+                    "width": "230px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "cycleFieldCaption"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#3f5361",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "12px",
+                        "fontWeight": "600",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Select cycle"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "cycleDropdown"
+                    },
+                    "position": {
+                      "basis": "44px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.cycleOptions"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.value": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "view.custom.cycle"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "clearable": false,
+                      "placeholder": {
+                        "text": "Select cycle"
+                      },
+                      "style": {
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "14px"
+                      }
+                    },
+                    "type": "ia.input.dropdown"
+                  }
+                ],
+                "meta": {
+                  "name": "cycleField"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "gap": "6px",
+                    "width": "230px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tif not self.view.custom.ovenPath:\n\t\tself.view.custom.exportMsg \u003d \u0027Select an oven first.\u0027\n\t\treturn\n\tfn, data, msg \u003d ABD2.KPI.Curing.buildExport(self.view.params.tagPath, self.view.custom.ovenPath, self.view.custom.cycle, False)\n\tself.view.custom.exportMsg \u003d msg\n\tif data:\n\t\tsystem.perspective.download(fn, data, \u0027application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\u0027)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btnExportSelected"
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#1a4257",
+                    "border": "1px solid #1a4257",
+                    "borderRadius": "8px",
+                    "color": "#ffffff",
+                    "cursor": "pointer",
+                    "fontFamily": "Inter,Arial,sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "height": "44px",
+                    "padding": "0 22px"
+                  },
+                  "text": "Export selected"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tfn, data, msg \u003d ABD2.KPI.Curing.buildExport(self.view.params.tagPath, None, None, True)\n\tself.view.custom.exportMsg \u003d msg\n\tif data:\n\t\tsystem.perspective.download(fn, data, \u0027application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\u0027)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btnExportAll"
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #1a4257",
+                    "borderRadius": "8px",
+                    "color": "#1a4257",
+                    "cursor": "pointer",
+                    "fontFamily": "Inter,Arial,sans-serif",
+                    "fontSize": "14px",
+                    "fontWeight": "600",
+                    "height": "44px",
+                    "padding": "0 22px"
+                  },
+                  "text": "Export all ovens"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "exportMsg"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.exportMsg"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "alignSelf": "center",
+                    "color": "#4b5563",
+                    "fontFamily": "Inter,Arial,sans-serif",
+                    "fontSize": "12px"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "filters"
+            },
+            "position": {
+              "basis": "100px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "alignItems": "flex-end",
+                "backgroundColor": "#ffffff",
+                "border": "1px solid #d9e1e7",
+                "borderRadius": "12px",
+                "gap": "20px",
+                "padding": "16px 24px"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "chipOvenCap"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4b5563",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "11px",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Oven"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "chipOvenVal"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.summary.oven"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#1a4257",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "18px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "chipOven"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #d9e1e7",
+                    "borderRadius": "10px",
+                    "minWidth": "150px",
+                    "padding": "10px 18px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "chipRecipeCap"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4b5563",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "11px",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Recipe"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "chipRecipeVal"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.summary.recipe"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#1a4257",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "18px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "chipRecipe"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #d9e1e7",
+                    "borderRadius": "10px",
+                    "minWidth": "150px",
+                    "padding": "10px 18px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "chipStartCap"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4b5563",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "11px",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Batch started"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "chipStartVal"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.summary.started"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#1a4257",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "18px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "chipStart"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #d9e1e7",
+                    "borderRadius": "10px",
+                    "minWidth": "150px",
+                    "padding": "10px 18px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "chipNowCap"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4b5563",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "11px",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Till now"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "chipNowVal"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.summary.now"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#1a4257",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "18px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "chipNow"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #d9e1e7",
+                    "borderRadius": "10px",
+                    "minWidth": "150px",
+                    "padding": "10px 18px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "chipTotalCap"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4b5563",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "11px",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Total cycle time"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "chipTotalVal"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.summary.totalHours"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#1a4257",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "18px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "chipTotal"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #d9e1e7",
+                    "borderRadius": "10px",
+                    "minWidth": "150px",
+                    "padding": "10px 18px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "chipCurrentCap"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#4b5563",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "11px",
+                        "letterSpacing": "0.5px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "Current stage"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "chipCurrentVal"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.summary.current"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#1a4257",
+                        "fontFamily": "Inter,Arial,sans-serif",
+                        "fontSize": "18px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "chipCurrent"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#ffffff",
+                    "border": "1px solid #d9e1e7",
+                    "borderRadius": "10px",
+                    "minWidth": "150px",
+                    "padding": "10px 18px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "summary"
+            },
+            "position": {
+              "basis": "70px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "flexWrap": "wrap",
+                "gap": "14px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "historyTable"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.history"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "left",
+                  "field": "Oven",
+                  "header": {
+                    "title": "Oven"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 90
+                },
+                {
+                  "align": "left",
+                  "field": "Recipe",
+                  "header": {
+                    "title": "Recipe"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 90
+                },
+                {
+                  "align": "left",
+                  "field": "Cycle",
+                  "header": {
+                    "title": "Cycle"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 160
+                },
+                {
+                  "align": "left",
+                  "field": "Start",
+                  "header": {
+                    "title": "Start"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 140
+                },
+                {
+                  "align": "left",
+                  "field": "End",
+                  "header": {
+                    "title": "End"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 140
+                },
+                {
+                  "align": "left",
+                  "field": "Actual (h)",
+                  "header": {
+                    "title": "Actual (h)"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 110
+                },
+                {
+                  "align": "left",
+                  "field": "Standard (h)",
+                  "header": {
+                    "title": "Standard (h)"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 120
+                },
+                {
+                  "align": "left",
+                  "field": "Deviation",
+                  "header": {
+                    "title": "Deviation"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 110
+                },
+                {
+                  "align": "left",
+                  "field": "Status",
+                  "header": {
+                    "title": "Status"
+                  },
+                  "justify": "left",
+                  "resizable": true,
+                  "sortable": true,
+                  "strictWidth": false,
+                  "visible": true,
+                  "width": 120
+                }
+              ],
+              "header": {
+                "style": {
+                  "backgroundColor": "#1a4257",
+                  "color": "#ffffff",
+                  "fontFamily": "Inter,Arial,sans-serif",
+                  "fontWeight": "600"
+                }
+              },
+              "style": {
+                "backgroundColor": "#ffffff",
+                "border": "1px solid #d9e1e7",
+                "borderRadius": "12px",
+                "fontFamily": "Inter,Arial,sans-serif",
+                "fontSize": "14px"
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "meta": {
+              "name": "note"
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "color": "#4b5563",
+                "fontFamily": "Inter,Arial,sans-serif",
+                "fontSize": "12px"
+              },
+              "text": "Cycle history from the start of the batch to the current time. Deviation \u003d Actual - Standard (+ over, - within). Running cycle: End shows -- and Actual counts up to now."
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "gap": "16px",
+            "padding": "20px 28px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#eef2f5",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

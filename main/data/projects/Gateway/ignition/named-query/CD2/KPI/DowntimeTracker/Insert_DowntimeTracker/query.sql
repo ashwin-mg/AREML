@@ -1,0 +1,46 @@
+INSERT INTO [CD2_DowntimeTracker]
+(
+    [SectionKey],
+    [ClassKey],
+    [LineKey],
+    [SubClassKey],
+    [CategoryKey],
+    [MachineKey],
+    [Machine],
+    [StartTime],
+    [EndTime],
+    [Recipe],
+    [Shift],
+    [DowntimeType],
+    [FaultKey],
+    [Comments],
+    [CreatedBy],
+    [EntryTimestamp],
+    [ScheduledEndTime],
+    [StdCycleTime],
+    [RootCause],
+    [LossType]
+)
+VALUES
+(
+    :SectionKey,
+    :ClassKey,
+    :LineKey,
+    :SubClassKey,
+    :CategoryKey,
+    :MachineKey,
+    :Machine,
+    :StartTime,
+    :EndTime,
+    :Recipe,
+    :Shift,
+    :DowntimeType,
+    :FaultKey,
+    :Comments,
+    :CreatedBy,
+    GETDATE(),
+    :ScheduledEndTime,
+    :StdCycleTime,
+    :RootCause,
+    :LossType
+);
